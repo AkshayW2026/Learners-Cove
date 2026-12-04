@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Project · Senior Cove · Learners Cove</title>
+<meta name="description" content="Senior Cove, the Grade 9 and above library at The Shri Ram Academy: research skills, AI literacy and integrity guides for MYP, DP and CP students.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#17231D;--forest:#1E3A31;--forest-deep:#132720;--maroon:#8C1D2F;--maroon-dark:#6B1523;
+  --gold:#C6A15B;--paper:#FBFAF7;--paper-2:#F2EFE8;--line:#DCD6C9;--muted:#5C6660;--white:#fff;
+  --bronze:#7A5A1E;--bronze-dark:#5E4515;
+  --c-found:#C6A15B;--c-res:#1E3A31;--c-myp:#7A5A1E;--c-dp:#8C1D2F;--c-cp:#2B5866;
+  --display:'Fraunces',Georgia,serif;--body:'Karla',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;
+  --wrap:1180px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+html:has(.sc-home){scroll-behavior:smooth}
+.sc-wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
+.sc-shell a{color:inherit;text-decoration:none}
+.sc-shell a:focus-visible,.sc-shell button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sc-shell h1,.sc-shell h2,.sc-shell h3,.sc-shell h4{font-family:var(--display);font-weight:600;line-height:1.15;margin:0}
+.sc-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--maroon);margin:0 0 10px}
+.sc-eyebrow.on-dark{color:var(--gold)}
+.sc-skip{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--forest-deep);padding:10px 16px;z-index:100;font-weight:700}
+.sc-skip:focus{left:10px;top:10px}
+
+/* utility bar */
+.sc-util{background:var(--forest-deep);color:#D8E0DA;font-size:12.5px}
+.sc-util .sc-wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;min-height:38px;padding-top:6px;padding-bottom:6px}
+.sc-util-links{display:flex;flex-wrap:wrap;gap:16px;font-family:var(--mono);letter-spacing:.04em}
+.sc-util-links a:hover,.sc-util-links a.cur{color:var(--gold)}
+.sc-util-links a.cur{font-weight:700}
+
+/* masthead */
+.sc-mast{background:var(--white);border-bottom:1px solid var(--line)}
+.sc-mast .sc-wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:26px;padding-bottom:26px}
+.sc-brand{display:flex;align-items:center;gap:20px}
+.sc-logo{height:86px;width:auto;flex:none;display:block}
+.sc-rule{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
+.sc-brand h1{font-size:clamp(26px,3vw,34px);letter-spacing:-.015em}
+.sc-brand h1 span{font-weight:400;font-size:.72em;color:var(--muted)}
+.sc-sub{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.sc-badges{display:flex;gap:10px;align-items:center}
+.sc-badge{border:1px solid var(--line);padding:7px 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.sc-badge strong{color:var(--maroon);font-weight:600}
+.sc-badge.solid{background:var(--bronze);border-color:var(--bronze);color:#fff}.sc-badge.solid strong{color:#fff}
+@media(max-width:520px){.sc-logo{height:48px}}
+
+/* wing nav */
+.sc-nav{background:var(--bronze);position:relative;z-index:60}
+.sc-nav.sticky{position:sticky;top:0}
+.sc-nav .sc-wrap{display:flex;align-items:center;justify-content:space-between}
+.sc-menu{display:flex;list-style:none;margin:0;padding:0}
+.sc-menu>li{position:relative}
+.sc-menu>li>a,.sc-menu>li>button{display:block;padding:14px 16px;color:#fff;font-weight:600;font-size:14px;letter-spacing:.02em;background:none;border:0;font-family:var(--body);cursor:pointer;line-height:1.6}
+.sc-menu>li:hover>a,.sc-menu>li:hover>button,.sc-menu>li.open>a,.sc-menu>li.open>button{background:rgba(0,0,0,.22)}
+.sc-menu>li.cur>a,.sc-menu>li.cur>button{box-shadow:inset 0 -3px 0 var(--gold)}
+.sc-menu .new{font-family:var(--mono);font-size:9px;letter-spacing:.12em;background:var(--gold);color:var(--forest-deep);padding:1px 5px;margin-left:6px;vertical-align:2px}
+.sc-drop{position:absolute;left:0;top:100%;min-width:290px;background:var(--white);border:1px solid var(--line);border-top:3px solid var(--gold);box-shadow:0 18px 40px rgba(19,39,32,.16);padding:8px 0;display:none;z-index:5}
+.sc-menu>li:hover .sc-drop,.sc-menu>li.open .sc-drop{display:block}
+.sc-grp{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);padding:11px 18px 5px;border-top:1px solid var(--paper-2)}
+.sc-grp:first-child{border-top:0}
+.sc-drop a{display:block;padding:7px 18px;font-size:14px;color:var(--ink)}
+.sc-drop a small{display:block;font-size:12px;color:var(--muted);line-height:1.35}
+.sc-drop a:hover{background:var(--paper-2);color:var(--maroon)}
+.sc-navcta{color:#fff;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,.45);padding:8px 14px}
+.sc-navcta:hover{background:var(--gold);border-color:var(--gold);color:var(--forest-deep)}
+.sc-burger{display:none;background:none;border:0;color:#fff;padding:14px 16px;font-size:18px;cursor:pointer;font-family:var(--body);font-weight:600}
+
+/* page hero */
+.sc-hero{background:linear-gradient(90deg,rgba(19,39,32,.95) 0%,rgba(19,39,32,.85) 45%,rgba(19,39,32,.62) 100%),url(landing.jpg) center 8%/cover no-repeat,var(--forest);color:#EDF1EE;position:relative;overflow:hidden;border-bottom:6px solid var(--bronze)}
+.sc-hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px);pointer-events:none}
+.sc-hero>.sc-wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:44px}
+.sc-crumbs{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#93A69C;margin-bottom:20px}
+.sc-crumbs a:hover{color:var(--gold)}
+.sc-crumbs span{margin:0 8px;opacity:.6}
+.sc-hero h2{font-size:clamp(32px,4.4vw,50px);letter-spacing:-.02em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.sc-hero h2 em{font-style:italic;color:var(--gold)}
+.sc-lede{color:#C3D0C9;max-width:62ch;margin:16px 0 0;font-size:16.5px}
+.sc-hero--app>.sc-wrap{padding-bottom:30px}
+@media(max-width:960px){.sc-hero{background:linear-gradient(rgba(19,39,32,.88),rgba(19,39,32,.88)),url(landing.jpg) center/cover no-repeat,var(--forest)}}
+
+/* continuum stepper (on every guide page) */
+.sc-cont{margin-top:28px}
+.sc-cont .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#93A69C;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sc-cont .lbl a{color:var(--gold);border-bottom:1px solid rgba(198,161,91,.5)}
+.sc-cont ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr 2.1fr;gap:10px;position:relative}
+.sc-cont li{position:relative}
+.sc-cont .fork{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
+.sc-cont .or{align-self:center;font-family:var(--display);font-style:italic;color:var(--gold);font-size:15px}
+.sc-node{position:relative;display:flex;flex-direction:column;height:100%;padding:12px 14px 12px 16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-left:4px solid var(--c,var(--gold));transition:background .18s,transform .18s}
+.sc-node:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.sc-node .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#AFC0B7}
+.sc-node b{font-family:var(--display);font-weight:600;font-size:17px;color:#fff;line-height:1.2;margin:3px 0 2px}
+.sc-node small{font-size:12.5px;color:#B9C7BF;line-height:1.35}
+.sc-node.on{background:#FBFAF7;border-color:#FBFAF7;border-left-color:var(--c,var(--gold))}
+.sc-node.on .n{color:var(--maroon)}.sc-node.on b{color:var(--ink)}.sc-node.on small{color:var(--muted)}
+.sc-node.on::after{content:"You are here";position:absolute;right:10px;top:-9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;background:var(--gold);color:var(--forest-deep);padding:2px 7px}
+.sc-cont li:not(.fork)::before{content:"";position:absolute;right:-10px;top:50%;width:10px;height:2px;background:rgba(198,161,91,.6)}
+@media(max-width:860px){.sc-cont ol{grid-template-columns:1fr 1fr}.sc-cont .fork{grid-column:1/-1}.sc-cont li:not(.fork)::before{display:none}}
+@media(max-width:520px){.sc-node small{display:none}.sc-node{padding:9px 12px}.sc-cont ol{grid-template-columns:1fr}.sc-cont .fork{grid-template-columns:1fr}.sc-cont .or{text-align:center}}
+
+/* the embedded guide */
+.sc-app{position:relative;isolation:isolate}
+
+/* next step band */
+.sc-next{background:var(--paper-2);border-top:1px solid var(--line);padding:46px 0}
+.sc-next h2{font-size:26px;margin-bottom:6px}
+.sc-next p.s{margin:0 0 22px;color:var(--muted);max-width:66ch}
+.sc-nextgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sc-nx{display:flex;flex-direction:column;gap:6px;background:var(--white);border:1px solid var(--line);border-top:4px solid var(--c,var(--gold));padding:20px 22px;transition:transform .18s,box-shadow .18s}
+.sc-nx:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(23,35,29,.10)}
+.sc-nx .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--maroon))}
+.sc-nx b{font-family:var(--display);font-size:19px;font-weight:600}
+.sc-nx span.d{font-size:14.5px;color:var(--muted)}
+.sc-nx .go{margin-top:auto;padding-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon)}
+@media(max-width:860px){.sc-nextgrid{grid-template-columns:1fr}}
+
+/* other wings + footer */
+.sc-other{background:var(--paper-2);border-top:1px solid var(--line);padding:26px 0}
+.sc-other .sc-wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch}
+.sc-other .lbl{flex:1 0 100%;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.sc-other a{flex:1 1 200px;background:var(--white);border:1px solid var(--line);border-left:5px solid var(--c,var(--maroon));padding:14px 18px;display:block;transition:transform .18s,box-shadow .18s}
+.sc-other a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(23,35,29,.10)}
+.sc-other b{display:block;font-family:var(--display);font-size:18px;color:var(--ink)}
+.sc-other span{font-size:13px;color:var(--muted)}
+.sc-foot{background:var(--forest-deep);color:#B9C7BF;padding:56px 0 0}
+.sc-foot .cols{display:grid;grid-template-columns:1.5fr 1fr 1.1fr;gap:40px}
+.sc-foot h3{color:#fff;font-size:19px;margin-bottom:14px}
+.sc-foot p{font-size:14.5px}
+.sc-foot ul{list-style:none;margin:0;padding:0}
+.sc-foot li{padding:6px 0;font-size:14.5px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sc-foot a:hover{color:var(--gold)}
+.sc-foot address{font-style:normal;font-size:14.5px;line-height:1.8}
+.sc-legal{margin-top:44px;border-top:1px solid rgba(255,255,255,.12);padding:18px 0;font-family:var(--mono);font-size:11px;letter-spacing:.06em;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#7E9188}
+
+/* ---------- home page ---------- */
+.sc-home-hero .sc-wrap{display:grid;grid-template-columns:1fr 470px;gap:44px;align-items:center;padding-top:56px;padding-bottom:60px}
+.sc-hstats{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap}
+.sc-hstats div{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#93A69C}
+.sc-hstats b{display:block;font-family:var(--display);font-size:24px;letter-spacing:0;color:#fff;text-transform:none;margin-top:2px;font-weight:600}
+.sc-start{background:var(--white);color:var(--ink);border-top:6px solid var(--gold);box-shadow:0 28px 60px rgba(0,0,0,.28)}
+.sc-start h3{font-size:20px;padding:20px 24px 4px}
+.sc-start>p{margin:0;padding:0 24px 14px;color:var(--muted);font-size:14px}
+.sc-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sc-tabs button{background:var(--paper-2);border:0;border-right:1px solid var(--line);padding:12px 6px;font-family:var(--body);font-weight:700;font-size:13px;color:var(--muted);cursor:pointer;line-height:1.25}
+.sc-tabs button small{display:block;font-family:var(--mono);font-weight:500;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
+.sc-tabs button:last-child{border-right:0}
+.sc-tabs button[aria-selected="true"]{background:var(--white);color:var(--maroon);box-shadow:inset 0 -3px 0 var(--maroon)}
+.sc-route{list-style:none;margin:0;padding:16px 24px 22px;counter-reset:r}
+.sc-route[hidden]{display:none}
+.sc-route li{counter-increment:r;border-top:1px dotted var(--line)}
+.sc-route li:first-child{border-top:0}
+.sc-route a{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:10px 0}
+.sc-route a::before{content:counter(r,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--gold)}
+.sc-route b{display:block;font-size:15px}
+.sc-route small{display:block;font-size:13px;color:var(--muted);line-height:1.35}
+.sc-route i{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;color:#fff;background:var(--c,var(--forest))}
+.sc-route a:hover b{color:var(--maroon)}
+
+.sc-sec{padding:64px 0}
+.sc-sec.alt{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sc-sec.white{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sc-sechead{margin-bottom:28px;max-width:70ch}
+.sc-sechead h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.015em}
+.sc-sechead h2 em{font-style:italic;color:var(--maroon)}
+.sc-sechead p{margin:10px 0 0;color:var(--muted)}
+
+/* continuum chart */
+.sc-gantt{position:relative;border:1px solid var(--line);background:var(--white)}
+.sc-grow{display:grid;grid-template-columns:210px repeat(4,1fr);position:relative}
+.sc-grow+.sc-grow{border-top:1px solid var(--paper-2)}
+.sc-ghead{background:var(--forest-deep);color:#fff}
+.sc-ghead>div{padding:14px 14px;border-left:1px solid rgba(255,255,255,.1)}
+.sc-ghead>div:first-child{border-left:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center}
+.sc-ghead b{display:block;font-family:var(--display);font-size:19px;font-weight:600}
+.sc-ghead small{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#93A69C}
+.sc-guides{position:absolute;inset:0;display:grid;grid-template-columns:210px repeat(4,1fr);pointer-events:none}
+.sc-guides i{border-left:1px dashed var(--line)}
+.sc-guides i:first-child{border-left:0;background:var(--paper)}
+.sc-guides i:nth-child(4){border-left:2px solid var(--gold)}
+.sc-lane{padding:16px 14px;position:relative;z-index:1}
+.sc-lane h3{font-size:16.5px}
+.sc-lane small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.sc-bar{position:relative;z-index:1;margin:12px 8px;padding:14px 16px;background:var(--c);color:#fff;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 18px rgba(23,35,29,.10)}
+.sc-bar.light{color:var(--forest-deep)}
+.sc-bar>a{font-family:var(--display);font-size:18px;font-weight:600;line-height:1.2}
+.sc-bar>a::after{content:" \2192";font-family:var(--body)}
+.sc-bar>a:hover{text-decoration:underline}
+.sc-bar p{margin:0;font-size:13.5px;opacity:.92;line-height:1.45}
+.sc-bar .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.sc-bar .chips a{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(255,255,255,.45);padding:4px 8px}
+.sc-bar.light .chips a{border-color:rgba(19,39,32,.35)}
+.sc-bar .chips a:hover{background:#fff;color:var(--ink)}
+.sc-bar .when{display:none;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.sc-bar .fork-hint{position:absolute;right:-6px;top:50%;transform:translate(100%,-50%);font-family:var(--display);font-style:italic;font-size:14px;color:var(--bronze);white-space:nowrap;display:none}
+.sc-orbadge{position:absolute;z-index:2;left:calc(210px + (100% - 210px)*.5);transform:translate(-50%,-50%);background:var(--gold);color:var(--forest-deep);font-family:var(--display);font-style:italic;font-weight:600;font-size:14px;padding:3px 12px;border-radius:20px;box-shadow:0 0 0 4px var(--white)}
+.sc-gnote{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;font-size:13.5px;color:var(--muted)}
+.sc-gnote span{display:inline-flex;gap:8px;align-items:center}
+.sc-gnote i{width:12px;height:12px;background:var(--c);display:inline-block}
+@media(max-width:860px){
+  .sc-ghead,.sc-guides,.sc-orbadge{display:none}
+  .sc-grow{grid-template-columns:1fr}
+  .sc-bar{grid-column:1/-1!important;margin:0 14px 16px}
+  .sc-bar .when{display:block}
+  .sc-lane{padding-bottom:6px}
+}
+
+/* threads table */
+.sc-threads{overflow-x:auto;border:1px solid var(--line);background:var(--white)}
+.sc-threads table{width:100%;border-collapse:collapse;min-width:820px;font-size:14px}
+.sc-threads th,.sc-threads td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line);border-left:1px solid var(--paper-2)}
+.sc-threads thead th{background:var(--paper-2);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;border-top:4px solid var(--c,var(--line))}
+.sc-threads tbody th{font-family:var(--display);font-size:16px;font-weight:600;color:var(--ink);width:170px;border-left:0}
+.sc-threads tbody th small{display:block;font-family:var(--body);font-weight:400;font-size:12.5px;color:var(--muted);margin-top:3px}
+.sc-threads td{color:var(--muted)}
+.sc-threads td a{color:var(--maroon);font-weight:600;border-bottom:1px solid var(--gold)}
+.sc-threads td a:hover{color:var(--maroon-dark)}
+.sc-threads tr:last-child>*{border-bottom:0}
+
+/* featured tools */
+.sc-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.sc-tool{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.sc-tool:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(23,35,29,.12)}
+.sc-tool .top{background:var(--c);color:#fff;padding:22px 22px 20px;position:relative;overflow:hidden;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end}
+.sc-tool .top.light{color:var(--forest-deep)}
+.sc-tool .top::before{content:attr(data-n);position:absolute;right:14px;top:-14px;font-family:var(--display);font-size:120px;font-weight:700;opacity:.14;line-height:1}
+.sc-tool .top::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 1px,transparent 1px 14px)}
+.sc-tool .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.9;position:relative;z-index:1}
+.sc-tool h3{font-size:23px;margin-top:6px;position:relative;z-index:1}
+.sc-tool .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.sc-tool p{margin:0;color:var(--muted);font-size:14.5px}
+.sc-tool ul{list-style:none;margin:0;padding:0;font-size:14px}
+.sc-tool li{padding:6px 0;border-top:1px dotted var(--line);display:flex;gap:8px}
+.sc-tool li::before{content:"\2192";color:var(--gold)}
+.sc-tool .go{margin-top:auto;align-self:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);border-bottom:1px solid var(--gold);padding-bottom:2px}
+@media(max-width:1100px){.sc-tools{grid-template-columns:1fr 1fr}}@media(max-width:640px){.sc-tools{grid-template-columns:1fr}}
+
+.sc-grid{display:grid;gap:22px}
+.sc-g3{grid-template-columns:repeat(3,1fr)}
+.sc-card{background:var(--white);border:1px solid var(--line);padding:22px}
+.sc-card h3{font-size:19px;margin-bottom:10px}
+.sc-card p{font-size:14.5px;color:var(--muted);margin:0}
+.sc-viewall{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);border-bottom:1px solid var(--gold);padding-bottom:2px}
+.sc-fac{background:var(--white);border:1px solid var(--line);padding:20px;display:flex;gap:14px;align-items:flex-start}
+.sc-fac .num{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em;padding-top:4px}
+.sc-fac h4{font-size:16.5px;margin-bottom:5px}
+.sc-fac p{margin:0;font-size:14px;color:var(--muted)}
+.sc-cols2{display:grid;grid-template-columns:1.15fr 1fr;gap:34px;align-items:start}
+.sc-prose p{max-width:68ch;margin:0 0 14px}
+.sc-callout{border-left:4px solid var(--gold);background:var(--white);padding:18px 22px}
+.sc-callout h4{font-size:17px;margin-bottom:6px}
+.sc-callout p{margin:0;color:var(--muted);font-size:14.5px}
+.sc-hours table{width:100%;border-collapse:collapse;font-size:14.5px}
+.sc-hours th,.sc-hours td{text-align:left;padding:11px 0;border-bottom:1px dotted var(--line)}
+.sc-hours th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.sc-hours td:last-child{text-align:right;font-family:var(--mono);font-size:13px}
+.sc-ctaband{background:var(--forest-deep);color:#E6ECE8;padding:46px 0}
+.sc-ctaband .sc-wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.sc-ctaband h2{color:#fff;font-size:26px}
+.sc-ctaband p{margin:6px 0 0;color:#B9C7BF;max-width:60ch}
+.sc-btn{display:inline-block;background:var(--gold);color:var(--forest-deep)!important;padding:12px 22px;font-weight:700;font-size:14px}
+.sc-btn:hover{background:#fff}
+
+@media(max-width:960px){
+  .sc-home-hero .sc-wrap{grid-template-columns:1fr}
+  .sc-foot .cols{grid-template-columns:1fr 1fr}
+  .sc-cols2{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .sc-burger{display:block}
+  .sc-menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bronze-dark);max-height:75vh;overflow:auto}
+  .sc-menu.show{display:flex}
+  .sc-drop{position:static;display:none;border:0;border-top:2px solid var(--gold);box-shadow:none;background:rgba(0,0,0,.18)}
+  .sc-drop a,.sc-grp,.sc-drop a small{color:#fff}
+  .sc-drop a:hover{background:rgba(0,0,0,.25);color:#fff}
+  .sc-menu>li:hover .sc-drop{display:none}
+  .sc-menu>li.open .sc-drop{display:block}
+  .sc-navcta,.sc-badges{display:none}
+  .sc-g3,.sc-foot .cols{grid-template-columns:1fr}
+  .sc-tabs{grid-template-columns:repeat(2,1fr)}
+  .sc-tabs button:nth-child(2){border-right:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.sc-util,.sc-nav,.sc-next,.sc-other,.sc-foot,.sc-cont{display:none!important}}
+</style>
+<style>.sc-app{--paper:#FBFAF7;--bg:#F2EFE8;--card:#fff;--ink:#17231D;--mut:#5C6660;--line:#DCD6C9;
+--forest:#1E3A31;--deep:#132720;--maroon:#8C1D2F;--maroon2:#6B1523;--gold:#C6A15B;--link:#1E3A31;
+--g:#2E7D4F;--gbg:#E4EFE8;--a:#9A6A14;--abg:#F7EDD3;--r:#B3261E;--rbg:#F6E3E1;--onh:#D8E0DA;--tint:#E8EEE9;
+--display:'Fraunces',Georgia,serif;--body:'Karla',-apple-system,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+:where(.sc-app) *{box-sizing:border-box}
+.sc-app{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+:where(.sc-app) a{color:var(--link)}
+:where(.sc-app) svg{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.12em}
+:where(.sc-app) h1,:where(.sc-app) h2,:where(.sc-app) h3,:where(.sc-app) h4{font-family:var(--display);font-weight:600;letter-spacing:-.015em;line-height:1.2;text-wrap:balance;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:where(.sc-app) header.site{background:var(--deep);color:#fff;border-bottom:3px solid var(--gold);position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+:where(.sc-app) header.site .wrap{display:flex;align-items:center;gap:16px;padding-block:12px;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:#fff;margin-right:auto;min-width:0}
+.logo{width:42px;height:42px;border-radius:3px;background:rgba(198,161,91,.16);border:1px solid rgba(198,161,91,.5);display:grid;place-items:center;color:var(--gold);font-size:22px}
+.brand b{display:block;font-family:var(--display);font-weight:600;font-size:19px;line-height:1.15}
+.brand .sb{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--gold)}
+.search{position:relative;flex:0 1 320px;min-width:180px}
+.search input{width:100%;font:15px var(--body);padding:10px 12px 10px 36px;border-radius:3px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff}
+.search input::placeholder{color:#B9C7BF}
+.search input:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+#srI{position:absolute;left:11px;top:11px;color:#B9C7BF;display:grid;font-size:17px;pointer-events:none}
+#sr{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:3px;box-shadow:0 12px 32px rgba(0,0,0,.25);max-height:60vh;overflow:auto;display:none;z-index:40}
+#sr.on{display:block}
+#sr a{display:block;padding:10px 14px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+#sr a:last-child{border:0}
+#sr a:hover,#sr a:focus-visible{background:var(--tint)}
+#sr b{display:block;font-size:15px}
+#sr small{color:var(--mut);font-size:13.5px}
+.menu{display:none;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:3px;padding:9px 12px;font:600 14px var(--body);cursor:pointer;align-items:center;gap:8px}
+.shell{display:grid;grid-template-columns:270px minmax(0,1fr);gap:40px;padding-block:32px 56px}
+:where(.sc-app) aside.nav{position:sticky;top:calc(88px + env(safe-area-inset-top,0px));align-self:start;max-height:calc(100vh - 110px);overflow:auto}
+:where(.sc-app) aside.nav h2{font:600 11.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--maroon);margin:0 0 10px}
+:where(.sc-app) aside.nav ul{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+:where(.sc-app) aside.nav a{display:flex;gap:10px;align-items:center;padding:9px 14px;margin-left:-1px;border-left:3px solid transparent;text-decoration:none;color:var(--ink);font-size:15.5px}
+:where(.sc-app) aside.nav a:hover{background:var(--tint)}
+:where(.sc-app) aside.nav a.on{border-left-color:var(--gold);background:var(--tint);font-weight:700}
+:where(.sc-app) aside.nav a.sub{padding-left:38px;font-size:14.5px;color:var(--mut)}
+:where(.sc-app) aside.nav a.sub.on{color:var(--ink)}
+:where(.sc-app) aside.nav a svg{color:var(--maroon)}
+.crumb{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.crumb a{text-decoration:none}
+:where(.sc-app) main h1{font-size:clamp(30px,4.4vw,44px);margin:0 0 14px}
+.lead{font-size:18px;color:var(--mut);max-width:70ch;margin:0 0 28px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:3px;margin:0 0 22px}
+.box>h2{font-size:21px;padding:15px 22px;background:var(--forest);color:#fff;border-radius:2px 2px 0 0;display:flex;gap:10px;align-items:center}
+.box>h2 svg{color:var(--gold)}
+.box>div{padding:20px 22px}
+.box p{margin:0 0 12px;max-width:72ch}
+.box p:last-child{margin-bottom:0}
+.box ul,.box ol{margin:0 0 12px;padding-left:22px;max-width:72ch}
+.box li{margin:6px 0}
+.box h3{font-size:18px;margin:18px 0 8px}
+.box h3:first-child{margin-top:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.cols>.box{margin:0}
+.note{border:1px solid;border-left-width:5px;border-radius:3px;padding:14px 18px;margin:0 0 16px;max-width:80ch}
+.note b{display:block;font-family:var(--display);font-size:17px;margin-bottom:4px}
+.note.i{background:var(--tint);border-color:var(--forest)}
+.note.g{background:var(--gbg);border-color:var(--g)}
+.note.a{background:var(--abg);border-color:var(--a)}
+.note.r{background:var(--rbg);border-color:var(--r)}
+.note p{margin:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin:8px 0 34px}
+.tile{display:flex;flex-direction:column;gap:10px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:3px;text-decoration:none;color:var(--ink);min-height:150px;transition:border-color .15s,transform .15s}
+.tile:hover,.tile:focus-visible{border-color:var(--maroon);transform:translateY(-2px);outline:none}
+.tile .ic{width:40px;height:40px;border-radius:3px;background:var(--tint);color:var(--forest);display:grid;place-items:center;font-size:20px}
+.tile h3{font-size:19px}
+.tile p{margin:0;color:var(--mut);font-size:15px}
+.tile.pic{padding:0;gap:0;min-height:0;overflow:hidden}
+.art svg{display:block;width:100%;height:auto;stroke:none;fill:none}
+.tile.pic .lbl{margin:14px 14px 0;border:2px solid var(--line);border-radius:3px;background:var(--tint);padding:11px 12px;text-align:center;font:600 16px/1.3 var(--body);transition:border-color .15s}
+.tile.pic:hover .lbl,.tile.pic:focus-visible .lbl{border-color:var(--maroon);text-decoration:underline}
+.tile.pic .ds{padding:10px 18px 18px;color:var(--mut);font-size:14.5px;text-align:center}
+.tile.pic .lbl:last-child{margin-bottom:14px}
+.tile.pic:hover{transform:translateY(-2px)}
+.tile .go{margin-top:auto;font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);display:flex;gap:6px;align-items:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:0 0 34px}
+.step{border-top:4px solid var(--gold);background:var(--card);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 20px;border-radius:0 0 3px 3px}
+.step small{font:600 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--maroon)}
+.step h3{font-size:20px;margin:4px 0 6px}
+.step p{margin:0;color:var(--mut);font-size:15px}
+.hero{background:var(--forest);color:#fff;border-radius:3px;padding:30px 28px;margin:0 0 28px;border-left:5px solid var(--gold)}
+.hero h1{color:#fff;margin:0 0 10px}
+.hero p{margin:0;color:var(--onh);font-size:18px;max-width:62ch}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.tw{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:3px}
+:where(.sc-app) table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+:where(.sc-app) th,:where(.sc-app) td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+:where(.sc-app) th{background:var(--tint);font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+:where(.sc-app) tr:last-child td{border-bottom:0}
+.tag{display:inline-block;font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:3px;white-space:nowrap}
+.tag.g{background:var(--gbg);color:var(--g)}
+.tag.a{background:var(--abg);color:var(--a)}
+.tag.r{background:var(--rbg);color:var(--r)}
+.pr{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:12px 14px;margin:0 0 10px;max-width:78ch}
+.pr q{flex:1;quotes:none;font-size:15px;line-height:1.5}
+.cp{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:3px;padding:6px 10px;font:600 12px var(--mono);letter-spacing:.06em;cursor:pointer;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.cp:hover{border-color:var(--maroon)}
+.cp:focus-visible,.btn:focus-visible,.menu:focus-visible,.acc button:focus-visible{outline:2px solid var(--maroon);outline-offset:2px}
+.btn{border:0;background:var(--maroon);color:#fff;border-radius:3px;padding:11px 18px;font:600 15px var(--body);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.btn:hover{background:var(--maroon2)}
+.btn.o{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.o:hover{border-color:var(--maroon);background:transparent}
+.bld{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;align-items:start}
+.fld{display:flex;flex-direction:column;gap:5px;margin:0 0 12px}
+.fld label{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.fld input,.fld textarea,.fld select{font:15px var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);width:100%}
+.fld textarea{min-height:76px;resize:vertical}
+.fld input:focus-visible,.fld textarea:focus-visible,.fld select:focus-visible{outline:2px solid var(--maroon);outline-offset:1px}
+.out{background:var(--bg);border:1px dashed var(--forest);border-radius:3px;padding:16px;white-space:pre-wrap;font:14.5px/1.6 var(--mono);min-height:160px;overflow-wrap:anywhere}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px}
+.chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--maroon)}
+.acc{border-top:1px solid var(--line)}
+.acc:first-child{border-top:0}
+.acc button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 0;cursor:pointer;font:600 17px var(--display)}
+.acc button svg{transition:transform .2s;color:var(--maroon)}
+.acc.open button svg{transform:rotate(180deg)}
+.acc .pn{display:none;padding:0 0 14px}
+.acc.open .pn{display:block}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+.pager a{font-weight:600;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+:where(.sc-app) footer.site{background:var(--deep);color:#B9C7BF;border-top:3px solid var(--gold);padding-block:28px}
+:where(.sc-app) footer.site .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
+:where(.sc-app) footer.site b{display:block;color:#fff;font:600 17px var(--display)}
+:where(.sc-app) footer.site small{font:12.5px var(--mono);display:block;margin-top:8px;max-width:70ch}
+:where(.sc-app) footer.site a{color:var(--gold)}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:0;padding-top:20px}
+.menu{display:inline-flex}
+:where(.sc-app) aside.nav{display:none;position:static;max-height:none;margin:0 0 22px;background:var(--card);border:1px solid var(--line);border-radius:3px;padding:16px}
+:where(.sc-app) aside.nav.on{display:block}
+.search{flex:1 1 100%;order:3}}
+@media (prefers-reduced-motion:reduce){:where(.sc-app) *{transition:none!important}}
+.chips,.yn{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:14px var(--body);padding:8px 13px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:20px;cursor:pointer}
+.chip:hover{border-color:var(--maroon)}
+.chip.on{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.chip:focus-visible,.lk:focus-visible{outline:2px solid var(--maroon);outline-offset:2px}
+.tl{border:1px solid var(--line);border-radius:4px;padding:16px;margin:0 0 14px;background:var(--bg)}
+.tl h4{margin:0 0 12px;font:700 16px var(--head);display:flex;justify-content:space-between;align-items:center}
+.lk{border:0;background:none;color:var(--maroon);font:600 13px var(--body);text-decoration:underline;cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.pbx{border:1px dashed var(--forest);border-radius:3px;padding:12px;margin:0 0 8px;font-size:14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.pbx code{font:13px/1.55 var(--mono);white-space:normal;overflow-wrap:anywhere;color:var(--ink)}
+.btn.sm{padding:7px 12px;font-size:13px}
+.wc,.mu{font-size:13px;color:var(--mut)}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 16px}
+.akout{min-height:300px;font:14px/1.6 var(--mono)}
+.cr{font-size:12.5px;color:var(--mut);margin:16px 0 0}
+.sh{font-size:22px;margin:30px 0 14px}
+.dgm{margin:0 0 26px;background:var(--card);border:1px solid var(--line);border-radius:3px;padding:16px}
+.dgm svg{display:block;width:100%;height:auto;stroke:none;fill:none}
+.dgm .dbox{fill:var(--tint);stroke:var(--forest);stroke-width:2}
+.dgm .dl path{stroke:var(--forest);stroke-width:2;fill:none}
+.dgm .dt{font:600 20px var(--display);fill:var(--ink)}
+.dgm .ds{font:13px var(--body);fill:var(--mut)}
+.dgm .q1{fill:#1E3A31}
+.dgm .q2{fill:#8C1D2F}
+.dgm .q3{fill:#9A6A14}
+.dgm .q4{fill:#2E5E8C}
+.dgm path[class^=q]{stroke:var(--card);stroke-width:3}
+.dgm .hub{fill:var(--card);stroke:var(--gold);stroke-width:2}
+.dgm .hubt{font:700 9px var(--mono);fill:var(--ink);letter-spacing:.08em}
+.dgm .qt{font:700 16px var(--mono);fill:#fff}
+.pg{height:10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:4px 0 10px}
+.pg i{display:block;height:100%;background:var(--gold);transition:width .25s}
+.pg.ok i{background:var(--g)}
+.pg.bad i{background:var(--r)}
+.stat{font-size:15px}
+.stat b{font-size:18px}
+.sg,.trg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:0 0 20px}
+.sc,.tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:3px;padding:16px;text-decoration:none;color:var(--ink)}
+.sc:hover{border-color:var(--maroon)}
+.sc b{font:600 17px var(--display);display:block}
+.sc small{color:var(--mut);font-size:13.5px}
+.tr h3{font-size:18px;margin:0 0 8px}
+.hl{margin:0 0 12px}
+.hr{display:grid;grid-template-columns:150px 90px auto 1fr 38px;gap:8px;margin:0 0 8px;align-items:center}
+.hr input[type=date],.hr input[type=number],.hr input[type=text],.jr input,.jr textarea,.lo input[type=text],.lo input[type=date],.sr2 input,.sr2 select,.sg2 input,.sg2 select,.cr2 input[type=text],.cr2 input[type=number],.fld select,.two input{font:15px var(--body);padding:9px 10px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);width:100%;min-width:0}
+.gd{display:flex;gap:6px;align-items:center;font-size:14px;white-space:nowrap}
+.ib{border:1px solid var(--line);background:var(--card);color:var(--maroon);border-radius:3px;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;font-size:17px}
+.ib:hover{border-color:var(--maroon)}
+.jr{margin:0 0 12px;border:1px solid var(--line);border-radius:3px;padding:10px;background:var(--bg)}
+.jh{display:flex;gap:8px;justify-content:space-between;margin:0 0 8px}
+.jh input{max-width:190px}
+.jr textarea{width:100%;resize:vertical}
+.los{margin:0 0 14px}
+.lo{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:3px;background:var(--bg)}
+.lo .chk{margin:0 0 8px}
+.tlr{display:grid;grid-template-columns:1fr 170px;gap:12px;align-items:center}
+.tlr .chk{margin:0}
+.chks .chk{margin:0 0 8px}
+.cc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:12px 0 0}
+.cd{border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:3px;padding:14px 16px;background:var(--bg)}
+.cd h3{font-size:18px;margin:0 0 6px!important}
+.cd p{margin:0 0 6px}
+.cd .q{color:var(--maroon);font-style:italic}
+.cd small{color:var(--mut)}
+.sr2{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 38px;gap:8px;margin:0 0 8px}
+.sg2{display:grid;grid-template-columns:70px 1fr 2fr 130px 38px;gap:8px;margin:0 0 8px}
+.cr2{display:grid;grid-template-columns:1.1fr repeat(5,.8fr) auto 38px;gap:6px;margin:0 0 8px;align-items:center}
+.pbx ul{margin:0;padding-left:18px}
+.pbx{align-items:stretch}
+.mu{color:var(--mut);font-size:14px}
+.cr{font-size:12.5px;color:var(--mut);margin:14px 0 0!important}
+:where(.sc-app) small{color:var(--mut)}
+.bld>div>.fld .out{min-height:120px}
+@media (max-width:700px){.hr{grid-template-columns:1fr 1fr;}
+.hr .gd,.hr input[type=text]{grid-column:1 / -1}
+.hr .ib{justify-self:end}
+.sr2,.sg2{grid-template-columns:1fr}
+.cr2{grid-template-columns:1fr 1fr}
+.cr2 .ib{justify-self:end}
+.tlr{grid-template-columns:1fr}}
+.dgm figcaption{font-size:13px;color:var(--mut);text-align:center;margin-top:6px}
+.wk{display:grid;grid-template-columns:repeat(13,1fr);gap:3px;margin:14px 0 6px;align-items:center}
+.mb{background:var(--forest);color:#fff;border-radius:10px;text-align:center;font:600 12px var(--mono);padding:4px 0}
+.wn{font:11px var(--mono);color:var(--mut);text-align:center}
+.pwg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.pw{border:1px solid var(--line);border-radius:3px;padding:16px;background:var(--bg)}
+.pw h3{margin:0 0 4px!important;font-size:17px}
+.pn2{list-style:none;margin:10px 0;padding:0}
+.pn2 li{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:8px 12px;margin:0 0 8px;position:relative}
+.pn2 li small{display:block;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.pn2 li b{color:var(--maroon)}
+.pres{background:var(--forest);color:#fff;border-radius:3px;padding:12px 14px}
+.pres small{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:block}
+.pres b{font:600 19px var(--display)}
+.pres p{margin:6px 0 0;color:var(--onh);font-size:14.5px}
+.cd small{display:block;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--maroon);margin:0 0 4px}
+.cd h4{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:10px 0 4px}
+.cd ul{margin:0 0 6px;padding-left:18px}
+.cd .chk{margin:0 0 6px}
+.cd.wr{border-top-color:var(--r)}
+.cd.tl2{border-top-color:var(--forest)}
+.jr input:not([type=checkbox]),.jr textarea,.jr select,.scr input,.scr select,.plr input,.hr2 input,.msr input[type=date],.evr input{font:15px var(--body);padding:9px 11px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink);width:100%}
+.jr>input,.jr>textarea{margin-top:8px}
+.jr>textarea:first-of-type{margin-top:0}
+.jh select{width:auto!important;flex:1;min-width:0}
+.jh input[type=date]{width:auto!important}
+.jh b{align-self:center;font-family:var(--display)}
+.scr{display:grid;grid-template-columns:30px 110px 1fr auto 38px;gap:8px;align-items:center;margin:0 0 10px;padding:10px;border:1px solid var(--line);border-radius:3px;background:var(--bg)}
+.scr>input[data-b$='.c']{grid-column:3/5;grid-row:1}
+.scr>.ib{grid-column:5;grid-row:1}
+.scr>input[data-b$='.m']{grid-column:2/4;grid-row:2}
+.scr>[data-calc]{grid-column:4/6;grid-row:2}
+.scn{grid-row:1/3}
+.scn{font:600 13px var(--mono);color:var(--gold);text-align:center}
+.scr [data-calc]{min-width:130px}
+.scr .tag{white-space:normal;line-height:1.3;text-align:center}
+.plr{display:grid;grid-template-columns:24px 1fr 150px 150px 38px;gap:8px;align-items:center;margin:0 0 8px}
+.plr input[type=checkbox]{width:18px;height:18px;accent-color:var(--maroon)}
+.hr2{display:grid;grid-template-columns:150px 100px 1fr 38px;gap:8px;margin:0 0 8px;align-items:center}
+.gantt{position:relative;margin:16px 0 10px;border:1px solid var(--line);border-radius:3px;padding:10px 0;background:var(--bg)}
+.gr{display:grid;grid-template-columns:170px 1fr;align-items:center;min-height:30px}
+.gl{font-size:13.5px;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gt{position:relative;height:18px;margin-right:14px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--line) calc(10% - 1px) 10%)}
+.gt i{position:absolute;top:0;bottom:0;background:var(--gold);border-radius:3px}
+.gt i.ok{background:var(--g)}
+.gt i.late{background:var(--r)}
+.gnow{position:absolute;top:0;bottom:0;width:2px;background:var(--maroon)}
+.gnow em{position:absolute;top:-2px;left:4px;font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--maroon);font-style:normal;background:var(--bg);padding:0 3px}
+.dashg{display:grid;grid-template-columns:1fr 1.1fr;gap:26px;align-items:start}
+.todo,.ck{list-style:none;margin:0;padding:0;max-width:none}
+.todo li,.ck li{margin:0;border-bottom:1px dotted var(--line)}
+.todo a{display:flex;gap:10px;align-items:center;padding:7px 2px;text-decoration:none;color:var(--ink)}
+.todo a svg,.ck svg{color:var(--mut)}
+.todo li.ok a{color:var(--mut);text-decoration:line-through}
+.todo li.ok svg,.ck li.ok svg{color:var(--g)}
+.ck li{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:14.5px;color:var(--mut)}
+.ck li.ok{color:var(--ink)}
+.gcx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.gcb{border:0;border-left:5px solid var(--gc);background:var(--bg);color:var(--ink);font:600 15px var(--body);padding:14px;text-align:left;border-radius:3px;cursor:pointer;transition:transform .15s}
+.gcb:hover{transform:translateY(-2px)}
+.gcb.on{background:var(--gc);color:#fff}
+.gcb:focus-visible{outline:2px solid var(--maroon);outline-offset:2px}
+.gcd{border:1px solid var(--line);border-top:5px solid var(--gc);border-radius:3px;padding:16px 18px;background:var(--card)}
+.gcd h3{color:var(--gc);margin-top:0}
+.evr{border:1px solid var(--line);border-radius:3px;padding:12px 14px;margin:0 0 10px;background:var(--bg);display:grid;gap:8px}
+.evh small{display:block;color:var(--mut);font-size:13px}
+.evbar{display:flex;height:26px;border-radius:3px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.evbar i{display:grid;place-items:center;font:600 12px var(--mono);font-style:normal;color:#fff}
+.evbar .met{background:var(--g)}
+.evbar .partly{background:var(--a)}
+.evbar .not{background:var(--r)}
+.evbar .none{background:var(--line);color:var(--ink)}
+.fmt{display:grid;grid-template-columns:60px 1fr auto;gap:14px;align-items:center;margin:8px 0 18px;padding:14px 16px;border:1px solid var(--line);border-radius:3px;background:var(--bg)}
+.fmt label{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.fmt input,.sar input{width:100%;accent-color:var(--maroon)}
+.fmto{font-size:17px;white-space:nowrap}
+.sar{display:grid;grid-template-columns:1.3fr 1fr 1.2fr;gap:16px;align-items:center;padding:12px 0;border-bottom:1px dotted var(--line)}
+.sar small{display:block;color:var(--mut);font-size:13px}
+.sar span small{display:block}
+.msr{display:grid;grid-template-columns:24px 1fr 160px 150px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dotted var(--line)}
+.msr input[type=checkbox]{width:18px;height:18px;accent-color:var(--maroon)}
+.chip.static{cursor:default}
+.chip.static.on{color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:3px;z-index:99;font-size:14px}
+@media(max-width:760px){.scr{grid-template-columns:24px 1fr 38px}
+.scr>select{grid-column:2;grid-row:1}
+.scr>.ib{grid-column:3;grid-row:1}
+.scr>input[data-b$='.c']{grid-column:2/4;grid-row:2}
+.scr>input[data-b$='.m']{grid-column:2/4;grid-row:3}
+.scr>[data-calc]{grid-column:2/4;grid-row:4}
+.scn{grid-row:1/5}
+.plr{grid-template-columns:24px 1fr 38px}
+.plr input[type=date]{grid-column:2/3}
+.dashg{grid-template-columns:1fr}
+.gcx{grid-template-columns:1fr 1fr}
+.sar{grid-template-columns:1fr}
+.msr{grid-template-columns:24px 1fr}
+.msr input[type=date],.msr span{grid-column:2}
+.fmt{grid-template-columns:1fr}
+.gr{grid-template-columns:110px 1fr}
+.hr2{grid-template-columns:1fr 90px 38px}
+.hr2 input[data-b$=".n"]{grid-column:1/3}}
+.ovl{position:fixed;inset:0;background:rgba(19,39,32,.55);display:grid;place-items:center;z-index:100;padding:16px}
+.ovp{background:var(--card);color:var(--ink);width:min(720px,100%);max-height:90vh;overflow:auto;border-top:5px solid var(--gold);border-radius:3px;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.ovh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ovh h2{font-size:22px;margin:0}
+.ovt{width:100%;min-height:280px;font:13.5px/1.55 var(--mono);padding:12px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);margin:8px 0 4px}
+/* guide toolbar: light bar under the Senior Cove hero */
+.sc-app header.site{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(23,35,29,.06)}
+.sc-app header.site .brand{color:var(--ink)}
+.sc-app header.site .brand .sb{color:var(--maroon)}
+.sc-app header.site .logo{background:var(--forest);border-color:var(--forest);color:var(--gold)}
+.sc-app header.site .search input{background:var(--bg);border-color:var(--line);color:var(--ink)}
+.sc-app header.site .search input::placeholder{color:var(--mut)}
+.sc-app header.site #srI{color:var(--mut)}
+.sc-app header.site .menu{border-color:var(--line);color:var(--ink)}
+.sc-app footer.site{background:var(--bg);color:var(--mut);border-top:1px solid var(--line);padding-block:20px}
+.sc-app footer.site b{color:var(--ink)}
+.sc-app footer.site a{color:var(--maroon)}
+.sc-app .shell{padding-top:34px}
+</style>
+</head>
+<body class="sc-page sc-page--pp">
+<a class="sc-skip" href="#sc-main">Skip to content</a>
+<div class="sc-util sc-shell"><div class="sc-wrap">
+  <nav class="sc-util-links" aria-label="Wings"><a href="index.html">Learners Cove</a><a href="primary.html">Primary</a><a href="middle.html">Middle</a><a href="senior.html" class="cur">Senior</a></nav>
+  <nav class="sc-util-links" aria-label="Quick links"><a href="index.html#catalogue">Catalogue (OPAC)</a><a href="databases.html">All databases</a><a href="index.html#remote">Remote access</a><a href="https://tsrahyderabad.com/">TSRA main site</a></nav>
+</div></div>
+<header class="sc-mast sc-shell"><div class="sc-wrap">
+  <div class="sc-brand">
+    <a href="index.html" aria-label="Learners Cove home"><img class="sc-logo" src="https://tsrahyderabad.com/wp-content/uploads/2025/11/Logo-768x391-2.png" width="768" height="391" alt="The Shri Ram Academy, Hyderabad"></a>
+    <span class="sc-rule" aria-hidden="true"></span>
+    <div><h1>Senior Cove <span>(Library)</span></h1>
+    <div class="sc-sub">Grade 9 &amp; above &middot; Learners Cove &middot; The Shri Ram Academy</div></div>
+  </div>
+  <div class="sc-badges"><span class="sc-badge solid"><strong>Grade 9 &amp; above</strong></span><span class="sc-badge">Open <strong>8.00&ndash;15.00</strong> Mon&ndash;Fri</span></div>
+</div></header><nav class="sc-nav sc-shell" aria-label="Senior Cove"><div class="sc-wrap">
+  <button class="sc-burger" id="sc-burger" aria-expanded="false" aria-controls="sc-menu">&#9776; Menu</button>
+  <ul class="sc-menu" id="sc-menu">
+    <li><a href="senior.html">Home</a></li>
+    <li><button aria-expanded="false">Borrow &amp; study &#9662;</button><div class="sc-drop"><a href="senior-classroom-resources.html">Classroom Learning Resources</a><a href="senior-borrowing.html">Borrowing &amp; study spaces</a><a href="index.html#catalogue">Search the catalogue</a><a href="index.html#new">New arrivals</a><a href="index.html#account">My library account</a></div></li>
+    <li><a href="senior-databases.html">Databases</a></li>
+    <li><button aria-expanded="false">Research skills &#9662;</button><div class="sc-drop"><a href="senior-research.html">Overview</a><a href="senior-where.html">Where to search</a><a href="senior-search.html">How to search</a><a href="senior-evaluate.html">Evaluate evidence</a><a href="senior-cite.html">Cite &amp; keep track</a><a href="senior-methods.html">Research methods</a></div></li>
+    <li><button aria-expanded="false">AI &amp; integrity<span class="new">New</span> &#9662;</button><div class="sc-drop">
+      <div class="sc-grp">Stage 1 &middot; Foundation &middot; all students</div>
+      <a href="senior-ai-guide.html">AI Student Guide<small>What AI is, when you may use it, and how to say so</small></a>
+      <a href="senior-ai-guide.html#assessments">Can I use AI in my assessments?</a>
+      <a href="senior-ai-guide.html#prompts">Prompt builder</a>
+      <a href="senior-ai-guide.html#responsible">AI acknowledgement formatter</a>
+      <div class="sc-grp">Stage 3 &middot; Programme guides</div>
+      <a href="senior-ee-ai-integrity.html">EE AI Integrity (DP)<small>Traffic light, 13 scenarios, final check</small></a>
+      <a href="cp-hub.html#rp">Reflective project and AI (CP)<small>In the IBCP Hub</small></a>
+      <div class="sc-grp">Every stage</div>
+      <a href="senior-integrity.html">Citing, integrity &amp; the RRS</a>
+    </div></li>
+    <li class="cur"><button aria-expanded="false">Projects &#9662;</button><div class="sc-drop">
+      <a href="senior.html#continuum">The Senior research continuum<small>Grade 9 to 12 at a glance</small></a>
+      <a href="senior-projects.html">Project support overview</a>
+      <div class="sc-grp">Grade 10 &middot; MYP</div>
+      <a href="senior-personal-project.html">Personal project guide<small>Goal, success criteria, plan, skills, reflection</small></a>
+      <a href="senior-personal-project.html#crit-a">Success criteria and action plan</a>
+      <a href="senior-personal-project.html#report">Build your report</a>
+      <div class="sc-grp">Grades 11&ndash;12 &middot; DP</div>
+      <a href="senior-ee-ai-integrity.html#ee-stages">Extended essay: stages and AI</a>
+      <a href="senior-ee-ai-integrity.html#supervisor-mode">EE supervisor mode</a>
+      <div class="sc-grp">Grades 11&ndash;12 &middot; CP</div>
+      <a href="cp-hub.html#rp">Reflective project</a>
+      <a href="cp-hub.html#rp-tools">RP workbench</a>
+    </div></li>
+    <li><button aria-expanded="false">CP Library &#9662;</button><div class="sc-drop"><a href="cp.html">CP Library home</a><a href="cp-hub.html">IBCP Hub<small>CRS, CP core, RP, tracker and roadmap</small></a><a href="cp-reflective-project.html">Reflective project guide</a><a href="cp-pathways.html">Research by career area</a><a href="cp-databases.html">Databases for CP</a><a href="cp-find-resources.html">Find resources</a><a href="cp-help.html">Help &amp; FAQ</a></div></li>
+  </ul>
+  <a class="sc-navcta" href="login-senior.html">My account</a>
+</div></nav><header class="sc-hero sc-hero--app sc-shell"><div class="sc-wrap">
+  <div class="sc-crumbs"><a href="index.html">Home</a><span>/</span><a href="senior.html">Senior Cove</a><span>/</span>Personal project</div>
+  <p class="sc-eyebrow on-dark">Stage 2 &middot; MYP 5 &middot; Grade 10</p>
+  <h2>Personal project: <em>learn it, make it,</em> reflect on it</h2>
+  <p class="sc-lede">Your first long, independent inquiry. Set a learning goal from something you care about, make a product, and show your planning, skills and reflection. Every tool saves your work in this browser, so you can build the project step by step.</p>
+  <div class="sc-cont" aria-label="The Senior research and AI integrity continuum">
+  <div class="lbl"><span>The Senior continuum &middot; one way of working, from Grade 9 to Grade 12</span><a href="senior.html#continuum">See the whole map</a></div>
+  <ol>
+    <li><a class="sc-node" href="senior-ai-guide.html" style="--c:var(--c-found)"><span class="n">01 &middot; Foundation</span><b>AI Student Guide</b><small>Grade 9 and above &middot; every student</small></a></li>
+    <li><a class="sc-node on" href="senior-personal-project.html" style="--c:var(--c-myp)" aria-current="page"><span class="n">02 &middot; MYP 5</span><b>Personal project</b><small>Grade 10 &middot; your first independent inquiry</small></a></li>
+    <li class="fork"><a class="sc-node" href="senior-ee-ai-integrity.html" style="--c:var(--c-dp)"><span class="n">03 &middot; DP</span><b>Extended essay</b><small>Grades 11&ndash;12 &middot; EE AI Integrity</small></a><span class="or">or</span><a class="sc-node" href="cp-hub.html" style="--c:var(--c-cp)"><span class="n">03 &middot; CP</span><b>Reflective project</b><small>Grades 11&ndash;12 &middot; IBCP Hub</small></a></li>
+  </ol>
+</div>
+</div></header><div id="sc-app" class="sc-app sc-app--pp"><span id="sc-main"></span>
+<header class="site"><div class="wrap">
+ <a class="brand" href="#home"><span class="logo" id="logoI"></span><span><b>Personal Project</b><span class="sb">Senior Cove · MYP 5 · Stage 2</span></span></a>
+ <div class="search"><span id="srI"></span><input id="q" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"><div id="sr" role="listbox"></div></div>
+ <button class="menu" id="menu" aria-expanded="false" aria-controls="nav"><span id="menuI"></span>Menu</button>
+</div></header>
+<div class="wrap shell">
+ <aside class="nav" id="nav" aria-label="Personal project navigation"></aside>
+ <main id="view" tabindex="-1"></main>
+</div>
+</div>
+<section class="sc-next sc-shell" aria-labelledby="sc-next-h"><div class="sc-wrap">
+  <p class="sc-eyebrow">Next on the continuum</p><h2 id="sc-next-h">Where your project habits go next</h2><p class="s">The personal project is a rehearsal for the extended essay and the reflective project. The same plan, evidence and reflect cycle comes with you.</p>
+  <div class="sc-nextgrid"><a class="sc-nx" href="senior-ai-guide.html#responsible" style="--c:var(--c-found)"><span class="k">Stage 1 &middot; Foundation</span><b>AI acknowledgement formatter</b><span class="d">If you used AI anywhere in your project, write an honest acknowledgement in a few minutes.</span><span class="go">Open the formatter &rarr;</span></a><a class="sc-nx" href="senior-ee-ai-integrity.html" style="--c:var(--c-dp)"><span class="k">Grades 11&ndash;12 &middot; DP</span><b>EE AI Integrity</b><span class="d">A 4,000-word research essay: the traffic light and 13 scenarios for every EE stage.</span><span class="go">Open the EE guide &rarr;</span></a><a class="sc-nx" href="cp-hub.html" style="--c:var(--c-cp)"><span class="k">Grades 11&ndash;12 &middot; CP</span><b>IBCP Hub</b><span class="d">The CP core and the reflective project, with a workbench, tracker and roadmap.</span><span class="go">Open the IBCP Hub &rarr;</span></a></div>
+</div></section><section class="sc-other sc-shell"><div class="sc-wrap"><span class="lbl">Looking for another wing?</span><a href="primary.html" style="--c:#8C1D2F"><b>Primary Cove</b><span>Nursery &ndash; Grade 5</span></a><a href="middle.html" style="--c:#1E3A31"><b>Middle Cove</b><span>Grades 6 &ndash; 8</span></a><a href="index.html" style="--c:#2A3A33"><b>Library home</b><span>Everything in one place</span></a></div></section>
+<footer class="sc-foot sc-shell" id="contact">
+  <div class="sc-wrap">
+    <div class="cols">
+      <div>
+        <h3>About Learners Cove</h3>
+        <p>Learners Cove, the Academy library, sits at the centre of the Academy's nine-acre campus in the Financial District, overlooking the lake. Opened with the school in 2022, it serves readers from Early Years to Grade 12 across the IB continuum.</p>
+        <p>Our work is simple to state and harder to do: put the right resource in a young reader's hands at the moment they are curious, and teach them how to find the next one themselves.</p>
+        <p style="font-size:13.5px;color:#8FA398">Borrowing rules, copyright guidance and the acceptable-use policy are in the library handbook.</p>
+      </div>
+      <div>
+        <h3>Useful links</h3>
+        <ul>
+          <li><a href="https://tsrahyderabad.com/">The Shri Ram Academy</a></li>
+          <li><a href="https://tsushyderabad.com/">TSUS, Hyderabad</a></li>
+          <li><a href="https://www.ibo.org/">IB Worldwide</a></li>
+          <li><a href="https://shrieducare.com/">Shri Educare</a></li>
+          <li><a href="https://tsrah.shriconnect.net/SCGen/Login.aspx?Status=E">Shri Connect (parent portal)</a></li>
+          <li><a href="#">School calendar</a></li>
+          <li><a href="#">Collection development policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact us</h3>
+        <address>
+          The Librarian<br>Learners Cove (Library)<br>The Shri Ram Academy<br>Beside Srija Hospital, Padmasree Gardens<br>Gowlidoddy, Hyderabad, Telangana 500032<br><br>
+          Phone: <a href="tel:+917569891111">+91 75698 91111</a><br>
+          Email: <a href="mailto:library@tsrahyderabad.com">library@tsrahyderabad.com</a>
+        </address>
+      </div>
+    </div>
+    <div class="sc-legal">
+      <span>&copy; 2026 The Shri Ram Academy, Hyderabad &middot; All rights reserved</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var menu=document.getElementById('sc-menu'),burger=document.getElementById('sc-burger');
+  function closeAll(){menu.querySelectorAll(':scope > li').forEach(function(x){x.classList.remove('open');var b=x.querySelector(':scope > button');if(b)b.setAttribute('aria-expanded','false')})}
+  menu.querySelectorAll(':scope > li > button').forEach(function(btn){
+    btn.addEventListener('click',function(e){e.preventDefault();var li=btn.parentElement,open=li.classList.contains('open');closeAll();if(!open){li.classList.add('open');btn.setAttribute('aria-expanded','true')}});
+  });
+  document.addEventListener('click',function(e){if(!e.target.closest('.sc-menu'))closeAll()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
+  menu.querySelectorAll('.sc-drop a').forEach(function(a){a.addEventListener('click',function(){closeAll();menu.classList.remove('show');burger.setAttribute('aria-expanded','false');if(document.activeElement)document.activeElement.blur()})});
+  burger.addEventListener('click',function(){var on=menu.classList.toggle('show');burger.setAttribute('aria-expanded',on)});
+  /* start-here chooser (home page) */
+  var tabs=document.querySelectorAll('.sc-tabs button');
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-selected','false');document.getElementById(x.getAttribute('aria-controls')).hidden=true});
+    t.setAttribute('aria-selected','true');document.getElementById(t.getAttribute('aria-controls')).hidden=false;
+    try{localStorage.setItem('sc.route',t.id)}catch(e){}
+  })});
+  try{var r=localStorage.getItem('sc.route');if(r&&document.getElementById(r))document.getElementById(r).click()}catch(e){}
+})();
+/* scroll helper used by the embedded guides when they change page */
+function scToApp(){
+  var el=document.getElementById('sc-app');if(!el){window.scrollTo(0,0);return}
+  var y=el.getBoundingClientRect().top+window.pageYOffset;
+  if(location.hash||window.pageYOffset>y)window.scrollTo(0,y);
+}
+</script>
+<script>var CFG={name:'Akshay Wankhade',role:'MYP | DP | CP Teacher-Librarian',school:'The Shri Ram Academy',aiSite:'senior-ai-guide.html'};
+var KEY='tsra.pp.v1';
+var IC={
+ home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',
+ q:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 17.5h.01"/>',
+ compass:'<circle cx="12" cy="12" r="10"/><path d="M16 8l-2.5 5.5L8 16l2.5-5.5z"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+ mirror:'<path d="M12 3a7 7 0 0 1 7 7c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 7-7z"/><circle cx="12" cy="10" r="2.5"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5"/>',
+ file:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ help:'<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>',
+ arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',left:'<path d="M19 12H5M11 6l-6 6 6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+ copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+ check:'<circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/>',plus:'<path d="M12 5v14M5 12h14"/>',
+ trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 4.5a3.5 3.5 0 0 1 0 7M22 20c0-3-2-5-5-5.7"/>',
+ edit:'<path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/>',list:'<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+ spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',dl:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
+ alert:'<path d="M12 3l10 18H2zM12 10v5M12 18h.01"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'
+};
+function ic(n){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+(IC[n]||'')+'</svg>'}
+function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function P(t){return'<p>'+t+'</p>'}
+function U(a){return'<ul>'+a.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>'}
+function O(a){return'<ol>'+a.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ol>'}
+function h3(t){return'<h3>'+t+'</h3>'}
+function box(t,i,b,id){return'<section class="box"'+(id?' id="'+id+'"':'')+'><h2>'+ic(i)+t+'</h2><div>'+b+'</div></section>'}
+function note(k,t,b){return'<div class="note '+k+'"><b>'+t+'</b><p>'+b+'</p></div>'}
+function table(h,rows){return'<div class="tw"><table><thead><tr>'+h.map(function(c){return'<th scope="col">'+c+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return'<tr>'+r.map(function(c){return'<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'}
+function acc(items){return items.map(function(x){return'<div class="acc'+(x[2]?' open':'')+'"><button aria-expanded="'+!!x[2]+'">'+x[0]+ic('down')+'</button><div class="pn">'+x[1]+'</div></div>'}).join('')}
+function src(t){return''}
+var TAG={g:'<span class="tag g">Usually fine</span>',a:'<span class="tag a">Ask first</span>',r:'<span class="tag r">Not allowed</span>'};
+function num(v){var n=parseFloat(v);return isNaN(n)?0:n}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function bar(v,max,cls){var p=max>0?Math.max(0,Math.min(100,v/max*100)):0;return'<div class="pg'+(cls?' '+cls:'')+'" role="img" aria-label="'+Math.round(p)+' percent"><i style="width:'+p+'%"></i></div>'}
+
+/* ---------- data ---------- */
+var CRIT=[
+ {k:'A',n:'Planning',id:'crit-a',st:['state a learning goal for the project and explain how a personal interest led to that goal','state an intended product and develop appropriate success criteria for the product','present a clear, detailed plan for achieving the product and its associated success criteria'],
+  plain:['Say what you want to learn, and why it matters to you.','Say what you will make, and how you will judge whether it is good.','Show the steps, the timing and the resources you need.']},
+ {k:'B',n:'Applying skills',id:'crit-b',st:['explain how the ATL skill(s) was/were applied to help achieve their learning goal','explain how the ATL skill(s) was/were applied to help achieve their product'],
+  plain:['Show which approaches to learning skills helped you learn, with evidence.','Show which skills helped you make the product, with evidence.']},
+ {k:'C',n:'Reflecting',id:'crit-c',st:['explain the impact of the project on themselves or their learning','evaluate the product based on the success criteria'],
+  plain:['Explain how the project changed you or your learning.','Judge your finished product against each success criterion, with evidence.']}];
+var BANDS=[[0,0,'Not yet: the work does not reach the first level.'],[1,2,'Beginning: the work is limited and some parts are missing.'],[3,4,'Developing: every part is there, but explanations are basic.'],[5,6,'Secure: clear explanations, supported by some evidence.'],[7,8,'Excellent: detailed, well-explained and backed by strong evidence.']];
+var GC=[
+ {k:'Identities and relationships',c:'#8C1D2F',d:'Who we are, what we believe and value, our health and our relationships with families, friends and communities.',x:['Learn the basics of sports psychology and create a pre-match routine guide for my team','Learn how memory works and design a revision toolkit for Grade 9 students']},
+ {k:'Orientation in space and time',c:'#9A7424',d:'Personal histories, homes and journeys, turning points, and how people and places are connected over time.',x:['Learn oral-history interview techniques and produce a podcast of my grandparents’ migration story','Learn to read old city maps and build an illustrated walking tour of Hyderabad’s heritage sites']},
+ {k:'Personal and cultural expression',c:'#7A5A1E',d:'How we discover and express ideas, feelings, beliefs and culture through art, craft, language and design.',x:['Learn Kalamkari fabric painting and create a set of three panels for an exhibition','Learn song-writing structure and compose and record two original songs']},
+ {k:'Scientific and technical innovation',c:'#2B5866',d:'How we understand the natural world and use science and technology to solve problems and meet needs.',x:['Learn the basics of Python and build a simple app that tracks study time','Learn how hydroponics works and build a working home system that grows herbs']},
+ {k:'Globalization and sustainability',c:'#1E3A31',d:'How everything is connected, how people use and share the planet’s resources, and how we can live more sustainably.',x:['Learn about food waste in school canteens and design a waste-tracking campaign with posters and data','Learn upcycling techniques and create a small collection of bags from waste fabric']},
+ {k:'Fairness and development',c:'#2E6B4E',d:'Rights and responsibilities, access to opportunity, and how communities can share power and resources fairly.',x:['Learn sign-language basics and create a beginner video series for classmates','Learn how micro-loans work and write a guide to financial literacy for teenagers']}];
+var INT=['Sport and fitness','Music','Art and design','Cooking and food','Technology and coding','Writing and stories','Film and photography','Environment and nature','Fashion and textiles','Business and money','Science experiments','History and heritage','Languages and culture','Health and the mind','Helping others','Games and puzzles'];
+var PTYPES=['A physical object','A piece of art, music or performance','A digital product (app, website, game)','A written work (guide, book, magazine)','A video, podcast or animation','An event, campaign or workshop','A model, prototype or experiment','Something else'];
+var ATL=[
+ {k:'Thinking',c:'#2B5866',cl:['Critical thinking','Creative thinking','Transfer'],e:['I analysed three tutorials and chose the method that suited my materials.','I generated twelve design ideas, then combined two of them.','I used ratios from Mathematics to scale my model.']},
+ {k:'Communication',c:'#8C1D2F',cl:['Communication'],e:['I interviewed a chef and adapted my recipe from her feedback.','I wrote clear instructions and tested them on two classmates.']},
+ {k:'Social',c:'#9A7424',cl:['Collaboration'],e:['I asked my target audience for feedback and acted on it.','I worked with a local NGO to understand what they needed.']},
+ {k:'Self-management',c:'#1E3A31',cl:['Organization','Affective','Reflection'],e:['I kept a weekly action plan and adjusted it when a supplier was late.','I managed my frustration when the first prototype broke and tried again.','I reviewed my journal each week and changed my approach.']},
+ {k:'Research',c:'#7A5A1E',cl:['Information literacy','Media literacy'],e:['I compared five sources and recorded them in MLA 9.','I checked whether online videos were reliable before following them.']}];
+var EVT=['Photos of drafts and prototypes','Sketches and mind maps','Screenshots','Notes from interviews or meetings','Survey questions and results','Annotated sources','Practice logs and timers','Feedback from your audience','Short audio or video clips','Charts of progress'];
+var MS=[['m1','Project launch and supervisor allocated'],['m2','Learning goal and product proposal agreed with your supervisor'],['m3','Criterion A drafted: success criteria and action plan'],['m4','Supervisor meeting 1: plan and success criteria'],['m5','Product development under way; ATL evidence collected'],['m6','Supervisor meeting 2: progress check'],['m7','Product finished and tested against the success criteria'],['m8','Report draft complete'],['m9','Supervisor meeting 3: final reflection and authenticity'],['m10','Final report, bibliography and academic integrity paperwork submitted'],['m11','Personal project exhibition']];
+
+/* ---------- state ---------- */
+var ST;
+function defaults(){var S=ST;
+ S.g=S.g||{};['lg','prod','aud','why','gc','type','learn','title'].forEach(function(k){if(S.g[k]==null)S.g[k]=''});S.g.int=S.g.int||[];
+ S.sc=S.sc||[];S.plan=S.plan||[];S.atl=S.atl||[];S.ev=S.ev||{};S.refl=S.refl||{};S.hrs=S.hrs||[];S.jr=S.jr||[];S.mt=S.mt||[];
+ S.rep=S.rep||{pages:15,chk:{}};S.rep.chk=S.rep.chk||{};S.self=S.self||{A:0,B:0,C:0};S.tl=S.tl||{};S.ai=S.ai||{};}
+function load(){try{ST=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){ST={}}defaults()}
+var saveT;function saveST(){clearTimeout(saveT);saveT=setTimeout(function(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}},150)}
+function gp(path){var o=ST;path.split('.').forEach(function(k){o=o==null?o:o[k]});return o}
+function sp(path,v){var ks=path.split('.'),o=ST;for(var i=0;i<ks.length-1;i++){if(o[ks[i]]==null)o[ks[i]]={};o=o[ks[i]]}o[ks[ks.length-1]]=v}
+function bi(path,ph,type){return'<input data-b="'+path+'" type="'+(type||'text')+'" value="'+esc(gp(path))+'" placeholder="'+esc(ph||'')+'">'}
+function bt(path,ph,rows){return'<textarea data-b="'+path+'" rows="'+(rows||3)+'" placeholder="'+esc(ph||'')+'">'+esc(gp(path))+'</textarea>'}
+function bs(path,opts){var v=gp(path);return'<select data-b="'+path+'">'+opts.map(function(o){var a=typeof o==='string'?[o,o]:o;return'<option value="'+esc(a[0])+'"'+(String(v)===String(a[0])?' selected':'')+'>'+esc(a[1])+'</option>'}).join('')+'</select>'}
+function bc(path,label){var id='c_'+path.replace(/[^\w]/g,'_');return'<div class="chk"><input type="checkbox" data-b="'+path+'" id="'+id+'"'+(gp(path)?' checked':'')+'><label for="'+id+'">'+label+'</label></div>'}
+function F(label,inner){return'<div class="fld"><label>'+label+'</label>'+inner+'</div>'}
+function calc(n){return'<div data-calc="'+n+'"></div>'}
+var FACT={sc:function(){return{f:'Content',c:'',m:''}},plan:function(){return{t:'',s:'',e:'',done:false}},atl:function(){return{cat:'Thinking',cl:'Critical thinking',for:'Learning goal',how:'',ev:''}},hrs:function(){return{d:today(),h:'',n:''}},jr:function(){return{d:today(),t:'',tag:''}},mt:function(){return{d:today(),f:'',n:'',a:''}}};
+function addBtn(p,label){return'<button class="btn o sm" data-act="add" data-p="'+p+'">'+ic('plus')+label+'</button>'}
+function del(p,i){return'<button class="ib" data-act="del" data-p="'+p+'" data-i="'+i+'" aria-label="Delete">'+ic('trash')+'</button>'}
+
+/* ---------- checks shared by pages ---------- */
+var VAGUE=/\b(good|nice|interesting|beautiful|cool|great|well|properly|appealing|effective|quality|attractive|perfect|better|amazing|fun)\b/i;
+var MEAS=/\d|at least|no more than|minimum|maximum|between|survey|rated|rating|tested|test|checked|feedback|all |every |each |within|under |over |measured|score|out of|%/i;
+function scCheck(t){t=(t||'').trim();if(!t)return'';var v=VAGUE.test(t),m=MEAS.test(t);
+ if(m&&!v)return'<span class="tag g">Testable</span>';if(v&&m)return'<span class="tag a">Replace the vague word</span>';if(v)return'<span class="tag a">Too vague: how would you measure it?</span>';return'<span class="tag a">Add a number or a test</span>'}
+function lgCheck(){var g=ST.g,o=[];
+ o.push([!!g.lg.trim(),'You have written a learning goal.']);
+ o.push([/\b(learn|understand|develop|improve|discover|explore|master|investigate)\b/i.test(g.lg),'It describes learning (learn, understand, develop, explore…), not just making.']);
+ o.push([g.lg.trim().split(/\s+/).length>=8,'It is specific enough (eight words or more).']);
+ o.push([!!g.why.trim(),'You explained how a personal interest led to it.']);
+ o.push([!!g.prod.trim(),'You named an intended product.']);
+ o.push([!!g.aud.trim(),'You know who the product is for.']);
+ return o}
+function steps(){var g=ST.g,scOk=ST.sc.filter(function(s){return s.c.trim()}).length,pl=ST.plan.filter(function(t){return t.t.trim()}).length,
+ at=ST.atl.filter(function(a){return a.how.trim()}).length,evd=ST.sc.filter(function(s,i){return ST.ev[i]&&ST.ev[i].r}).length,h=ST.hrs.reduce(function(s,e){return s+num(e.h)},0);
+ return[
+ ['Learning goal written','start',!!g.lg.trim()],['Personal interest explained','start',!!g.why.trim()],['Product chosen','start',!!g.prod.trim()],
+ ['At least four success criteria','crit-a',scOk>=4],['Action plan with five or more tasks','crit-a',pl>=5],
+ ['Three or more ATL skills logged with evidence','crit-b',at>=3],['Process journal: six or more entries','journal',ST.jr.length>=6],
+ ['Three supervisor meetings recorded','journal',ST.mt.length>=3],['About 25 hours logged','journal',h>=25],
+ ['Impact reflection written','crit-c',!!(ST.refl.self||'').trim()&&!!(ST.refl.learn||'').trim()],['Product evaluated against every criterion','crit-c',scOk>0&&evd>=scOk],
+ ['Report format chosen and checklist complete','report',Object.keys(ST.rep.chk).filter(function(k){return ST.rep.chk[k]}).length>=10],['Self-assessment done','self',num(ST.self.A)+num(ST.self.B)+num(ST.self.C)>0]]}
+
+/* ---------- pages ---------- */
+var NAV=[['home','Home','home'],['what','What is the personal project?','q'],['start','Choose your project','compass'],['crit-a','A: Planning','target'],['crit-b','B: Applying skills','tool'],['crit-c','C: Reflecting','mirror'],['journal','Process journal and evidence','book'],['report','Build your report','file'],['self','Self-assessment','chart'],['ai','AI and academic integrity','shield'],['timeline','My timeline','cal'],['help','Help and supervisors','help']];
+var TITLES={};NAV.forEach(function(n){TITLES[n[0]]=n[1]});
+function pager(id){var seq=NAV.map(function(n){return n[0]}),i=seq.indexOf(id),p=seq[i-1],n=seq[i+1];return'<div class="pager">'+(p?'<a href="#'+p+'">'+ic('left')+TITLES[p]+'</a>':'<span></span>')+(n?'<a href="#'+n+'">'+TITLES[n]+ic('arrow')+'</a>':'')+'</div>'}
+function head(t,lead){return'<p class="crumb"><a href="#home">Personal project</a></p><h1>'+t+'</h1><p class="lead">'+lead+'</p>'}
+var PAGES={};
+
+PAGES.home=function(){
+ var T=[['start','compass','Choose your project','Turn an interest into a learning goal and a product.'],['crit-a','target','A: Planning','Success criteria checker and action plan with a live timeline.'],['crit-b','tool','B: Applying skills','Log the ATL skills you use, with evidence.'],['crit-c','mirror','C: Reflecting','Evaluate your product against your own criteria.'],['journal','book','Process journal','Entries, hours and supervisor meetings in one place.'],['report','file','Build your report','Page and minute calculator, structure and checklist.']];
+ return'<div class="hero"><p class="eyebrow">Senior Cove · Stage 2 · MYP 5</p><h1>Your personal project</h1><p>Your first long, independent inquiry: learn something you care about, make something with it, and reflect on how you grew. This guide walks you through every step and keeps your work saved in this browser.</p></div>'+
+ '<div class="steps"><div class="step"><small>Criterion A</small><h3>Plan</h3><p>Set a learning goal and a product, write success criteria and plan your time.</p></div><div class="step"><small>Criterion B</small><h3>Apply skills</h3><p>Use and record approaches to learning skills as you learn and make.</p></div><div class="step"><small>Criterion C</small><h3>Reflect</h3><p>Explain the impact on you and evaluate your product honestly.</p></div></div>'+
+ box('My project at a glance','chart',calc('dash'))+
+ '<div class="tiles">'+T.map(function(t){return'<a class="tile" href="#'+t[0]+'"><span class="ic">'+ic(t[1])+'</span><h3>'+t[2]+'</h3><p>'+t[3]+'</p><span class="go">Open '+ic('arrow')+'</span></a>'}).join('')+'</div>'+
+ box('Quick answers','q',acc([['How long should the project take?',P('About 25 hours in total, including meetings with your supervisor. Log your hours on the <a href="#journal">process journal</a> page.'),1],['What do I hand in?',P('A report (written, recorded or a mix) of up to 15 pages, or fewer pages plus a recording. Your bibliography is separate and does not count towards the limit. See <a href="#report">Build your report</a>.')],['Is the product marked?',P('Your report is assessed against three criteria. The product is the evidence your report draws on, so make it real and keep records as you go.')],['Do I have to use a global context?',P('No. A global context can inspire your project, and many students find it helpful, but it is optional.')],['Can I use AI?',P('Only in the ways your supervisor and school allow, and you must acknowledge it. See <a href="#ai">AI and academic integrity</a>.')]]))+
+ '<div class="act"><button class="btn" data-act="exp">'+ic('dl')+'Download my project summary</button><button class="btn o" data-act="bak">'+ic('dl')+'Back up my work</button><label class="btn o" style="cursor:pointer">'+ic('plus')+'Restore a backup<input type="file" accept=".json" data-act="imp" hidden></label></div>';
+};
+
+PAGES.what=function(){
+ return head('What is the personal project?','A student-centred project in MYP 5 where you choose what to learn, make something with it and reflect on the journey.')+
+ box('The big idea','q',P('The personal project lets you show what you have learned in the MYP. You set a <b>learning goal</b> that comes from a personal interest and an intended <b>product</b> that the learning leads to. The two are separate but linked: either can come first, and one can lead to the other.')+P('You then write a <b>report</b> that explains your planning, the skills you used and the impact of the project. The report is what your supervisor assesses.')+
+  '<div class="cc"><div class="cd"><small>About</small><h3>25 hours</h3><p>Including supervisor meetings, spread over several months.</p></div><div class="cd"><small>Assessed by</small><h3>3 criteria</h3><p>Planning, applying skills and reflecting, each out of 8.</p></div><div class="cd"><small>Total</small><h3>24 marks</h3><p>Your supervisor assesses; the IB moderates a sample.</p></div><div class="cd"><small>Report</small><h3>15 pages</h3><p>Or fewer pages plus up to 9 minutes of recording.</p></div></div>'+src('IB MYP personal project guide and teacher support material.'))+
+ box('Learning goal and product','target',table(['','Learning goal','Product'],[['What it is','What you want to learn or get better at','What you create or achieve because of that learning'],['Starts with','“I want to learn how to…” or “I want to understand…”','“I will create…” or “I will organise…”'],['Example','Learn the principles of 2D animation','A two-minute animated short about water saving'],['Assessed in','A (why), B (skills for learning), C (impact)','A (success criteria), B (skills for the product), C (evaluation)']])+note('g','Tip','If you can make the product without learning anything new, the learning goal is not stretching enough.'))+
+ box('The three criteria','list',CRIT.map(function(c){return h3('Criterion '+c.k+': '+c.n+' (maximum 8)')+table(['Strand','The IB wording','In plain words'],c.st.map(function(s,i){return['<b>'+['i','ii','iii'][i]+'</b>','<i>'+s+'</i>',c.plain[i]]}))}).join('')+P('Open the criterion pages for tools: <a href="#crit-a">A</a>, <a href="#crit-b">B</a> and <a href="#crit-c">C</a>.'))+
+ box('Global contexts: a source of ideas','globe',P('The six MYP global contexts can help you find a direction. Select one to see what it covers and two example projects.')+'<div class="gcx">'+GC.map(function(g,i){return'<button type="button" class="gcb'+(ST.g.gc===g.k?' on':'')+'" style="--gc:'+g.c+'" data-act="gc" data-k="'+esc(g.k)+'">'+g.k+'</button>'}).join('')+'</div>'+calc('gc'))+
+ box('Your support team','users',table(['Who','What they do'],[['You','Choose the topic, plan, make the product, keep evidence and write the report. The work and thinking must be yours.'],['Your supervisor','Checks the topic is safe and ethical, gives deadlines and feedback, confirms your work is authentic and assesses it.'],['The MYP coordinator','Organises the timeline, the exhibition and submission to the IB.'],['The library','Helps you find and cite sources, plan research and use AI honestly.']]))+pager('what')};
+
+PAGES.start=function(){
+ var g=ST.g;
+ return head('Choose your project','Start with what you care about. The best projects come from a real interest and a stretch in learning.')+
+ box('1. What are you into?','spark',P('Choose up to five interests. They are a starting point, not a decision.')+'<div class="chips">'+INT.map(function(t){var on=g.int.indexOf(t)>-1;return'<button type="button" class="chip'+(on?' on':'')+'" data-act="int" data-k="'+esc(t)+'" aria-pressed="'+on+'">'+t+'</button>'}).join('')+'</div>'+calc('ideas'))+
+ box('2. Learning goal and product','target','<div class="bld"><div>'+F('My learning goal: what I want to learn',bt('g.lg','e.g. I want to learn the principles of 2D animation, including timing and lip-sync.',3))+F('How a personal interest led to this goal',bt('g.why','e.g. I have drawn comics since Grade 6 and want to see my characters move.',3))+F('My intended product',bt('g.prod','e.g. A two-minute animated short about saving water, shown at the exhibition.',2))+
+  '<div class="two">'+F('Type of product',bs('g.type',[['','Choose one']].concat(PTYPES)))+F('Who is it for?',bi('g.aud','e.g. Grade 6 students'))+'</div>'+F('Global context (optional)',bs('g.gc',[['','None chosen']].concat(GC.map(function(x){return x.k}))))+F('Working title',bi('g.title','e.g. Drawn to Life'))+'</div>'+
+  '<div><div class="fld"><label>Goal checker</label>'+calc('lg')+'</div><div class="fld"><label>Your project proposal</label>'+calc('prop')+'</div><button class="btn sm" data-act="copy" data-w="_prop">'+ic('copy')+'Copy proposal</button></div></div>')+
+ box('3. Is it a good project?','check',P('Before you commit, talk through these with your supervisor.')+U(['<b>Stretch:</b> will you learn something genuinely new?','<b>Interest:</b> will you still care about it in four months?','<b>Time:</b> can you do it in about 25 hours, alongside your other work?','<b>Resources:</b> do you have the materials, money, space and people you need?','<b>Safety and ethics:</b> is it safe, legal and respectful of others, animals and the environment? If you survey or interview people, you need their consent.','<b>Evidence:</b> can you record the process with photos, notes and feedback?']))+pager('start')};
+
+PAGES['crit-a']=function(){
+ return head('Criterion A: Planning','Show what you want to learn, what you will make, how you will judge it, and how you will get there.')+
+ box('What the criterion asks','target',table(['Strand','The IB wording','What to include in your report'],CRIT[0].st.map(function(s,i){return['<b>'+['i','ii','iii'][i]+'</b>','<i>'+s+'</i>',['Your learning goal, and the personal interest behind it, explained.','Your product and a set of success criteria, with how you developed them.','A clear, detailed plan: tasks, deadlines, resources, and evidence that you followed and adapted it.'][i]]})))+
+ box('Success criteria builder','check',P('Success criteria are the standards you set for your product. They must be <b>testable, measurable or observable</b>, because you will use them to evaluate your product in Criterion C. Cover both the <b>form</b> of the product (size, length, materials, look) and its <b>content</b> (audience, accuracy, organisation, language, results).')+
+  '<div class="hl">'+(ST.sc.length?'':'<p class="mu">No criteria yet. Add your first one, or try an example below.</p>')+ST.sc.map(function(s,i){var p='sc.'+i;return'<div class="scr"><span class="scn">'+(i+1)+'</span>'+bs(p+'.f',['Form','Content'])+'<input data-b="'+p+'.c" value="'+esc(s.c)+'" placeholder="The animation is between 1.5 and 2 minutes long"><input data-b="'+p+'.m" value="'+esc(s.m)+'" placeholder="How will you test it?"><span data-calc="sc:'+i+'"></span>'+del('sc',i)+'</div>'}).join('')+'</div>'+addBtn('sc','Add a criterion')+' <button class="btn o sm" data-act="scex">'+ic('spark')+'Add four examples</button>'+calc('scsum')+
+  note('a','Weak and strong','“The poster looks good” cannot be tested. “At least 8 of 10 Grade 6 students can name the three water-saving tips after seeing the poster” can.'))+
+ box('Action plan and timeline','cal',P('List the main tasks with start and end dates. Tick them off as you go, and keep the plan in your process journal. Changing the plan is fine; explain why in your report.')+
+  '<div class="hl">'+(ST.plan.length?'':'<p class="mu">No tasks yet.</p>')+ST.plan.map(function(t,i){var p='plan.'+i;return'<div class="plr"><input type="checkbox" data-b="'+p+'.done"'+(t.done?' checked':'')+' aria-label="Done"><input data-b="'+p+'.t" value="'+esc(t.t)+'" placeholder="Task"><input type="date" data-b="'+p+'.s" value="'+esc(t.s)+'" aria-label="Start"><input type="date" data-b="'+p+'.e" value="'+esc(t.e)+'" aria-label="End">'+del('plan',i)+'</div>'}).join('')+'</div>'+addBtn('plan','Add a task')+' <button class="btn o sm" data-act="planex">'+ic('spark')+'Start from a template</button>'+calc('gantt'))+pager('crit-a')};
+
+PAGES['crit-b']=function(){
+ return head('Criterion B: Applying skills','Approaches to learning (ATL) skills are how you learn and make. Show which ones you used, how, and the evidence.')+
+ box('What the criterion asks','tool',table(['Strand','The IB wording','What to include'],CRIT[1].st.map(function(s,i){return['<b>'+['i','ii'][i]+'</b>','<i>'+s+'</i>',['Two or three ATL skills that helped you learn, explained with specific examples and evidence.','Two or three ATL skills that helped you make the product, explained with specific examples and evidence.'][i]]}))+note('g','Depth beats a long list','Explaining two or three skills in detail, with evidence, is usually stronger than naming every skill briefly.'))+
+ box('The five ATL categories','list','<div class="cc">'+ATL.map(function(a){return'<div class="cd" style="border-top-color:'+a.c+'"><small>'+a.cl.join(' · ')+'</small><h3>'+a.k+' skills</h3><p class="mu">For example:</p>'+U(a.e)+'</div>'}).join('')+'</div>')+
+ box('My ATL skills log','edit',P('Add an entry each time a skill makes a real difference. Say whether it helped your learning goal, your product or both, and point to the evidence.')+
+  '<div class="hl">'+(ST.atl.length?'':'<p class="mu">No skills logged yet.</p>')+ST.atl.map(function(a,i){var p='atl.'+i,cat=ATL.filter(function(x){return x.k===a.cat})[0]||ATL[0];return'<div class="jr"><div class="jh">'+bs(p+'.cat',ATL.map(function(x){return x.k}))+bs(p+'.cl',cat.cl)+bs(p+'.for',['Learning goal','Product','Both'])+del('atl',i)+'</div><textarea data-b="'+p+'.how" rows="2" placeholder="What did you do, and how did the skill help?">'+esc(a.how)+'</textarea><input data-b="'+p+'.ev" value="'+esc(a.ev)+'" placeholder="Evidence: journal entry, photo, feedback, appendix…"></div>'}).join('')+'</div>'+addBtn('atl','Log a skill')+calc('atl'))+
+ box('Sentence starters','bulb',U(['“I applied <i>critical thinking</i> when I compared… This helped me reach my learning goal because…”','“When my first attempt at… failed, I used <i>affective skills</i> to… (see journal entry, 12 March).”','“<i>Information literacy</i> helped me choose reliable sources: I rejected… because…”','“Feedback from… made me change… which improved my product against criterion 3.”']))+pager('crit-b')};
+
+PAGES['crit-c']=function(){
+ var sc=ST.sc.filter(function(s){return s.c.trim()});
+ return head('Criterion C: Reflecting','Explain how the project changed you, and judge your product honestly against the criteria you set.')+
+ box('What the criterion asks','mirror',table(['Strand','The IB wording','What to include'],CRIT[2].st.map(function(s,i){return['<b>'+['i','ii'][i]+'</b>','<i>'+s+'</i>',['The impact on you as a learner and a person: new knowledge, skills, attitudes, and what you would do next.','A criterion-by-criterion evaluation of your product, with evidence, and improvements you would make.'][i]]})))+
+ box('Impact on me and my learning','edit',F('What do I know or understand now that I did not before?',bt('refl.learn','',3))+F('How have I changed as a learner or a person?',bt('refl.self','',3))+F('What surprised me, or what would I do differently?',bt('refl.diff','',3))+F('How might I use this learning in the future (DP, CP, career, life)?',bt('refl.next','',2)))+
+ box('Evaluate my product','check',(sc.length?P('Your success criteria from <a href="#crit-a">Criterion A</a> appear here automatically. Rate each one and give evidence.')+ST.sc.map(function(s,i){if(!s.c.trim())return'';var p='ev.'+i,r=(ST.ev[i]||{}).r||'';return'<div class="evr"><div class="evh"><b>'+(i+1)+'.</b> '+esc(s.c)+(s.m?'<small>Test: '+esc(s.m)+'</small>':'')+'</div><div class="yn">'+[['met','Met'],['partly','Partly met'],['not','Not met']].map(function(o){return'<button type="button" class="chip'+(r===o[0]?' on':'')+'" data-act="rate" data-i="'+i+'" data-k="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div><input data-b="'+p+'.n" value="'+esc((ST.ev[i]||{}).n)+'" placeholder="Evidence and what you would improve"></div>'}).join('')+calc('evsum'):note('a','No success criteria yet','Write your success criteria on the <a href="#crit-a">Criterion A</a> page first. They will appear here for evaluation.')))+pager('crit-c')};
+
+PAGES.journal=function(){
+ return head('Process journal and evidence','Your journal is your memory. Record decisions, problems, feedback and progress as you go, not at the end.')+
+ box('What counts as evidence','list','<div class="chips">'+EVT.map(function(t){return'<span class="chip static">'+t+'</span>'}).join('')+'</div>'+P('You choose the format: written, visual, audio, digital or a mix. Select the strongest extracts to include in or alongside your report.'))+
+ box('My journal','book',calc('jrs')+'<div class="hl">'+(ST.jr.length?'':'<p class="mu">Your journal is empty. Write a short entry after each work session.</p>')+ST.jr.map(function(e,i){var p='jr.'+i;return'<div class="jr"><div class="jh"><input type="date" data-b="'+p+'.d" value="'+esc(e.d)+'" aria-label="Date">'+bs(p+'.tag',[['','Tag: none'],['A','A: Planning'],['B','B: Applying skills'],['C','C: Reflecting']])+del('jr',i)+'</div><textarea data-b="'+p+'.t" rows="3" placeholder="What I did, what happened, what I decided, what next">'+esc(e.t)+'</textarea></div>'}).join('')+'</div>'+addBtn('jr','New entry')+
+  '<div class="pbx"><span>Prompts</span>'+U(['What did I try today, and what happened?','What problem did I meet, and how did I respond?','What feedback did I get, and what will I change?','Which ATL skill did I use, and how do I know it helped?'])+'</div>')+
+ box('My hours','clock',calc('hrs')+'<div class="hl">'+ST.hrs.map(function(e,i){var p='hrs.'+i;return'<div class="hr2"><input type="date" data-b="'+p+'.d" value="'+esc(e.d)+'" aria-label="Date"><input type="number" min="0" step="0.25" data-b="'+p+'.h" value="'+esc(e.h)+'" placeholder="Hours" aria-label="Hours"><input data-b="'+p+'.n" value="'+esc(e.n)+'" placeholder="What you worked on">'+del('hrs',i)+'</div>'}).join('')+'</div>'+addBtn('hrs','Add hours'))+
+ box('Supervisor meetings','users',P('Prepare for each meeting and record what you agreed. Your supervisor will tell you what paperwork the school and the IB need, such as an academic integrity form.')+'<div class="hl">'+(ST.mt.length?'':'<p class="mu">No meetings recorded yet.</p>')+ST.mt.map(function(m,i){var p='mt.'+i;return'<div class="jr"><div class="jh"><b>Meeting '+(i+1)+'</b><input type="date" data-b="'+p+'.d" value="'+esc(m.d)+'" aria-label="Date">'+del('mt',i)+'</div><input data-b="'+p+'.f" value="'+esc(m.f)+'" placeholder="Focus, e.g. success criteria and plan"><textarea data-b="'+p+'.n" rows="2" placeholder="What we discussed and the feedback I got">'+esc(m.n)+'</textarea><input data-b="'+p+'.a" value="'+esc(m.a)+'" placeholder="My actions before the next meeting"></div>'}).join('')+'</div>'+addBtn('mt','Record a meeting')+calc('mts'))+pager('journal')};
+
+PAGES.report=function(){
+ var R=[['Structure',['The report is organised under Criterion A, B and C headings.','Each strand is addressed, using the command terms (state, explain, present, evaluate).']],
+  ['Criterion A',['Learning goal stated, with the personal interest behind it explained.','Product stated, with success criteria and how I developed them.','Action plan shown (table or chart), with evidence I followed and adapted it.']],
+  ['Criterion B',['Two or three ATL skills explained for my learning goal, with evidence.','Two or three ATL skills explained for my product, with evidence.']],
+  ['Criterion C',['Impact on me and my learning explained.','Product evaluated against each success criterion, with evidence.']],
+  ['Evidence',['Process journal extracts and photos are clear and readable at the size submitted.','Every image, extract and source is referenced.']],
+  ['Format',['Within the page and recording limits.','Font at least 11 point, margins at least 2 cm.','Bibliography in MLA 9, uploaded separately.','No title page, or the title page is counted in the page limit.','Any AI use is acknowledged as my school requires.']]],n=0;
+ return head('Build your report','Choose your format, plan your sections and check everything before you submit.')+
+ box('Format calculator','file',P('You can present your report in writing, as a recording, or as a mix. The more you record, the fewer pages you can use.')+'<div class="fmt"><label for="pgs">Pages</label><input id="pgs" type="range" min="6" max="15" step="1" data-b="rep.pages" value="'+num(ST.rep.pages||15)+'">'+calc('fmt')+'</div>'+
+  table(['Pages','Recording (audio or video)'],[[15,'None'],[14,'Up to 1 minute'],[12,'Up to 3 minutes'],[10,'Up to 5 minutes'],[8,'Up to 7 minutes'],[6,'Up to 9 minutes']])+src('IB personal project teacher support material.'))+
+ box('Report checklist','check',calc('repsum')+R.map(function(g){return h3(g[0])+g[1].map(function(t){var k='c'+(n++);return bc('rep.chk.'+k,t)}).join('')}).join(''))+
+ box('Suggested outline','list',O(['<b>Criterion A: Planning</b> (about a third): learning goal and interest; product and success criteria; action plan.','<b>Criterion B: Applying skills</b> (about a third): ATL skills for the learning goal; ATL skills for the product.','<b>Criterion C: Reflecting</b> (about a third): impact on me; evaluation of the product against each criterion.','<b>Bibliography</b>: separate file, MLA 9.'])+P('Use the <a href="#home">project summary download</a> to pull your goal, criteria, plan, skills and evaluation into one file before you start drafting.'))+pager('report')};
+
+PAGES.self=function(){
+ return head('Self-assessment','Rate your draft against each criterion before you hand it in. Be honest: this is for you and your supervisor.')+
+ box('Rate my draft','chart',CRIT.map(function(c){return'<div class="sar"><div><b>'+c.k+': '+c.n+'</b><small>'+c.plain.join(' ')+'</small></div><input type="range" min="0" max="8" step="1" data-b="self.'+c.k+'" value="'+num(ST.self[c.k])+'" aria-label="Criterion '+c.k+' level">'+'<span data-calc="lv:'+c.k+'"></span></div>'}).join('')+calc('selfsum')+
+  note('a','A rough guide only','These descriptions are a student-friendly summary of the levels. Your supervisor marks with the official IB rubric, and the IB moderates the marks.'))+
+ box('Before you submit','check',U(['Read each strand aloud and point to where your report answers it.','Ask a friend to find your learning goal and your success criteria in under a minute.','Check every claim about skills has evidence beside it or in an extract.','Run the <a href="#report">report checklist</a>.']))+pager('self')};
+
+PAGES.ai=function(){
+ return head('AI and academic integrity','Your learning goal, decisions, reflections and report must be your own. Here is where AI can and cannot help.')+
+ box('Traffic light for the personal project','alert',table(['Use of AI','Rating','Why'],[
+  ['Brainstorming possible interests or project ideas, before you choose your own',TAG.g,'The choice and the reasons stay yours.'],
+  ['Explaining a concept you are learning, then checking it in real sources',TAG.g,'It works like a tutor. Verify before you rely on it.'],
+  ['Suggesting search keywords for your research',TAG.g,'You still find, read and judge the sources.'],
+  ['Feedback on whether your success criteria are measurable',TAG.a,'Useful, but ask your supervisor first and acknowledge it.'],
+  ['Checking spelling and grammar in your own finished draft',TAG.a,'Only if your school allows it, and you must say so.'],
+  ['Using AI as part of the product itself, for example in an app you build',TAG.a,'Agree it with your supervisor and explain your own contribution clearly.'],
+  ['Writing your learning goal, success criteria or action plan',TAG.r,'Criterion A must show your own planning.'],
+  ['Writing or rewriting any part of the report or reflections',TAG.r,'The words and thinking must be yours.'],
+  ['Inventing process journal entries or evidence',TAG.r,'This is fabrication and serious misconduct.']]))+
+ box('If you used AI','shield',P('Acknowledge it in the way your school requires: name the tool, the date, what you asked and what you did with the output. The <a href="'+CFG.aiSite+'#responsible">AI acknowledgement formatter</a> in the AI Student Guide writes a first draft for you.')+bc('ai.none','I have not used generative AI for any part of my personal project.')+bc('ai.ack','I used AI only in ways my supervisor allowed, and I have acknowledged it.'))+
+ box('Academic integrity','book',U(['Reference every source in MLA 9, including images and interviews.','Keep dated evidence of your process, so you can show the work is yours.','Get consent before you photograph, record or survey people.','If you are unsure, ask your supervisor before you act.']))+pager('ai')};
+
+PAGES.timeline=function(){
+ return head('My timeline','Your school sets the dates. Add them here and tick each milestone as you reach it.')+
+ box('Milestones','cal',calc('tl')+MS.map(function(m){var p='tl.'+m[0];return'<div class="msr"><input type="checkbox" data-b="'+p+'.done" id="t_'+m[0]+'"'+(gp(p+'.done')?' checked':'')+'><label for="t_'+m[0]+'">'+m[1]+'</label><input type="date" data-b="'+p+'.d" value="'+esc(gp(p+'.d'))+'" aria-label="Due date"><span data-calc="due:'+m[0]+'"></span></div>'}).join(''))+
+ note('i','Grade 10 personal project clinics','Drop in to the library on Thursdays for help with research, sources, citations and planning.')+pager('timeline')};
+
+PAGES.help=function(){
+ return head('Help and supervisors','Ask early. A five-minute question now saves hours later.')+
+ box('Where to get help','help',U(['<b>Your supervisor</b>: your topic, plan, feedback and deadlines.','<b>The MYP coordinator</b>: the school timeline, the exhibition and submission.','<b>The library</b> ('+CFG.name+'): research, sources, MLA 9 citations, the process journal and AI acknowledgement. Thursday clinics for Grade 10.','<b>Subject teachers</b>: expert advice on skills from their subject.']))+
+ box('For supervisors','users',acc([['Your role',U(['Check the topic is safe, legal and ethical before work begins.','Share the deadlines and the assessment criteria.','Give formative feedback and encourage personal analysis and reflection; you do not need to be an expert in the topic.','Confirm the work is authentic and assess it with the criteria; take part in standardisation.']),1],['Three useful meetings',O(['<b>Planning:</b> learning goal, product, success criteria and action plan (Criterion A).','<b>Progress:</b> ATL skills in action, evidence and any changes to the plan (Criterion B).','<b>Reflection:</b> impact and evaluation against the success criteria (Criterion C); authenticity check.'])],['Using this guide with students',P('Students’ work in this guide is saved in their own browser. Ask them to download the project summary before each meeting and share it with you.')]]))+
+ box('Continue the continuum','arrow',P('The habits you build here carry straight into the <a href="senior-ee-ai-integrity.html">extended essay (DP)</a> or the <a href="cp-hub.html#rp">reflective project (CP)</a>.'))+pager('help')};
+
+/* ---------- calculations ---------- */
+function evCounts(){var c={met:0,partly:0,not:0,none:0};ST.sc.forEach(function(s,i){if(!s.c.trim())return;var r=(ST.ev[i]||{}).r;c[r||'none']++});return c}
+function bandText(v){v=num(v);for(var i=0;i<BANDS.length;i++)if(v>=BANDS[i][0]&&v<=BANDS[i][1])return BANDS[i][2];return''}
+var CALC={
+ dash:function(){var s=steps(),d=s.filter(function(x){return x[2]}).length,h=ST.hrs.reduce(function(a,e){return a+num(e.h)},0);
+  return'<div class="dashg"><div><div class="stat"><b>'+d+'</b> of '+s.length+' steps complete</div>'+bar(d,s.length,d===s.length?'ok':'')+'<div class="stat"><b>'+(Math.round(h*100)/100)+'</b> of about 25 hours</div>'+bar(h,25,h>=25?'ok':'')+(ST.g.lg?'<p class="mu" style="margin-top:10px"><b>Learning goal:</b> '+esc(ST.g.lg)+'</p>':'')+(ST.g.prod?'<p class="mu"><b>Product:</b> '+esc(ST.g.prod)+'</p>':'')+'</div><ul class="todo">'+s.map(function(x){return'<li class="'+(x[2]?'ok':'')+'"><a href="#'+x[1]+'">'+ic(x[2]?'check':'arrow')+x[0]+'</a></li>'}).join('')+'</ul></div>'},
+ gc:function(){var g=GC.filter(function(x){return x.k===ST.g.gc})[0];if(!g)return'<p class="mu">Select a global context above.</p>';return'<div class="gcd" style="--gc:'+g.c+'"><h3>'+g.k+'</h3><p>'+g.d+'</p><p class="mu"><b>Example projects</b></p>'+U(g.x)+'</div>'},
+ ideas:function(){var t=ST.g.int;if(!t.length)return'<p class="mu" style="margin-top:12px">Choose an interest to see questions that turn it into a project.</p>';
+  return'<div class="pbx" style="margin-top:14px"><span>Turn your interests into a project</span>'+U(t.map(function(x){return'<b>'+x+':</b> what could I learn about '+x.toLowerCase()+' that I cannot do yet? Who could benefit from something I make?'}))+(t.length>1?'<p style="margin:6px 0 0"><b>Combine them:</b> could '+t[0].toLowerCase()+' and '+t[1].toLowerCase()+' meet in one product?</p>':'')+'</div>'},
+ lg:function(){return'<ul class="ck">'+lgCheck().map(function(x){return'<li class="'+(x[0]?'ok':'')+'">'+ic(x[0]?'check':'help')+x[1]+'</li>'}).join('')+'</ul>'},
+ prop:function(){var g=ST.g;var o='PERSONAL PROJECT PROPOSAL'+(g.title?': '+g.title:'')+'\n\nLearning goal: '+(g.lg||'[learning goal]')+'\nPersonal interest: '+(g.why||'[how a personal interest led to the goal]')+'\nIntended product: '+(g.prod||'[product]')+(g.type?' ('+g.type+')':'')+'\nAudience: '+(g.aud||'[who it is for]')+(g.gc?'\nGlobal context: '+g.gc:'')+(ST.g.int.length?'\nInterests: '+ST.g.int.join(', '):'');window._prop=o;return'<div class="out">'+esc(o)+'</div>'},
+ scsum:function(){var a=ST.sc.filter(function(s){return s.c.trim()}),f=a.filter(function(s){return s.f==='Form'}).length,c=a.length-f,ok=a.filter(function(s){return MEAS.test(s.c)&&!VAGUE.test(s.c)}).length;
+  return'<div style="margin-top:14px"><div class="stat"><b>'+a.length+'</b> criteria: '+f+' form, '+c+' content. <b>'+ok+'</b> look testable.</div>'+bar(ok,Math.max(4,a.length),ok>=4&&ok===a.length?'ok':'')+'<p class="mu">'+(a.length<4?'Most strong projects have four to eight criteria. ':'')+(a.length&&(!f||!c)?'Cover both the form and the content of your product. ':'')+'</p></div>'},
+ gantt:function(){var t=ST.plan.filter(function(x){return x.t.trim()&&x.s&&x.e&&x.e>=x.s});if(!t.length)return'<p class="mu" style="margin-top:12px">Add tasks with start and end dates to see your timeline.</p>';
+  var D=function(s){return new Date(s+'T00:00:00').getTime()},mn=Math.min.apply(null,t.map(function(x){return D(x.s)})),mx=Math.max.apply(null,t.map(function(x){return D(x.e)}))+864e5,span=mx-mn,now=Date.now(),done=ST.plan.filter(function(x){return x.done}).length;
+  var late=t.filter(function(x){return!x.done&&D(x.e)+864e5<now}).length;
+  var rows=t.map(function(x){var l=(D(x.s)-mn)/span*100,w=Math.max(1.5,(D(x.e)+864e5-D(x.s))/span*100),lt=!x.done&&D(x.e)+864e5<now;return'<div class="gr"><span class="gl">'+esc(x.t)+'</span><span class="gt"><i class="'+(x.done?'ok':(lt?'late':''))+'" style="left:'+l+'%;width:'+w+'%"></i></span></div>'}).join('');
+  var tn=now>=mn&&now<=mx?'<b class="gnow" style="left:calc(170px + (100% - 170px)*'+((now-mn)/span).toFixed(4)+')"><em>Today</em></b>':'';
+  return'<div class="gantt">'+rows+tn+'</div><div class="stat"><b>'+done+'</b> of '+ST.plan.length+' tasks done'+(late?' · <span class="tag r">'+late+' overdue</span>':'')+'</div>'+bar(done,ST.plan.length,done===ST.plan.length?'ok':'')},
+ atl:function(){var a=ST.atl.filter(function(x){return x.how.trim()}),lg=a.filter(function(x){return x.for!=='Product'}).length,pr=a.filter(function(x){return x.for!=='Learning goal'}).length,ev=a.filter(function(x){return x.ev.trim()}).length,cats={};a.forEach(function(x){cats[x.cat]=1});
+  return'<div style="margin-top:14px"><div class="stat">For your learning goal: <b>'+lg+'</b> · For your product: <b>'+pr+'</b> · With evidence: <b>'+ev+'</b></div>'+bar(Math.min(lg,2)+Math.min(pr,2),4,lg>=2&&pr>=2?'ok':'')+'<div class="chips">'+ATL.map(function(x){return'<span class="chip static'+(cats[x.k]?' on':'')+'" style="'+(cats[x.k]?'background:'+x.c+';border-color:'+x.c:'')+'">'+x.k+'</span>'}).join('')+'</div><p class="mu">'+(lg<2?'Aim for two or three skills explained for your learning goal. ':'')+(pr<2?'Aim for two or three for your product. ':'')+(a.length&&ev<a.length?'Add evidence to every entry.':'')+'</p></div>'},
+ evsum:function(){var c=evCounts(),t=c.met+c.partly+c.not+c.none;return'<div style="margin-top:12px"><div class="evbar">'+(t?['met','partly','not','none'].map(function(k){return c[k]?'<i class="'+k+'" style="flex:'+c[k]+'">'+c[k]+'</i>':''}).join(''):'')+'</div><p class="mu">Met '+c.met+' · Partly met '+c.partly+' · Not met '+c.not+' · Not rated '+c.none+'. A partly met or not met criterion is not a failure: explain why and what you would change.</p></div>'},
+ jrs:function(){var a={A:0,B:0,C:0,'':0};ST.jr.forEach(function(e){a[e.tag||'']++});return'<div class="stat"><b>'+ST.jr.length+'</b> entries · A: '+a.A+' · B: '+a.B+' · C: '+a.C+'</div>'},
+ hrs:function(){var h=ST.hrs.reduce(function(s,e){return s+num(e.h)},0);return'<div class="stat"><b>'+(Math.round(h*100)/100)+'</b> of about 25 hours</div>'+bar(h,25,h>=25?'ok':'')},
+ mts:function(){var n=ST.mt.length;return'<div class="stat" style="margin-top:12px"><b>'+n+'</b> meetings recorded</div>'+bar(Math.min(n,3),3,n>=3?'ok':'')},
+ fmt:function(){var p=num(ST.rep.pages||15),m=15-p;return'<div class="fmto"><b>'+p+' pages</b> '+(m?'+ up to <b>'+m+' minute'+(m>1?'s':'')+'</b> of recording':'and no recording')+'</div>'},
+ repsum:function(){var k=Object.keys(ST.rep.chk).filter(function(x){return ST.rep.chk[x]}).length;return'<div class="stat"><b>'+k+'</b> of 15 checks done</div>'+bar(k,15,k>=15?'ok':'')},
+ selfsum:function(){var t=num(ST.self.A)+num(ST.self.B)+num(ST.self.C),w=CRIT.slice().sort(function(a,b){return num(ST.self[a.k])-num(ST.self[b.k])})[0];return'<div class="stat" style="margin-top:12px"><b>'+t+'</b> of 24</div>'+bar(t,24)+(t?'<p class="mu">Your lowest-rated criterion is <b>'+w.k+': '+w.n+'</b>. Start your redraft there: <a href="#'+w.id+'">open criterion '+w.k+'</a>.</p>':'')},
+ tl:function(){var d=MS.filter(function(m){return gp('tl.'+m[0]+'.done')}).length;return'<div class="stat"><b>'+d+'</b> of '+MS.length+' milestones done</div>'+bar(d,MS.length,d===MS.length?'ok':'')}
+};
+CRIT.forEach(function(c){CALC['lv:'+c.k]=function(){var v=num(ST.self[c.k]);return'<b>'+v+'</b>/8 <small>'+bandText(v)+'</small>'}});
+MS.forEach(function(m){CALC['due:'+m[0]]=function(){var d=gp('tl.'+m[0]+'.d'),dn=gp('tl.'+m[0]+'.done');if(!d||dn)return dn?'<span class="tag g">Done</span>':'';var days=Math.round((new Date(d+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5);return days<0?'<span class="tag r">'+(-days)+' days overdue</span>':(days<=7?'<span class="tag a">In '+days+' days</span>':'<span class="tag g">In '+days+' days</span>')}});
+function scCalcs(){ST.sc.forEach(function(s,i){CALC['sc:'+i]=function(){return scCheck(ST.sc[i]&&ST.sc[i].c)}})}
+function upd(){scCalcs();document.querySelectorAll('[data-calc]').forEach(function(el){var f=CALC[el.getAttribute('data-calc')];if(f)el.innerHTML=f()})}
+
+/* ---------- app ---------- */
+var view=document.getElementById('view'),navEl=document.getElementById('nav'),curId='home';
+function buildNav(cur){navEl.innerHTML='<h2>Personal project</h2><ul>'+NAV.map(function(n){return'<li><a href="#'+n[0]+'" class="'+(n[0]===cur?'on':'')+'"'+(n[0]===cur?' aria-current="page"':'')+'>'+ic(n[2])+n[1]+'</a></li>'}).join('')+'</ul>'}
+function render(keep){var y=window.pageYOffset,id=(location.hash||'').replace('#','');if(!PAGES[id])id='home';curId=id;
+ view.innerHTML=PAGES[id]();buildNav(id);upd();document.title=(id==='home'?'Personal Project':TITLES[id]+' | Personal Project');
+ navEl.classList.remove('on');document.getElementById('menu').setAttribute('aria-expanded','false');
+ try{if(keep)window.scrollTo(0,y);else scToApp()}catch(e){try{window.scrollTo(0,0)}catch(x){}}}
+function copyText(t,btn){var done=function(){var o=btn.innerHTML;btn.innerHTML=ic('check')+'Copied';setTimeout(function(){btn.innerHTML=o},1400)};
+ try{navigator.clipboard.writeText(t).then(done,function(){fb(t,done)})}catch(e){fb(t,done)}}
+function fb(t,done){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
+function dl(name,text,type){var b=new Blob([text],{type:type||'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+function summary(){var g=ST.g,L=[];CALC.prop();L.push(window._prop,'','SUCCESS CRITERIA');
+ ST.sc.forEach(function(s,i){if(s.c.trim())L.push((i+1)+'. ['+s.f+'] '+s.c+(s.m?' (test: '+s.m+')':''))});
+ L.push('','ACTION PLAN');ST.plan.forEach(function(t){if(t.t.trim())L.push((t.done?'[x] ':'[ ] ')+t.t+(t.s?' | '+t.s+' to '+(t.e||'?'):''))});
+ L.push('','ATL SKILLS');ST.atl.forEach(function(a){if(a.how.trim())L.push('- '+a.cat+' / '+a.cl+' (for: '+a.for+'): '+a.how+(a.ev?' [evidence: '+a.ev+']':''))});
+ L.push('','IMPACT REFLECTION');[['learn','What I know now'],['self','How I have changed'],['diff','What I would do differently'],['next','Using this in future']].forEach(function(r){if((ST.refl[r[0]]||'').trim())L.push(r[1]+': '+ST.refl[r[0]])});
+ L.push('','PRODUCT EVALUATION');ST.sc.forEach(function(s,i){if(s.c.trim()){var e=ST.ev[i]||{};L.push((i+1)+'. '+s.c+': '+({met:'Met',partly:'Partly met',not:'Not met'}[e.r]||'Not rated')+(e.n?' - '+e.n:''))}});
+ var h=ST.hrs.reduce(function(s,e){return s+num(e.h)},0);L.push('','HOURS LOGGED: '+h,'JOURNAL ENTRIES: '+ST.jr.length,'SUPERVISOR MEETINGS: '+ST.mt.length);
+ ST.mt.forEach(function(m,i){L.push('Meeting '+(i+1)+' ('+m.d+'): '+m.f+(m.a?' | Actions: '+m.a:''))});
+ L.push('','SELF-ASSESSMENT: A '+num(ST.self.A)+'/8, B '+num(ST.self.B)+'/8, C '+num(ST.self.C)+'/8','','Generated '+today()+' from the Senior Cove personal project guide.');return L.join('\n')}
+view.addEventListener('input',function(e){var t=e.target,p=t.getAttribute&&t.getAttribute('data-b');if(!p)return;sp(p,t.type==='checkbox'?t.checked:t.value);saveST();upd()});
+view.addEventListener('change',function(e){var t=e.target;if(t.getAttribute('data-act')==='imp'&&t.files[0]){var r=new FileReader();r.onload=function(){try{ST=JSON.parse(r.result);defaults();saveST();render(true);alertMsg('Backup restored.')}catch(x){alertMsg('That file could not be read.')}};r.readAsText(t.files[0]);return}
+ var p=t.getAttribute&&t.getAttribute('data-b');if(!p)return;sp(p,t.type==='checkbox'?t.checked:t.value);saveST();
+ if(t.tagName==='SELECT'&&/^atl\.\d+\.cat$/.test(p)){var i=p.split('.')[1],c=ATL.filter(function(x){return x.k===t.value})[0];ST.atl[i].cl=c.cl[0];render(true)}else upd()});
+function alertMsg(m){var d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},2200)}
+view.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b||b.tagName==='INPUT')return;var a=b.getAttribute('data-act'),p=b.getAttribute('data-p'),k=b.getAttribute('data-k'),i=b.getAttribute('data-i');
+ if(a==='add'){gp(p).push(FACT[p]());saveST();render(true)}
+ else if(a==='del'){var arr=gp(p);arr.splice(+i,1);if(p==='sc'){var ev={};Object.keys(ST.ev).forEach(function(x){x=+x;if(x<+i)ev[x]=ST.ev[x];else if(x>+i)ev[x-1]=ST.ev[x]});ST.ev=ev}saveST();render(true)}
+ else if(a==='int'){var l=ST.g.int,j=l.indexOf(k);if(j>-1)l.splice(j,1);else if(l.length<5)l.push(k);else alertMsg('Choose up to five interests.');saveST();render(true)}
+ else if(a==='gc'){ST.g.gc=ST.g.gc===k?'':k;saveST();render(true)}
+ else if(a==='rate'){ST.ev[i]=ST.ev[i]||{};ST.ev[i].r=ST.ev[i].r===k?'':k;saveST();render(true)}
+ else if(a==='scex'){[['Form','The animation is between 1.5 and 2 minutes long.','Check the running time.'],['Form','It uses at least three animation techniques I learned (squash and stretch, timing, lip-sync).','Annotated frames in my journal.'],['Content','At least 8 of 10 Grade 6 viewers can name the three water-saving tips afterwards.','Short survey after a screening.'],['Content','The narration has no factual errors about water use, checked against two reliable sources.','Fact-check table.']].forEach(function(x){ST.sc.push({f:x[0],c:x[1],m:x[2]})});saveST();render(true)}
+ else if(a==='planex'){['Research and learn the basics','Write success criteria and get supervisor feedback','Gather materials and resources','First draft or prototype','Test with my audience and collect feedback','Improve the product','Final product finished','Write the report','Final check and submission'].forEach(function(t){ST.plan.push({t:t,s:'',e:'',done:false})});saveST();render(true)}
+ else if(a==='copy'){copyText(window[b.getAttribute('data-w')]||'',b)}
+ else if(a==='exp'){showText('My project summary','Copy this into a document, or share it with your supervisor before a meeting.',summary(),'personal-project-summary.txt','text/plain')}
+ else if(a==='bak'){showText('Back up my work','Copy this text and keep it somewhere safe (a note or a document). To restore it later, paste it into the box on this panel, or use Restore a backup with a saved .json file.',JSON.stringify(ST),'personal-project-backup.json','application/json',true)}});
+function showText(title,sub,text,fname,type,canRestore){var o=document.createElement('div');o.className='ovl';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',title);
+ o.innerHTML='<div class="ovp"><div class="ovh"><h2>'+esc(title)+'</h2><button class="ib" data-x aria-label="Close">×</button></div><p class="mu">'+esc(sub)+'</p><textarea class="ovt" readonly></textarea><div class="act"><button class="btn" data-c>'+ic('copy')+'Copy</button><button class="btn o" data-d>'+ic('dl')+'Download file</button>'+(canRestore?'<button class="btn o" data-r>'+ic('plus')+'Restore from pasted text</button>':'')+'</div><p class="mu ovm" aria-live="polite"></p></div>';
+ document.body.appendChild(o);var t=o.querySelector('.ovt'),m=o.querySelector('.ovm');t.value=text;t.focus();t.select();
+ function close(){o.remove();document.removeEventListener('keydown',k)}function k(e){if(e.key==='Escape')close()}document.addEventListener('keydown',k);
+ o.addEventListener('click',function(e){if(e.target===o||e.target.closest('[data-x]'))close();
+  else if(e.target.closest('[data-c]'))copyText(t.value,e.target.closest('[data-c]'));
+  else if(e.target.closest('[data-d]')){if(DLNS){DLNS.save({filename:fname,data:text}).then(function(){m.textContent='File saved.'},function(er){var c=er&&er.code;m.textContent=c==='declined'?'Download cancelled.':(c==='rate_limited'?'Please wait a moment, then try again.':'The file could not be saved here. Use Copy instead.')})}
+   else{try{dl(fname,text,type);m.textContent='If no file appears, your browser blocked the download. Use Copy instead.'}catch(x){m.textContent='Downloads are blocked here. Use Copy instead.'}}}
+  else if(e.target.closest('[data-r]')){if(t.readOnly){t.readOnly=false;t.value='';t.placeholder='Paste your backup text here, then press Restore again.';t.focus();return}
+   try{ST=JSON.parse(t.value);defaults();saveST();close();render(true);alertMsg('Backup restored.')}catch(x){m.textContent='That text is not a valid backup. Paste the whole backup, from { to }.'}}})}
+document.addEventListener('click',function(e){var b=e.target.closest('.acc button');if(b&&view.contains(b)){var o=b.parentNode.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
+/* search */
+var IDX=[];function buildIdx(){IDX=Object.keys(PAGES).map(function(k){var d=document.createElement('div');d.innerHTML=PAGES[k]();return{id:k,t:TITLES[k],x:d.textContent.replace(/\s+/g,' ')}})}
+var qe=document.getElementById('q'),sr=document.getElementById('sr');
+qe.addEventListener('input',function(){var q=qe.value.trim().toLowerCase();if(q.length<2){sr.className='';sr.innerHTML='';return}
+ var R=IDX.map(function(p){var i=p.x.toLowerCase().indexOf(q),ti=p.t.toLowerCase().indexOf(q)>-1;return i>-1||ti?{p:p,i:i,s:ti?0:1}:null}).filter(Boolean).sort(function(a,b){return a.s-b.s});
+ sr.innerHTML=R.length?R.map(function(r){var sn=r.i>-1?'…'+r.p.x.slice(Math.max(0,r.i-40),r.i+90)+'…':'';return'<a href="#'+r.p.id+'"><b>'+r.p.t+'</b><small>'+esc(sn)+'</small></a>'}).join(''):'<a><b>No results</b><small>Try “success criteria” or “journal”.</small></a>';sr.className='on'});
+document.addEventListener('click',function(e){if(!e.target.closest('.search'))sr.className='';else if(e.target.closest('#sr a')){sr.className='';qe.value=''}});
+qe.addEventListener('keydown',function(e){if(e.key==='Escape'){sr.className='';qe.blur()}});
+document.getElementById('menu').addEventListener('click',function(){var o=navEl.classList.toggle('on');this.setAttribute('aria-expanded',o)});
+document.getElementById('logoI').innerHTML=ic('compass');document.getElementById('srI').innerHTML=ic('search');document.getElementById('menuI').innerHTML=ic('menu');
+var _fb=document.getElementById('fBy');if(_fb)_fb.textContent='Created by '+CFG.name+' | '+CFG.role;
+if(typeof scToApp!=='function'){window.scToApp=function(){window.scrollTo(0,0)}}
+var DLNS=null;try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(function(n){DLNS=n},function(){})}catch(e){}
+load();buildIdx();window.addEventListener('hashchange',function(){render(false)});render(false);
+</script>
+</body>
+</html>
