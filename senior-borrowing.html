@@ -530,6 +530,7 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
     <div class="legal">
       <span>&copy; 2026 The Shri Ram Academy, Hyderabad &middot; All rights reserved</span>
       <span>Site structure modelled on academic library practice</span>
+      <span class="visit-box" id="visitBox" title="Visitors to Learners Cove"><svg class="visit-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.6 1.6 11.2a1.4 1.4 0 0 0 0 1.6C2.7 14.4 6.5 19 12 19s9.3-4.6 10.4-6.2a1.4 1.4 0 0 0 0-1.6C21.3 9.6 17.5 5 12 5Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/></svg><span class="visit-label">Visitors</span><span class="visit-count" id="visitCount" aria-live="polite">&middot;&middot;&middot;</span></span>
     </div>
   </div>
 </footer>
@@ -556,5 +557,20 @@ burger.addEventListener('click',()=>{
   burger.setAttribute('aria-expanded',on);
 });
 </script>
+<!-- visitor-box:start -->
+<style>
+.visit-box{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid rgba(198,161,91,.55);border-radius:3px;background:rgba(255,255,255,.04);font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;line-height:1;color:#B9C7BF;white-space:nowrap}
+.visit-ico{width:14px;height:14px;fill:#C6A15B;flex:none}
+.visit-label{text-transform:uppercase;color:#8FA398}
+.visit-count{color:#fff;font-weight:600;font-size:12.5px;letter-spacing:.04em;padding-left:8px;border-left:1px solid rgba(255,255,255,.14)}
+</style>
+<script>
+(async()=>{const box=document.getElementById('visitBox'),out=document.getElementById('visitCount');if(!box||!out)return;
+let first=false;try{first=!sessionStorage.getItem('lc_counted')}catch(e){}
+try{const r=await fetch('/api/visits',{method:first?'POST':'GET',cache:'no-store'});if(!r.ok)throw 0;
+const d=await r.json();out.textContent=Number(d.count).toLocaleString('en-IN');
+if(first){try{sessionStorage.setItem('lc_counted','1')}catch(e){}}}catch(e){box.style.display='none'}})();
+</script>
+<!-- visitor-box:end -->
 </body>
 </html>
