@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Citation Compass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE: a calm, exact research desk for students: the library's own reference workspace.
+   IDEA: a catalogue drawer: projects as drawers on the left, each holding cards set in true citation style.
+   PICTURE: the live reference list itself, set like a typed page, with the cite bar above it.
+   COLOUR and TYPE: Learners Cove forest green, maroon and gold; Fraunces titles, Karla text, Plex Mono for codes.
+   LAYOUT: forest sidebar of projects and tools; white workspace with sticky top bar; editor opens above the list. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1915);--panel:light-dark(#f4f5f0,#15241e);--card:light-dark(#ffffff,#1a2c25);--ink:light-dark(#17241f,#eef1ea);--mute:light-dark(#56655e,#a6b4ac);--line:light-dark(#dde2da,#2b3d35);--green:light-dark(#1f4d3a,#8fcbaa);--forest:#1f4d3a;--maroon:light-dark(#7a1f2b,#ec96a0);--gold:#c9a227;--goldbg:light-dark(#fbf3d9,#2d2812);--ok:light-dark(#22704a,#7fd3a4);--warn:light-dark(#a1500f,#f0ae6c);--bad:light-dark(#9c1f2d,#f08b96);--paper:light-dark(#ffffff,#f7f5ef);--paperInk:#17241f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}h2{font-size:clamp(26px,3.2vw,34px)}h3{font-size:19px}
+button,input,select,textarea{font:inherit;color:inherit}a{color:var(--green)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:14px;overflow-wrap:anywhere}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
+.side{background:linear-gradient(rgba(19,49,37,.92),rgba(19,49,37,.97)),url(../landing.jpg) center/cover,#1f4d3a;color:#e9efe9;position:sticky;top:0;height:100vh;overflow:auto;padding:20px 14px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;gap:10px;align-items:center;padding:0 6px}.brand svg{width:42px;height:42px;flex:none}
+.brand b{font:700 21px/1.1 Fraunces,Georgia,serif;color:#fff;display:block}.brand span{font-size:13px;color:#e2d6ac}
+.side h4{font:700 12px/1 Karla,sans-serif;color:#b9cabf;margin:0 6px 6px;letter-spacing:.02em}
+.plist,.tlist{list-style:none;margin:0;padding:0}
+.plist button,.tlist a{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;color:#e9efe9;padding:9px 10px;border-radius:9px;cursor:pointer;min-height:42px;text-decoration:none;font-weight:600}
+.plist button:hover,.tlist a:hover{background:rgba(255,255,255,.08)}
+.plist button[aria-current=true],.tlist a[aria-current=page]{background:#f3efe2;color:#17241f}
+.plist .n{font-size:12px;background:rgba(255,255,255,.14);border-radius:99px;padding:0 8px;line-height:20px}
+.plist button[aria-current=true] .n{background:#c9a227;color:#1b1406}
+.newp{border:1px dashed rgba(255,255,255,.35)!important;color:#e2d6ac!important;justify-content:center!important}
+.side .foot{margin-top:auto;font-size:12px;color:#9fb3a7;padding:0 6px}
+.scrim{display:none}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:fixed;inset:0 auto 0 0;width:min(300px,86vw);z-index:40;transform:translateX(-105%);transition:transform .25s}.side.open{transform:none}.scrim.on{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:39}}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px max(3vw,14px);flex-wrap:wrap}
+.bar .menuBtn{display:none}@media(max-width:900px){.bar .menuBtn{display:inline-flex}}
+@media(max-width:600px){.bar{position:static;gap:8px}.bar .hint{display:none}.bar .sel{min-height:40px}.bar .btn{min-height:40px;padding:8px 12px}}
+.crumb{display:flex;align-items:center;gap:6px;flex:1;min-width:180px;font-size:15px;color:var(--mute)}
+.crumb button{border:0;background:none;font:700 18px Fraunces,Georgia,serif;color:var(--ink);cursor:text;padding:4px 6px;border-radius:6px;text-align:left}
+.crumb button:hover{background:var(--panel)}.crumb input{font:700 18px Fraunces,Georgia,serif;border:1px solid var(--line);border-radius:6px;padding:4px 6px;width:100%}
+.btn{border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:700;cursor:pointer;background:var(--forest);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.gold{background:#c9a227;color:#1b1406}.btn.sm{min-height:38px;padding:6px 12px;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+select.sel{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;min-height:44px;font-weight:700}
+details.menu{position:relative}details.menu summary{list-style:none}details.menu summary::-webkit-details-marker{display:none}
+details.menu>div{position:absolute;right:0;top:calc(100% + 6px);background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px -12px rgba(0,0,0,.35);padding:6px;min-width:250px;z-index:30;display:grid}
+details.menu>div button,details.menu>div a{border:0;background:none;text-align:left;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--ink);text-decoration:none;font-size:15px;min-height:42px}
+details.menu>div button:hover,details.menu>div a:hover{background:var(--panel)}
+details.menu small{display:block;color:var(--mute);font-size:13px}
+.view{padding:clamp(18px,3vw,36px) max(3vw,14px) 60px;max-width:1180px}
+.view[hidden]{display:none}
+</style>
+<div class="app">
+<aside class="side" id="side" aria-label="Projects and tools">
+ <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#173b2c" stroke="#c9a227" stroke-width="3"/><circle cx="32" cy="32" r="22" fill="none" stroke="#c9a227" stroke-opacity=".35" stroke-width="1.5"/><path d="M32 9l6 23-6 23-6-23z" fill="#f3efe2"/><path d="M32 9l6 23h-12z" fill="#b8323f"/><circle cx="32" cy="32" r="3.2" fill="#c9a227"/></svg><div><b>Citation Compass</b><span>Cite smart. Research better.</span></div></div>
+ <div><h4>Projects</h4><ul class="plist" id="plist"></ul></div>
+ <div><h4>Tools</h4><ul class="tlist">
+  <li><a href="#workspace" data-v="workspace">Bibliography workspace</a></li>
+  <li><a href="#checker" data-v="checker">Paper checker</a></li>
+  <li><a href="#detector" data-v="detector">AI media check</a></li>
+  <li><a href="#coach" data-v="coach">Citation coach</a></li>
+  <li><a href="#learn" data-v="learn">Style guide</a></li></ul></div>
+ <div class="foot">Learners Cove › Research Hub › Citation Compass</div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div>
+<header class="bar">
+ <button class="btn alt sm menuBtn" id="menuBtn" aria-label="Open projects and tools">Menu</button>
+ <div class="crumb"><span>Projects ›</span><button id="pname" title="Rename project"></button></div>
+ <label class="sr" style="display:flex;align-items:center;gap:8px"><span class="hint" style="margin:0">Style</span><select class="sel" id="styleSel" aria-label="Citation style"></select></label>
+ <button class="btn alt" id="shareBtn">Share</button>
+ <details class="menu" id="dlMenu"><summary class="btn">Download</summary><div>
+  <button data-x="docx">Word document<small>.docx with hanging indents</small></button>
+  <button data-x="pdf">PDF<small>Ready to print or submit</small></button>
+  <a data-x="gdocs" href="https://docs.new" target="_blank" rel="noopener">Google Docs<small>Copies the list, then opens a new doc</small></a>
+  <button data-x="txt">Plain text<small>.txt</small></button>
+  <button data-x="ris">RIS<small>For Zotero, Mendeley, EndNote</small></button>
+  <button data-x="bib">BibTeX<small>For LaTeX and Overleaf</small></button>
+  <button data-x="json">Project backup<small>CSL-JSON, re-importable</small></button></div></details>
+</header>
+
+<style>
+.citebox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,24px)}
+.citea{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+.citea .lbl{margin:0 6px 0 0}
+.chip{border:1px solid var(--line);background:var(--card);padding:7px 13px;border-radius:99px;cursor:pointer;min-height:40px;font-weight:700;font-size:15px}
+.chip[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+.chip.moresel{padding-right:8px}
+.search{display:flex;gap:8px;flex-wrap:wrap}.search input{flex:1 1 280px}
+.lbl{font-weight:700;font-size:14px;margin:0 0 6px;display:block}
+input[type=text],input[type=url],input[type=search],select.in,textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px}
+textarea{min-height:90px;resize:vertical}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+.status{font-size:14px;margin-top:10px;color:var(--mute)}
+.results{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}.results:empty,.status:empty{display:none}
+.results li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.results b{display:block}.results .meta{font-size:14px;color:var(--mute)}
+.rtype{font-size:12px;font-weight:700;color:var(--maroon)}
+.editor{margin-top:18px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.edhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;background:var(--forest);color:#fff;flex-wrap:wrap}
+.edhead h3{margin:0;color:#fff}
+.edhead select{background:#173b2c;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;min-height:40px;padding:6px 8px}
+.edgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;padding:20px 18px}
+@media(max-width:960px){.edgrid{grid-template-columns:minmax(0,1fr)}}
+.row{margin-bottom:14px}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 14px}
+.fld.miss input,.fld.miss select,.fld.miss textarea{border-color:var(--warn);box-shadow:0 0 0 2px color-mix(in srgb,var(--warn) 25%,transparent)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;margin-bottom:8px}
+.icon{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;min-width:44px;cursor:pointer;font-weight:700;color:var(--mute)}
+.addn{border:1px dashed var(--line);background:none;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:700;color:var(--green);min-height:38px}
+.dateRow{display:flex;gap:8px}.dateRow input{flex:1}
+.req{color:var(--maroon)}
+.prev{position:sticky;top:84px;align-self:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.catalog{border-top:6px solid var(--forest);background:linear-gradient(transparent 31px,color-mix(in srgb,var(--line) 70%,transparent) 32px) 0 48px/100% 32px,var(--card)}
+.cite{font-family:"Times New Roman",Times,serif;font-size:18px;line-height:1.6;padding-left:2em;text-indent:-2em;overflow-wrap:anywhere;margin:6px 0 12px;min-height:3em}
+.cite .csl-left-margin,.entry .csl-left-margin{display:inline;padding-right:.6em}.cite .csl-right-inline,.entry .csl-right-inline{display:inline}
+.cite.empty{color:var(--mute);font:16px Karla,sans-serif;text-indent:0;padding:0}
+.intext{font-family:"IBM Plex Mono",monospace;font-size:14px;background:var(--panel);border-radius:8px;padding:8px 12px;display:inline-block;margin:2px 0 12px;overflow-wrap:anywhere}
+.checks{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}
+.checks li{display:flex;gap:8px;align-items:center;font-size:14px;padding:6px 10px;border-radius:8px;background:var(--panel)}
+.dot{width:20px;height:20px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+.dot.ok{background:#2e7d4f}.dot.miss{background:#b4561b}.dot.opt{background:var(--line);color:var(--mute)}
+.warnbox{border-left:4px solid var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent);padding:10px 14px;border-radius:0 8px 8px 0;font-size:15px;margin:8px 0}
+.okbox{border-left:4px solid var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent);padding:10px 14px;border-radius:0 8px 8px 0;font-size:15px;margin:8px 0}
+.note{font-size:14px;color:var(--mute);background:var(--goldbg);padding:10px 14px;border-radius:8px;margin:10px 0}
+.edfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line);background:var(--panel)}
+.listbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:26px 0 12px}
+.listbar .grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.listbar select{min-height:40px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 8px;font-size:14px}
+.listbar label{font-size:14px;display:flex;gap:6px;align-items:center;min-height:40px}
+.listbar input[type=checkbox],.sheet input[type=checkbox]{width:18px;height:18px;accent-color:#1f4d3a}
+.listbar input[type=search]{min-height:40px;width:200px;font-size:15px}
+.bulk{display:none;background:var(--goldbg);border-radius:10px;padding:8px 10px;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.bulk.on{display:flex}
+.sheet{background:var(--paper);color:var(--paperInk);border:1px solid var(--line);border-radius:6px;padding:clamp(22px,5vw,64px) clamp(16px,5vw,72px);box-shadow:0 20px 50px -30px rgba(0,0,0,.45);min-height:300px}
+.sheet h2{text-align:center;font-size:1.05em;font-weight:700;margin:0 0 1em;font-family:inherit;color:var(--paperInk)}
+.blist{list-style:none;margin:0;padding:0}
+.blist>li{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:2px 4px;border-radius:6px;margin-bottom:.15em}
+.blist>li:hover,.blist>li:focus-within{background:rgba(31,77,58,.06)}
+.entry{padding-left:2em;text-indent:-2em;overflow-wrap:anywhere}
+.entry.ghost{color:#6b756f;font-style:italic;text-indent:0;padding-left:0}
+.acts{display:none;flex-wrap:wrap;gap:2px;font-family:Karla,sans-serif;font-size:13px;line-height:1.2;position:absolute;right:4px;top:-30px;background:#fff;border:1px solid #dde2da;border-radius:10px;padding:3px;box-shadow:0 8px 20px -8px rgba(0,0,0,.3);z-index:5}
+.blist>li:hover .acts,.blist>li:focus-within .acts{display:flex}
+@media(hover:none){.acts{display:flex;position:static;box-shadow:none;border:0;background:none;padding:0 0 6px 2em}}
+.acts button{border:0;background:none;color:#1f4d3a;font-weight:700;cursor:pointer;padding:6px 8px;border-radius:6px;min-height:34px}
+.acts button:hover{background:rgba(31,77,58,.1)}
+.badge{display:inline-block;font:700 12px Karla,sans-serif;color:#8a3f08;background:#fbe8d6;border-radius:6px;padding:1px 7px;margin-left:6px;text-indent:0}
+.annot{font-family:inherit;padding-left:4em;margin:2px 0 8px;font-size:.95em;color:#34413b}
+.empty-state{text-align:center;padding:30px 10px;color:#6b756f;font-family:Karla,sans-serif}
+</style>
+<main>
+<section class="view" id="v-workspace">
+ <div class="citebox">
+  <div class="citea" role="group" aria-label="Source type"><span class="lbl">Cite a</span><span id="mainChips" style="display:contents"></span>
+   <select class="chip moresel" id="moreSel" aria-label="More source types"></select></div>
+  <form class="search" id="searchForm" role="search">
+   <input type="search" id="q" placeholder="Search by title, or paste a URL, DOI or ISBN" aria-label="Search for a source" autocomplete="off">
+   <button class="btn" type="submit">Cite</button>
+   <button class="btn alt" type="button" id="scanBtn" title="Photograph a book's barcode">Scan barcode</button>
+   <button class="btn alt" type="button" id="manualBtn">Enter manually</button>
+   <button class="btn alt" type="button" id="importBtn">Import</button>
+   <input type="file" id="scanFile" accept="image/*" capture="environment" hidden>
+  </form>
+  <div class="status" id="status" role="status"></div>
+  <ul class="results" id="results"></ul>
+ </div>
+ <div id="editorWrap"></div>
+ <div class="listbar">
+  <div class="grp"><label><input type="checkbox" id="selAll"> Select all</label><input type="search" id="filter" placeholder="Filter this list" aria-label="Filter references"></div>
+  <div class="grp">
+   <select id="fontSel" aria-label="Font"><option value="tnr">Times New Roman 12</option><option value="arial">Arial 11</option><option value="calibri">Calibri 11</option><option value="georgia">Georgia 12</option></select>
+   <select id="spaceSel" aria-label="Line spacing"><option value="2">Double spaced</option><option value="1.5">1.5 spaced</option><option value="1.15">Single spaced</option></select>
+   <label><input type="checkbox" id="annotChk"> Show annotations</label>
+   <button class="btn alt sm" id="copyAll">Copy list</button>
+  </div>
+ </div>
+ <div class="bulk" id="bulk"><b id="bulkN"></b><button class="btn sm" data-b="cite">Cite together</button><button class="btn alt sm" data-b="copyto">Copy to project</button><button class="btn alt sm" data-b="moveto">Move to project</button><button class="btn alt sm" data-b="dup">Duplicate</button><button class="btn alt sm" data-b="del" style="color:var(--bad)">Delete</button></div>
+ <div class="sheet" id="sheet"><h2 id="listTitle">References</h2><ol class="blist" id="blist"></ol></div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:960px){.two{grid-template-columns:minmax(0,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 16px}
+.stat{background:var(--panel);border-radius:12px;padding:12px 14px}.stat b{display:block;font:700 30px/1.1 Fraunces,Georgia,serif}.stat span{font-size:14px;color:var(--mute)}
+.stat.bad b{color:var(--bad)}.stat.ok b{color:var(--ok)}
+.fb{list-style:none;padding:0;margin:0}.fb li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.fb q{font-style:italic}
+.drop{display:block;border:2px dashed color-mix(in srgb,var(--green) 55%,var(--line));border-radius:16px;padding:clamp(24px,5vw,44px);text-align:center;background:var(--panel);cursor:pointer;transition:background .2s}
+.drop.over{background:var(--goldbg)}.drop svg{width:60px;height:60px}
+.dgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;margin-top:24px}
+@media(max-width:960px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.preview img,.preview video{width:100%;max-height:420px;object-fit:contain;border-radius:12px;background:#000}
+.meter{height:16px;border-radius:99px;background:linear-gradient(90deg,#2e7d4f,#c9a227 50%,#7a1f2b);position:relative;margin:14px 0 4px}
+.meter i{position:absolute;top:-6px;width:6px;height:28px;border-radius:3px;background:var(--ink);transform:translateX(-50%);box-shadow:0 0 0 3px var(--card)}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.sig{list-style:none;padding:0;margin:14px 0}.sig li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tag{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;height:fit-content;white-space:nowrap}
+.tag.ai{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}.tag.human{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.tag.info{background:var(--panel);color:var(--mute)}
+.sig b{display:block}.sig span.d{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+table.meta{width:100%;border-collapse:collapse;font-size:14px}table.meta td{border-bottom:1px solid var(--line);padding:6px 4px;vertical-align:top}table.meta td:first-child{color:var(--mute);width:38%}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.frames figure{margin:0;font-size:12px;color:var(--mute)}.frames img{width:100%;border-radius:6px;display:block}
+canvas.ela{width:100%;border-radius:10px;background:#000;display:block}
+.busy{display:flex;gap:10px;align-items:center;color:var(--mute)}.spin{width:20px;height:20px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--gold);animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.tips{background:var(--panel);border-radius:14px;padding:18px 20px;margin-top:16px}
+.ref{width:100%;border-collapse:collapse}.ref th,.ref td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}.ref th{font-size:14px;color:var(--mute)}
+.ref td.c{font-family:"Times New Roman",Times,serif;font-size:17px;overflow-wrap:anywhere}.ref td .mono{display:block;margin-top:4px;color:var(--mute);font-size:13px}
+@media(max-width:600px){.ref thead{display:none}.ref tr{display:grid;padding:10px 0}.ref td{border:0;padding:4px 0}}
+.stylecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:28px}
+.stylecards .card{border-top:5px solid var(--gold);cursor:pointer;text-align:left;font:inherit;color:inherit}
+.stylecards .card[aria-pressed=true]{border-color:var(--forest);box-shadow:0 0 0 2px var(--forest)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}.cols ul{padding-left:20px}.cols li{margin-bottom:6px}
+</style>
+<section class="view" id="v-checker" hidden>
+ <h2>Paper checker</h2>
+ <p style="max-width:760px;margin-top:0">Paste your draft. The checker matches every in-text citation against the project's reference list, finds sources you listed but never cited, and flags quotations with no citation nearby.</p>
+ <div class="two">
+  <div><label class="lbl" for="paper">Your draft</label><textarea id="paper" style="min-height:320px"></textarea>
+   <div class="btns" style="margin-top:10px"><button class="btn" id="checkBtn">Check against this project</button><button class="btn alt" id="paperSample">Load a sample paragraph</button></div>
+   <p class="hint">Works with author-date styles such as APA, MLA, Chicago author-date and Harvard, and with numbered IEEE citations.</p></div>
+  <div class="card" id="checkOut"><h3>Results</h3><p class="hint">Results appear here.</p></div>
+ </div>
+</section>
+
+<section class="view" id="v-detector" hidden>
+ <h2>AI media check</h2>
+ <p style="max-width:760px;margin-top:0">Drop an image or video to look for signs that AI made it: Content Credentials, AI labels written by generators, Stable Diffusion and ComfyUI settings, camera data and pixel noise. Metadata can be stripped or faked, so treat the result as evidence to discuss, never as proof on its own.</p>
+ <label class="drop" id="drop" tabindex="0">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="40" rx="6" fill="none" stroke="currentColor" stroke-width="3" opacity=".5"/><circle cx="24" cy="26" r="5" fill="#c9a227"/><path d="M12 48l14-14 9 9 7-7 10 12z" fill="#1f4d3a" opacity=".8"/><circle cx="48" cy="20" r="10" fill="#7a1f2b"/><path d="M44 20h8M48 16v8" stroke="#fff" stroke-width="2.5"/></svg>
+  <div style="font-size:19px;font-weight:700;margin-top:8px">Drop an image or video here, or click to choose</div>
+  <div class="hint">JPEG, PNG, WebP, GIF, MP4, MOV, WebM. Files stay on this device; nothing is uploaded.</div>
+  <input type="file" id="mfile" accept="image/*,video/*" hidden>
+ </label>
+ <div id="dResult"></div>
+</section>
+
+<section class="view" id="v-coach" hidden>
+ <h2>Citation coach</h2>
+ <p style="max-width:760px;margin-top:0">Paste a citation you wrote yourself. The coach checks it against the project's style and explains what to fix, so you learn the pattern rather than copying one.</p>
+ <div class="two">
+  <div><label class="lbl" for="coachIn">Your citation</label>
+   <textarea id="coachIn" style="min-height:150px">Smith, Jane. (2026, March 15). Climate Change And Oceans. National Geographic. Retrieved from https://example.com.</textarea>
+   <div class="btns" style="margin-top:10px"><button class="btn" id="coachBtn">Check my citation</button><button class="btn alt" id="coachEx">Try another example</button></div></div>
+  <div class="card"><h3>Feedback</h3><div id="coachOut" class="hint">Press “Check my citation”.</div></div>
+ </div>
+</section>
+
+<section class="view" id="v-learn" hidden>
+ <h2>Style guide</h2>
+ <div class="stylecards" id="styleCards"></div>
+ <h3>Every source type in <span id="learnStyle"></span></h3>
+ <div class="scroll"><table class="ref"><thead><tr><th style="width:160px">Source</th><th>Reference entry and in-text citation</th></tr></thead><tbody id="refBody"></tbody></table></div>
+ <div class="cols" style="margin-top:36px">
+  <div><h3>Citing AI tools</h3><ul><li>Cite an AI tool whenever it shaped your ideas, wording, images or code.</li><li>In your text, say what you asked and how you used the answer.</li><li>Put any AI wording you keep in quotation marks.</li><li>Save the conversation in your research log: your supervisor may ask for it.</li><li>For AI images, name the tool as creator and label the image as AI-generated.</li></ul></div>
+  <div><h3>IB academic integrity</h3><ul><li>Acknowledge every idea, image, dataset and quotation that is not your own, in the text and in the list.</li><li>Use one style consistently across the whole piece of work.</li><li>PYP Exhibition: label every image and fact on display.</li><li>MYP Personal Project and DP Extended Essay: in-text citations plus a full list.</li><li>CP Reflective Project: cite the sources behind your ethical dilemma.</li></ul></div>
+ </div>
+</section>
+</main>
+</div></div>
+
+<style>
+.overlay{position:fixed;inset:0;background:rgba(10,20,16,.6);display:grid;place-items:center;padding:16px;z-index:50}
+.overlay[hidden]{display:none}
+.modal{background:var(--card);border-radius:16px;padding:22px;max-width:620px;width:100%;max-height:90vh;overflow:auto}
+.modal h3{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.out{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:8px}
+.out .v{font-family:"Times New Roman",Times,serif;font-size:17px;overflow-wrap:anywhere}.out small{display:block;color:var(--mute);font:13px Karla,sans-serif}
+.label-card{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:center;border:2px solid var(--forest);border-radius:12px;padding:16px;background:#fff;color:#17241f}
+.label-card .v{font-family:"Times New Roman",Times,serif;font-size:16px;overflow-wrap:anywhere}#qrBox img,#qrBox canvas{width:150px;height:150px}
+@media(max-width:500px){.label-card{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);visibility:hidden;background:#17241f;color:#fff;padding:12px 18px;border-radius:10px;z-index:60;transition:transform .3s,visibility .3s;max-width:92vw;font-weight:600;display:flex;gap:12px;align-items:center}
+.toast.on{transform:translateX(-50%);visibility:visible}.toast button{background:#c9a227;border:0;border-radius:6px;padding:6px 12px;font-weight:700;cursor:pointer;color:#1b1406}
+</style>
+<div class="overlay" id="ov" hidden><div class="modal" role="dialog" aria-modal="true" id="modal"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="lib/citeproc.js"></script>
+<script>
+{
+/* ================= utilities ================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h||'';return d.textContent.replace(/\s+/g,' ').trim()};
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const mdItal=s=>s.replace(/\*([^*]+)\*/g,'<i>$1</i>');
+function toast(msg,undo){const t=$('#toast');t.innerHTML='';const s=document.createElement('span');s.textContent=msg;t.append(s);if(undo){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{undo();t.classList.remove('on')};t.append(b)}t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),undo?7000:3400)}
+function openM(html){const m=$('#modal');m.innerHTML=html;$('#ov').hidden=false;setTimeout(()=>(m.querySelector('input,textarea,button:not([data-close])')||m).focus(),30);return m}
+const closeM=()=>{$('#ov').hidden=true};
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov'||e.target.closest('[data-close]'))closeM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();$('#dlMenu').open=false;closeSide()}if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();location.hash='workspace';$('#q').focus()}});
+const xBtn='<button class="icon" data-close aria-label="Close">×</button>';
+async function copyRich(html,txt){
+ try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([txt],{type:'text/plain'})})]);return true}catch(e){}
+ try{await navigator.clipboard.writeText(txt);return true}catch(e){}
+ try{const t=document.createElement('textarea');t.value=txt;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();return ok}catch(e){return false}}
+let dlNS=null;
+async function download(name,data){
+ if(dlNS){try{await dlNS.save({filename:name,data});toast('Saved '+name)}catch(e){toast(e&&e.code==='declined'?'Download cancelled':'Download unavailable here: use Copy instead')}return}
+ const blob=data instanceof Blob?data:new Blob([data],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Downloading '+name)}
+const loadLib=(src,ok)=>ok()?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('load'));document.head.append(s)});
+async function fetchJSON(url,ms=9000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error('http '+r.status);return await r.json()}finally{clearTimeout(t)}}
+
+/* ================= dates ================= */
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MA=['Jan.','Feb.','Mar.','Apr.','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.'];
+const mIdx=s=>{s=(s||'').toLowerCase().replace(/\./g,'');const i=MON.findIndex(m=>m.toLowerCase().startsWith(s.slice(0,3)));return s.length>=3?i:-1};
+function dParts(s){s=(s||'').trim();if(!s||/^n\.?d\.?$/i.test(s))return null;let m;
+ if(m=/^(\d{4})(?:[-\/.](\d{1,2})(?:[-\/.](\d{1,2}))?)?(?:T.*)?$/.exec(s))return[+m[1],m[2]?+m[2]:0,m[3]?+m[3]:0].filter((x,i)=>i===0||x);
+ if(m=/^(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z.]+),?\s+(\d{4})$/.exec(s)){const i=mIdx(m[2]);if(i>=0)return[+m[3],i+1,+m[1]]}
+ if(m=/^([A-Za-z.]+)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})$/.exec(s)){const i=mIdx(m[1]);if(i>=0)return[+m[3],i+1,+m[2]]}
+ if(m=/^([A-Za-z.]+),?\s+(\d{4})$/.exec(s)){const i=mIdx(m[1]);if(i>=0)return[+m[2],i+1]}
+ if(m=/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/.exec(s)){if(+m[2]<=12)return[+m[3],+m[2],+m[1]]}
+ return undefined}
+const pDate=s=>{const p=dParts(s);return p?{'date-parts':[p]}:p===undefined?{raw:s.trim()}:null};
+const fDate=d=>{if(!d)return'';if(d.raw||d.literal)return d.raw||d.literal;const p=(d['date-parts']||[])[0];if(!p||!p[0])return'';return[p[2],p[1]?MON[p[1]-1]:'',p[0]].filter(Boolean).join(' ')};
+const todayTxt=()=>{const d=new Date();return`${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`};
+const dHint=s=>{if(!s||!s.trim())return'';const p=dParts(s);return p?'Reads as '+fDate({'date-parts':[p]}):p===null?'No date (n.d.)':'Not recognised: try 15 March 2026 or 2026'};
+
+/* ================= styles and source types ================= */
+const STY={apa:{n:'APA 7',file:'apa',list:'References',use:'Education, psychology, sciences and most research papers'},
+ mla:{n:'MLA 9',file:'modern-language-association',list:'Works Cited',use:'English, literature, languages and the humanities'},
+ chicago:{n:'Chicago author-date',file:'chicago-author-date',list:'References',use:'Social sciences and history (author-date)'},
+ notes:{n:'Chicago footnotes',file:'chicago-notes-bibliography',list:'Bibliography',note:1,use:'History and the arts, including the DP History EE'},
+ harvard:{n:'Harvard / IB',file:'harvard-cite-them-right',list:'Reference list',lang:'en-GB',use:'A common IB choice across subjects (Cite Them Right)'},
+ ieee:{n:'IEEE',file:'ieee',list:'References',num:1,use:'Computer science, design technology, engineering and physics'}};
+const F=(k,l,t='text',o={})=>({k,l,t,...o});
+const NOCSL=new Set(['tool','prompt','raw']);
+const AIT={ChatGPT:['OpenAI','https://chatgpt.com'],'Microsoft Copilot':['Microsoft','https://copilot.microsoft.com'],Gemini:['Google','https://gemini.google.com'],Claude:['Anthropic','https://claude.ai'],Perplexity:['Perplexity AI','https://www.perplexity.ai'],'Meta AI':['Meta','https://www.meta.ai'],Grok:['xAI','https://grok.com'],DeepSeek:['DeepSeek','https://chat.deepseek.com'],Midjourney:['Midjourney','https://www.midjourney.com'],Other:['','']};
+const TYPES={
+ website:{n:'Website',csl:'webpage',main:1,f:[F('author','Author(s)','names',{h:'Leave blank if no person or organisation is named.'}),F('title','Page title','text',{r:1}),F('container-title','Website name','text',{r:1}),F('issued','Published','date',{half:1}),F('accessed','Accessed','date',{half:1,today:1}),F('URL','URL','url',{r:1})]},
+ book:{n:'Book',csl:'book',main:1,f:[F('author','Author(s)','names',{r:1}),F('editor','Editor(s)','names',{opt:1}),F('title','Book title','text',{r:1}),F('edition','Edition','text',{ph:'2 (blank for 1st)',half:1}),F('issued','Year','date',{r:1,half:1,ph:'2014'}),F('publisher','Publisher','text',{r:1,half:1}),F('publisher-place','Place','text',{half:1,ph:'London'}),F('ISBN','ISBN','text',{half:1}),F('DOI','DOI','text',{half:1}),F('URL','URL (e-books only)','url')]},
+ journal:{n:'Journal',csl:'article-journal',main:1,f:[F('author','Author(s)','names',{r:1}),F('title','Article title','text',{r:1}),F('container-title','Journal name','text',{r:1}),F('volume','Volume','text',{half:1}),F('issue','Issue','text',{half:1}),F('page','Pages','text',{half:1,ph:'45–62'}),F('issued','Year','date',{r:1,half:1}),F('DOI','DOI','text',{ph:'10.1000/xyz123'}),F('URL','URL (if no DOI)','url')]},
+ newspaper:{n:'Newspaper',csl:'article-newspaper',main:1,f:[F('author','Author(s)','names',{r:1}),F('title','Article title','text',{r:1}),F('container-title','Newspaper','text',{r:1}),F('issued','Date','date',{r:1,half:1}),F('page','Page','text',{half:1}),F('URL','URL','url'),F('accessed','Accessed','date',{today:1})]},
+ video:{n:'Video',csl:'webpage',fx:{genre:'Video'},main:1,f:[F('author','Channel or creator','lit',{r:1}),F('title','Video title','text',{r:1}),F('container-title','Platform','text',{r:1,def:'YouTube'}),F('issued','Upload date','date',{r:1,half:1}),F('accessed','Accessed','date',{half:1,today:1}),F('URL','URL','url',{r:1})]},
+ image:{n:'Image',csl:'graphic',main:1,f:[F('author','Creator(s)','names'),F('title','Title or description','text',{r:1}),F('genre','Type of image','select',{o:['Photograph','Illustration','Infographic','Diagram','Chart','Map','Painting','Poster','AI-generated image']}),F('publisher','Website or collection','text',{r:1}),F('issued','Date','date',{half:1}),F('accessed','Accessed','date',{half:1,today:1}),F('URL','URL','url',{r:1})]},
+ ai:{n:'AI tool',csl:'software',fx:{genre:'Large language model'},main:1,f:[F('tool','AI tool','ai',{r:1}),F('author','Company','lit',{r:1,half:1}),F('title','Tool name','text',{r:1,half:1}),F('version','Version or model','text',{half:1,ph:'GPT-5'}),F('issued','Date used','date',{r:1,half:1,today:1}),F('prompt','Prompt you used','textarea',{r:1,ph:'Explain the main causes of coral bleaching'}),F('URL','URL','url',{r:1})]},
+ chapter:{n:'Book chapter',csl:'chapter',f:[F('author','Author(s)','names',{r:1}),F('title','Chapter title','text',{r:1}),F('editor','Editor(s)','names',{opt:1}),F('container-title','Book title','text',{r:1}),F('edition','Edition','text',{half:1}),F('page','Pages','text',{half:1}),F('publisher','Publisher','text',{r:1,half:1}),F('issued','Year','date',{r:1,half:1}),F('DOI','DOI','text'),F('URL','URL','url')]},
+ magazine:{n:'Magazine',csl:'article-magazine',f:[F('author','Author(s)','names'),F('title','Article title','text',{r:1}),F('container-title','Magazine','text',{r:1}),F('volume','Volume','text',{half:1}),F('issue','Issue','text',{half:1}),F('page','Pages','text',{half:1}),F('issued','Date','date',{r:1,half:1}),F('URL','URL','url'),F('accessed','Accessed','date',{today:1})]},
+ podcast:{n:'Podcast',csl:'broadcast',fx:{medium:'Audio podcast episode'},f:[F('author','Host(s)','names',{r:1}),F('title','Episode title','text',{r:1}),F('container-title','Podcast name','text',{r:1}),F('number','Episode number','text',{half:1}),F('issued','Date','date',{r:1,half:1}),F('publisher','Producer or network','text'),F('URL','URL','url',{r:1})]},
+ report:{n:'Report or PDF',csl:'report',f:[F('author','Author or organisation','names',{r:1,h:'For an organisation, leave the first box blank and type its name in the second.'}),F('title','Report title','text',{r:1}),F('genre','Type','text',{half:1,ph:'Policy brief'}),F('number','Report number','text',{half:1}),F('publisher','Publisher','text',{half:1}),F('issued','Year or date','date',{r:1,half:1}),F('URL','URL','url'),F('accessed','Accessed','date',{today:1})]},
+ encyclopedia:{n:'Encyclopedia entry',csl:'entry-encyclopedia',f:[F('author','Author(s)','names'),F('title','Entry title','text',{r:1}),F('container-title','Encyclopedia','text',{r:1}),F('editor','Editor(s)','names',{opt:1}),F('publisher','Publisher','text',{half:1}),F('issued','Date','date',{half:1}),F('URL','URL','url'),F('accessed','Accessed','date',{today:1})]},
+ blog:{n:'Blog post',csl:'post-weblog',f:[F('author','Author(s)','names',{r:1}),F('title','Post title','text',{r:1}),F('container-title','Blog name','text',{r:1}),F('issued','Date','date',{r:1,half:1}),F('accessed','Accessed','date',{half:1,today:1}),F('URL','URL','url',{r:1})]},
+ social:{n:'Social media post',csl:'post',f:[F('author','Account name','lit',{r:1,ph:'NASA [@NASA]'}),F('title','Post text (first 20 words)','text',{r:1}),F('container-title','Platform','text',{r:1,ph:'Instagram'}),F('issued','Date','date',{r:1,half:1}),F('accessed','Accessed','date',{half:1,today:1}),F('URL','URL','url',{r:1})]},
+ film:{n:'Film',csl:'motion_picture',fx:{genre:'Film'},f:[F('director','Director(s)','names',{r:1}),F('title','Film title','text',{r:1}),F('publisher','Production company','text',{r:1}),F('issued','Year','date',{r:1}),F('URL','URL (if streamed)','url')]},
+ tv:{n:'TV episode',csl:'broadcast',fx:{genre:'TV series episode'},f:[F('director','Director(s)','names',{opt:1}),F('title','Episode title','text',{r:1}),F('container-title','Series title','text',{r:1}),F('number','Season and episode','text',{ph:'Season 2, Episode 4'}),F('publisher','Network or studio','text',{r:1,half:1}),F('issued','Air date','date',{r:1,half:1}),F('URL','URL','url')]},
+ artwork:{n:'Artwork',csl:'graphic',f:[F('author','Artist','names',{r:1}),F('title','Title of work','text',{r:1}),F('issued','Year','date',{half:1}),F('medium','Medium','text',{half:1,ph:'Oil on canvas'}),F('archive','Museum or collection','text',{half:1}),F('archive-place','City','text',{half:1}),F('URL','URL','url')]},
+ map:{n:'Map',csl:'map',f:[F('author','Creator(s)','names'),F('title','Map title','text',{r:1}),F('publisher','Publisher','text',{r:1,half:1}),F('publisher-place','Place','text',{half:1}),F('issued','Date','date'),F('URL','URL','url'),F('accessed','Accessed','date',{today:1})]},
+ interview:{n:'Interview',csl:'interview',f:[F('author','Interviewee','names',{r:1}),F('interviewer','Interviewer','names'),F('title','Title or topic','text'),F('medium','Kind of interview','select',{o:['Personal interview','Email interview','Video-call interview','Telephone interview','Published interview']}),F('issued','Date','date',{r:1}),F('container-title','Published in (if published)','text'),F('URL','URL','url')]},
+ lecture:{n:'Lecture or speech',csl:'speech',f:[F('author','Speaker(s)','names',{r:1}),F('title','Title','text',{r:1}),F('genre','Kind','select',{o:['Lecture','Presentation','Speech','Workshop','Webinar','Keynote']}),F('event-title','Event','text',{half:1}),F('event-place','Place','text',{half:1}),F('issued','Date','date',{r:1}),F('URL','URL','url')]},
+ thesis:{n:'Thesis',csl:'thesis',f:[F('author','Author','names',{r:1}),F('title','Title','text',{r:1}),F('genre','Kind','select',{o:['Doctoral dissertation',"Master's thesis","Bachelor's thesis"]}),F('publisher','University','text',{r:1,half:1}),F('issued','Year','date',{r:1,half:1}),F('URL','URL','url')]},
+ conference:{n:'Conference paper',csl:'paper-conference',f:[F('author','Author(s)','names',{r:1}),F('title','Paper title','text',{r:1}),F('event-title','Conference','text',{r:1}),F('container-title','Proceedings title','text'),F('event-place','Place','text',{half:1}),F('page','Pages','text',{half:1}),F('publisher','Publisher','text',{half:1}),F('issued','Year','date',{r:1,half:1}),F('DOI','DOI','text'),F('URL','URL','url')]},
+ dataset:{n:'Dataset',csl:'dataset',f:[F('author','Author or organisation','names',{r:1}),F('title','Dataset title','text',{r:1}),F('version','Version','text',{half:1}),F('publisher','Repository or publisher','text',{r:1,half:1}),F('issued','Date','date',{r:1}),F('DOI','DOI','text'),F('URL','URL','url')]},
+ software:{n:'Software or app',csl:'software',f:[F('author','Developer','names',{r:1}),F('title','App or software','text',{r:1}),F('version','Version','text',{half:1}),F('publisher','Publisher','text',{half:1}),F('issued','Date','date'),F('URL','URL','url')]},
+ song:{n:'Song or album',csl:'song',f:[F('author','Artist','names',{r:1}),F('title','Song title','text',{r:1}),F('container-title','Album','text',{half:1}),F('publisher','Label','text',{half:1}),F('issued','Year','date',{r:1}),F('URL','URL','url')]},
+ email:{n:'Email or message',csl:'personal_communication',fx:{genre:'Email'},f:[F('author','Sender','names',{r:1}),F('title','Subject','text'),F('issued','Date','date',{r:1})]},
+ preformatted:{n:'Pre-formatted',f:[F('raw','Your citation','textarea',{r:1,h:'Paste a citation you have already formatted. Wrap italics in *asterisks*.'})]}};
+
+/* ================= CSL conversion ================= */
+function toCSL(it){
+ const sp=TYPES[it.type];if(!sp||!sp.csl)return null;const c={id:it.id,type:sp.csl,...(sp.fx||{})},f=it.f||{};
+ sp.f.forEach(s=>{const v=f[s.k];if(NOCSL.has(s.k))return;
+  if(s.t==='names'){const a=(v||[]).filter(p=>p&&((p.g||'').trim()||(p.f||'').trim())).map(p=>(p.g||'').trim()&&(p.f||'').trim()?{given:p.g.trim(),family:p.f.trim()}:{literal:((p.f||'')+' '+(p.g||'')).trim()});if(a.length)c[s.k]=a}
+  else if(s.t==='lit'){if((v||'').trim())c[s.k]=[{literal:v.trim()}]}
+  else if(s.t==='date'){const d=pDate(v);if(d)c[s.k]=d}
+  else if(v!=null&&String(v).trim()){let x=String(v).trim();if(s.k==='DOI')x=x.replace(/^(https?:\/\/(dx\.)?doi\.org\/|doi:\s*)/i,'');c[s.k]=x;if(s.k==='event-title')c.event=x}});
+ return c}
+const CMAP={webpage:'website','article-journal':'journal',article:'journal','article-newspaper':'newspaper','article-magazine':'magazine',book:'book',manuscript:'book',chapter:'chapter',report:'report',thesis:'thesis','paper-conference':'conference',dataset:'dataset',software:'software',graphic:'image',motion_picture:'film',broadcast:'tv',map:'map',interview:'interview',speech:'lecture','entry-encyclopedia':'encyclopedia','entry-dictionary':'encyclopedia',entry:'encyclopedia','post-weblog':'blog',post:'social',song:'song',personal_communication:'email'};
+const nm=n=>({g:n.given||'',f:n.family||n.literal||''});
+function fromCSL(c){
+ if(c.custom&&c.custom.cc)return clone(c.custom.cc);
+ let type=CMAP[c.type]||(c.URL?'website':'book');
+ if(c.type==='webpage'&&/video/i.test(c.genre||c.medium||''))type='video';
+ if(c.type==='motion_picture'&&/youtube|vimeo/i.test((c['container-title']||'')+(c.publisher||'')+(c.URL||'')))type='video';
+ if(c.type==='software'&&/language model|chatbot/i.test(c.genre||''))type='ai';
+ if(c.type==='broadcast'&&/podcast/i.test((c.medium||'')+(c.genre||'')))type='podcast';
+ const f={};TYPES[type].f.forEach(s=>{let v=c[s.k];if(s.k==='event-title')v=v||c.event;
+  if(s.t==='names')f[s.k]=(v||[]).map(nm);else if(s.t==='lit')f[s.k]=(v||[]).map(n=>n.literal||[n.given,n.family].filter(Boolean).join(' ')).join(', ');
+  else if(s.t==='date')f[s.k]=fDate(v);else if(v!=null&&s.t!=='ai')f[s.k]=Array.isArray(v)?String(v[0]):String(v).replace(/<[^>]+>/g,'')});
+ if(type==='ai'){const k=Object.keys(AIT).find(k=>k.toLowerCase()===(c.title||'').toLowerCase());f.tool=k||'Other'}
+ if(!f.title&&type!=='preformatted')f.title=(c.title||'').replace(/<[^>]+>/g,'');
+ return{type,f,note:c.note||''}}
+
+/* ================= citation engine ================= */
+const XML={},LOC={};
+async function loadText(p){const r=await fetch(p);if(!r.ok)throw new Error('missing '+p);return r.text()}
+async function ensureStyle(st){if(!window.CSL)throw new Error('engine');if(!LOC['en-US']){const[a,b]=await Promise.all([loadText('csl/locales-en-US.xml'),loadText('csl/locales-en-GB.xml')]);LOC['en-US']=a;LOC['en-GB']=b}if(!XML[st])XML[st]=await loadText(`csl/${STY[st].file}.csl`)}
+function engine(st,cs){const map={};cs.forEach(c=>map[c.id]=c);const e=new CSL.Engine({retrieveLocale:l=>LOC[l]||LOC['en-US'],retrieveItem:id=>map[id]},XML[st],STY[st].lang||'en-US');e.updateItems(cs.map(c=>c.id));return e}
+const inner=h=>h.trim().replace(/^<div class="csl-entry">/,'').replace(/<\/div>\s*$/,'').replace(/(<div class="csl-left-margin">[^<]*)<\/div>/,'$1 </div>').trim();
+const cleanS=s=>s.replace(/\s+/g,' ').replace(/\s+([.,])/g,'$1').replace(/,\s*\./g,'.').replace(/\.\./g,'.').trim();
+function aiMLA(it){const f=it.f,d=dParts(f.issued),ds=d?[d[2],d[1]?MA[d[1]-1]:'',d[0]].filter(Boolean).join(' '):'';
+ return cleanS(`${f.prompt?`“${esc(f.prompt.trim().replace(/[.]$/,''))}” prompt.`:''} <i>${esc(f.title||'')}</i>, ${[f.version&&esc(f.version),esc(f.author||''),ds,esc(f.URL||'')].filter(Boolean).join(', ')}.`)}
+const sortKey=h=>plain(h).replace(/^[“”"‘’'\[\]\d\s]+/,'').toLowerCase();
+async function renderEntries(items,st){
+ await ensureStyle(st);const cs=[],over={};
+ items.forEach(it=>{if(it.type==='preformatted')over[it.id]=mdItal(esc(it.f.raw||''));else if(it.type==='ai'&&st==='mla')over[it.id]=aiMLA(it);else{const c=toCSL(it);if(c)cs.push(c)}});
+ const got={},order=[];
+ for(let k=cs.length-1;k>=0;k--){if(/^(interview|personal_communication)$/.test(cs[k].type)){const b1=engine(st,[cs[k]]).makeBibliography();if(!b1||!b1[1].length)cs.splice(k,1)}}
+ if(cs.length){const e=engine(st,cs),b=e.makeBibliography();if(b){b[0].entry_ids.forEach((ids,i)=>{got[ids[0]]=inner(b[1][i]);order.push(ids[0])})}}
+ let out;
+ if(STY[st].num)out=items.filter(it=>got[it.id]||over[it.id]).map(it=>({id:it.id,html:got[it.id]||over[it.id]}));
+ else{out=order.map(id=>({id,html:got[id]}));const ov=Object.keys(over);if(ov.length){ov.forEach(id=>out.push({id,html:over[id]}));out.sort((a,b)=>sortKey(a.html).localeCompare(sortKey(b.html)))}}
+ items.forEach(it=>{if(!got[it.id]&&!over[it.id])out.push({id:it.id,html:null,ghost:true})});
+ return{entries:out,cs}}
+function personalComm(it){const p=(it.f.author||[]).find(p=>p.f||p.g)||{g:'',f:'Name'};const ini=(p.g||'').split(/\s+/).filter(Boolean).map(w=>w[0].toUpperCase()+'.').join(' ');const d=dParts(it.f.issued);return`(${esc((ini?ini+' ':'')+p.f)}, personal communication, ${d?[d[1]?MON[d[1]-1]:'',d[2]?d[2]+',':'',d[0]].filter(Boolean).join(' '):'n.d.'})`}
+async function citeForms(items,ids,st,loc={}){
+ await ensureStyle(st);const sel=ids.map(id=>items.find(i=>i.id===id)).filter(Boolean);
+ if(sel.length===1&&sel[0].type==='preformatted')return[{l:'In-text',v:'Pre-formatted entries have no automatic in-text form.'}];
+ if(sel.length===1&&sel[0].type==='ai'&&st==='mla'){const w=(sel[0].f.prompt||sel[0].f.title||'').split(/\s+/).slice(0,4).join(' ');return[{l:'Parenthetical',v:`(“${esc(w)}”)`}]}
+ const cs=items.map(toCSL).filter(Boolean),e=engine(st,cs),ok=sel.filter(s=>cs.find(c=>c.id===s.id));
+ if(!ok.length)return[];
+ const mk=x=>Object.assign({id:x.id},loc.locator?{locator:loc.locator,label:loc.label||'page'}:{});
+ if(st==='apa'&&ok.length===1&&ok[0].type==='interview'){return[{l:'Parenthetical',v:personalComm(ok[0])},{l:'Note',v:'APA cites personal interviews in the text only.'}]}
+ const out=[];
+ if(STY[st].note){out.push({l:'First footnote',v:e.makeCitationCluster(ok.map(mk))});out.push({l:'Later footnotes (short form)',v:e.makeCitationCluster(ok.map(x=>({...mk(x),position:1})))})}
+ else{out.push({l:'Parenthetical',v:e.makeCitationCluster(ok.map(mk))});
+  if(ok.length===1&&!STY[st].num)out.push({l:'Narrative',v:`${e.makeCitationCluster([{id:ok[0].id,'author-only':true}])} ${e.makeCitationCluster([{...mk(ok[0]),'suppress-author':true}])}`})}
+ return out}
+
+/* ================= state ================= */
+const T0=todayTxt();
+const S=(type,f,note='')=>({id:uid(),type,f,note});
+const sampleItems=()=>[
+ S('website',{author:[{g:'Jane',f:'Smith'}],title:'Climate change and oceans','container-title':'National Geographic',issued:'15 March 2026',accessed:T0,URL:'https://www.nationalgeographic.com/environment/article/climate-change-oceans'},'Clear overview of ocean warming. Useful for the introduction.'),
+ S('book',{author:[{g:'Yuval Noah',f:'Harari'}],title:'Sapiens: A brief history of humankind',issued:'2014',publisher:'Harvill Secker','publisher-place':'London'},'Background on human history; chapter 4 on agriculture.'),
+ S('journal',{author:[{g:'Maria',f:'Lopez'},{g:'Ken',f:'Tanaka'}],title:'Information literacy in secondary schools: A systematic review','container-title':'Journal of School Librarianship',volume:'12',issue:'3',page:'45–62',issued:'2024',DOI:'10.1000/jsl.2024.0123'},'Peer-reviewed: main evidence for argument 2.'),
+ S('newspaper',{author:[{g:'Priya',f:'Sharma'}],title:'Hyderabad schools expand library hours for exam season','container-title':'The Hindu',issued:'10 February 2026',URL:'https://www.thehindu.com/education/schools-library-hours',accessed:T0}),
+ S('video',{author:'TED-Ed',title:'How does the ocean affect climate and weather on land?','container-title':'YouTube',issued:'14 November 2017',accessed:T0,URL:'https://www.youtube.com/watch?v=6OQ9aOGv9VA'}),
+ S('report',{author:[{g:'',f:'UNESCO'}],title:'Global education monitoring report 2023: Technology in education: A tool on whose terms?',issued:'2023',publisher:'UNESCO',URL:'https://www.unesco.org/gem-report/en/technology',accessed:T0}),
+ S('image',{author:[{g:'Ansel',f:'Adams'}],title:'The Tetons and the Snake River',genre:'Photograph',publisher:'National Archives',issued:'1942',accessed:T0,URL:'https://catalog.archives.gov/id/519904'}),
+ S('interview',{author:[{g:'Anita',f:'Rao'}],interviewer:[{g:'Arjun',f:'Mehta'}],title:'Reading habits of secondary students',medium:'Personal interview',issued:'2 October 2026'},'Primary source: school librarian interview.'),
+ S('ai',{tool:'ChatGPT',author:'OpenAI',title:'ChatGPT',version:'GPT-5',issued:'1 December 2026',prompt:'Suggest three research questions about ocean acidification',URL:'https://chatgpt.com'},'Used only to brainstorm questions; final question is my own.')];
+let state=store.get('cc2',null);
+if(!state||!Array.isArray(state.projects)||!state.projects.length){const a={id:uid(),name:'Extended Essay (sample)',style:'apa',items:sampleItems(),font:'tnr',space:'2',annot:false},b={id:uid(),name:'My bibliography',style:'apa',items:[],font:'tnr',space:'2',annot:false};state={projects:[a,b],cur:a.id}}
+const P=()=>state.projects.find(p=>p.id===state.cur)||state.projects[0];
+const save=()=>store.set('cc2',state);
+let sel=new Set(),ctype='website',ed=null;
+
+/* ================= sidebar & top bar ================= */
+function renderSide(){
+ $('#plist').innerHTML=state.projects.map(p=>`<li><button data-p="${p.id}" aria-current="${p.id===P().id}"><span>${esc(p.name)}</span><span class="n">${p.items.length}</span></button></li>`).join('')+`<li><button class="newp" id="newProj">+ Start new project</button></li>`;
+ $('#pname').textContent=P().name;
+ $('#styleSel').innerHTML=Object.entries(STY).map(([k,v])=>`<option value="${k}"${k===P().style?' selected':''}>${v.n}</option>`).join('');
+ $('#fontSel').value=P().font||'tnr';$('#spaceSel').value=P().space||'2';$('#annotChk').checked=!!P().annot;}
+const openSide=()=>{$('#side').classList.add('open');$('#scrim').classList.add('on')},closeSide=()=>{$('#side').classList.remove('open');$('#scrim').classList.remove('on')};
+$('#menuBtn').onclick=openSide;$('#scrim').onclick=closeSide;
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='newProj'){const p={id:uid(),name:'Untitled project',style:P().style,items:[],font:'tnr',space:'2',annot:false};state.projects.push(p);state.cur=p.id;save();sel.clear();ed=null;renderAll();location.hash='workspace';setTimeout(()=>$('#pname').click(),50);return}
+ state.cur=b.dataset.p;save();sel.clear();ed=null;renderAll();location.hash='workspace';closeSide()});
+$('#pname').onclick=()=>{const b=$('#pname'),i=document.createElement('input');i.value=P().name;i.setAttribute('aria-label','Project name');b.replaceWith(i);i.focus();i.select();
+ const done=()=>{P().name=i.value.trim()||'Untitled project';save();i.replaceWith(b);renderSide()};i.onblur=done;i.onkeydown=e=>{if(e.key==='Enter')i.blur();if(e.key==='Escape'){i.value=P().name;i.blur()}}};
+$('#styleSel').onchange=e=>{P().style=e.target.value;save();renderAll()};
+$('#fontSel').onchange=e=>{P().font=e.target.value;save();renderList()};
+$('#spaceSel').onchange=e=>{P().space=e.target.value;save();renderList()};
+$('#annotChk').onchange=e=>{P().annot=e.target.checked;save();renderList()};
+
+/* ================= cite bar ================= */
+function renderChips(){
+ $('#mainChips').innerHTML=Object.entries(TYPES).filter(([k,v])=>v.main).map(([k,v])=>`<button type="button" class="chip" data-ty="${k}" aria-pressed="${k===ctype}">${v.n}</button>`).join('');
+ const more=Object.entries(TYPES).filter(([k,v])=>!v.main);
+ $('#moreSel').innerHTML=`<option value="">More (${more.length})…</option>`+more.map(([k,v])=>`<option value="${k}"${k===ctype?' selected':''}>${v.n}</option>`).join('');
+ $('#moreSel').setAttribute('aria-pressed',TYPES[ctype].main?'false':'true');
+ $('#q').placeholder=ctype==='book'?'Search by title or author, or type an ISBN':ctype==='journal'?'Search by article title, or paste a DOI':ctype==='ai'?'Choose “Enter manually” to cite an AI tool':'Search by title, or paste a URL, DOI or ISBN';}
+function setType(t){ctype=t;renderChips();if(ed&&ed.isNew){collect();ed.type=t;renderEditor()}}
+$('#mainChips').addEventListener('click',e=>{const b=e.target.closest('[data-ty]');if(b)setType(b.dataset.ty)});
+$('#moreSel').onchange=e=>{if(e.target.value){setType(e.target.value);if(!ed)openEditor(e.target.value)}};
+$('#manualBtn').onclick=()=>{openEditor(ctype,{title:$('#q').value.trim()&&!/^(https?:|www\.|10\.\d)/.test($('#q').value.trim())?$('#q').value.trim():''})};
+const status=(m,tone)=>{const s=$('#status');s.innerHTML=m;s.style.color=tone==='bad'?'var(--bad)':tone==='ok'?'var(--ok)':'var(--mute)'};
+const NEWS=['bbc.com','bbc.co.uk','nytimes.com','theguardian.com','thehindu.com','indianexpress.com','timesofindia.indiatimes.com','hindustantimes.com','washingtonpost.com','reuters.com','apnews.com','aljazeera.com','scroll.in','ndtv.com','livemint.com','economist.com','ft.com','cnn.com','npr.org','theprint.in','deccanherald.com','telegraphindia.com'];
+const SITES={'nationalgeographic.com':'National Geographic','bbc.com':'BBC News','bbc.co.uk':'BBC News','nytimes.com':'The New York Times','theguardian.com':'The Guardian','thehindu.com':'The Hindu','indianexpress.com':'The Indian Express','timesofindia.indiatimes.com':'The Times of India','hindustantimes.com':'Hindustan Times','washingtonpost.com':'The Washington Post','reuters.com':'Reuters','apnews.com':'AP News','aljazeera.com':'Al Jazeera','britannica.com':'Encyclopaedia Britannica','wikipedia.org':'Wikipedia','who.int':'World Health Organization','un.org':'United Nations','unesco.org':'UNESCO','unicef.org':'UNICEF','nasa.gov':'NASA','ibo.org':'International Baccalaureate','nature.com':'Nature','khanacademy.org':'Khan Academy','worldbank.org':'World Bank','ted.com':'TED','smithsonianmag.com':'Smithsonian Magazine','scientificamerican.com':'Scientific American','ndtv.com':'NDTV','livemint.com':'Mint','economist.com':'The Economist','npr.org':'NPR','cnn.com':'CNN'};
+const titleCase=s=>s.replace(/\w\S*/g,(w,i)=>i>0&&/^(a|an|the|and|or|of|in|on|to|for|at|by|with)$/i.test(w)?w.toLowerCase():w[0].toUpperCase()+w.slice(1));
+const nameSplit=n=>{n=(n||'').trim();if(!n)return{g:'',f:''};if(n.includes(','))return{f:n.split(',')[0].trim(),g:n.split(',').slice(1).join(' ').trim()};const w=n.split(/\s+/);return w.length<2?{g:'',f:n}:{f:w.pop(),g:w.join(' ')}};
+const hostOf=u=>{try{return new URL(u).hostname.replace(/^(www|m|amp)\./,'')}catch(e){return''}};
+const siteName=h=>{const k=Object.keys(SITES).find(s=>h===s||h.endsWith('.'+s));return k?SITES[k]:titleCase((h.split('.').slice(-3).find(p=>p.length>3&&!/^(com|org|net|gov|edu|ac|co)$/.test(p))||h.split('.')[0]||'').replace(/-/g,' '))};
+function offlineURL(u){
+ const h=hostOf(u),isNews=NEWS.some(s=>h===s||h.endsWith('.'+s)),yt=/youtube\.com|youtu\.be/.test(h);let path='';try{path=decodeURIComponent(new URL(u).pathname)}catch(e){}
+ const type=yt?'video':/\.pdf$/i.test(path)?'report':isNews?'newspaper':'website';const f={URL:u,accessed:T0};
+ if(type==='video')f['container-title']='YouTube';else if(type==='report')f.author=[{g:'',f:siteName(h)}];else f['container-title']=siteName(h);
+ const dm=/(19|20)\d{2}[\/\-](0[1-9]|1[0-2])(?:[\/\-](0[1-9]|[12]\d|3[01]))?/.exec(path);if(dm){const p=dm[0].split(/[\/\-]/);f.issued=fDate({'date-parts':[p.map(Number)]})}
+ const seg=path.split('/').filter(Boolean).filter(s=>!/^\d+$/.test(s)&&!/^(index|amp|article|articles|news|story|en|wiki|blog)(\.\w+)?$/i.test(s)&&!/^[a-z]*\d{4,}[\w.]*$/i.test(s));
+ const slug=([...seg].sort((a,b)=>(b.split(/[-_]/).length-a.split(/[-_]/).length))[0]||'').replace(/\.(html?|php|aspx?|pdf)$/i,'').replace(/[-_]+/g,' ').replace(/\b[a-z0-9]{0,3}\d{5,}[a-z0-9]*\b/gi,'').trim();
+ if(slug.length>3&&/[a-z]/i.test(slug)&&!yt)f.title=slug[0].toUpperCase()+slug.slice(1);return{type,f}}
+async function lookupURL(u){
+ status('<span class="spin" style="display:inline-block;vertical-align:middle;width:16px;height:16px"></span> Reading the page details…');
+ const h=hostOf(u),yt=/youtube\.com|youtu\.be/.test(h);
+ try{const j=await fetchJSON('https://api.microlink.io/?url='+encodeURIComponent(u));if(j.status!=='success')throw 0;const d=j.data;
+  const base=offlineURL(u);const pub=d.publisher||base.f['container-title']||siteName(h);let title=(d.title||'').trim();
+  title=title.replace(new RegExp('\\s*[|\\-–—:]\\s*'+pub.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*$','i'),'');
+  const f={...base.f,title:title||base.f.title||''};if(d.date)f.issued=fDate({'date-parts':[dParts(d.date.slice(0,10))||[]]});
+  if(base.type==='video'){f.author=d.author||'';f['container-title']='YouTube'}
+  else if(d.author&&d.author!==pub&&!/^https?:/.test(d.author))f.author=d.author.split(/,| and /).map(nameSplit);
+  if(base.type!=='video'&&base.type!=='report')f['container-title']=pub;
+  openEditor(base.type,f,'','Details read from the page. Check each field before saving.')}
+ catch(e){const b=offlineURL(u);openEditor(b.type,b.f,'','Online lookup isn’t available here, so these details come from the link itself. Add the author and check every field.');}
+ status('')}
+function crossrefCSL(m){const t={'journal-article':'article-journal','book-chapter':'chapter',book:'book',monograph:'book','edited-book':'book','reference-book':'book','proceedings-article':'paper-conference',report:'report',dataset:'dataset','posted-content':'article','reference-entry':'entry-encyclopedia',dissertation:'thesis'}[m.type]||'article-journal';
+ const st=s=>(s||'').replace(/<[^>]+>/g,'').trim();const nn=a=>a.family?{family:a.family,given:a.given||''}:{literal:a.name||''};
+ return{type:t,title:st((m.title||[])[0]),'container-title':st((m['container-title']||[])[0]),author:(m.author||[]).map(nn),editor:(m.editor||[]).map(nn),issued:m['published-print']||m.issued||m['published-online'],volume:m.volume,issue:m.issue,page:m.page,DOI:m.DOI,publisher:m.publisher,ISBN:(m.ISBN||[])[0],'event-title':m.event&&m.event.name}}
+async function lookupDOI(doi){status('Looking up the DOI on Crossref…');
+ try{const j=await fetchJSON('https://api.crossref.org/works/'+encodeURIComponent(doi));const r=fromCSL(crossrefCSL(j.message));openEditor(r.type,r.f,'','Found on Crossref. Check the details, then save.');status('')}
+ catch(e){openEditor('journal',{DOI:doi},'','Online lookup isn’t available here. The DOI is filled in: add the remaining details from the article.');status('')}}
+async function lookupISBN(isbn){status('Looking up the ISBN…');
+ try{const j=await fetchJSON(`https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&format=json&jscmd=data`);const d=j['ISBN:'+isbn];
+  let f;if(d)f={title:d.title+(d.subtitle?': '+d.subtitle:''),author:(d.authors||[]).map(a=>nameSplit(a.name)),publisher:(d.publishers||[])[0]?.name||'','publisher-place':(d.publish_places||[])[0]?.name||'',issued:((d.publish_date||'').match(/\d{4}/)||[''])[0],ISBN:isbn};
+  else{const g=await fetchJSON('https://www.googleapis.com/books/v1/volumes?q=isbn:'+isbn);const v=g.items&&g.items[0]&&g.items[0].volumeInfo;if(!v)throw 0;f={title:v.title+(v.subtitle?': '+v.subtitle:''),author:(v.authors||[]).map(nameSplit),publisher:v.publisher||'',issued:(v.publishedDate||'').slice(0,4),ISBN:isbn}}
+  openEditor('book',f,'','Found in Open Library. Check the edition and publisher against your copy.');status('')}
+ catch(e){openEditor('book',{ISBN:isbn},'','No online record found here. The ISBN is filled in: copy the rest from the book’s title page.');status('')}}
+async function searchTitle(q){status('<span class="spin" style="display:inline-block;vertical-align:middle;width:16px;height:16px"></span> Searching Crossref and Open Library…');const res=[];
+ const [cr,ol]=await Promise.allSettled([fetchJSON('https://api.crossref.org/works?rows=6&query.bibliographic='+encodeURIComponent(q)),fetchJSON('https://openlibrary.org/search.json?limit=5&fields=title,subtitle,author_name,first_publish_year,publisher,isbn&q='+encodeURIComponent(q))]);
+ if(ol.status==='fulfilled')(ol.value.docs||[]).forEach(d=>res.push({k:'Book',csl:{type:'book',title:d.title+(d.subtitle?': '+d.subtitle:''),author:(d.author_name||[]).slice(0,6).map(n=>{const s=nameSplit(n);return s.g?{given:s.g,family:s.f}:{literal:s.f}}),issued:d.first_publish_year?{'date-parts':[[d.first_publish_year]]}:undefined,publisher:(d.publisher||[])[0],ISBN:(d.isbn||[])[0]}}));
+ if(cr.status==='fulfilled')(cr.value.message.items||[]).forEach(m=>res.push({k:{'journal-article':'Journal article','book-chapter':'Book chapter','proceedings-article':'Conference paper'}[m.type]||'Publication',csl:crossrefCSL(m)}));
+ if(cr.status==='rejected'&&ol.status==='rejected'){status('Search needs Crossref and Open Library, which this preview can’t reach. The form is open so you can enter the details yourself.','bad');openEditor(ctype,{title:q});return}
+ if(!res.length){status('No matches. Try fewer words, or enter the details manually.');return}
+ status(`${res.length} matches. Pick yours, then check the details.`,'ok');
+ window.__res=res;$('#results').innerHTML=res.map((r,i)=>{const c=r.csl,au=(c.author||[]).map(a=>a.family||a.literal).slice(0,3).join(', ');const y=c.issued&&c.issued['date-parts']?c.issued['date-parts'][0][0]:'';
+  return`<li><div><span class="rtype">${esc(r.k)}</span><b>${esc(c.title)}</b><span class="meta">${esc([au,c['container-title']||c.publisher,y].filter(Boolean).join(' · '))}</span></div><button class="btn sm" data-r="${i}">Cite</button></li>`}).join('')}
+$('#results').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=fromCSL(window.__res[+b.dataset.r].csl);$('#results').innerHTML='';status('');openEditor(r.type,r.f,'','Check the details, then save.')});
+$('#searchForm').onsubmit=e=>{e.preventDefault();const q=$('#q').value.trim();$('#results').innerHTML='';if(!q){openEditor(ctype);return}
+ const doi=/\b(10\.\d{4,9}\/[^\s"<>]+)/i.exec(q),digits=q.replace(/[\s-]/g,'');
+ if(doi&&!/^https?:\/\/(?!(dx\.)?doi\.org)/i.test(q))return lookupDOI(doi[1].replace(/[.,;]$/,''));
+ if(/^(97[89])?\d{9}[\dX]$/i.test(digits))return lookupISBN(digits.toUpperCase());
+ if(/^(https?:\/\/|www\.)\S+$/i.test(q)||/^[\w-]+(\.[\w-]+)+\/\S*$/.test(q))return lookupURL(/^https?:/i.test(q)?q:'https://'+q);
+ searchTitle(q)};
+$('#scanBtn').onclick=()=>$('#scanFile').click();
+$('#scanFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;status('Reading the barcode…');let code='';
+ try{if('BarcodeDetector' in window){const bd=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','isbn']});const r=await bd.detect(await createImageBitmap(file));code=r[0]&&r[0].rawValue}}catch(x){}
+ if(!code){try{await loadLib('https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js',()=>window.ZXing);const u=URL.createObjectURL(file);const r=await new ZXing.BrowserMultiFormatReader().decodeFromImageUrl(u);code=r.getText()}catch(x){}}
+ e.target.value='';if(/^97[89]\d{10}$/.test(code||'')){$('#q').value=code;lookupISBN(code)}else status(code?'That barcode is not a book ISBN.':'No barcode found. Photograph the barcode on the back cover, close up and in focus.','bad')};
+
+/* ================= editor ================= */
+function openEditor(type,f={},note='',msg='',id=null){
+ const fresh={};TYPES[type].f.forEach(s=>{if(s.def)fresh[s.k]=s.def;if(s.today&&!id)fresh[s.k]=T0;if(s.t==='names'&&!s.opt)fresh[s.k]=[{g:'',f:''}];if(s.t==='select')fresh[s.k]=s.o[0];if(s.t==='ai'){fresh.tool='ChatGPT';fresh.author='OpenAI';fresh.title='ChatGPT';fresh.URL=AIT.ChatGPT[1]}});
+ ed={id,isNew:!id,type,f:{...fresh,...clone(f)},note,msg,dupOk:false};ctype=type;renderChips();renderEditor();
+ setTimeout(()=>{$('#editorWrap').scrollIntoView({behavior:'smooth',block:'start'});const first=$('#edForm input:not([type=hidden]),#edForm textarea');first&&first.focus({preventScroll:true})},40)}
+function fieldHTML(s,f){
+ const v=f[s.k]??'',id='e_'+s.k.replace(/\W/g,'_'),req=s.r?' <span class="req" aria-hidden="true">*</span>':'';
+ if(s.t==='names'){const rows=Array.isArray(v)?v:[];
+  return`<div class="row fld" data-k="${s.k}"><span class="lbl">${s.l}${req}</span><div data-names="${s.k}">${rows.map((p,i)=>`<div class="prow"><input type="text" data-ng value="${esc(p.g)}" placeholder="Given name(s)" aria-label="${s.l}: given names ${i+1}"><input type="text" data-nf value="${esc(p.f)}" placeholder="Family name or organisation" aria-label="${s.l}: family name ${i+1}"><button type="button" class="icon" data-rm="${s.k}:${i}" aria-label="Remove">×</button></div>`).join('')}</div><button type="button" class="addn" data-addn="${s.k}">+ Add ${rows.length?'another':s.l.toLowerCase().replace(/\(s\)/,'')}</button>${s.h?`<div class="hint">${s.h}</div>`:''}</div>`}
+ let input;
+ if(s.t==='select')input=`<select class="in" id="${id}" data-k="${s.k}">${s.o.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+ else if(s.t==='ai')input=`<select class="in" id="${id}" data-k="tool">${Object.keys(AIT).map(o=>`<option${o===f.tool?' selected':''}>${o}</option>`).join('')}</select>`;
+ else if(s.t==='textarea')input=`<textarea id="${id}" data-k="${s.k}" placeholder="${esc(s.ph||'')}">${esc(v)}</textarea>`;
+ else if(s.t==='date')input=`<div class="dateRow"><input type="text" id="${id}" data-k="${s.k}" value="${esc(v)}" placeholder="${esc(s.ph||'15 March 2026')}" inputmode="text">${s.today?`<button type="button" class="btn alt sm" data-today="${s.k}">Today</button>`:""}</div><div class="hint" data-dh="${s.k}">${dHint(v)}</div>`;
+ else input=`<input type="${s.t==='url'?'url':'text'}" id="${id}" data-k="${s.k}" value="${esc(v)}" placeholder="${esc(s.ph||'')}">`;
+ return`<div class="row fld" data-k="${s.k}"><label class="lbl" for="${id}">${s.l}${req}</label>${input}${s.h&&s.t!=='names'?`<div class="hint">${s.h}</div>`:''}</div>`}
+function renderEditor(){
+ const w=$('#editorWrap');if(!ed){w.innerHTML='';return}
+ const sp=TYPES[ed.type];let html='',buf=[];const flush=()=>{if(buf.length){html+=`<div class="grid2">${buf.join('')}</div>`;buf=[]}};
+ sp.f.forEach(s=>{const h=fieldHTML(s,ed.f);if(s.half)buf.push(h);else{flush();html+=h}});flush();
+ w.innerHTML=`<div class="editor"><div class="edhead"><h3>${ed.isNew?'New source':'Edit source'}</h3><label style="display:flex;gap:8px;align-items:center;font-size:14px">Source type <select id="edType">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}"${k===ed.type?' selected':''}>${v.n}</option>`).join('')}</select></label></div>
+ ${ed.msg?`<div class="note" style="margin:14px 18px 0">${esc(ed.msg)}</div>`:''}
+ <div class="edgrid"><form id="edForm" onsubmit="return false" autocomplete="off">${html}<div class="row"><label class="lbl" for="edNote">Notes or annotation</label><textarea id="edNote" placeholder="Why this source matters, key quotes, page numbers. Shown in an annotated bibliography.">${esc(ed.note||'')}</textarea></div></form>
+ <div class="prev"><div class="card catalog"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b style="font-family:Fraunces,serif;font-size:18px">Preview</b><span class="hint" style="margin:0">${STY[P().style].n}</span></div><div class="cite empty" id="pvOut">Fill in the form to see the citation.</div><span class="lbl" style="font-size:13px">In-text citation</span><div class="intext" id="pvIn">…</div><ul class="checks" id="pvChecks"></ul><div id="pvMsg"></div></div></div></div>
+ <div class="edfoot"><div id="dupMsg" style="flex:1;min-width:200px"></div><div class="btns"><button class="btn alt" id="edCancel">Cancel</button><button class="btn" id="edSave">${ed.isNew?'Save to '+esc(P().name):'Save changes'}</button></div></div></div>`;
+ preview()}
+function collect(){if(!ed)return;
+ $$('#edForm [data-k]').forEach(el=>{if(el.matches('input,select,textarea'))ed.f[el.dataset.k]=el.value});
+ $$('#edForm [data-names]').forEach(box=>{ed.f[box.dataset.names]=[...box.querySelectorAll('.prow')].map(r=>({g:r.querySelector('[data-ng]').value,f:r.querySelector('[data-nf]').value}))});
+ const n=$('#edNote');if(n)ed.note=n.value}
+const missing=it=>{const sp=TYPES[it.type];return sp.f.filter(s=>s.r&&!(s.t==='names'?(it.f[s.k]||[]).some(p=>(p.g||'').trim()||(p.f||'').trim()):String(it.f[s.k]||'').trim()))}
+let pvT,pvN=0;const schedule=()=>{clearTimeout(pvT);pvT=setTimeout(preview,140)};
+async function preview(){if(!ed)return;const my=++pvN,st=P().style,it={id:'__preview',type:ed.type,f:ed.f};
+ const miss=missing(it);$$('#edForm .fld').forEach(el=>el.classList.toggle('miss',miss.some(m=>m.k===el.dataset.k)));
+ const req=TYPES[ed.type].f.filter(s=>s.r);
+ $('#pvChecks').innerHTML=req.map(s=>{const m=miss.includes(s);return`<li><span class="dot ${m?'miss':'ok'}">${m?'!':'✓'}</span>${esc(s.l.replace(/\s*\(.*\)/,''))}</li>`}).join('')+`<li><span class="dot ${miss.length?'miss':'ok'}">${miss.length?'!':'✓'}</span>Citation complete</li>`;
+ let msg=miss.length?`<div class="warnbox"><b>Your citation may be incomplete.</b> Please review the highlighted fields.</div>`:`<div class="okbox"><b>Complete.</b> Everything ${STY[st].n} needs is here.</div>`;
+ const tips=[];
+ if(ed.type==='interview'&&st==='apa')tips.push('APA lists personal interviews in the text only, so this source will not appear in the reference list. Many IB supervisors still want it recorded: add a note.');
+ if(ed.type==='ai')tips.push(`In your writing, say what you asked and how you used the answer, for example: When asked to “${esc((ed.f.prompt||'suggest research questions').slice(0,70))}”, ${esc(ed.f.title||'the tool')} suggested …`);
+ if(ed.type==='image'&&ed.f.genre==='AI-generated image')tips.push('Name the AI tool as the creator and say in your caption that the image was generated by AI.');
+ if(st==='apa'&&(ed.f.title||'').split(/\s+/).filter(w=>/^[A-Z]/.test(w)).length>3)tips.push('APA titles use sentence case: capital letters only for the first word, the word after a colon and proper nouns.');
+ if((st==='mla'||st==='chicago'||st==='notes')&&ed.f.title)tips.push('Titles are capitalised automatically for this style.');
+ msg+=tips.map(t=>`<div class="note">${t}</div>`).join('');
+ try{
+  let html='',it2='';
+  if(ed.type==='preformatted')html=mdItal(esc(ed.f.raw||''));
+  else{const r=await renderEntries([it],st);if(my!==pvN)return;const en=r.entries[0];html=en&&en.html?en.html:'';if(en&&en.ghost&&st==='apa'&&ed.type==='interview')html=`<span style="font-family:Karla,sans-serif;font-size:15px;color:var(--mute)">Not listed in APA references (personal communication).</span>`;
+   const forms=await citeForms([it],['__preview'],st);it2=forms.map(f=>f.v).join(' · ')}
+  if(my!==pvN)return;const o=$('#pvOut');const has=plain(html).length>3&&Object.values(ed.f).some(v=>Array.isArray(v)?v.some(p=>p.f||p.g):String(v||'').trim()&&v!==T0);
+  o.classList.toggle('empty',!has);o.innerHTML=has?html:'Fill in the form to see the citation.';$('#pvIn').innerHTML=it2||'…'}
+ catch(e){$('#pvOut').innerHTML=`<span style="color:var(--bad)">The citation engine did not load. Check that the lib and csl folders sit beside this page.</span>`}
+ $('#pvMsg').innerHTML=msg}
+$('#editorWrap').addEventListener('input',e=>{if(!ed)return;collect();const dh=e.target.dataset.k&&$(`[data-dh="${e.target.dataset.k}"]`);if(dh)dh.textContent=dHint(e.target.value);schedule()});
+$('#editorWrap').addEventListener('change',e=>{if(!ed)return;
+ if(e.target.id==='edType'){collect();ed.type=e.target.value;ctype=ed.type;renderChips();TYPES[ed.type].f.forEach(s=>{if(s.t==='names'&&!Array.isArray(ed.f[s.k]))ed.f[s.k]=s.opt?[]:[{g:'',f:''}];if(s.t==='lit'&&Array.isArray(ed.f[s.k]))ed.f[s.k]=ed.f[s.k].map(p=>[p.g,p.f].filter(Boolean).join(' ')).join(', ');if(s.def&&!ed.f[s.k])ed.f[s.k]=s.def});renderEditor();return}
+ if(e.target.dataset.k==='tool'){collect();const a=AIT[e.target.value]||['',''];ed.f.author=a[0];ed.f.URL=a[1];ed.f.title=e.target.value==='Other'?'':e.target.value;renderEditor()}});
+$('#editorWrap').addEventListener('click',e=>{if(!ed)return;const t=e.target;
+ if(t.dataset.addn){collect();const k=t.dataset.addn;(ed.f[k]=Array.isArray(ed.f[k])?ed.f[k]:[]).push({g:'',f:''});renderEditor();const r=$$(`[data-names="${k}"] [data-ng]`);r.at(-1)&&r.at(-1).focus()}
+ else if(t.dataset.rm){collect();const[k,i]=t.dataset.rm.split(':');ed.f[k].splice(+i,1);renderEditor()}
+ else if(t.dataset.today){collect();ed.f[t.dataset.today]=T0;renderEditor()}
+ else if(t.id==='edCancel'){ed=null;renderEditor()}
+ else if(t.id==='edSave')saveEditor()});
+const normT=s=>(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function saveEditor(){collect();const p=P();
+ if(ed.type==='preformatted'?!(ed.f.raw||'').trim():!(ed.f.title||'').trim()&&!(ed.f.prompt||'').trim()){toast('Add at least a title first');return}
+ if(ed.isNew&&!ed.dupOk){const d=p.items.find(it=>(ed.f.DOI&&normT(it.f.DOI)===normT(ed.f.DOI))||(ed.f.ISBN&&normT(it.f.ISBN)===normT(ed.f.ISBN))||(ed.f.URL&&ed.type!=='ai'&&it.f.URL===ed.f.URL)||(ed.f.title&&ed.type!=='ai'&&normT(it.f.title)===normT(ed.f.title)));
+  if(d){ed.dupOk=true;$('#dupMsg').innerHTML=`<div class="warnbox" style="margin:0"><b>Possible duplicate</b> of “${esc(d.f.title||d.f.raw||'')}”. Press Save again to keep both.</div>`;return}}
+ const item={id:ed.id||uid(),type:ed.type,f:clone(ed.f),note:ed.note||''};
+ if(ed.isNew)p.items.push(item);else p.items=p.items.map(i=>i.id===item.id?item:i);
+ const wasNew=ed.isNew;ed=null;save();renderEditor();renderSide();renderList();$('#q').value='';toast(wasNew?'Saved to '+p.name:'Changes saved');
+ setTimeout(()=>{const li=$(`[data-id="${item.id}"]`);if(li){li.scrollIntoView({behavior:'smooth',block:'center'});li.animate&&li.animate([{background:'rgba(201,162,39,.35)'},{background:'transparent'}],{duration:1600})}},120)}
+
+/* ================= reference list ================= */
+const FONTS={tnr:['Times New Roman',12,'"Times New Roman",Times,serif'],arial:['Arial',11,'Arial,Helvetica,sans-serif'],calibri:['Calibri',11,'Calibri,Carlito,"Segoe UI",sans-serif'],georgia:['Georgia',12,'Georgia,serif']};
+let listN=0,lastEntries=[];
+async function renderList(){const my=++listN,p=P(),st=p.style,fo=FONTS[p.font||'tnr'];
+ const sh=$('#sheet');sh.style.fontFamily=fo[2];sh.style.fontSize=(fo[1]*1.42)+'px';sh.style.lineHeight=p.space||'2';$('#listTitle').textContent=STY[st].list;
+ const list=$('#blist');
+ if(!p.items.length){list.innerHTML=`<li class="empty-state" style="display:block">This project is empty. Search above, or choose a source type and press “Enter manually”.</li>`;updBulk();return}
+ let r;try{r=await renderEntries(p.items,st)}catch(e){list.innerHTML=`<li class="empty-state" style="display:block;color:#9c1f2d">The citation engine did not load. Keep the <b>lib</b> and <b>csl</b> folders beside this page.</li>`;return}
+ if(my!==listN)return;lastEntries=r.entries;const q=($('#filter').value||'').toLowerCase();
+ list.innerHTML=r.entries.map(en=>{const it=p.items.find(i=>i.id===en.id);if(!it)return'';
+  const ghostTxt=en.ghost?`<div class="entry ghost">${esc(plain((it.f.author||[]).map?((it.f.author||[]).map(a=>[a.g,a.f].join(' ')).join(', ')):it.f.author))} (${esc(it.f.issued||'n.d.')}), ${esc(TYPES[it.type].n.toLowerCase())}: ${st==='apa'&&it.type==='interview'?'APA cites personal interviews in the text only.':'this style does not list this source type.'}</div>`:'';
+  const text=en.ghost?ghostTxt:plain(en.html);if(q&&!(text+' '+(it.note||'')).toLowerCase().includes(q))return'';
+  const m=missing(it);
+  return`<li data-id="${it.id}"><input type="checkbox" data-sel aria-label="Select this source"${sel.has(it.id)?' checked':''} style="margin-top:.45em"><div>${en.ghost?ghostTxt:`<div class="entry">${en.html}${m.length?`<span class="badge" title="Missing fields">Missing: ${esc(m.map(s=>s.l.replace(/\s*\(.*\)/,'').toLowerCase()).join(', '))}</span>`:''}</div>`}
+  ${p.annot&&it.note?`<div class="annot">${esc(it.note)}</div>`:''}
+  <div class="acts"><button data-a="edit">Edit</button><button data-a="cite">Cite in text</button><button data-a="copy">Copy</button><button data-a="note">${it.note?'Edit note':'Add note'}</button><button data-a="qr">QR label</button>${STY[st].num?'<button data-a="up" aria-label="Move up">↑</button><button data-a="down" aria-label="Move down">↓</button>':''}<button data-a="del" style="color:#9c1f2d">Delete</button></div></div></li>`}).join('')||`<li class="empty-state" style="display:block">Nothing matches “${esc(q)}”.</li>`;
+ updBulk()}
+function updBulk(){const p=P();sel=new Set([...sel].filter(id=>p.items.some(i=>i.id===id)));$('#bulk').classList.toggle('on',sel.size>0);$('#bulkN').textContent=`${sel.size} selected`;$('#selAll').checked=sel.size>0&&sel.size===p.items.length}
+$('#filter').addEventListener('input',()=>renderList());
+$('#selAll').onchange=e=>{sel=e.target.checked?new Set(P().items.map(i=>i.id)):new Set();renderList()};
+$('#blist').addEventListener('change',e=>{if(e.target.dataset.sel!==undefined){const id=e.target.closest('li').dataset.id;e.target.checked?sel.add(id):sel.delete(id);updBulk()}});
+$('#blist').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=b.closest('li').dataset.id,p=P(),it=p.items.find(i=>i.id===id);if(!it)return;const a=b.dataset.a;
+ if(a==='edit')openEditor(it.type,it.f,it.note,'',it.id);
+ if(a==='cite')citeModal([id]);
+ if(a==='copy'){const en=lastEntries.find(x=>x.id===id);const h=en&&en.html||'';toast(await copyRich(h,plain(h))?'Copied with formatting':'Copy was blocked')}
+ if(a==='note'){const m=openM(`<h3>Note for this source ${xBtn}</h3><p class="hint" style="margin-top:0">Notes show under the entry when “Show annotations” is on, and go into Word and PDF exports.</p><textarea id="noteTa" style="min-height:160px">${esc(it.note||'')}</textarea><div class="btns" style="margin-top:12px"><button class="btn" id="noteSave">Save note</button><button class="btn alt" data-close>Cancel</button></div>`);m.querySelector('#noteSave').onclick=()=>{it.note=$('#noteTa').value;save();closeM();renderList()}}
+ if(a==='qr')qrModal(it);
+ if(a==='up'||a==='down'){const i=p.items.indexOf(it),j=a==='up'?i-1:i+1;if(j<0||j>=p.items.length)return;[p.items[i],p.items[j]]=[p.items[j],p.items[i]];save();renderList()}
+ if(a==='del'){const i=p.items.indexOf(it);p.items.splice(i,1);sel.delete(id);save();renderSide();renderList();toast('Source deleted',()=>{p.items.splice(i,0,it);save();renderSide();renderList()})}});
+$('#bulk').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const p=P(),ids=[...sel],a=b.dataset.b;
+ if(a==='cite')citeModal(ids);
+ if(a==='del'){const old=clone(p.items);p.items=p.items.filter(i=>!sel.has(i.id));sel.clear();save();renderSide();renderList();toast(`${ids.length} deleted`,()=>{p.items=old;save();renderSide();renderList()})}
+ if(a==='dup'){ids.forEach(id=>{const it=p.items.find(i=>i.id===id);p.items.push({...clone(it),id:uid()})});sel.clear();save();renderSide();renderList();toast('Duplicated')}
+ if(a==='copyto'||a==='moveto')projectPicker(a==='moveto',ids)});
+function projectPicker(move,ids){const others=state.projects.filter(x=>x.id!==P().id);
+ const m=openM(`<h3>${move?'Move':'Copy'} ${ids.length} source${ids.length>1?'s':''} to ${xBtn}</h3><div class="btns" style="flex-direction:column;align-items:stretch">${others.map(o=>`<button class="btn alt" data-to="${o.id}" style="justify-content:space-between"><span>${esc(o.name)}</span><span class="hint" style="margin:0">${o.items.length}</span></button>`).join('')}<div style="display:flex;gap:8px"><input type="text" id="npName" placeholder="New project name"><button class="btn" data-to="__new">Create</button></div></div>`);
+ m.addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(!b)return;let to;if(b.dataset.to==='__new'){to={id:uid(),name:$('#npName').value.trim()||'Untitled project',style:P().style,items:[],font:'tnr',space:'2',annot:false};state.projects.push(to)}else to=state.projects.find(x=>x.id===b.dataset.to);
+  const p=P();ids.forEach(id=>{const it=p.items.find(i=>i.id===id);to.items.push({...clone(it),id:move?it.id:uid()})});if(move)p.items=p.items.filter(i=>!ids.includes(i.id));sel.clear();save();closeM();renderSide();renderList();toast(`${move?'Moved':'Copied'} to ${to.name}`)})}
+async function citeModal(ids){const p=P(),st=p.style;
+ const m=openM(`<h3>In-text citation ${xBtn}</h3><p class="hint" style="margin-top:0">${ids.length>1?`${ids.length} sources cited together.`:''} ${STY[st].note?'Chicago footnotes: the first note is full, later notes for the same source use the short form.':'Add a page number when you quote or paraphrase a specific passage.'}</p>
+ <div class="grid2"><div class="row"><label class="lbl" for="locIn">Page or location</label><input type="text" id="locIn" placeholder="e.g. 45 or 45–47"></div><div class="row"><label class="lbl" for="labIn">Type</label><select class="in" id="labIn"><option value="page">Page</option><option value="chapter">Chapter</option><option value="section">Section</option><option value="paragraph">Paragraph</option><option value="figure">Figure</option><option value="line">Line</option></select></div></div><div id="ctOut"></div>`);
+ const draw=async()=>{const forms=await citeForms(p.items,ids,st,{locator:$('#locIn').value.trim(),label:$('#labIn').value});m.querySelector('#ctOut').innerHTML=forms.map((f,i)=>`<div class="out"><div><small>${f.l}</small><span class="v">${f.v}</span></div>${/Note|no automatic/.test(f.l+f.v)?'':`<button class="btn alt sm" data-cp="${i}">Copy</button>`}</div>`).join('');m.__forms=forms};
+ m.querySelector('#locIn').oninput=draw;m.querySelector('#labIn').onchange=draw;m.onclick=async e=>{const b=e.target.closest('[data-cp]');if(b){const v=m.__forms[+b.dataset.cp].v;toast(await copyRich(v,plain(v))?'Copied':'Copy was blocked')}};await draw()}
+async function qrModal(it){
+ try{await loadLib('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js',()=>window.QRCode)}catch(e){return toast('Could not load the QR maker')}
+ const en=lastEntries.find(x=>x.id===it.id),h=en&&en.html||esc(it.f.title||''),target=it.f.URL||(it.f.DOI?'https://doi.org/'+it.f.DOI.replace(/^https?:\/\/(dx\.)?doi\.org\//,''):plain(h));
+ const m=openM(`<h3>QR citation label ${xBtn}</h3><p class="hint" style="margin-top:0">For exhibitions and displays: visitors scan the code to open the source.</p><div class="label-card"><div class="v">${h}</div><div id="qrBox"></div></div><div class="btns" style="margin-top:14px"><button class="btn" id="qrDl">Download label (PNG)</button><button class="btn alt" data-close>Close</button></div>`);
+ new QRCode(m.querySelector('#qrBox'),{text:target.slice(0,900),width:300,height:300,correctLevel:QRCode.CorrectLevel.M});
+ m.querySelector('#qrDl').onclick=()=>{const q=m.querySelector('#qrBox canvas');if(!q)return;const c=document.createElement('canvas'),W=1200,H=520;c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.strokeStyle='#1f4d3a';x.lineWidth=8;x.strokeRect(4,4,W-8,H-8);x.drawImage(q,W-420,60,380,380);
+  x.fillStyle='#1f4d3a';x.font='bold 30px Georgia';x.fillText('Source',48,80);let y=140,xx=48;const max=W-540;
+  segs(h).forEach(s=>s.t.split(/(\s+)/).forEach(w=>{if(!w)return;x.font=`${s.i?'italic ':''}28px "Times New Roman",serif`;x.fillStyle='#17241f';if(/^\s+$/.test(w)){xx+=8;return}let tw=x.measureText(w).width;if(xx+tw>48+max){xx=48;y+=40}if(y>470)return;if(tw>max){w=w.slice(0,38)+'…';tw=x.measureText(w).width}x.fillText(w,xx,y);xx+=tw}));
+  x.font='22px Karla,sans-serif';x.fillStyle='#7a1f2b';x.fillText('Scan to open the source',W-400,475);c.toBlob(b=>download('citation-label.png',b),'image/png')}}
+
+/* ================= export ================= */
+function segs(html){const d=document.createElement('div');d.innerHTML=html||'';const out=[];
+ (function walk(n,st){for(const c of n.childNodes){if(c.nodeType===3){const t=c.nodeValue.replace(/\s+/g,' ');if(t)out.push({t,i:st.i,b:st.b,s:st.s})}
+  else if(c.nodeType===1){const g=c.tagName,sy=c.getAttribute('style')||'';walk(c,{i:st.i||g==='I'||g==='EM'||/italic/.test(sy),b:st.b||g==='B'||g==='STRONG'||/bold/.test(sy),s:st.s||g==='SUP'});if(c.classList.contains('csl-left-margin'))out.push({t:'\t'})}}})(d,{});
+ if(out[0])out[0].t=out[0].t.replace(/^\s+/,'');return out.filter(x=>x.t)}
+async function exportData(){const p=P(),st=p.style,r=await renderEntries(p.items,st);return{p,st,rows:r.entries.filter(e=>!e.ghost).map(e=>({html:e.html,note:(p.items.find(i=>i.id===e.id)||{}).note||''}))}}
+const fname=(p,ext)=>`${p.name.replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'-')||'bibliography'}-${STY[p.style].n.replace(/[^\w]+/g,'')}.${ext}`;
+async function exportAs(kind){$('#dlMenu').open=false;const{p,st,rows}=await exportData();if(!p.items.length)return toast('This project is empty');
+ const fo=FONTS[p.font||'tnr'];
+ if(kind==='txt')return download(fname(p,'txt'),new Blob([STY[st].list+'\r\n\r\n'+rows.map(r=>plain(r.html)+(p.annot&&r.note?'\r\n    '+r.note:'')).join('\r\n\r\n')],{type:'text/plain'}));
+ if(kind==='docx'){try{await loadLib('lib/jszip.min.js',()=>window.JSZip)}catch(e){return toast('Could not load the Word exporter')}
+  const x=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),line={'2':480,'1.5':360,'1.15':276}[p.space||'2'];
+  const rp=s=>`<w:rPr><w:rFonts w:ascii="${fo[0]}" w:hAnsi="${fo[0]}" w:cs="${fo[0]}"/>${s.b?'<w:b/>':''}${s.i?'<w:i/>':''}${s.s?'<w:vertAlign w:val="superscript"/>':''}<w:sz w:val="${fo[1]*2}"/></w:rPr>`;
+  const run=s=>s.t==='\t'?'<w:r><w:tab/></w:r>':`<w:r>${rp(s)}<w:t xml:space="preserve">${x(s.t)}</w:t></w:r>`;
+  const body=rows.map(r=>`<w:p><w:pPr><w:spacing w:line="${line}" w:lineRule="auto" w:after="0"/><w:ind w:left="720" w:hanging="720"/></w:pPr>${segs(r.html).map(run).join('')}</w:p>`+(p.annot&&r.note?`<w:p><w:pPr><w:spacing w:line="${line}" w:lineRule="auto" w:after="0"/><w:ind w:left="1440"/></w:pPr>${run({t:r.note})}</w:p>`:'')).join('');
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:pPr><w:jc w:val="center"/><w:spacing w:line="${line}" w:lineRule="auto" w:after="0"/></w:pPr>${run({t:STY[st].list,b:1})}</w:p>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const z=new JSZip();z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+  z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  z.file('word/document.xml',doc);return download(fname(p,'docx'),await z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}))}
+ if(kind==='pdf'){try{await loadLib('lib/jspdf.umd.min.js',()=>window.jspdf)}catch(e){return toast('Could not load the PDF exporter')}
+  const pdf=new jspdf.jsPDF({unit:'pt',format:'a4'}),M=72,W=595-2*M,H=842,IND=36,fam=/arial|calibri/.test(p.font)?'helvetica':'times',fs=fo[1],LH=fs*(+p.space||2)*1.0;let y=M+fs;
+  const fx=s=>s.replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[–]/g,'-').replace(/—/g,'--').replace(/[^\x00-\xff]/g,'?');
+  pdf.setFont(fam,'bold');pdf.setFontSize(fs);pdf.text(STY[st].list,595/2,y,{align:'center'});y+=LH;
+  const para=(sg,left)=>{let x=left,first=true;const nl=()=>{y+=LH;x=left+(left===M?IND:0);first=false;if(y>H-M){pdf.addPage();y=M+fs}};if(y>H-M){pdf.addPage();y=M+fs}
+   sg.forEach(s=>fx(s.t==='\t'?'  ':s.t).split(/(\s+)/).forEach(w=>{if(!w)return;pdf.setFont(fam,s.b&&s.i?'bolditalic':s.b?'bold':s.i?'italic':'normal');const st0=left+(first?0:(left===M?IND:0));if(/^\s+$/.test(w)){if(x>st0)x+=pdf.getTextWidth(' ');return}
+    if(x+pdf.getTextWidth(w)>M+W&&x>st0)nl();while(pdf.getTextWidth(w)>M+W-x){let n=w.length;while(n>1&&pdf.getTextWidth(w.slice(0,n))>M+W-x)n--;pdf.text(w.slice(0,n),x,y);w=w.slice(n);nl()}pdf.text(w,x,y);x+=pdf.getTextWidth(w)}));y+=LH};
+  rows.forEach(r=>{para(segs(r.html),M);if(p.annot&&r.note)para([{t:r.note}],M+IND*2)});return download(fname(p,'pdf'),pdf.output('blob'))}
+ const cs=p.items.map(it=>{const c=toCSL(it)||{id:it.id,type:'document',title:plain(mdItal(esc(it.f.raw||'')))};c.custom={cc:{type:it.type,f:it.f,note:it.note}};if(it.note)c.note=it.note;return c});
+ if(kind==='json')return download(fname(p,'json'),new Blob([JSON.stringify(cs,null,1)],{type:'application/json'}));
+ if(kind==='ris')return download(fname(p,'ris'),new Blob([cs.map(toRIS).join('\r\n')],{type:'text/plain'}));
+ if(kind==='bib')return download(fname(p,'bib'),new Blob([cs.map(toBib).join('\n\n')],{type:'text/plain'}))}
+$('#dlMenu').addEventListener('click',async e=>{const b=e.target.closest('[data-x]');if(!b)return;const k=b.dataset.x;
+ if(k==='gdocs'){const{p,st,rows}=await exportData();const fo=FONTS[p.font||'tnr'];const html=`<p style="text-align:center;font-weight:bold;font-family:${fo[0]};font-size:${fo[1]}pt">${STY[st].list}</p>`+rows.map(r=>`<p style="margin-left:.5in;text-indent:-.5in;line-height:${p.space||2};font-family:${fo[0]};font-size:${fo[1]}pt">${r.html.replace(/<\/?div[^>]*>/g,' ')}</p>`).join('');await copyRich(html,rows.map(r=>plain(r.html)).join('\n\n'));toast('List copied: paste it into the new Google Doc');$('#dlMenu').open=false;return}
+ e.preventDefault();exportAs(k)});
+document.addEventListener('click',e=>{const d=$('#dlMenu');if(d.open&&!d.contains(e.target))d.open=false});
+$('#copyAll').onclick=async()=>{const{p,st,rows}=await exportData();if(!rows.length)return toast('This project is empty');const html=`<p style="text-align:center;font-weight:bold">${STY[st].list}</p>`+rows.map(r=>`<p style="margin-left:.5in;text-indent:-.5in;line-height:2">${r.html.replace(/<\/?div[^>]*>/g,' ')}</p>`).join('');toast(await copyRich(html,STY[st].list+'\n\n'+rows.map(r=>plain(r.html)).join('\n\n'))?'List copied: paste into Word or Google Docs':'Copy was blocked')};
+const RIS_T={'article-journal':'JOUR','article-newspaper':'NEWS','article-magazine':'MGZN',book:'BOOK',chapter:'CHAP',report:'RPRT',thesis:'THES','paper-conference':'CONF',dataset:'DATA',software:'COMP',graphic:'ART',motion_picture:'VIDEO',broadcast:'MPCT',map:'MAP',interview:'GEN',speech:'GEN','entry-encyclopedia':'ENCYC','post-weblog':'BLOG',post:'ELEC',song:'MUSIC',personal_communication:'PCOMM',webpage:'ELEC',document:'GEN'};
+const dp=d=>d&&d['date-parts']&&d['date-parts'][0]||null;
+const nmS=n=>n.literal||[n.family,n.given].filter(Boolean).join(', ');
+function toRIS(c){const L=[`TY  - ${RIS_T[c.type]||'GEN'}`];const a=(k,v)=>{if(v!=null&&String(v).trim())L.push(`${k}  - ${String(v).replace(/\s+/g,' ')}`)};
+ (c.author||c.director||[]).forEach(n=>a('AU',nmS(n)));(c.editor||[]).forEach(n=>a('ED',nmS(n)));a('TI',c.title);a('T2',c['container-title']);const d=dp(c.issued);if(d){a('PY',d[0]);a('DA',d.map(x=>String(x).padStart(2,'0')).join('/'))}
+ a('VL',c.volume);a('IS',c.issue);if(c.page){const[s,e]=String(c.page).split(/[-–]/);a('SP',s);a('EP',e)}a('PB',c.publisher);a('CY',c['publisher-place']);a('ET',c.edition);a('UR',c.URL);a('DO',c.DOI);a('SN',c.ISBN);const ac=dp(c.accessed);if(ac)a('Y2',ac.join('/'));a('N1',c.note);L.push('ER  - ');return L.join('\r\n')}
+const BIB_T={'article-journal':'article','article-newspaper':'article','article-magazine':'article',book:'book',chapter:'incollection',report:'techreport',thesis:'phdthesis','paper-conference':'inproceedings',dataset:'misc',software:'software',webpage:'online'};
+function toBib(c){const d=dp(c.issued),au=(c.author||c.director||[]),key=((au[0]&&(au[0].family||au[0].literal)||'source').replace(/[^A-Za-z]/g,'')+(d?d[0]:'')+(c.title||'').split(/\s+/)[0].replace(/[^A-Za-z]/g,'')).toLowerCase()||'ref'+c.id;
+ const F2=[];const a=(k,v)=>{if(v!=null&&String(v).trim())F2.push(`  ${k} = {${String(v).replace(/[{}]/g,'')}}`)};
+ a('author',au.map(n=>n.literal?`{${n.literal}}`:`${n.family}, ${n.given}`).join(' and '));a('editor',(c.editor||[]).map(n=>n.literal||`${n.family}, ${n.given}`).join(' and '));a('title',c.title);
+ const ct=c['container-title'];if(/^article/.test(c.type))a('journal',ct);else if(ct)a('booktitle',ct);if(d){a('year',d[0]);if(d[1])a('month',d[1])}
+ a('volume',c.volume);a('number',c.issue||c.number);a('pages',(c.page||'').replace('–','--'));a('publisher',c.publisher);a('address',c['publisher-place']);a('edition',c.edition);a('url',c.URL);a('doi',c.DOI);a('isbn',c.ISBN);const ac=dp(c.accessed);if(ac)a('urldate',ac.map(x=>String(x).padStart(2,'0')).join('-'));a('note',c.note);
+ return`@${BIB_T[c.type]||'misc'}{${key},\n${F2.join(',\n')}\n}`}
+
+/* ================= import & share ================= */
+const RIS_R=Object.fromEntries(Object.entries(RIS_T).map(([k,v])=>[v,k]));Object.assign(RIS_R,{JOUR:'article-journal',ELEC:'webpage',WEB:'webpage',CPAPER:'paper-conference',FIGURE:'graphic',MPCT:'motion_picture',GEN:'webpage',EBOOK:'book',EDBOOK:'book'});
+const dFrom=s=>{const m=/(\d{4})(?:[\/-](\d{1,2}))?(?:[\/-](\d{1,2}))?/.exec(s||'');return m?{'date-parts':[[+m[1],m[2]?+m[2]:0,m[3]?+m[3]:0].filter((x,i)=>!i||x)]}:undefined};
+const nmP=s=>{s=s.trim().replace(/[{}]/g,'');if(!s)return null;if(s.includes(','))return{family:s.split(',')[0].trim(),given:s.split(',').slice(1).join(' ').trim()};const w=s.split(/\s+/);return w.length<2?{literal:s}:{family:w.pop(),given:w.join(' ')}};
+function parseRIS(t){const out=[];let c=null,sp='',ep='';t.split(/\r?\n/).forEach(l=>{const m=/^([A-Z][A-Z0-9])  -\s?(.*)$/.exec(l);if(!m)return;const[_,k,v]=m;
+ if(k==='TY'){c={id:uid(),type:RIS_R[v.trim()]||'webpage'};sp=ep='';return}if(!c)return;
+ if(k==='ER'){if(sp)c.page=sp+(ep?'–'+ep:'');out.push(c);c=null;return}
+ const push=(f,x)=>{(c[f]=c[f]||[]).push(x)};
+ if(/^(AU|A1)$/.test(k)){const n=nmP(v);n&&push('author',n)}else if(/^(ED|A2|A3)$/.test(k)){const n=nmP(v);n&&push('editor',n)}
+ else if(/^(TI|T1)$/.test(k))c.title=v;else if(/^(T2|JO|JF|JA|BT)$/.test(k)){c['container-title']=c['container-title']||v}else if(/^(PY|Y1|DA)$/.test(k)){const d=dFrom(v);if(d&&(!c.issued||k==='DA'))c.issued=d}
+ else if(k==='VL')c.volume=v;else if(k==='IS')c.issue=v;else if(k==='SP')sp=v;else if(k==='EP')ep=v;else if(k==='PB')c.publisher=v;else if(k==='CY')c['publisher-place']=v;else if(k==='UR')c.URL=c.URL||v;else if(k==='DO')c.DOI=v;else if(k==='SN'&&/^[\dX-]{10,17}$/.test(v))c.ISBN=v;else if(k==='ET')c.edition=v;else if(k==='Y2')c.accessed=dFrom(v);else if(k==='N1'||k==='AB')c.note=(c.note?c.note+' ':'')+v});return out}
+function parseBib(t){const out=[],re=/@(\w+)\s*\{\s*([^,]*),/g;let m;
+ while(m=re.exec(t)){const type=m[1].toLowerCase();if(/^(comment|string|preamble)$/.test(type))continue;let i=re.lastIndex,depth=1;const start=i;while(i<t.length&&depth>0){if(t[i]==='{')depth++;else if(t[i]==='}')depth--;i++}const body=t.slice(start,i-1);re.lastIndex=i;
+  const f={};let j=0;while(j<body.length){const km=/\s*,?\s*([\w-]+)\s*=\s*/y;km.lastIndex=j;const k=km.exec(body);if(!k)break;j=km.lastIndex;let v='';
+   if(body[j]==='{'){let d=0,s=j;do{if(body[j]==='{')d++;else if(body[j]==='}')d--;j++}while(j<body.length&&d>0);v=body.slice(s+1,j-1)}else if(body[j]==='"'){const e=body.indexOf('"',j+1);v=body.slice(j+1,e);j=e+1}else{const e=body.slice(j).search(/[,}]|$/);v=body.slice(j,j+e).trim();j+=e}
+   f[k[1].toLowerCase()]=v.replace(/\\[`'^"~=.uvHtcdb]\{?(\w)\}?/g,'$1').replace(/\\&/g,'&').replace(/[{}]/g,'').replace(/\s+/g,' ').trim()}
+  const T={article:'article-journal',book:'book',incollection:'chapter',inbook:'chapter',inproceedings:'paper-conference',conference:'paper-conference',techreport:'report',report:'report',phdthesis:'thesis',mastersthesis:'thesis',thesis:'thesis',online:'webpage',electronic:'webpage',www:'webpage',dataset:'dataset',software:'software'}[type]||(f.url?'webpage':'book');
+  const c={id:uid(),type:T,title:f.title,author:(f.author||'').split(/\s+and\s+/i).map(nmP).filter(Boolean),editor:(f.editor||'').split(/\s+and\s+/i).map(nmP).filter(Boolean),'container-title':f.journal||f.journaltitle||f.booktitle,issued:f.date?dFrom(f.date):f.year?dFrom(f.year+(f.month&&/^\d+$/.test(f.month)?'-'+f.month:'')):undefined,volume:f.volume,issue:T==='article-journal'?f.number:undefined,number:T!=='article-journal'?f.number:undefined,page:(f.pages||'').replace(/-+/g,'–')||undefined,publisher:f.publisher||f.institution||f.school||f.organization,'publisher-place':f.address||f.location,edition:f.edition,URL:f.url,DOI:f.doi,ISBN:f.isbn,accessed:f.urldate?dFrom(f.urldate):undefined,note:f.note||f.annote,genre:type==='phdthesis'?'Doctoral dissertation':type==='mastersthesis'?"Master's thesis":undefined};out.push(c)}return out}
+function parseAny(t){t=t.trim();if(!t)return{items:[]};
+ if(/^CC1:/.test(t)){const j=JSON.parse(decodeURIComponent(escape(atob(t.slice(4)))));return{project:j}}
+ if(/^[\[{]/.test(t)){const j=JSON.parse(t);if(j.format==='citation-compass')return{project:j};const arr=Array.isArray(j)?j:j.items||[];return{items:arr.map(c=>fromCSL(c)),fmt:'CSL-JSON'}}
+ if(/^TY  -/m.test(t))return{items:parseRIS(t).map(fromCSL),fmt:'RIS'};
+ if(/@\w+\s*\{/.test(t))return{items:parseBib(t).map(fromCSL),fmt:'BibTeX'};
+ return{items:t.split(/\n\s*\n|\n(?=[A-Z][^\n]{20,})/).map(s=>s.trim()).filter(s=>s.length>15).map(s=>({type:'preformatted',f:{raw:s},note:''})),fmt:'pre-formatted text'}}
+function importModal(){const m=openM(`<h3>Import sources ${xBtn}</h3><p class="hint" style="margin-top:0">Paste or upload RIS or BibTeX (from Google Scholar, JSTOR, Zotero or Mendeley), CSL-JSON, a share code from a classmate, or citations you already formatted, one per paragraph.</p>
+ <textarea id="impTa" style="min-height:180px" placeholder="@article{smith2024, … }  or  TY  - JOUR …"></textarea><div class="btns" style="margin-top:10px"><label class="btn alt" style="cursor:pointer">Choose a file<input type="file" id="impFile" accept=".ris,.bib,.json,.txt,.bibtex" hidden></label><button class="btn" id="impGo">Import into ${esc(P().name)}</button></div><div id="impMsg" class="status"></div>`);
+ m.querySelector('#impFile').onchange=async e=>{const f=e.target.files[0];if(f)m.querySelector('#impTa').value=await f.text()};
+ m.querySelector('#impGo').onclick=()=>{let r;try{r=parseAny(m.querySelector('#impTa').value)}catch(e){m.querySelector('#impMsg').textContent='That text could not be read. Check it is complete.';return}
+  if(r.project){const p={id:uid(),name:r.project.name||'Shared project',style:STY[r.project.style]?r.project.style:'apa',items:(r.project.items||[]).map(i=>({...i,id:uid()})),font:'tnr',space:'2',annot:false};state.projects.push(p);state.cur=p.id;save();closeM();renderAll();toast(`Added project “${p.name}” with ${p.items.length} sources`);return}
+  if(!r.items.length){m.querySelector('#impMsg').textContent='No sources found in that text.';return}
+  r.items.forEach(i=>P().items.push({id:uid(),type:i.type,f:i.f,note:i.note||''}));save();closeM();renderSide();renderList();toast(`Imported ${r.items.length} sources from ${r.fmt}`)}}
+$('#importBtn').onclick=importModal;
+$('#shareBtn').onclick=()=>{const p=P(),code='CC1:'+btoa(unescape(encodeURIComponent(JSON.stringify({format:'citation-compass',name:p.name,style:p.style,items:p.items}))));
+ const m=openM(`<h3>Share “${esc(p.name)}” ${xBtn}</h3><p style="margin-top:0">Send this code to a classmate, teacher or supervisor. They choose <b>Import</b>, paste it, and get their own copy of the project.</p><textarea readonly id="shareTa" style="min-height:110px;font:13px 'IBM Plex Mono',monospace">${esc(code)}</textarea>
+ <div class="btns" style="margin-top:10px"><button class="btn" id="shCopy">Copy share code</button><button class="btn alt" id="shFile">Download project file</button><button class="btn alt" id="shDup">Duplicate project</button><button class="btn alt" id="shDel" style="color:var(--bad)">Delete project</button></div>`);
+ m.querySelector('#shCopy').onclick=async()=>toast(await copyRich(esc(code),code)?'Share code copied':'Copy was blocked: select the code instead');
+ m.querySelector('#shFile').onclick=()=>download(fname(p,'json'),new Blob([JSON.stringify({format:'citation-compass',name:p.name,style:p.style,items:p.items},null,1)],{type:'application/json'}));
+ m.querySelector('#shDup').onclick=()=>{const c={...clone(p),id:uid(),name:p.name+' (copy)'};c.items.forEach(i=>i.id=uid());state.projects.push(c);state.cur=c.id;save();closeM();renderAll();toast('Project duplicated')};
+ m.querySelector('#shDel').onclick=()=>{const i=state.projects.indexOf(p);state.projects.splice(i,1);if(!state.projects.length)state.projects.push({id:uid(),name:'My bibliography',style:'apa',items:[],font:'tnr',space:'2',annot:false});state.cur=state.projects[0].id;save();closeM();renderAll();toast(`Deleted “${p.name}”`,()=>{state.projects.splice(i,0,p);state.cur=p.id;save();renderAll()})}};
+
+/* ================= paper checker ================= */
+const escRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const itemNames=it=>{const f=it.f,a=f.author||f.director;const arr=Array.isArray(a)?a.map(p=>(p.f||p.g||'').trim()):(a?[String(a).replace(/\s*\[.*\]/,'').trim()]:[]);return arr.filter(Boolean)};
+const itemYear=it=>{const d=dParts(it.f.issued);return d?String(d[0]):''};
+const itemLabel=it=>`${itemNames(it)[0]||it.f.title||'Untitled'}${itemYear(it)?', '+itemYear(it):''}`;
+const PAPER_SAMPLE=`Ocean temperatures are rising faster than predicted (Smith, 2026). Lopez and Tanaka (2024) found that “students rarely evaluate the reliability of online sources before using them in assessed work.” Harari (2011) argues that shared stories allow large groups to cooperate. A school librarian noted that reading habits changed after the pandemic (Rao, 2026). One review claims that “information literacy must be taught explicitly across every subject area” and that schools rarely do this. Earlier work suggested the opposite (Brown, 2019, p. 12). I used ChatGPT to brainstorm possible research questions before choosing my own.`;
+$('#paperSample').onclick=()=>{$('#paper').value=PAPER_SAMPLE};
+$('#checkBtn').onclick=()=>{const text=$('#paper').value,p=P(),st=p.style,out=$('#checkOut');if(!text.trim()){out.innerHTML='<h3>Results</h3><p class="hint">Paste your draft first.</p>';return}
+ const its=p.items.filter(i=>i.type!=='preformatted'),cites=[],used=new Set();
+ const match=(nameTxt,year,raw)=>{const cands=its.filter(it=>itemNames(it).some(n=>new RegExp('(^|[^A-Za-z])'+escRe(n.split(/\s+/).length>2?n:n)+'([^A-Za-z]|$)','i').test(nameTxt)));
+  if(!cands.length)return cites.push({raw,s:'none'});const exact=cands.find(c=>!year||year==='n.d.'&&!itemYear(c)||itemYear(c)===year.slice(0,4));
+  if(exact){used.add(exact.id);cites.push({raw,s:'ok',it:exact})}else{used.add(cands[0].id);cites.push({raw,s:'year',it:cands[0]})}};
+ for(const m of text.matchAll(/\(([^()]{2,220})\)/g)){m[1].split(';').forEach(part=>{const yr=(part.match(/\b(1[5-9]\d\d|20\d\d)[a-z]?\b|n\.d\./)||[])[0];
+  const nmTxt=part.replace(/,?\s*(p|pp|para|paras|chap|ch|sec)\.?\s*[\d–-]+.*$/i,'').replace(/\b(1[5-9]\d\d|20\d\d)[a-z]?\b|n\.d\./g,'').replace(/,/g,' ').trim();
+  if(!/[A-Z]/.test(nmTxt)||/personal communication/i.test(part)&&!nmTxt)return;if(!yr&&!(st==='mla'&&/^[A-Z][\w'’ -]+(\s+\d+)?$/.test(part.trim())))return;match(nmTxt,yr,`(${part.trim()})`)})}
+ for(const m of text.matchAll(/\b([A-Z][A-Za-z'’-]+(?:\s+(?:and|&)\s+[A-Z][A-Za-z'’-]+)?(?:\s+et al\.)?)\s+\((\d{4}[a-z]?|n\.d\.)[^)]*\)/g))match(m[1],m[2],m[0]);
+ if(STY[st].num){const order=lastEntries.filter(e=>!e.ghost).map(e=>e.id);for(const m of text.matchAll(/\[(\d+(?:\s*[-–,]\s*\d+)*)\]/g)){const nums=[];m[1].split(',').forEach(s=>{const r=s.split(/[-–]/).map(x=>+x.trim());if(r.length===2)for(let k=r[0];k<=r[1];k++)nums.push(k);else nums.push(r[0])});nums.forEach(n=>{const id=order[n-1],it=p.items.find(i=>i.id===id);if(it){used.add(id);cites.push({raw:`[${n}]`,s:'ok',it})}else cites.push({raw:`[${n}]`,s:'none'})})}}
+ const quotes=[];for(const m of text.matchAll(/[“"]([^”"]{20,900})[”"]/g)){if(m[1].split(/\s+/).length<6)continue;const end=m.index+m[0].length,after=text.slice(end,end+160).split(/(?<=[.!?])\s+[A-Z]/)[0],before=text.slice(Math.max(0,m.index-140),m.index);
+  if(!/\([^()]*(\d|n\.d\.)[^()]*\)|\[\d+/.test(after)&&!/[A-Z][\w'’-]+(\s+et al\.)?\s+\((\d{4}|n\.d\.)[^)]*\)[^.]*$/.test(before))quotes.push(m[1])}
+ const uncited=p.items.filter(i=>!used.has(i.id)&&i.type!=='preformatted');const aiMention=/\b(ChatGPT|Copilot|Gemini|Claude|Perplexity|Midjourney|DALL[·-]?E|generative AI)\b/i.exec(text),hasAI=p.items.some(i=>i.type==='ai');
+ const bad=cites.filter(c=>c.s!=='ok'),words=(text.match(/\S+/g)||[]).length;
+ const li=(ok,h)=>`<li><span class="dot ${ok?'ok':'miss'}">${ok?'✓':'!'}</span><span>${h}</span></li>`;
+ out.innerHTML=`<h3>Results</h3><div class="stats"><div class="stat"><b>${words}</b><span>words</span></div><div class="stat ok"><b>${cites.length-bad.length}</b><span>citations matched</span></div><div class="stat ${bad.length?'bad':''}"><b>${bad.length}</b><span>citation problems</span></div><div class="stat ${quotes.length?'bad':''}"><b>${quotes.length}</b><span>quotes to check</span></div><div class="stat ${uncited.length?'bad':''}"><b>${uncited.length}</b><span>sources never cited</span></div></div>
+ ${STY[st].note?'<div class="note">Chicago footnote citations live in footnotes, so only quotations and AI use are checked for this style.</div>':''}
+ <ul class="fb">${bad.map(c=>li(false,c.s==='none'?`<b>${esc(c.raw)}</b> has no matching source in “${esc(p.name)}”. Add the source or fix the spelling.`:`<b>${esc(c.raw)}</b>: the reference list has ${esc(itemLabel(c.it))}. Check the year.`)).join('')}
+ ${quotes.map(q=>li(false,`Quotation with no citation nearby: <q>${esc(q.length>110?q.slice(0,110)+'…':q)}</q> Add the author, year and page.`)).join('')}
+ ${aiMention&&!hasAI?li(false,`You mention <b>${esc(aiMention[0])}</b> but the project has no AI tool source. Cite it and describe how you used it.`):''}
+ ${uncited.map(i=>li(false,`Listed but never cited in the text: <b>${esc(itemLabel(i))}</b>. Cite it where you use it, or remove it.`)).join('')}
+ ${cites.filter(c=>c.s==='ok').map(c=>li(true,`${esc(c.raw)} matches ${esc(itemLabel(c.it))}`)).join('')}
+ ${aiMention&&hasAI?li(true,`AI use mentioned and an AI tool source is listed.`):''}</ul>`};
+
+/* ================= coach ================= */
+const COACH_EX=['Smith, Jane. (2026, March 15). Climate Change And Oceans. National Geographic. Retrieved from https://example.com.','Lopez, Maria, and Ken Tanaka. (2024). "Information Literacy in Secondary Schools." Journal of School Librarianship, 12(3), 45-62.','Harari, Y. N. (2014). Sapiens: A brief history of humankind. Harvill Secker.','OpenAI. ChatGPT. 2026'];
+function runCoach(){const t=$('#coachIn').value.trim(),out=$('#coachOut'),st=P().style;out.dataset.done=1;if(!t){out.textContent='Paste a citation first.';return}
+ const fb=[],ok=m=>fb.push(['ok',m]),w=m=>fb.push(['warn',m]);const yr=/\b(1[5-9]\d{2}|20\d{2})\b/.test(t),nd=/n\.d\./.test(t),url=/(https?:\/\/\S+|doi\.org\/\S+|\b10\.\d{4,}\/\S+)/.exec(t);
+ if(/^[“"'‘]/.test(t))w('The entry starts with a title. That is right only when no author or organisation is named.');else ok('Starts with an author or organisation.');
+ if(yr||nd)ok('Includes a date.');else w('Missing date: add the year, or n.d. if the source has none.');
+ if(url)ok('Includes a URL or DOI.');else w('No URL or DOI. Online sources need one so readers can find them.');
+ if(/\.\.(?!\.)/.test(t.replace(/\. \. \./g,'')))w('There is a double full stop.');if(/\s,/.test(t))w('Remove the space before a comma.');
+ if(/\b[A-Z]{5,}\b/.test(t.replace(/\b(UNESCO|UNICEF|NASA|OECD|IBDP|IBCP)\b/g,'')))w('Avoid titles in capital letters.');
+ if(st==='apa'){if(/retrieved from/i.test(t))w('APA 7 dropped “Retrieved from”: end with the URL.');
+  if(/\((\d{4}|n\.d\.)[^)]*\)\./.test(t))ok('Date sits in brackets after the author.');else w('Put the date in brackets after the author: (2026). or (2026, March 15).');
+  if(/^[A-Z][\w'’-]+, [A-Z][a-z]{2,}/.test(t))w('APA uses initials for given names: Smith, J. not Smith, Jane.');
+  if(/https?:\/\/\S+\.$/.test(t))w('APA puts no full stop after a URL.');
+  const m=/\)\.\s([^.?!]+)[.?!]/.exec(t);if(m){const ws=m[1].split(/\s+/).filter(x=>x.length>3);if(ws.length>=3&&ws.filter(x=>/^[A-Z]/.test(x)).length/ws.length>.6)w('APA titles use sentence case: capitalise the first word, the word after a colon and proper nouns.');else ok('Title appears to be in sentence case.')}
+  if(/["“]/.test(t))w('APA does not put article titles in quotation marks.')}
+ else if(st==='mla'){if(/\(\d{4}[^)]*\)/.test(t))w('MLA does not put the date in brackets after the author.');else ok('Date is not bracketed after the author.');
+  if(/\b(January|February|March|April|August|September|October|November|December)\b/.test(t))w('MLA abbreviates long month names: Jan., Feb., Mar., Aug., Sept., Oct., Nov., Dec.');
+  if(/\b\d+\s?[-–]\s?\d+\.?$/.test(t)&&!/pp?\./.test(t))w('Use pp. before a page range.');if(!/[.]$/.test(t))w('MLA entries end with a full stop.');
+  if(/^[A-Z][\w'’-]+, [A-Z]\./.test(t))w('MLA uses full given names: Smith, Jane.')}
+ else if(st==='chicago'){if(/^[^.]+?\.\s(1[5-9]\d{2}|20\d{2}|n\.d\.)\./.test(t))ok('Year follows the author.');else w('In Chicago author-date the year follows the author with no brackets: Smith, Jane. 2026.')}
+ else if(st==='harvard'){if(url&&!/Accessed/i.test(t))w('Add the access date: (Accessed: 7 December 2026).');if(/\((\d{4}|n\.d\.)\)/.test(t))ok('Year in brackets after the author.');else w('Harvard puts the year in brackets after the author: Smith, J. (2026)')}
+ else if(st==='ieee'){if(/^\[\d+\]/.test(t))ok('Starts with a reference number.');else w('IEEE entries start with their number in square brackets: [1]')}
+ const n=fb.filter(f=>f[0]==='warn').length;out.className='';
+ out.innerHTML=`<div class="${n?'warnbox':'okbox'}"><b>${n?`${n} thing${n>1?'s':''} to fix`:'Looks correct for '+STY[st].n}</b></div><ul class="fb">${fb.sort((a,b)=>a[0]===b[0]?0:a[0]==='warn'?-1:1).map(([k,m])=>`<li><span class="dot ${k==='ok'?'ok':'miss'}">${k==='ok'?'✓':'!'}</span><span>${m}</span></li>`).join('')}</ul><p class="hint">Checking against ${STY[st].n}, the style of “${esc(P().name)}”. Rebuild it in the workspace to compare.</p>`}
+$('#coachBtn').onclick=runCoach;let exI=0;$('#coachEx').onclick=()=>{exI=(exI+1)%COACH_EX.length;$('#coachIn').value=COACH_EX[exI];runCoach()};
+
+/* ================= style guide ================= */
+const LEARN=[...sampleItems(),
+ S('chapter',{author:[{g:'Christina',f:'Clark'}],title:'Reading for pleasure in secondary school',editor:[{g:'Natalia',f:'Kucirkova'}],'container-title':'Children reading',page:'10–25',publisher:'Routledge',issued:'2019'}),
+ S('magazine',{author:[{g:'Leah',f:'Fernandes'}],title:'The race to save coral reefs','container-title':'Time',volume:'205',issue:'8',page:'34–41',issued:'March 2025'}),
+ S('podcast',{author:[{g:'Shankar',f:'Vedantam'}],title:'The mind reader','container-title':'Hidden Brain',number:'112',issued:'4 May 2025',URL:'https://hiddenbrain.org/podcast/the-mind-reader'}),
+ S('encyclopedia',{title:'Photosynthesis','container-title':'Encyclopaedia Britannica',URL:'https://www.britannica.com/science/photosynthesis',accessed:T0}),
+ S('blog',{author:[{g:'Rohan',f:'Iyer'}],title:'What I learned from my Extended Essay','container-title':'IB Voices',issued:'12 January 2026',URL:'https://example.org/ib-voices/ee-lessons',accessed:T0}),
+ S('social',{author:'NASA [@NASA]',title:'Our Webb telescope has captured a new view of the Pillars of Creation','container-title':'Instagram',issued:'19 October 2022',URL:'https://www.instagram.com/nasa/',accessed:T0}),
+ S('film',{director:[{g:'Ashutosh',f:'Gowariker'}],title:'Lagaan',publisher:'Aamir Khan Productions',issued:'2001'}),
+ S('tv',{title:'Islands','container-title':'Planet Earth II',number:'Season 1, Episode 1',publisher:'BBC One',issued:'6 November 2016'}),
+ S('artwork',{author:[{g:'Amrita',f:'Sher-Gil'}],title:'Three girls',issued:'1935',medium:'Oil on canvas',archive:'National Gallery of Modern Art','archive-place':'New Delhi'}),
+ S('map',{author:[{g:'',f:'Survey of India'}],title:'Political map of India',publisher:'Survey of India','publisher-place':'Dehradun',issued:'2020'}),
+ S('lecture',{author:[{g:'Meera',f:'Kapoor'}],title:'Designing sustainable cities',genre:'Lecture','event-title':'Global Issues Week','event-place':'Hyderabad',issued:'14 August 2026'}),
+ S('thesis',{author:[{g:'Daniel',f:'Okafor'}],title:'Student agency in inquiry-based learning',genre:'Doctoral dissertation',publisher:'University of Bath',issued:'2023'}),
+ S('conference',{author:[{g:'Sara',f:'Ahmed'}],title:'Teaching source evaluation with AI tools','event-title':'International Conference on School Librarianship','event-place':'Singapore',page:'88–95',issued:'2025'}),
+ S('dataset',{author:[{g:'',f:'World Bank'}],title:'World development indicators',publisher:'World Bank',issued:'2025',URL:'https://databank.worldbank.org/source/world-development-indicators'}),
+ S('software',{author:[{g:'',f:'GeoGebra GmbH'}],title:'GeoGebra Classic',version:'6',issued:'2025',URL:'https://www.geogebra.org'}),
+ S('song',{author:[{g:'A. R.',f:'Rahman'}],title:'Jai ho','container-title':'Slumdog millionaire',publisher:'Interscope',issued:'2008'}),
+ S('email',{author:[{g:'Vikram',f:'Nair'}],title:'Interview follow-up questions',issued:'3 November 2026'}),
+ S('preformatted',{raw:'Rao, A. (2026). *School library annual report*. Unpublished internal document.'})];
+async function renderLearn(){const st=P().style;$('#learnStyle').textContent=STY[st].n;
+ $('#styleCards').innerHTML=Object.entries(STY).map(([k,v])=>`<button class="card" data-st="${k}" aria-pressed="${k===st}"><h3>${v.n}</h3><span class="hint" style="margin:0">${v.use}</span></button>`).join('');
+ const rows=[];for(const it of LEARN){try{const r=await renderEntries([it],st),en=r.entries[0],f=await citeForms([it],[it.id],st);rows.push(`<tr><td><b>${TYPES[it.type].n}</b></td><td class="c">${en.html||'<span style="font-family:Karla,sans-serif;color:var(--mute)">Not listed in the reference list for this style.</span>'}<span class="mono">${f.map(x=>`${x.l}: ${x.v}`).join(' &nbsp;·&nbsp; ')}</span></td></tr>`)}catch(e){}}
+ $('#refBody').innerHTML=rows.join('')||'<tr><td colspan="2">The citation engine did not load.</td></tr>'}
+$('#styleCards').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b){P().style=b.dataset.st;save();renderAll()}});
+
+/* ================= AI media check ================= */
+const GEN=[['Midjourney',/midjourney/i],['DALL·E (OpenAI)',/\bdall[\s·\-_]?e\b/i],['OpenAI',/\bopenai\b/i],['ChatGPT',/chatgpt/i],['Adobe Firefly',/firefly/i],['Adobe Generative Fill',/generative (fill|expand)/i],['Stable Diffusion',/stable[\s\-_]?diffusion|\bsdxl\b|stability[\s.]?ai/i],['ComfyUI',/comfyui/i],['Stable Diffusion (Automatic1111)',/Steps: \d+, Sampler:/],['InvokeAI',/invokeai/i],['NovelAI',/novelai/i],['Google Imagen',/\bImagen\b/],['Google Gemini',/\bGemini\b/],['Bing Image Creator',/bing image creator/i],['Microsoft Designer',/microsoft designer/i],['Microsoft Copilot',/\bCopilot\b/],['Ideogram',/ideogram/i],['Leonardo.Ai',/leonardo\.?ai/i],['FLUX (Black Forest Labs)',/\bFLUX\.?1|\bflux[\s\-_](dev|pro|schnell)|black forest labs/i],['Runway',/\bRunway(ML)?\b|runwayml/],['OpenAI Sora',/\bSora\b/],['Pika',/\bPika( Labs)?\b/],['Google Veo',/\bVeo[\s\-_]?\d?\b/],['Kling AI',/\bKling\b/],['Luma Dream Machine',/dream machine|luma ?labs|\bLuma AI\b/i],['Synthesia',/synthesia/i],['HeyGen',/heygen/i],['Hailuo / MiniMax',/hailuo|\bMiniMax\b/i],['Meta AI',/\bMeta AI\b|imagine with meta/i],['xAI Grok',/\bGrok\b/],['Recraft',/recraft/i],['Krea',/\bKrea\b/],['Playground AI',/playground ?ai/i],['Kandinsky',/kandinsky/i]];
+const AISIZE=new Set(['1024x1024','512x512','768x768','1536x1536','2048x2048','1792x1024','1024x1792','1344x768','768x1344','1216x832','832x1216','1152x896','896x1152','1536x1024','1024x1536','1456x816','816x1456','1232x928','928x1232','1360x768','768x1360','1664x928','928x1664','1472x832','832x1472']);
+const latin=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return s};
+const strings=(u,min=6)=>{const out=[];let run='';for(let i=0;i<u.length;i++){const c=u[i];if(c>=32&&c<127)run+=String.fromCharCode(c);else{if(run.length>=min)out.push(run);run=''}}if(run.length>=min)out.push(run);return out.join('\n')};
+async function inflate(u8){try{return await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate'))).text()}catch(e){return''}}
+function parseExif(u8,off){const r={};try{const dv=new DataView(u8.buffer,u8.byteOffset+off,u8.byteLength-off),le=dv.getUint16(0)===0x4949,g16=o=>dv.getUint16(o,le),g32=o=>dv.getUint32(o,le);
+ const val=e=>{const type=g16(e+2),cnt=g32(e+4);if(type===2){const p=cnt<=4?e+8:g32(e+8);let s='';for(let i=0;i<cnt-1&&p+i<dv.byteLength;i++)s+=String.fromCharCode(dv.getUint8(p+i));return s.replace(/\0+$/,'').trim()}if(type===3)return g16(e+8);if(type===4)return g32(e+8);if(type===5||type===10){const p=g32(e+8);const n=g32(p),d=g32(p+4);return d?n/d:0}return null};
+ const ifd=(o,map)=>{const n=g16(o);for(let i=0;i<n;i++){const e=o+2+i*12;const tag=g16(e);if(map[tag])r[map[tag]]=val(e);if(tag===0x8769)ifd(g32(e+8),{0x9003:'DateTimeOriginal',0x829A:'ExposureTime',0x829D:'FNumber',0x8827:'ISO',0x920A:'FocalLength',0xA434:'LensModel'});if(tag===0x8825)r.GPS=true}};
+ ifd(g32(4),{0x010F:'Make',0x0110:'Model',0x0131:'Software',0x0132:'DateTime',0x013B:'Artist',0x8298:'Copyright'})}catch(e){}return r}
+async function imageMeta(file){
+ const buf=new Uint8Array(await file.slice(0,Math.min(file.size,80e6)).arrayBuffer());const parts=[],texts=[];let exif={},kind='other',w=0,h=0;const a4=latin(buf.subarray(0,12));
+ if(buf[0]===0xFF&&buf[1]===0xD8){kind='JPEG';let i=2;while(i<buf.length-4){if(buf[i]!==0xFF){i++;continue}const m=buf[i+1];if(m===0xD8||m===0x01||(m>=0xD0&&m<=0xD7)){i+=2;continue}if(m===0xFF){i++;continue}if(m===0xDA)break;const L=(buf[i+2]<<8)|buf[i+3];const seg=buf.subarray(i+4,i+2+L);if((m>=0xE0&&m<=0xEF)||m===0xFE)parts.push(seg);if(m===0xE1&&latin(seg.subarray(0,6))==='Exif\0\0')exif=parseExif(seg,6);if(m>=0xC0&&m<=0xC3){h=(seg[1]<<8)|seg[2];w=(seg[3]<<8)|seg[4]}i+=2+L}}
+ else if(a4.startsWith('\x89PNG')){kind='PNG';const dv=new DataView(buf.buffer);let i=8;while(i+8<=buf.length){const L=dv.getUint32(i),type=latin(buf.subarray(i+4,i+8)),d=buf.subarray(i+8,i+8+L);
+  if(type==='IHDR'){w=dv.getUint32(i+8);h=dv.getUint32(i+12)}else if(type==='tEXt'){const z=d.indexOf(0);texts.push({k:latin(d.subarray(0,z)),v:new TextDecoder().decode(d.subarray(z+1))})}
+  else if(type==='zTXt'){const z=d.indexOf(0);texts.push({k:latin(d.subarray(0,z)),v:await inflate(d.subarray(z+2))})}
+  else if(type==='iTXt'){const z=d.indexOf(0),k=latin(d.subarray(0,z)),cf=d[z+1];let p=z+3;p=d.indexOf(0,p)+1;p=d.indexOf(0,p)+1;const body=d.subarray(p);texts.push({k,v:cf?await inflate(body):new TextDecoder().decode(body)})}
+  else if(type==='eXIf')exif=parseExif(d,0);if(type!=='IDAT')parts.push(d);i+=12+L;if(type==='IEND')break}}
+ else if(a4.startsWith('RIFF')&&a4.slice(8,12)==='WEBP'){kind='WebP';const dv=new DataView(buf.buffer);let i=12;while(i+8<=buf.length){const type=latin(buf.subarray(i,i+4)),L=dv.getUint32(i+4,true),d=buf.subarray(i+8,i+8+L);if(type==='EXIF')exif=parseExif(d,latin(d.subarray(0,6))==='Exif\0\0'?6:0);if(!['VP8 ','VP8L','ALPH','ANMF'].includes(type))parts.push(d);if(type==='VP8X'){w=1+(d[4]|(d[5]<<8)|(d[6]<<16));h=1+(d[7]|(d[8]<<8)|(d[9]<<16))}i+=8+L+(L&1)}}
+ else{kind=a4.startsWith('GIF')?'GIF':/ftyp(avif|heic|heix|mif1)/.test(a4+latin(buf.subarray(12,24)))?'HEIC/AVIF':(file.type.split('/')[1]||'unknown').toUpperCase();parts.push(buf.subarray(0,262144),buf.subarray(Math.max(0,buf.length-65536)))}
+ const raw=parts.map(p=>strings(p,4)).join('\n')+'\n'+texts.map(t=>t.k+': '+t.v).join('\n');return{kind,w,h,exif,texts,raw,hasXMP:/x:xmpmeta|ns\.adobe\.com\/xap/.test(raw)}}
+async function readRange(file,a,b){return new Uint8Array(await file.slice(a,b).arrayBuffer())}
+async function videoMeta(file){const head=await readRange(file,0,16),t=latin(head.subarray(4,8));let parts=[],brand='',container='unknown';
+ if(['ftyp','wide','free','mdat','moov','skip'].includes(t)){container='MP4/MOV';let pos=0,n=0;while(pos+8<=file.size&&n++<400){const h=await readRange(file,pos,pos+16),dv=new DataView(h.buffer);let len=dv.getUint32(0);const ty=latin(h.subarray(4,8));if(len===1)len=Number(dv.getBigUint64(8));else if(len===0)len=file.size-pos;if(len<8)break;if(ty==='ftyp')brand=latin(h.subarray(8,12)).trim();if(['moov','uuid','meta','udta'].includes(ty)&&len<40e6)parts.push(await readRange(file,pos,pos+len));pos+=len}}
+ else{container=latin(head.subarray(0,4))==='\x1aE\xdf\xa3'?'WebM/MKV':'unknown';parts=[await readRange(file,0,1048576),await readRange(file,Math.max(0,file.size-262144),file.size)]}
+ const raw=parts.map(p=>strings(p,8)).join('\n'),bin=parts.map(p=>latin(p)).join('');
+ return{container,brand,raw,hasAudio:/soun/.test(bin)&&/hdlr/.test(bin),apple:/com\.apple\.quicktime\.(make|model)|\xA9mak|\xA9mod/.test(bin),android:/com\.android\.(version|capture)/.test(bin),gps:/\xA9xyz|com\.apple\.quicktime\.location/.test(bin),make:(/com\.apple\.quicktime\.make[\s\S]{0,40}?(Apple|samsung|Google|Sony|GoPro|DJI)/.exec(bin)||[])[1],encoder:(/(Lavf[\d.]+|HandBrake[^\n]{0,20}|Adobe Premiere[^\n]{0,20}|CapCut|iMovie|DaVinci Resolve|Final Cut)/.exec(raw)||[])[1]}}
+function pixelStats(src,sw,sh){const cw=Math.min(640,sw),ch=Math.min(640,sh);if(cw<48||ch<48)return null;const c=document.createElement('canvas');c.width=cw;c.height=ch;const x=c.getContext('2d',{willReadFrequently:true});
+ x.drawImage(src,(sw-cw)>>1,(sh-ch)>>1,cw,ch,0,0,cw,ch);const d=x.getImageData(0,0,cw,ch).data,Y=new Float32Array(cw*ch);for(let i=0;i<Y.length;i++)Y[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];
+ const B=16,bl=[];for(let by=1;by+B<ch-1;by+=B)for(let bx=1;bx+B<cw-1;bx+=B){let g=0,s=0,s2=0,m=0,n=0;for(let y=by;y<by+B;y++)for(let xx=bx;xx<bx+B;xx++){const i=y*cw+xx,r=Y[i]-(Y[i-1]+Y[i+1]+Y[i-cw]+Y[i+cw])/4;g+=Math.abs(Y[i+1]-Y[i-1])+Math.abs(Y[i+cw]-Y[i-cw]);s+=r;s2+=r*r;m+=Y[i];n++}const mu=s/n;bl.push({g:g/n,n:Math.sqrt(Math.max(0,s2/n-mu*mu)),m:m/n})}
+ const use=bl.filter(b=>b.m>12&&b.m<243).sort((a,b)=>a.g-b.g);if(use.length<8)return null;const low=use.slice(0,Math.max(8,use.length>>2)).map(b=>b.n).sort((a,b)=>a-b);return{flat:low[low.length>>1]}}
+async function ela(bmp){const s=Math.min(1,1100/Math.max(bmp.width,bmp.height)),w=Math.round(bmp.width*s),h=Math.round(bmp.height*s);const a=document.createElement('canvas');a.width=w;a.height=h;const ax=a.getContext('2d',{willReadFrequently:true});ax.drawImage(bmp,0,0,w,h);
+ const blob=await new Promise(r=>a.toBlob(r,'image/jpeg',.9));const b2=await createImageBitmap(blob);const b=document.createElement('canvas');b.width=w;b.height=h;const bx=b.getContext('2d',{willReadFrequently:true});bx.drawImage(b2,0,0);
+ const A=ax.getImageData(0,0,w,h),Bd=bx.getImageData(0,0,w,h).data,o=A.data;for(let i=0;i<o.length;i+=4){const v=Math.min(255,(Math.abs(o[i]-Bd[i])+Math.abs(o[i+1]-Bd[i+1])+Math.abs(o[i+2]-Bd[i+2]))*6);o[i]=v;o[i+1]=v*.78;o[i+2]=v*.25;o[i+3]=255}ax.putImageData(A,0,0);a.className='ela';return a}
+const once=(el,ev,ms)=>new Promise((res,rej)=>{const t=setTimeout(()=>rej(new Error('timeout')),ms);el.addEventListener(ev,()=>{clearTimeout(t);res()},{once:true});el.addEventListener('error',()=>{clearTimeout(t);rej(new Error('error'))},{once:true})});
+async function videoFrames(file){const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';const url=URL.createObjectURL(file);v.src=url;const res={frames:[],stats:[],dur:0,w:0,h:0};
+ try{await once(v,'loadeddata',10000);res.dur=v.duration;res.w=v.videoWidth;res.h=v.videoHeight;const n=Number.isFinite(v.duration)&&v.duration>0?6:1;
+  for(let k=0;k<n;k++){const tt=n===1?0:v.duration*(k+.5)/n;if(n>1){v.currentTime=tt;await once(v,'seeked',6000)}const c=document.createElement('canvas');c.width=220;c.height=Math.round(220*v.videoHeight/v.videoWidth)||124;c.getContext('2d').drawImage(v,0,0,c.width,c.height);res.frames.push({src:c.toDataURL('image/jpeg',.7),t:tt});const st=pixelStats(v,v.videoWidth,v.videoHeight);if(st)res.stats.push(st)}}catch(e){res.err=true}
+ return{res,url}}
+function scoreIt(meta,pix,isVid){const sig=[];let s=22,strong=false,gen=null;const add=(p,k,t,d='')=>{s+=p;sig.push({k,t,d,p})};const raw=meta.raw||'';
+ if(/\btrainedAlgorithmicMedia/.test(raw)){add(70,'ai','Labelled as AI-generated','The IPTC “digital source type” tag says the media was created by a trained algorithm (generative AI).');strong=true}
+ else if(/compositeWithTrainedAlgorithmicMedia/.test(raw))add(40,'ai','Labelled as partly AI-edited','The IPTC tag says AI was used to change part of an otherwise real image.');
+ const c2pa=/c2pa|jumb|contentauth/i.test(raw);if(c2pa)add(0,'info','Content Credentials (C2PA) present','The file carries a signed provenance record. Open it at contentcredentials.org/verify to read who made it and with what.');
+ for(const[name,re]of GEN){if(re.test(raw)){gen=gen||name;add(strong?0:gen===name?55:0,'ai',`Generator named in metadata: ${name}`,'The file’s embedded data mentions this AI tool.');if(gen===name)strong=true}}
+ if(meta.texts){const p=meta.texts.find(t=>t.k==='parameters'&&/Steps:|Sampler:|CFG scale/i.test(t.v)),cf=meta.texts.find(t=>(t.k==='prompt'||t.k==='workflow')&&/^\s*\{/.test(t.v)),inv=meta.texts.find(t=>/^(Dream|sd-metadata|invokeai_metadata)$/.test(t.k));
+  if(p){add(strong?5:70,'ai','Stable Diffusion settings embedded',`Prompt and sampler settings: “${p.v.slice(0,160)}${p.v.length>160?'…':''}”`);strong=true;gen=gen||'Stable Diffusion'}
+  if(cf){add(strong?5:70,'ai','ComfyUI workflow embedded','The PNG stores the node graph used to generate it.');strong=true;gen=gen||'ComfyUI'}
+  if(inv){add(strong?5:65,'ai','InvokeAI generation data embedded','');strong=true;gen=gen||'InvokeAI'}}
+ if(/\bCanva\b/i.test(raw))add(6,'info','Exported from Canva','Designed or exported in Canva, which includes AI image tools.');
+ const ex=meta.exif||{};
+ if(!isVid){const cam=ex.Make&&(ex.ExposureTime||ex.FNumber||ex.ISO);
+  if(cam)add(-30,'human','Camera capture data found',`${ex.Make} ${ex.Model||''}: ${ex.ExposureTime?'1/'+Math.round(1/ex.ExposureTime)+' s ':''}${ex.FNumber?'f/'+(+ex.FNumber).toFixed(1)+' ':''}${ex.ISO?'ISO '+ex.ISO:''}. Copied metadata can fake this, but it is typical of real photos.`);
+  else if(ex.Make)add(-14,'human',`Device named: ${ex.Make} ${ex.Model||''}`,'No exposure settings, so it may be a screenshot or an edited copy.');
+  if(ex.GPS)add(-8,'human','GPS location recorded','Phones and cameras add location; generators do not.');
+  if(ex.Software&&!GEN.some(g=>g[1].test(ex.Software)))add(0,'info',`Software: ${ex.Software}`,'The last program that saved the file.');
+  if(!Object.keys(ex).length&&!meta.hasXMP&&!(meta.texts||[]).length&&!c2pa)add(8,'info','No metadata at all','Stripped files are common for social media downloads, screenshots and many AI tools, so this is only a weak hint.');
+  if(AISIZE.has(`${meta.w}x${meta.h}`))add(9,'ai',`Size ${meta.w}×${meta.h} is a common AI output size`,'Generators favour fixed sizes in multiples of 64; cameras rarely produce them.')}
+ else{if(meta.apple||meta.android)add(-30,'human',`Recorded on a ${meta.apple?(meta.make||'Apple'):'Android'} device`,'Phone camera metadata is in the file.');
+  if(meta.gps)add(-8,'human','Location recorded','Phones add location; generators do not.');
+  if(!meta.hasAudio&&meta.container==='MP4/MOV')add(6,'ai','No audio track','Many AI video tools still produce silent clips.');
+  if(pix&&pix.dur&&pix.dur<=20)add(5,'ai',`Short clip (${pix.dur.toFixed(1)} s)`,'Most generators output clips under 20 seconds.');
+  if(meta.encoder)add(meta.encoder.startsWith('Lavf')&&!meta.apple&&!meta.android?3:0,'info',`Encoded with ${meta.encoder}`,meta.encoder.startsWith('Lavf')?'FFmpeg processing: used by many AI services and by most re-uploaded videos.':'Edited or exported in this program.')}
+ const ps=isVid?(pix?.stats||[]):pix?[pix]:[];
+ if(ps.length){const f=ps.map(p=>p.flat).sort((a,b)=>a-b)[ps.length>>1];
+  if(f<.65)add(14,'ai','Unusually clean smooth areas',`Noise level ${f.toFixed(2)}. Camera sensors leave grain even in plain areas; generated images often have almost none. Graphics and screenshots are clean too.`);
+  else if(f<1.25)add(5,'info','Low noise in smooth areas',`Noise level ${f.toFixed(2)}: a generator, compression or a phone’s noise reduction.`);
+  else if(f>2.2)add(-12,'human','Natural sensor-like grain',`Noise level ${f.toFixed(2)}, typical of a camera sensor.`);else add(-3,'info','Moderate grain',`Noise level ${f.toFixed(2)}.`)}
+ s=Math.max(2,Math.min(98,s));if(strong)s=Math.max(s,88);return{s,sig,gen,c2pa,strong}}
+const band=s=>s>=70?['Strong signs of AI generation','var(--bad)']:s>=45?['Some AI signals: look closer','var(--warn)']:s>=25?['Inconclusive','var(--mute)']:['No AI signals found','var(--ok)'];
+async function analyze(file){const isVid=file.type.startsWith('video')||/\.(mp4|mov|m4v|webm|mkv)$/i.test(file.name),out=$('#dResult');
+ out.innerHTML=`<div class="busy" style="margin-top:20px"><span class="spin"></span>Reading ${esc(file.name)} (${(file.size/1048576).toFixed(1)} MB)…</div>`;let meta,pix=null,prevHTML='',extra=null;
+ try{if(isVid){meta=await videoMeta(file);const r=await videoFrames(file);pix=r.res;prevHTML=`<video src="${r.url}" controls muted playsinline></video>`}
+  else{meta=await imageMeta(file);const u=URL.createObjectURL(file);prevHTML=`<img src="${u}" alt="The uploaded image">`;try{const bmp=await createImageBitmap(file);meta.w=meta.w||bmp.width;meta.h=meta.h||bmp.height;pix=pixelStats(bmp,bmp.width,bmp.height);if(meta.kind==='JPEG')extra=await ela(bmp)}catch(e){prevHTML=`<div class="note">This browser cannot display ${esc(meta.kind)} files, so only the metadata was checked.</div>`}}}
+ catch(e){out.innerHTML=`<div class="warnbox" style="margin-top:20px">Could not read that file. Try a JPEG, PNG, WebP, MP4 or MOV.</div>`;return}
+ const r=scoreIt(meta,pix,isVid),[label,col]=band(r.s);
+ const facts=[['File',esc(file.name)],['Format',esc(isVid?meta.container+(meta.brand?' ('+meta.brand+')':''):meta.kind)],['Size',isVid&&pix?.w?`${pix.w}×${pix.h}`:meta.w?`${meta.w}×${meta.h}`:'unknown'],isVid&&pix?.dur?['Duration',pix.dur.toFixed(1)+' s']:null,isVid?['Audio track',meta.hasAudio?'Yes':'No']:null,['Content Credentials',r.c2pa?'Present':'None found'],['AI tool named',r.gen?esc(r.gen):'None'],...(!isVid?Object.entries(meta.exif||{}).filter(([k])=>k!=='GPS').slice(0,8).map(([k,v])=>[k.replace(/([a-z])([A-Z])/g,'$1 $2'),esc(typeof v==='number'?+v.toFixed(4):v)]):[])].filter(Boolean);
+ out.innerHTML=`<div class="dgrid"><div><div class="preview">${prevHTML}</div>
+  ${extra?`<h3 style="margin-top:20px">Error level analysis</h3><div id="elaBox"></div><p class="hint">Bright patches recompress differently from their surroundings, which can point to pasted or edited areas. Even brightness across the picture is normal.</p>`:''}
+  ${isVid&&pix?.frames.length?`<h3 style="margin-top:20px">Sampled frames</h3><div class="frames">${pix.frames.map(f=>`<figure><img src="${f.src}" alt="Frame at ${f.t.toFixed(1)} seconds"><figcaption>${f.t.toFixed(1)} s</figcaption></figure>`).join('')}</div><p class="hint">Scan frames for warping hands, melting text, objects that appear or vanish, and inconsistent shadows.</p>`:''}
+  ${isVid&&pix?.err?`<div class="note">This browser cannot decode this video’s frames, so only its metadata was checked.</div>`:''}
+  <h3 style="margin-top:20px">File facts</h3><table class="meta">${facts.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table></div>
+ <div><div class="card"><span class="hint">AI likelihood</span><h3 style="color:${col};font-size:clamp(22px,3vw,28px);margin:6px 0">${label}</h3><div class="meter"><i style="left:${r.s}%"></i></div><div class="scale"><span>Likely real</span><span>Unclear</span><span>Likely AI</span></div>
+  <p style="margin-bottom:0">${r.strong?`The file itself says it was made with ${esc(r.gen||'a generative AI tool')}. Cite the tool as the creator and label the media as AI-generated.`:r.s>=45?'Several hints point towards AI, but nothing in the file proves it. Check the steps below before deciding.':r.s>=25?'The checks found little either way. Metadata may have been stripped; use the steps below.':'The file shows signs of a real camera or device. AI can still be used after capture, so stay alert to visual oddities.'}</p>
+  <ul class="sig">${[...r.sig].sort((a,b)=>Math.abs(b.p)-Math.abs(a.p)).map(g=>`<li><span class="tag ${g.k}">${g.k==='ai'?'AI sign':g.k==='human'?'Real sign':'Note'}</span><span><b>${esc(g.t)}</b><span class="d">${esc(g.d)}</span></span></li>`).join('')}</ul>
+  <div class="btns"><button class="btn" id="citeMedia">Cite this ${isVid?'video':'image'}</button><button class="btn alt" id="againBtn">Check another file</button></div></div>
+  <div class="tips"><h3>Next steps to confirm</h3><ol style="padding-left:20px;margin:0"><li>Upload it to <a href="https://contentcredentials.org/verify" target="_blank" rel="noopener">Content Credentials Verify</a> to read any signed provenance.</li><li>Reverse search it with <a href="https://lens.google.com" target="_blank" rel="noopener">Google Lens</a> or <a href="https://tineye.com" target="_blank" rel="noopener">TinEye</a> to find where it first appeared.</li><li>For images made with Google tools, ask the Gemini app whether it carries a SynthID watermark.</li><li>Look closely at hands, teeth, earrings, text, reflections, shadows and repeated background patterns.</li><li>Ask whoever shared it where it came from, and record your findings in your research log.</li></ol></div></div></div>`;
+ if(extra)$('#elaBox').append(extra);$('#againBtn').onclick=()=>{$('#mfile').value='';$('#mfile').click()};
+ $('#citeMedia').onclick=()=>{const nm=file.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');location.hash='workspace';
+  if(isVid)openEditor('video',{author:r.gen||'',title:nm,'container-title':''},'','Add where you found the video, then save.');
+  else openEditor('image',{author:r.gen?[{g:'',f:r.gen.replace(/ \(.*\)$/,'')}]:[{g:'',f:''}],title:nm,genre:r.s>=70?'AI-generated image':'Photograph'},'','Add where you found the image, then save.')}}
+const drop=$('#drop');drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#mfile').click()}});
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)analyze(f)});$('#mfile').onchange=e=>{const f=e.target.files[0];if(f)analyze(f)};
+
+/* ================= routing & start ================= */
+const VIEWS=['workspace','checker','detector','coach','learn'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'workspace';VIEWS.forEach(n=>$('#v-'+n).hidden=n!==v);$$('.tlist a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));closeSide();if(v==='learn')renderLearn();if(v==='coach'&&!$('#coachOut').dataset.done)runCoach()}
+function renderAll(){renderSide();renderChips();renderEditor();renderList();if(location.hash==='#learn')renderLearn();if(location.hash==='#coach'&&$('#coachOut').dataset.done)runCoach()}
+window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0})});
+renderSide();renderChips();renderList();route();
+if(window.claude&&window.claude.use)window.claude.use('downloads').then(n=>{dlNS=n}).catch(()=>{});
+}
+</script>
+</body></html>
