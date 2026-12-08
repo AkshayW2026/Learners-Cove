@@ -725,6 +725,120 @@ html:has(.sc-home){scroll-behavior:smooth}
 .sc-app footer.site b{color:var(--ink)}
 .sc-app footer.site a{color:var(--maroon)}
 .sc-app .shell{padding-top:34px}
+/* ---------- Reflective project studio ---------- */
+.rx-hero{background:radial-gradient(120% 140% at 100% 0%,#2B5866 0%,var(--forest) 45%,var(--deep) 100%);color:#fff;border-radius:3px;margin:0 0 22px;position:relative;overflow:hidden}
+.rx-hero:after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border:1px solid rgba(198,161,91,.25);border-radius:50%;pointer-events:none}
+.rx-hl{padding:22px 24px 20px;position:relative;z-index:1}
+.rx-eye{font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 4px}
+.rx-hero h2{color:#fff;font-size:24px;margin:0 0 14px}
+.rx-hg{display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:26px;align-items:center}
+.rx-ring{max-width:240px;margin:0 auto}
+.rx-arc{transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.rx-legend{display:flex;flex-direction:column;gap:6px;margin:0 0 12px;font-size:15px;color:#D8E0DA}
+.rx-legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.rx-legend b{color:#fff}
+.rx-count{display:flex;align-items:baseline;gap:10px;margin:4px 0 2px}
+.rx-count b{font:600 44px/1 var(--display);color:var(--gold)}
+.rx-count span{font-size:15px;color:#D8E0DA}
+.rx-pace{margin:4px 0 12px;color:#D8E0DA;font-size:15px}
+.rx-pace b{color:#fff}
+.rx-next{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-left:4px solid var(--gold);border-radius:3px;padding:12px 14px;display:grid;gap:3px;margin:0 0 12px}
+.rx-next small{font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.rx-next b{font:600 18px var(--display)}
+.rx-next span{color:#D8E0DA;font-size:14.5px}
+.rx-next .btn{justify-self:start;margin-top:6px;background:var(--gold);color:var(--deep)}
+.rx-due{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#B9C7BF}
+.rx-due input{font:15px var(--body);padding:7px 10px;border:1px solid rgba(255,255,255,.25);border-radius:3px;background:rgba(255,255,255,.08);color:#fff;color-scheme:dark}
+.rx-src{font-size:13px;color:#8FA398;margin:10px 0 0}
+.rx-src a{color:var(--gold)}
+.rx-trail-w{overflow-x:auto;margin:4px -6px 0;padding:0 6px}
+.rx-trail{min-width:640px}
+.rx-st{cursor:pointer}
+.rx-st circle{transition:transform .2s ease}
+.rx-st:hover>circle:not(.rx-pulse),.rx-st:focus-visible>circle:not(.rx-pulse){transform:scale(1.08);transform-box:fill-box;transform-origin:center}
+.rx-st:focus-visible{outline:none}
+.rx-st:focus-visible>circle:last-of-type{stroke-width:5}
+.rx-pulse{animation:rxPulse 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes rxPulse{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:.25;transform:scale(1.14)}}
+.rx-you{animation:rxBob 1.6s ease-in-out infinite}
+@keyframes rxBob{0%,100%{opacity:1}50%{opacity:.55}}
+.rx-tabs{margin:6px 0 14px}
+.rx-det{margin-top:6px}
+.rx-who{display:flex;gap:7px;align-items:center;margin:2px 0 0;color:var(--mut);font-size:14.5px}
+.rx-who svg{width:16px;height:16px;color:var(--pc)}
+.rx-cols{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+.rx-crt{border:0;cursor:pointer;font:600 12px var(--body)}
+.rx-crt:hover{background:var(--pc,var(--forest));color:#fff}
+.rx-warn{margin-top:14px;padding:12px 14px;background:var(--rbg);border-left:4px solid var(--r);border-radius:0 3px 3px 0;font-size:15px}
+.rx-warn b{display:flex;gap:6px;align-items:center;font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--r);margin-bottom:3px}
+.rx-warn svg{width:15px;height:15px}
+.rx-balw{max-width:560px;margin:6px auto 14px}
+.rx-beam{transform-box:view-box;transform-origin:260px 108px;transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
+.rx-arg{display:grid;grid-template-columns:96px 1fr 170px 130px 36px;gap:8px;align-items:center;margin:0 0 8px}
+.rx-arg input,.rx-arg select{font:15px var(--body);padding:9px 10px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);width:100%;min-width:0}
+.rx-arg .rx-w{display:flex;flex-direction:column;font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.rx-arg .rx-w input{padding:0;border:0;background:none;accent-color:var(--maroon)}
+.rx-ck{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+.rx-ck span{font:600 12.5px var(--body);padding:4px 10px;border-radius:20px;background:var(--bg);border:1px solid var(--line);color:var(--mut)}
+.rx-ck span.ok{background:var(--gbg);border-color:var(--g);color:var(--g)}
+.rx-meter{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 10px}
+.rx-mt{flex:1;min-width:180px;height:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.rx-mt i{display:block;height:100%;transition:width .6s ease;background:var(--r)}
+.rx-mt i.a{background:var(--a)}.rx-mt i.g{background:var(--g)}
+.rx-meter b{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.rx-meter b.g{color:var(--g)}.rx-meter b.a{color:var(--a)}.rx-meter b.r{color:var(--r)}
+.rx-checks{list-style:none;padding:0;margin:0 0 8px;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.rx-checks li{font-size:14.5px;padding:6px 0;border-bottom:1px dotted var(--line)}
+.rx-checks li b{display:block;color:var(--mut)}
+.rx-checks li.ok b{color:var(--g)}
+.rx-checks li span{display:block;color:var(--mut);font-size:13.5px}
+.rx-stems{display:grid;gap:8px}
+.rx-stem{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:baseline;padding:11px 14px;border:1px dashed var(--line);border-radius:3px;background:var(--bg);font-size:15px;transition:border-color .15s,background .15s}
+.rx-stem:hover,.rx-stem:focus-visible{border-color:var(--maroon);background:var(--card)}
+.rx-stem span{font:600 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);flex:none}
+.rx-sb{display:flex;gap:4px;margin:6px 0 6px;border-radius:3px;overflow:hidden}
+.rx-seg{all:unset;box-sizing:border-box;cursor:pointer;background:color-mix(in srgb,var(--pc) 22%,#fff);color:var(--ink);padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:background .2s,color .2s,transform .2s;min-width:0}
+.rx-seg b{font:700 22px var(--display)}
+.rx-seg small{font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.rx-seg:hover{background:color-mix(in srgb,var(--pc) 45%,#fff)}
+.rx-seg.on{background:var(--pc);color:#fff}
+.rx-seg:focus-visible{outline:2px solid var(--maroon);outline-offset:-3px}
+.rx-sbn{font-size:13.5px;margin:0 0 14px}
+.rx-cdet .px-db{display:block}
+.rx-sl{display:flex;flex-direction:column;gap:8px;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:6px 0 12px}
+.rx-sl input{width:100%;accent-color:var(--pc)}
+.rx-mark{display:flex;align-items:baseline;gap:6px;margin:0 0 6px}
+.rx-mark b{font:600 46px/1 var(--display);color:var(--pc)}
+.rx-mark span{color:var(--mut)}
+.rx-band p{margin:0 0 8px}
+.rx-up{display:flex;gap:8px;align-items:flex-start;background:var(--bg);padding:10px 12px;border-radius:3px}
+.rx-up svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--pc)}
+.rx-ffg{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:start}
+.rx-fq{margin:0 0 14px}
+.rx-fq p{margin:0 0 8px;font-weight:600}
+.rx-fq p span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--forest);color:#fff;font:600 11px var(--mono);margin-right:8px}
+.rx-fr{border:1px solid var(--line);border-top:6px solid var(--gold);border-radius:3px;padding:16px 18px;background:var(--bg);animation:pxIn .35s ease;position:sticky;top:96px}
+.rx-fr small{font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--maroon)}
+.rx-fr h3{margin:4px 0 6px;font-size:24px}
+.rx-fr0{border-top-color:var(--line);animation:none}
+.rx-alt{font-size:14.5px}
+.rx-viva{display:grid;grid-template-columns:1fr 150px;gap:20px;align-items:center;margin:0 0 10px}
+.rx-vq{background:var(--forest);color:#fff;border-radius:3px;padding:18px 20px}
+.rx-vq small{font:600 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.rx-vq p{font:italic 600 21px/1.35 var(--display);margin:6px 0 12px;color:#fff}
+.rx-vq .act{margin:0}
+.rx-vq .btn.o{color:#fff;border-color:rgba(255,255,255,.35)}
+.rx-vt{max-width:150px}
+#rx-varc{transition:stroke-dashoffset .25s linear}
+.rx-vf{margin:4px 0 6px}
+.rx-vdots{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.rx-vdots button{all:unset;box-sizing:border-box;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--bg);font:600 12px var(--mono);color:var(--mut)}
+.rx-vdots button.ok{background:var(--gbg);border-color:var(--g);color:var(--g)}
+.rx-vdots button.on{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.rx-vdots button:focus-visible{outline:2px solid var(--maroon);outline-offset:2px}
+@media(max-width:900px){.rx-arg{grid-template-columns:90px 1fr 36px}.rx-arg input[data-b$=".who"]{grid-column:1/3}.rx-arg .rx-w{grid-column:1/3}.rx-arg .ib{grid-row:1;grid-column:3}.rx-ffg{grid-template-columns:1fr}.rx-fr{position:static}}
+@media(max-width:760px){.rx-hg{grid-template-columns:1fr}.rx-cols{grid-template-columns:1fr}.rx-checks{grid-template-columns:1fr}.rx-viva{grid-template-columns:1fr}.rx-vt{margin:0 auto}.rx-seg small{display:none}.rx-hero h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.rx-pulse,.rx-you{animation:none}.rx-arc,.rx-beam,.rx-mt i{transition:none}}
 </style>
 </head>
 <body class="sc-page sc-page--cp">
@@ -935,6 +1049,7 @@ function defaults(){
  ['pps','ce','lcs'].forEach(function(k){var n=COMP[k].lo.length;ST.lo[k]=ST.lo[k]||[];for(var i=0;i<n;i++)ST.lo[k][i]=ST.lo[k][i]||{on:false,n:''};});
  ['ce','lcs'].forEach(function(k){ST.rv[k]=ST.rv[k]||[];for(var i=0;i<3;i++)ST.rv[k][i]=ST.rv[k][i]||{d:'',done:false,n:''}});
  ST.rp=ST.rp||{};ST.rp.ms=ST.rp.ms||{};ST.rp.words=ST.rp.words||{fmt:'written',body:'',refl:''};ST.rp.self=ST.rp.self||{};ST.rp.dil=ST.rp.dil||{};ST.rp.sup=ST.rp.sup||[];ST.rp.src=ST.rp.src||[];ST.rp.cst=ST.rp.cst||{};ST.rp.fmt=ST.rp.fmt||{};
+ ST.rpx=ST.rpx||{};var RX=ST.rpx;RX.st=RX.st||{};RX.sel=RX.sel||'Proposal';if(RX.due==null)RX.due='';RX.quiz=RX.quiz||{};RX.args=RX.args||[];if(RX.pos==null)RX.pos='';if(RX.just==null)RX.just='';if(RX.rq==null)RX.rq='';RX.crit=RX.crit||'C';RX.cv=RX.cv||{};RX.ff=RX.ff||{};RX.viva=RX.viva||{};if(RX.viva.i==null)RX.viva.i=0;RX.viva.n=RX.viva.n||{};RX.viva.done=RX.viva.done||{};
  ST.cs=ST.cs||{dp1:'',dp2:'',rp:'',conf:{},mis:false};ST.cs.conf=ST.cs.conf||{};
  ST.crs=ST.crs||{name:'',provider:'',target:''};
  ST.tl=ST.tl||{};ST.staff=ST.staff||{row:{},les:{len:50,seg:[]}};ST.staff.row=ST.staff.row||{};ST.staff.les=ST.staff.les||{len:50,seg:[]};ST.cohort=ST.cohort||[];
@@ -1008,7 +1123,7 @@ var CALC={
 function bandOf(c,v){var b=c.bands,r=null;b.forEach(function(x){if(v>=x[0]&&v<=x[1])r=x[2]});return r||''}
 function rvSum(k){var d=ST.rv[k].filter(function(r){return r.done}).length;return'<div class="stat"><b>'+d+'</b> of 3 review points complete</div>'+bar(d,3,d===3?'ok':'')}
 function loSum(k){var d=ST.lo[k].filter(function(r){return r.on}).length,n=ST.lo[k].length;return'<div class="stat"><b>'+d+'</b> of '+n+' learning outcomes evidenced</div>'+bar(d,n,d===n?'ok':'')}
-function upd(){document.querySelectorAll('[data-calc]').forEach(function(el){var f=CALC[el.getAttribute('data-calc')];if(f)el.innerHTML=f()})}
+function upd(){document.querySelectorAll('[data-calc]').forEach(function(el){var f=CALC[el.getAttribute('data-calc')];if(f){var h=f();if(el._h!==h){el._h=h;el.innerHTML=h}}})}
 /* ---------- overview calculations ---------- */
 function pct(done,tot){return tot>0?Math.min(1,done/tot):0}
 function compProgress(){var p=sumH('pps'),cg=sumH('ce',true),lt=sumH('lcs'),lg=sumH('lcs',true),ri=sumH('rp',false);
@@ -1209,15 +1324,7 @@ PAGES.lcs=function(){lcCalcs();
   box('Learning outcomes and evidence','check',calc('lo:lcs')+loList('lcs'))+
   box('Review points','cal',calc('rv:lcs')+reviews('lcs'))+
   box('My learning journal','edit',journal('lcs',['What did I learn about a language or culture this week?','Where did I communicate well, and where did I struggle?','How is this shaping how I see my own identity?'])))};
-PAGES.rp=function(){
- return head('rp','Reflective project','An independent project in which you explore an ethical dilemma linked to your career area. It is the one core component that the IB assesses externally.')+
- box('What you produce','pen',P('You investigate a real ethical dilemma in your career-related field. You research differing perspectives, reach and justify a personal position, and reflect on your process. Your project includes:')+O(['An ethical dilemma linked to a specific career field, as the main focus.','Contexts and perspectives examined in a balanced way, including the impact on different groups.','Research drawn from varied sources that show differing viewpoints.','A personal position, justified by reasoning and its likely impact.','Clear communication, with suitable terminology and structure.','A written reflection on your process, your evaluation and what you learned (the RP/FRF).','References and a bibliography in one consistent style. The IB does not prescribe a style.'])+src('IB Reflective project guide, first teaching 2025.'))+
- box('Formats, length and time','clock',note('g','Podcast is a format','A podcast counts as an audio submission. Include a transcript as an appendix. The transcript does not count towards the limit and is not marked. Use the word or time equivalence in the IB guide, and check it with your supervisor before you record.')+table(['Item','Requirement'],[
-  ['Format','Written, visual, audio (including podcast) or audio-visual. Choose one that suits your dilemma or career field.'],['Length','Up to 4,000 words, or the equivalent in time or content for other formats. The guide counts the reflection within this total.'],['RP/FRF reflection','Up to 1,000 words, submitted as a separate file'],['Your own work','At least 50 hours of independent work'],['Supervisor support','3 to 6 hours, including the viva voce'],['Appendices','Bibliography, and a transcript for audio or audio-visual work. These are not marked and do not count in the limit.'],['Language','English, Spanish or French']])+note('i','School outline','TSRA’s RP outline uses the same figures: up to 4,000 words (or equivalent) including a final reflection of up to 1,000 words. See <a href="#rp-tsra">RP at TSRA</a> for the stages, workshops and calendar.'))+
- box('The process from start to viva','cal',O(['<b>Proposal.</b> You send your supervisor your dilemma, research objectives, methods, perspectives, format and timeline. They give feedback.','<b>Learning journal.</b> You keep it throughout. It is not assessed, but it shows your work is your own.','<b>Research and initial draft.</b> You organise your findings and ideas.','<b>Presentation.</b> Up to 10 minutes, to peers and your supervisor. It is not assessed and gives you feedback.','<b>Feedback.</b> Your supervisor reviews one draft and comments in writing. This is the last review before you submit.','<b>Submission.</b> You hand in the final project and RP/FRF. No changes are allowed afterwards.','<b>Viva voce.</b> A concluding interview that can confirm your work is authentic.','<b>Sign-off and upload.</b> Your supervisor initials and dates the RP/FRF and gives a predicted grade. The coordinator uploads the documents to eCoursework.']))+
- box('How it is assessed','scale',P('Examiners mark five criteria out of 34 marks in total. You need grade D or higher to earn the certificate. The IB sets the grade boundaries after examining.')+table(['Criterion','Marks','What it looks for'],COMP.rp.crit.map(function(c){return['<b>'+c.k+'</b> '+c.n,c.max,c.bands.map(function(b){return'<b>'+b[0]+'–'+b[1]+':</b> '+b[2]}).join('<br>')]}))+P('Assessment objectives: AO1 knowledge and understanding, AO2 application and analysis, AO3 synthesis and evaluation, AO4 communication of research.'))+
- box('Academic integrity and AI','shield',U(['The work must be your own. Your supervisor comments on one final draft only, so proofread your own drafts.','You may talk through ideas with others, but you must not co-write or share assessed work.','Tools that check spelling and grammar, or help format references, are fine.','Using software or AI to write the assessed work is not allowed. AI output may be used as a resource only if you acknowledge and cite it.','A breach can put your CP certificate at risk.'])+'<p>See the <a href="'+CFG.aiSite+'">AI Student Guide</a> for the acknowledgement formatter and prompt help.</p>')+
- '<div class="note i"><b>Ready to work?</b><p>The <a href="#rp-tools">RP workbench</a> has a self-check, word budget, dilemma builder, source log and milestone checklist.</p></div>'+pager('rp')};
+/* PAGES.rp is defined in the reflective project studio module below */
 function cstrGrid(){return'<div class="cc">'+CSTR.map(function(b,bi){return'<div class="cd"><h3>'+(bi+1)+'. '+b.t+'</h3><p class="mu">'+b.s+'</p>'+b.i.map(function(x,si){var p='rp.cst.b'+bi+'s'+si;return bc(p,x)}).join('')+'</div>'}).join('')+'</div>'}
 PAGES['rp-tools']=function(){
  var w=ST.rp.words;
@@ -1791,6 +1898,256 @@ qe.addEventListener('input',function(){var q=qe.value.trim().toLowerCase();if(q.
  sr.innerHTML=R.length?R.map(function(r){var sn=r.i>-1?'…'+r.p.x.slice(Math.max(0,r.i-40),r.i+90)+'…':'';return'<a href="#'+r.p.id+'"><b>'+r.p.t+'</b><small>'+sn.replace(/</g,'&lt;')+'</small></a>'}).join(''):'<a><b>No results</b><small>Try a word such as “viva”, “hours” or “criteria”</small></a>';sr.className='on'});
 document.addEventListener('click',function(e){if(!e.target.closest('.search')){sr.className=''}else if(e.target.closest('#sr a')){sr.className='';qe.value=''}});
 qe.addEventListener('keydown',function(e){if(e.key==='Escape'){sr.className='';qe.blur()}});
+/* ---------- Reflective project studio ---------- */
+var RXS=[
+ {k:'Proposal',c:'#2B5866',when:'Year 1, Terms 1 to 2',who:'You and your supervisor',cr:['A','E'],
+  d:'You send your supervisor your ethical dilemma, research objectives, methods, the perspectives you will explore, your format and a timeline. They give feedback before you go further.',
+  todo:['Shortlist two or three issues from your career field and test each one: is there a real choice between defensible options?','Draft a research question that names the dilemma and its career context.','Write the proposal and take it to formal meeting 1.'],
+  ev:'Proposal, first research question, meeting notes',tr:'Run your ideas through the dilemma sorter and the research question lab on this page before your first meeting.',
+  wo:'Choosing an issue, not a dilemma. If almost everyone would agree on the answer, it is not a dilemma yet.'},
+ {k:'Learning journal',c:'#3E6B4F',when:'Throughout, from week 1',who:'You; reviewed at supervisor meetings',cr:['E'],
+  d:'You keep it from the first week to the viva voce. It is not assessed, but it shows how your thinking developed and that the work is your own. Your final reflection draws on it.',
+  todo:['Date every entry.','Record decisions and why you made them, not only what you did.','Note the feedback you received and what you did about it.'],
+  ev:'Dated entries, screenshots, notes on sources',tr:'Write three lines today: what you did, what you decided and what you will do next.',
+  wo:'A journal reconstructed in the final week. It produces a thin final reflection and weakens criterion E.'},
+ {k:'Research and draft',c:'#9A7424',when:'Year 1, Term 3 to Year 2, Term 1',who:'You, with the librarian; supervisor check-in',cr:['B','C','E'],
+  d:'You gather sources that show differing viewpoints, and you may carry out primary research, such as interviews with professionals, once your supervisor approves it. You then organise your findings into an initial draft.',
+  todo:['Log each source with the viewpoint it takes.','Look for local and global perspectives, and for the voices of the people affected.','Analyse rather than summarise: what does each source mean for your dilemma?'],
+  ev:'Source log, interview notes, consent forms, outline',tr:'Add arguments for both options to the tension balance on this page. Which side is thin?',
+  wo:'Research without analysis: sources summarised one after another, with nothing brought together.'},
+ {k:'Presentation',c:'#B0662A',when:'Year 2, Term 1',who:'You, your peers and your supervisor',cr:['D','E'],
+  d:'Up to 10 minutes, to peers and your supervisor, in any format. It is not assessed. Its purpose is feedback.',
+  todo:['Present your dilemma, key findings and emerging position.','Ask your audience which perspective they think is weakest.','Record the feedback and your planned changes in your journal.'],
+  ev:'Slides or notes, feedback record',tr:'Rehearse with the viva voce simulator on this page. It trains the same skill: explaining your thinking out loud.',
+  wo:'Treating it as a performance. Its value is the feedback you collect.'},
+ {k:'Feedback',c:'#8C1D2F',when:'Year 2, Term 1',who:'Your supervisor',cr:['C','D'],
+  d:'Your supervisor reviews one complete draft and comments in writing. This is the last review before you submit. They will not edit or proofread it.',
+  todo:['Submit a complete draft, not a partial one, by the internal deadline.','Read the comments against criteria A to E.','Decide what you will change, and record why in your journal.'],
+  ev:'Written comments, revision plan',tr:'Before you hand in the draft, rate it in the criteria explorer on this page.',
+  wo:'Sending an unfinished draft. You get one round of comments, so make it count.'},
+ {k:'Submission',c:'#6B4E8A',when:'Year 2, Term 2',who:'You',cr:['D','E'],
+  d:'You hand in the final project and the RP/FRF reflection, up to 1,000 words, as a separate file. No changes are allowed after this point.',
+  todo:['Check the length against the limit in the IB guide.','Add your bibliography, and a transcript for audio or audio-visual work.','Write the RP/FRF from your journal: your process, your evaluation and what you learned.'],
+  ev:'Final project, RP/FRF, bibliography, transcript',tr:'Use the word budget in the <a href="#rp-tools">RP workbench</a>.',
+  wo:'Writing the reflection without your journal. It becomes general and loses marks in criterion E.'},
+ {k:'Viva voce',c:'#1E3A31',when:'Year 2, Term 2',who:'You and your supervisor',cr:['E'],
+  d:'A short concluding interview with your supervisor. It can confirm that the work is yours and lets you reflect on the process.',
+  todo:['Reread your project and your journal.','Be ready to explain your decisions, sources and position in your own words.','Say honestly what you would do differently.'],
+  ev:'Viva voce notes',tr:'Practise with the viva voce simulator on this page.',
+  wo:'Memorising answers. Talk about the decisions you actually made instead.'},
+ {k:'Sign-off and upload',c:'#5C6660',when:'Year 2, Term 2',who:'Your supervisor and the RP coordinator',cr:[],
+  d:'Your supervisor initials and dates the RP/FRF and gives a predicted grade. The coordinator uploads the documents to IB eCoursework.',
+  todo:['Check every file is final and clearly named.','Confirm the bibliography and any transcript are attached.','Keep a copy of everything you submitted.'],
+  ev:'Signed RP/FRF',tr:'Tick off the last milestones in the <a href="#rp-tools">RP workbench</a>.',
+  wo:'Missing the school’s internal deadline, which comes before the IB deadline.'}];
+var RXST=['Not started','In progress','Done'];
+var RXQ=[
+ {s:'A hotel manager can sell guests’ booking data to a travel partner for extra income, or protect guests’ privacy and lose that income.',b:'dil',w:'Two defensible options, each backed by a value (business survival and privacy), and a decision-maker who must choose.'},
+ {s:'Plastic waste from hotels and restaurants in Hyderabad is increasing.',b:'iss',w:'This is an ethical issue. There is no decision-maker choosing between competing options yet. Ask who must decide what, and what each option costs.'},
+ {s:'Which camera is best for filming a short documentary?',b:'not',w:'This is a technical question. Nobody’s rights, duties or wellbeing are in tension.'},
+ {s:'A design studio’s client wants AI-generated images to cut costs, but the illustrators the studio has worked with for years would lose work.',b:'dil',w:'The studio must choose between the client’s budget and loyalty to its illustrators. Both options can be defended.'},
+ {s:'Many private sports academies charge very high fees.',b:'iss',w:'An issue about access and fairness. It becomes a dilemma when a specific person must choose, for example an academy deciding whether to offer scholarships that reduce coaching budgets.'},
+ {s:'A software team must decide whether to release an app on time with a known accessibility bug, or delay the launch and miss a contract deadline.',b:'dil',w:'Duty to users with disabilities against duty to the client and the team. A real choice with costs either way.'},
+ {s:'How many hours of flight training does a commercial pilot need?',b:'not',w:'A factual question with one correct answer. Nothing ethical is in tension.'},
+ {s:'Fast-fashion brands use suppliers with poor working conditions.',b:'iss',w:'An important ethical issue, but no choice is framed. Turn it into a dilemma by naming who decides: should a brand switch to costlier suppliers when that raises prices for its customers?'}];
+var RXO=[['dil','Ethical dilemma'],['iss','Ethical issue only'],['not','Not an ethical question']];
+var RXV=['Talk me through how you arrived at your ethical dilemma.','Which source changed your thinking the most, and why?','Which perspective did you find hardest to understand?','How did you check that your sources were reliable?','Why did you choose this format for your project?','What feedback did you act on, and what did you decide not to change?','How did your personal position develop over time?','If you started again, what would you do differently?','What did you learn about yourself as a researcher?','How does this dilemma connect to your career-related study?','Who would disagree with your position, and how would you answer them?','What impact could your position have on the people involved?'];
+var RXF={
+ q:[['How do professionals in your field usually communicate?',[['written','Reports and articles'],['visual','Images, design and data'],['audio','Talk, interviews and radio'],['av','Video and film']]],
+  ['What will carry your argument best?',[['written','Documents and data'],['visual','Infographics and images'],['audio','Voices of the people affected'],['av','Places and people in action']]],
+  ['Which skills do you have, or want to build?',[['written','Writing'],['visual','Design'],['audio','Audio editing'],['av','Filming and editing']]],
+  ['How much production time can you spare?',[['lots','A lot'],['some','Some'],['little','Very little']]]],
+ f:{written:['Written','An essay, report or article. The most familiar format, and the easiest to keep within the limit.','Follow the conventions of a written piece in your field, with clear headings and references.'],
+  visual:['Visual','For example an infographic series, a photo essay or a graphic novel.','Visual work still needs a clear argument and references. Agree how length is counted with your supervisor.'],
+  audio:['Audio (including podcast)','For example a podcast episode or a radio documentary.','Include a transcript as an appendix. It does not count towards the limit and is not marked. Check the time equivalence in the IB guide before you record.'],
+  av:['Audio-visual','For example a short documentary or a recorded presentation.','Include a transcript as an appendix. Allow extra time for filming and editing, and check the time equivalence in the IB guide.']}};
+var RXSTEM=[function(d){return'In '+d.f+', to what extent is it justifiable to '+d.a+' rather than '+d.b+'?'},function(d){return'Should professionals in '+d.f+' '+d.a+', given the impact on '+d.g+'?'},function(d){return'In '+d.f+', how should the benefits of choosing to '+d.a+' be weighed against the choice to '+d.b+' for '+d.g+'?'}];
+var _rxP={},_rxT=null;
+function rxS(k){return num(ST.rpx.st[k])}
+function rxGet(k){for(var i=0;i<RXS.length;i++)if(RXS[i].k===k)return RXS[i];return RXS[0]}
+function rxIdx(k){for(var i=0;i<RXS.length;i++)if(RXS[i].k===k)return i;return 0}
+function rxCur(){for(var i=0;i<RXS.length;i++)if(rxS(RXS[i].k)<2)return i;return RXS.length}
+function rxAn(id,prop,val,init){var p=_rxP[id];_rxP[id]=val;return' id="'+id+'" data-rxp="'+prop+'" data-rxv="'+val+'" style="'+prop+':'+(p==null?init:p)+'"'}
+function rxKick(){setTimeout(function(){document.querySelectorAll('[data-rxv]').forEach(function(el){el.style.setProperty(el.getAttribute('data-rxp'),el.getAttribute('data-rxv'))})},40)}
+function rxCut(t,n){t=String(t||'');return t.length>n?t.slice(0,n-1)+'…':t}
+function rxLow(t){t=String(t||'');return/^[A-Z][a-z]/.test(t)?t.charAt(0).toLowerCase()+t.slice(1):t}
+function rxWords(t){t=(t||'').trim();return t?t.split(/\s+/).length:0}
+
+/* mission control */
+CALC['rpx:ring']=function(){var h=sumH('rp',false),ms=COMP.rp.ms.filter(function(m){return gp('rp.ms.'+m[0])}).length,jd=RXS.filter(function(s){return rxS(s.k)===2}).length;
+ var rows=[[h,COMP.rp.ind,'#C6A15B',96],[ms,COMP.rp.ms.length,'#E8EEE9',74],[jd,RXS.length,'#D98C8C',52]],g='';
+ rows.forEach(function(r,i){var C=2*Math.PI*r[3],p=Math.max(0,Math.min(1,r[1]?r[0]/r[1]:0)),off=(C*(1-p)).toFixed(1);
+  g+='<circle cx="120" cy="120" r="'+r[3]+'" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="16"/><circle cx="120" cy="120" r="'+r[3]+'" fill="none" stroke="'+r[2]+'" stroke-width="16" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" transform="rotate(-90 120 120)" class="rx-arc"'+rxAn('rxr'+i,'stroke-dashoffset',off,C.toFixed(1))+'/>'});
+ rxKick();
+ return'<svg class="px-svg rx-ring" viewBox="0 0 240 240" role="img" aria-label="Progress: '+fmt(h)+' of '+COMP.rp.ind+' independent hours, '+ms+' of '+COMP.rp.ms.length+' milestones, '+jd+' of '+RXS.length+' journey stages">'+g+'<text x="120" y="116" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="30" fill="#fff">'+Math.round((Math.min(1,h/COMP.rp.ind)+ms/COMP.rp.ms.length+jd/RXS.length)/3*100)+'%</text><text x="120" y="136" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" letter-spacing="1.4" fill="#B9C7BF">OVERALL</text></svg>'};
+CALC['rpx:mc']=function(){var h=sumH('rp',false),ms=COMP.rp.ms.filter(function(m){return gp('rp.ms.'+m[0])}).length,jd=RXS.filter(function(s){return rxS(s.k)===2}).length,due=ST.rpx.due,ci=rxCur(),out='';
+ out+='<div class="rx-legend"><span><i style="background:#C6A15B"></i><b>'+fmt(h)+'</b> of '+COMP.rp.ind+' independent hours</span><span><i style="background:#E8EEE9"></i><b>'+ms+'</b> of '+COMP.rp.ms.length+' milestones</span><span><i style="background:#D98C8C"></i><b>'+jd+'</b> of '+RXS.length+' journey stages</span></div>';
+ if(due&&/^\d{4}-\d{2}-\d{2}$/.test(due)){var d=Math.round((new Date(due+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5),left=Math.max(0,COMP.rp.ind-h);
+  if(d<0)out+='<div class="rx-count"><b>Deadline passed</b><span>'+(-d)+' day'+(d===-1?'':'s')+' ago</span></div>';
+  else{var wk=Math.max(1,d/7),pw=left/wk;out+='<div class="rx-count"><b>'+d+'</b><span>day'+(d===1?'':'s')+' to your deadline</span></div><p class="rx-pace">'+(left<=0?'You have logged the 50 independent hours. Keep your journal going.':'Aim for about <b>'+(Math.ceil(pw*2)/2)+' hours a week</b> to reach 50 independent hours in time.')+'</p>'}}
+ else out+='<p class="rx-pace">Add your internal deadline to see a countdown and your weekly pace.</p>';
+ out+=ci<RXS.length?'<div class="rx-next"><small>Next step</small><b>'+RXS[ci].k+'</b><span>'+RXS[ci].todo[0]+'</span><button type="button" class="btn sm" data-ract="go" data-k="'+RXS[ci].k+'">Open this stage'+ic('arrow')+'</button></div>':'<div class="rx-next"><small>Journey</small><b>Every stage done</b><span>Well done. Check the final milestones in the workbench.</span></div>';
+ return out};
+function rxMission(){return'<section class="rx-hero"><div class="rx-hl"><p class="rx-eye">RP mission control</p><h2>Where you are, and what comes next</h2><div class="rx-hg"><div>'+calc('rpx:ring')+'</div><div>'+calc('rpx:mc')+'<label class="rx-due">My internal deadline<input type="date" data-b="rpx.due" value="'+esc(ST.rpx.due)+'"></label><p class="rx-src">Hours come from your <a href="#rp-tools">hours log</a>. Milestones come from the workbench checklist.</p></div></div></div></section>'}
+
+/* journey trail */
+function rxLines(k){return k.split(' ').reduce(function(acc,w){var L=acc[acc.length-1];if(L&&(L+' '+w).length<=12)acc[acc.length-1]=L+' '+w;else acc.push(w);return acc},[])}
+function rxTrail(){var X=ST.rpx,n=RXS.length,W=780,pts=[],h='',ci=rxCur();
+ for(var i=0;i<n;i++)pts.push([52+i*(W-104)/(n-1),i%2?168:92]);
+ for(i=0;i<n-1;i++){var a=pts[i],b=pts[i+1],dx=(b[0]-a[0])/2,dn=rxS(RXS[i].k)===2;
+  h+='<path d="M'+a[0]+' '+a[1]+' C'+(a[0]+dx)+' '+a[1]+' '+(b[0]-dx)+' '+b[1]+' '+b[0]+' '+b[1]+'" fill="none" stroke="'+(dn?'#C6A15B':'#DCD6C9')+'" stroke-width="'+(dn?7:5)+'" stroke-linecap="round"'+(dn?'':' stroke-dasharray="2 10"')+'/>'}
+ RXS.forEach(function(s,i){var p=pts[i],st=rxS(s.k),on=X.sel===s.k,up=i%2===0;
+  h+='<g class="rx-st'+(on?' on':'')+'" data-ract="sel" data-k="'+s.k+'" role="button" tabindex="0" aria-pressed="'+on+'" aria-label="Stage '+(i+1)+', '+s.k+', '+RXST[st]+'">'+
+   (on?'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="31" fill="none" stroke="'+s.c+'" stroke-width="3" class="rx-pulse"/>':'')+
+   '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="24" fill="'+(st===0?'#fff':s.c)+'" stroke="'+s.c+'" stroke-width="3"/>'+
+   '<text x="'+p[0]+'" y="'+(p[1]+6)+'" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="18" fill="'+(st===0?s.c:'#fff')+'">'+(st===2?'✓':(i+1))+'</text>'+
+   rxLines(s.k).map(function(w,j,arr){var y=up?p[1]-36-(arr.length-1-j)*14:p[1]+46+j*14;return'<text x="'+p[0]+'" y="'+y+'" text-anchor="middle" font-family="Karla,sans-serif" font-weight="700" font-size="13" fill="#17231D">'+w+'</text>'}).join('')+'</g>'});
+ if(ci<n){var q=pts[ci],nl=rxLines(RXS[ci].k).length,yy=ci%2?q[1]+46+nl*14+6:q[1]-36-nl*14-8;h+='<g class="rx-you"><rect x="'+(q[0]-48)+'" y="'+(yy-11)+'" width="96" height="17" rx="8.5" fill="#8C1D2F"/><text x="'+q[0]+'" y="'+(yy+1)+'" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" font-weight="600" letter-spacing="1" fill="#fff">YOU ARE HERE</text></g>'}
+ return'<svg class="px-svg rx-trail" viewBox="0 0 '+W+' 262" role="group" aria-label="The reflective project journey. Select a stage to explore it.">'+h+'</svg>'}
+function rxDetail(){var X=ST.rpx,s=rxGet(X.sel),i=rxIdx(s.k),n=RXS.length,st=rxS(s.k),prev=RXS[(i+n-1)%n].k,next=RXS[(i+1)%n].k;
+ return'<div class="px-detail rx-det" style="--pc:'+s.c+'"><div class="px-dh"><span class="px-n">Stage '+(i+1)+' of '+n+' · '+s.when+'</span><h3>'+s.k+'</h3><p class="rx-who">'+ic('users')+s.who+'</p></div><div class="px-db">'+
+ '<p class="px-def">'+s.d+'</p><div class="rx-cols"><div><h4>What to do</h4><ul class="px-lens">'+s.todo.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul></div><div><h4>Feeds criteria</h4><p>'+(s.cr.length?s.cr.map(function(k){var c=COMP.rp.crit.filter(function(x){return x.k===k})[0];return'<button type="button" class="px-tag rx-crt" data-ract="crit" data-k="'+k+'" title="Open in the criteria explorer">'+k+' '+c.n+'</button>'}).join(''):'<span class="px-tag">All criteria, as submitted</span>')+'</p><h4>Evidence to keep</h4><p>'+s.ev+'</p></div></div>'+
+ '<div class="rx-warn"><b>'+ic('alert')+'Watch out</b>'+s.wo+'</div><div class="px-try"><b>Try it this week</b>'+s.tr+'</div>'+
+ '<h4>Where am I with this stage?</h4><div class="px-chips">'+RXST.map(function(t,j){return'<button type="button" class="px-chip'+(st===j?' on':'')+'" data-ract="st" data-k="'+s.k+'" data-i="'+j+'" aria-pressed="'+(st===j)+'">'+t+'</button>'}).join('')+'</div>'+
+ '<div class="px-nav"><button type="button" class="btn o sm" data-ract="sel" data-k="'+prev+'">'+ic('left')+prev+'</button><button type="button" class="btn sm" data-ract="jr" data-k="'+s.k+'">'+ic('plus')+'Journal entry for this stage</button><button type="button" class="btn o sm" data-ract="sel" data-k="'+next+'">'+next+ic('arrow')+'</button></div></div></div>'}
+function rxJourney(){return'<div class="rx-trail-w">'+rxTrail()+'</div><div class="px-tabs rx-tabs" role="group" aria-label="Choose a stage">'+RXS.map(function(s,i){var on=s.k===ST.rpx.sel;return'<button type="button" class="px-tb'+(on?' on':'')+'" style="--pc:'+s.c+'" data-ract="sel" data-k="'+s.k+'" aria-pressed="'+on+'">'+(i+1)+'. '+s.k+'</button>'}).join('')+'</div>'+rxDetail()}
+
+/* dilemma sorter */
+function rxSort(){var X=ST.rpx,score=0,done=0;
+ var h=RXQ.map(function(q,i){var a=X.quiz[i],fb='';
+  if(a){done++;var ok=a===q.b;if(ok)score++;var bl=RXO.filter(function(o){return o[0]===q.b})[0][1];fb='<div class="px-fb '+(ok?'g':'r')+'"><b>'+(ok?'Yes.':'Not quite.')+'</b> '+(ok?'':'This is <strong>'+bl.toLowerCase()+'</strong>. ')+q.w+'</div>'}
+  return'<div class="px-qc"><p class="px-qs"><span>Case '+(i+1)+'</span>'+q.s+'</p><div class="px-chips">'+RXO.map(function(o){var cls=!a?'':(o[0]===q.b?' best':(o[0]===a?' wrong':' dim'));return'<button type="button" class="px-chip'+cls+'" style="--pc:#1E3A31" data-ract="quiz" data-i="'+i+'" data-k="'+o[0]+'"'+(a?' disabled':'')+'>'+o[1]+'</button>'}).join('')+'</div>'+fb+'</div>'}).join('');
+ return'<div class="px-qtop"><div class="stat"><b>'+score+'</b> correct out of '+done+' answered ('+RXQ.length+' cases)</div>'+bar(done,RXQ.length,done===RXQ.length?'ok':'')+(done?'<button type="button" class="btn o sm" data-ract="qreset">Try again</button>':'')+'</div>'+h}
+
+/* tension balance */
+CALC['rpx:bal']=function(){var A=0,B=0,na=0,nb=0;ST.rpx.args.forEach(function(x){if(!(x.t||'').trim())return;var w=num(x.w||3);if(x.s==='B'){B+=w;nb++}else{A+=w;na++}});
+ var ang=Math.max(-14,Math.min(14,(B-A)*2.2)).toFixed(1),oa=ST.rp.dil.optA||'Option A',ob=ST.rp.dil.optB||'Option B';
+ function stack(x,side){var y=96,o='';ST.rpx.args.forEach(function(a){if(!(a.t||'').trim()||(a.s==='B'?'B':'A')!==side)return;var hh=5+num(a.w||3)*3;y-=hh+2;o+='<rect x="'+(x-28)+'" y="'+y+'" width="56" height="'+hh+'" rx="2" fill="'+(side==='A'?'#2B5866':'#8C1D2F')+'" fill-opacity="'+(0.45+num(a.w||3)*0.11).toFixed(2)+'"/>'});return o}
+ var g='<polygon points="260,112 238,200 282,200" fill="#C6A15B"/><rect x="200" y="200" width="120" height="8" rx="3" fill="#9A7424"/>'+
+  '<g class="rx-beam"'+rxAn('rxbeam','transform','rotate('+ang+'deg)','rotate(0deg)')+'><rect x="60" y="104" width="400" height="9" rx="4" fill="#17231D"/>'+
+  '<line x1="90" y1="108" x2="90" y2="96" stroke="#17231D" stroke-width="2"/><line x1="430" y1="108" x2="430" y2="96" stroke="#17231D" stroke-width="2"/>'+
+  '<path d="M52 96 H128 L120 102 H60 Z" fill="#17231D"/><path d="M392 96 H468 L460 102 H400 Z" fill="#17231D"/>'+stack(90,'A')+stack(430,'B')+'<circle cx="260" cy="108" r="7" fill="#C6A15B" stroke="#17231D" stroke-width="2"/></g>'+
+  '<text x="14" y="232" text-anchor="start" font-family="Karla,sans-serif" font-weight="700" font-size="13" fill="#2B5866">A: '+esc(rxCut(oa,30))+'</text><text x="506" y="232" text-anchor="end" font-family="Karla,sans-serif" font-weight="700" font-size="13" fill="#8C1D2F">B: '+esc(rxCut(ob,30))+'</text>'+
+  '<text x="14" y="250" text-anchor="start" font-family="IBM Plex Mono,monospace" font-size="10" fill="#5C6660">'+na+' ARGUMENT'+(na===1?'':'S')+' · WEIGHT '+A+'</text><text x="506" y="250" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="10" fill="#5C6660">'+nb+' ARGUMENT'+(nb===1?'':'S')+' · WEIGHT '+B+'</text>';
+ rxKick();
+ var who={};ST.rpx.args.forEach(function(x){var w=(x.who||'').trim().toLowerCase();if(w&&(x.t||'').trim())who[w]=1});var nw=Object.keys(who).length,msg,k;
+ if(na+nb===0){k='i';msg='Add arguments for each option. Give each one a weight from 1 (weak) to 5 (strong).'}
+ else if(na<2||nb<2){k='a';msg='Add at least two arguments on each side. A dilemma needs both options to be defensible.'}
+ else if(Math.max(A,B)>=2*Math.min(A,B)){k='a';msg='One side clearly dominates. Criterion A rewards balanced perspectives, so look for the strongest case for the lighter side before you take a position.'}
+ else{k='g';msg='Both sides carry real weight. That tension is what makes it a dilemma worth researching.'}
+ if(na+nb>0)msg+=nw<3?' So far you have '+nw+' stakeholder'+(nw===1?'':'s')+'. Aim for at least three different groups.':' You have '+nw+' different stakeholder groups.';
+ return'<svg class="px-svg rx-bal" viewBox="0 0 520 260" role="img" aria-label="Balance of arguments: '+esc(oa)+' weight '+A+', '+esc(ob)+' weight '+B+'">'+g+'</svg><div class="px-fb '+(k==='i'?'a':k)+'">'+msg+'</div>'};
+function rxBalance(){var X=ST.rpx;
+ var rows=X.args.map(function(a,i){var p='rpx.args.'+i;return'<div class="rx-arg"><select data-b="'+p+'.s" aria-label="Which option"><option value="A"'+(a.s!=='B'?' selected':'')+'>For A</option><option value="B"'+(a.s==='B'?' selected':'')+'>For B</option></select><input data-b="'+p+'.t" value="'+esc(a.t)+'" placeholder="The argument, in one line" aria-label="Argument"><input data-b="'+p+'.who" value="'+esc(a.who)+'" placeholder="Whose view? e.g. guests" aria-label="Stakeholder"><label class="rx-w">Weight<input type="range" min="1" max="5" data-b="'+p+'.w" value="'+num(a.w||3)+'"></label><button class="ib" data-ract="adel" data-i="'+i+'" aria-label="Remove argument">'+ic('trash')+'</button></div>'}).join('');
+ return'<div class="two">'+F('Option A',bi('rp.dil.optA','e.g. use the data for targeted offers'))+F('Option B',bi('rp.dil.optB','e.g. ask for consent before using it'))+'</div><div class="rx-balw">'+calc('rpx:bal')+'</div>'+
+ (rows||'<p class="mu">No arguments yet.</p>')+'<div class="act"><button class="btn o sm" data-ract="aadd" data-k="A">'+ic('plus')+'Argument for A</button><button class="btn o sm" data-ract="aadd" data-k="B">'+ic('plus')+'Argument for B</button>'+(X.args.length?'':'<button class="btn o sm" data-ract="aex">'+ic('spark')+'Try an example</button>')+'</div>'+
+ '<h3 class="cx-h">My position</h3><p class="mu">After weighing both sides, where do you stand? You can choose an option or a qualified middle path.</p><div class="px-chips">'+[['A','Option A'],['B','Option B'],['M','A middle path, with conditions']].map(function(o){var on=X.pos===o[0];return'<button type="button" class="px-chip'+(on?' on':'')+'" data-ract="pos" data-k="'+o[0]+'" aria-pressed="'+on+'">'+o[1]+'</button>'}).join('')+'</div>'+
+ F('Why? Justify it with reasons, evidence and likely impact',bt('rpx.just','e.g. I support asking for consent because… The evidence from… shows… The impact on guests would be…',4))+calc('rpx:just')}
+CALC['rpx:just']=function(){var t=ST.rpx.just||'',w=rxWords(t);if(!w&&!ST.rpx.pos)return'';
+ var ck=[[!!ST.rpx.pos,'Position chosen'],[/\bbecause\b|\bsince\b|\btherefore\b|\bso\b/i.test(t),'Gives a reason'],[/source|data|evidence|research|interview|survey|study|report|according/i.test(t),'Refers to evidence'],[/impact|affect|consequence|result|harm|benefit/i.test(t),'Considers impact'],[/however|although|but|while|despite|counter/i.test(t),'Acknowledges the other side'],[w>=40,'At least 40 words ('+w+' so far)']];
+ var n=ck.filter(function(c){return c[0]}).length;
+ return'<div class="rx-ck">'+ck.map(function(c){return'<span class="'+(c[0]?'ok':'')+'">'+(c[0]?'✓':'○')+' '+c[1]+'</span>'}).join('')+'</div><p class="mu">'+(n===ck.length?'A justified position. Criterion C looks for exactly this: reasoning tied to evidence, with impact considered.':'Criterion C rewards a position supported by reasoning, evidence and thought about impact.')+'</p>'};
+
+/* research question lab */
+CALC['rpx:rq']=function(){var t=(ST.rpx.rq||'').trim(),d=ST.rp.dil,w=rxWords(t);
+ if(!t)return'<p class="mu">Type a research question, or start from a stem below. The checks update as you type.</p>';
+ var fw=(d.field||'').toLowerCase().split(/\W+/).filter(function(x){return x.length>3}),gw=(d.groups||'').toLowerCase().split(/\W+/).filter(function(x){return x.length>3}),lt=t.toLowerCase();
+ var ck=[[/\?$/.test(t),'Phrased as a question','End with a question mark.'],
+  [/\bshould\b|\bought\b|to what extent|justif|\bright\b|\bfair\b|\bethical\b|\bacceptable\b/i.test(t),'Ethical framing','Use “should”, “to what extent is it justifiable” or similar, so the question asks for a judgement.'],
+  [fw.length?fw.some(function(x){return lt.indexOf(x)>-1}):/industry|business|hotel|hospital|design|media|sport|engineer|software|fashion|finance|tourism|marketing|education|law|health|career|profession|company|brand|studio|firm/i.test(t),'Career context named','Name your career field so the dilemma sits inside it.'],
+  [/\bor\b|versus|\bvs\b|rather than|at the expense of|even if|weighed against|while/i.test(t),'Two options in tension','Show both options, for example “… rather than …”.'],
+  [gw.length?gw.some(function(x){return lt.indexOf(x)>-1}):/customer|client|patient|employee|staff|guest|worker|user|student|communit|public|consumer|supplier|athlete|citizen|famil|children|people/i.test(t),'People affected named','Name who is affected, so you can explore their perspectives.'],
+  [w>=12&&w<=35,'Focused length ('+w+' words)',w<12?'Add context: who decides, and where?':'Trim it: a focused question is usually 12 to 35 words.'],
+  [!/^(what is|what are|how many|how much|when |who invented|define)/i.test(t),'Not a simple fact question','Avoid questions that have one factual answer.']];
+ var n=ck.filter(function(c){return c[0]}).length,p=Math.round(n/ck.length*100),lv=n>=6?['Strong','g']:(n>=4?['Developing','a']:['Needs work','r']);
+ return'<div class="rx-meter"><div class="rx-mt"><i class="'+lv[1]+'"'+rxAn('rxrq','width',p+'%','0%')+'></i></div><b class="'+lv[1]+'">'+lv[0]+' · '+n+' of '+ck.length+' checks</b></div>'+(rxKick(),'')+
+ '<ul class="rx-checks">'+ck.map(function(c){return'<li class="'+(c[0]?'ok':'')+'"><b>'+(c[0]?'✓':'○')+' '+c[1]+'</b>'+(c[0]?'':'<span>'+c[2]+'</span>')+'</li>'}).join('')+'</ul><p class="mu">These are quick checks, not a judgement. Your supervisor will help you refine the question.</p>'};
+function rxV(){var d=ST.rp.dil;return{f:rxLow(d.field)||'[your career field]',a:rxLow(d.optA)||'[option A]',b:rxLow(d.optB)||'[option B]',g:rxLow(d.groups)||'[the people affected]'}}
+CALC['rpx:stems']=function(){var v=rxV();return'<div class="rx-stems">'+RXSTEM.map(function(f,i){return'<button type="button" class="rx-stem" data-ract="stem" data-i="'+i+'"><span>Use</span>'+esc(f(v))+'</button>'}).join('')+'</div>'};
+function rxRQ(){
+ return F('Career field',bi('rp.dil.field','e.g. hospitality management'))+F('Who is affected?',bi('rp.dil.groups','e.g. guests, staff and the hotel owners'))+
+ F('My research question',bt('rpx.rq','e.g. In hospitality management, to what extent is it justifiable to use guests’ personal data for targeted offers rather than ask for consent first?',3))+calc('rpx:rq')+
+ '<h3 class="cx-h">Start from a stem</h3><p class="mu">Stems fill in from your career field, options and stakeholders. Edit the result in your own words.</p>'+calc('rpx:stems')}
+
+/* criteria explorer */
+function rxCrit(){var X=ST.rpx,c=COMP.rp.crit.filter(function(x){return x.k===X.crit})[0]||COMP.rp.crit[2],cols={A:'#2B5866',B:'#3E6B4F',C:'#9A7424',D:'#6B4E8A',E:'#8C1D2F'},v=X.cv[c.k];if(v==null||v==='')v=Math.ceil(c.max/2);
+ return'<div class="rx-sb" role="group" aria-label="Choose a criterion">'+COMP.rp.crit.map(function(x){var on=x.k===c.k;return'<button type="button" class="rx-seg'+(on?' on':'')+'" style="flex:'+x.max+';--pc:'+cols[x.k]+'" data-ract="crit" data-k="'+x.k+'" aria-pressed="'+on+'"><b>'+x.k+'</b><small>'+x.max+' marks</small></button>'}).join('')+'</div><p class="mu rx-sbn">34 marks in total. Criteria C and E carry the most. You need grade D or higher for the CP certificate; the IB sets grade boundaries after marking.</p>'+
+ '<div class="px-detail rx-cdet" style="--pc:'+cols[c.k]+'"><div class="px-dh"><span class="px-n">Criterion '+c.k+' · '+c.max+' marks</span><h3>'+c.n+'</h3></div><div class="px-db"><label class="rx-sl">Slide to a mark and read what it looks like<input type="range" min="0" max="'+c.max+'" data-b="rpx.cv.'+c.k+'" value="'+v+'" style="--pc:'+cols[c.k]+'"></label>'+calc('rpx:band')+
+ '<div class="act"><button type="button" class="btn sm" data-ract="self" data-k="'+c.k+'">'+ic('check')+'Use this as my self-rating</button><a class="btn o sm" href="#rp-tools">Open the full self-check</a></div></div></div>'+calc('rpx:selftot')}
+CALC['rpx:band']=function(){var X=ST.rpx,c=COMP.rp.crit.filter(function(x){return x.k===X.crit})[0]||COMP.rp.crit[2],v=X.cv[c.k];if(v==null||v==='')v=Math.ceil(c.max/2);v=num(v);
+ var bi2=-1;c.bands.forEach(function(b,i){if(v>=b[0]&&v<=b[1])bi2=i});var nx=c.bands[bi2+1];
+ return'<div class="rx-mark"><b>'+v+'</b><span>of '+c.max+'</span></div><div class="rx-band">'+(bi2<0?'<p><b>0 marks.</b> The work does not reach the standard of the first band.</p>':'<p><b>Band '+c.bands[bi2][0]+' to '+c.bands[bi2][1]+'.</b> '+c.bands[bi2][2]+'.</p>')+(nx?'<p class="rx-up">'+ic('arrow')+'<span><b>To reach '+nx[0]+' to '+nx[1]+':</b> '+nx[2]+'.</span></p>':'<p class="rx-up">'+ic('check')+'<span>This is the top band.</span></p>')+'</div>'};
+CALC['rpx:selftot']=function(){var t=0,n=0;COMP.rp.crit.forEach(function(c){var v=ST.rp.self[c.k];if(v!==''&&v!=null){t+=num(v);n++}});
+ return n?'<div class="stat" style="margin-top:14px"><b>'+t+'</b> of 34 from your self-ratings ('+n+' of 5 criteria rated)</div>'+bar(t,34,''):''};
+
+/* format finder */
+function rxFormat(){var X=ST.rpx,sc={written:0,visual:0,audio:0,av:0},ans=0;
+ var qs=RXF.q.map(function(q,i){var a=X.ff[i];if(a!=null&&a!=='')ans++;
+  if(i<3&&sc[a]!=null)sc[a]+=2;if(i===3){if(a==='little'){sc.written+=1;sc.av-=2;sc.audio-=1}if(a==='lots'){sc.av+=1;sc.audio+=1}}
+  return'<div class="rx-fq"><p><span>'+(i+1)+'</span>'+q[0]+'</p><div class="px-chips">'+q[1].map(function(o){var on=a===o[0];return'<button type="button" class="px-chip'+(on?' on':'')+'" data-ract="ff" data-i="'+i+'" data-k="'+o[0]+'" aria-pressed="'+on+'">'+o[1]+'</button>'}).join('')+'</div></div>'}).join('');
+ var res='';if(ans===RXF.q.length){var keys=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]}),top=keys[0],f=RXF.f[top],alt=RXF.f[keys[1]];
+  res='<div class="rx-fr"><small>Worth exploring first</small><h3>'+f[0]+'</h3><p>'+f[1]+'</p><p class="mu">'+f[2]+'</p><p class="rx-alt">Also consider: <b>'+alt[0]+'</b></p><button type="button" class="btn o sm" data-ract="ffreset">Start again</button></div>'}
+ else res='<div class="rx-fr rx-fr0"><p class="mu">Answer all four questions to see a suggestion. ('+ans+' of 4 answered)</p></div>';
+ return'<div class="rx-ffg"><div>'+qs+'</div>'+res+'</div><p class="mu">This is a starting point. Study the conventions of the format first, and agree your choice with your supervisor using the IB’s format decision tree. See <a href="#rp-tsra">RP at TSRA</a> for two worked routes.</p>'}
+
+/* viva voce simulator */
+function rxViva(){var V=ST.rpx.viva,i=num(V.i),q=RXV[i];
+ return'<div class="rx-viva"><div class="rx-vq"><small>Question '+(i+1)+' of '+RXV.length+'</small><p>“'+q+'”</p><div class="act"><button type="button" class="btn sm" data-ract="vdraw">'+ic('spark')+'Draw another</button><button type="button" class="btn o sm" data-ract="vstart" id="rx-vbtn">'+ic('clock')+'Start 2-minute answer</button></div></div>'+
+ '<div class="rx-vt"><svg viewBox="0 0 120 120" class="px-svg"><circle cx="60" cy="60" r="52" fill="none" stroke="#E8EEE9" stroke-width="9"/><circle id="rx-varc" cx="60" cy="60" r="52" fill="none" stroke="#8C1D2F" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90 60 60)"/><text id="rx-vtx" x="60" y="68" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="24" font-weight="600" fill="#17231D">2:00</text></svg></div></div>'+
+ F('Notes on my answer',bt('rpx.viva.n.'+i,'Key points, examples from my journal, what I would say next time',3))+
+ '<div class="rx-vf">'+bc('rpx.viva.done.'+i,'I have practised this question out loud')+'</div>'+calc('rpx:vc')}
+CALC['rpx:vc']=function(){var V=ST.rpx.viva,i=num(V.i),dn=RXV.filter(function(x,j){return V.done[j]}).length;
+ return'<div class="stat">'+'<b>'+dn+'</b> of '+RXV.length+' questions practised</div>'+bar(dn,RXV.length,dn===RXV.length?'ok':'')+
+ '<div class="rx-vdots">'+RXV.map(function(x,j){return'<button type="button" class="'+(V.done[j]?'ok ':'')+(j===i?'on':'')+'" data-ract="vpick" data-i="'+j+'" aria-label="Question '+(j+1)+(V.done[j]?', practised':'')+'">'+(j+1)+'</button>'}).join('')+'</div>'};
+function rxTimer(){clearInterval(_rxT);var end=Date.now()+120000,btn=document.getElementById('rx-vbtn');if(btn)btn.innerHTML=ic('clock')+'Restart';
+ _rxT=setInterval(function(){var a=document.getElementById('rx-varc'),tx=document.getElementById('rx-vtx');if(!a||!tx){clearInterval(_rxT);return}
+  var left=Math.max(0,end-Date.now()),s=Math.ceil(left/1000);tx.textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2);a.style.strokeDashoffset=(326.7*(1-left/120000)).toFixed(1);
+  if(left<=0){clearInterval(_rxT);tx.textContent='Done';if(btn)btn.innerHTML=ic('clock')+'Start again'}},250)}
+
+/* rules at a glance (content unchanged from the previous page) */
+function rxRules(){return acc([
+ ['What you produce',P('You investigate a real ethical dilemma in your career-related field. You research differing perspectives, reach and justify a personal position, and reflect on your process. Your project includes:')+O(['An ethical dilemma linked to a specific career field, as the main focus.','Contexts and perspectives examined in a balanced way, including the impact on different groups.','Research drawn from varied sources that show differing viewpoints.','A personal position, justified by reasoning and its likely impact.','Clear communication, with suitable terminology and structure.','A written reflection on your process, your evaluation and what you learned (the RP/FRF).','References and a bibliography in one consistent style. The IB does not prescribe a style.']),1],
+ ['Formats, length and time',note('g','Podcast is a format','A podcast counts as an audio submission. Include a transcript as an appendix. The transcript does not count towards the limit and is not marked. Use the word or time equivalence in the IB guide, and check it with your supervisor before you record.')+table(['Item','Requirement'],[['Format','Written, visual, audio (including podcast) or audio-visual. Choose one that suits your dilemma or career field.'],['Length','Up to 4,000 words, or the equivalent in time or content for other formats. The guide counts the reflection within this total.'],['RP/FRF reflection','Up to 1,000 words, submitted as a separate file'],['Your own work','At least 50 hours of independent work'],['Supervisor support','3 to 6 hours, including the viva voce'],['Appendices','Bibliography, and a transcript for audio or audio-visual work. These are not marked and do not count in the limit.'],['Language','English, Spanish or French']])+note('i','School outline','TSRA’s RP outline uses the same figures: up to 4,000 words (or equivalent) including a final reflection of up to 1,000 words. See <a href="#rp-tsra">RP at TSRA</a> for the stages, workshops and calendar.')],
+ ['How it is assessed',P('Examiners mark five criteria out of 34 marks in total. You need grade D or higher to earn the certificate. The IB sets the grade boundaries after examining.')+table(['Criterion','Marks','What it looks for'],COMP.rp.crit.map(function(c){return['<b>'+c.k+'</b> '+c.n,c.max,c.bands.map(function(b){return'<b>'+b[0]+'–'+b[1]+':</b> '+b[2]}).join('<br>')]}))+P('Assessment objectives: AO1 knowledge and understanding, AO2 application and analysis, AO3 synthesis and evaluation, AO4 communication of research.')],
+ ['Academic integrity and AI',U(['The work must be your own. Your supervisor comments on one final draft only, so proofread your own drafts.','You may talk through ideas with others, but you must not co-write or share assessed work.','Tools that check spelling and grammar, or help format references, are fine.','Using software or AI to write the assessed work is not allowed. AI output may be used as a resource only if you acknowledge and cite it.','A breach can put your CP certificate at risk.'])+'<p>See the <a href="'+CFG.aiSite+'">AI Student Guide</a> for the acknowledgement formatter and prompt help.</p>']])}
+
+/* actions */
+function rxAct(e){var b=e.target.closest('[data-ract]');if(!b||!view.contains(b))return;e.preventDefault();var a=b.getAttribute('data-ract'),k=b.getAttribute('data-k'),i=+b.getAttribute('data-i'),X=ST.rpx;
+ if(a==='vstart'){rxTimer();return}
+ if(a==='sel'||a==='go'){X.sel=k;if(a==='go'){saveST();render(true);var d=document.getElementById('rx-journey');if(d)d.scrollIntoView({behavior:'smooth'});return}}
+ else if(a==='st')X.st[k]=i;
+ else if(a==='jr'){ST.jr.rp.push({d:today(),t:'['+k+'] '+rxGet(k).todo[0]+'\n'});if(!rxS(k))X.st[k]=1;saveST();location.hash='#rp-tools';return}
+ else if(a==='crit'){X.crit=k;if(b.classList.contains('rx-crt')){saveST();render(true);var c=document.getElementById('rx-criteria');if(c)c.scrollIntoView({behavior:'smooth'});return}}
+ else if(a==='self'){var v=X.cv[k];if(v==null||v===''){var cc=COMP.rp.crit.filter(function(x){return x.k===k})[0];v=Math.ceil(cc.max/2)}ST.rp.self[k]=String(num(v));saveST();upd();b.innerHTML=ic('check')+'Saved to my self-check';return}
+ else if(a==='quiz')X.quiz[i]=k;
+ else if(a==='qreset')X.quiz={};
+ else if(a==='aadd')X.args.push({s:k,t:'',who:'',w:3});
+ else if(a==='adel')X.args.splice(i,1);
+ else if(a==='aex'){if(!ST.rp.dil.optA)ST.rp.dil.optA='use guest data for targeted offers';if(!ST.rp.dil.optB)ST.rp.dil.optB='ask for consent first';X.args=[{s:'A',t:'Personalised offers raise revenue and protect jobs',who:'Hotel owners',w:4},{s:'A',t:'Many guests like offers that match their interests',who:'Guests',w:2},{s:'B',t:'Guests did not agree to this use of their data',who:'Guests',w:5},{s:'B',t:'Data protection law expects a clear purpose and consent',who:'Regulators',w:4},{s:'A',t:'Competitors already personalise their offers',who:'Marketing staff',w:3}]}
+ else if(a==='pos')X.pos=X.pos===k?'':k;
+ else if(a==='stem')X.rq=RXSTEM[i](rxV());
+ else if(a==='ff')X.ff[i]=k;
+ else if(a==='ffreset')X.ff={};
+ else if(a==='vdraw'){var pool=RXV.map(function(x,j){return j}).filter(function(j){return j!==num(X.viva.i)&&!X.viva.done[j]});if(!pool.length)pool=RXV.map(function(x,j){return j}).filter(function(j){return j!==num(X.viva.i)});X.viva.i=pool[Math.floor(Math.random()*pool.length)];clearInterval(_rxT)}
+ else if(a==='vpick'){X.viva.i=i;clearInterval(_rxT)}
+ saveST();render(true);
+ if(a==='sel'&&e.type==='keydown'){var w=document.querySelector('.rx-st.on');if(w)w.focus()}}
+view.addEventListener('click',rxAct);
+view.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.rx-st[data-ract]'))rxAct(e)});
+window.addEventListener('hashchange',function(){clearInterval(_rxT)});
+
+PAGES.rp=function(){
+ return head('rp','Reflective project','An independent project in which you explore an ethical dilemma linked to your career area. It is the one core component that the IB assesses externally.')+
+ rxMission()+
+ '<div id="rx-journey">'+box('Your RP journey','layers',P('Eight stations from proposal to upload. Select a station to see what happens, what to keep and what to watch out for. Mark each one as you go: the trail fills in and the marker moves.')+rxJourney())+'</div>'+
+ box('Issue or dilemma?','bulb',P('The most common early mistake is choosing an issue rather than a dilemma. Sort eight career cases.')+rxSort())+
+ box('Tension balance','scale',P('A dilemma has two defensible options. Add the arguments for each, say whose view each one represents, and give it a weight. Watch the balance tip, then take and justify your own position.')+rxBalance())+
+ box('Research question lab','target',P('Draft your question and test it against seven quick checks.')+rxRQ())+
+ '<div id="rx-criteria">'+box('Criteria explorer','chart',P('Select a criterion, then drag the slider to see what the work looks like at each mark and what it takes to move up a band.')+rxCrit())+'</div>'+
+ box('Format finder','pen',P('Four quick questions point you to a format worth exploring.')+rxFormat())+
+ box('Viva voce simulator','chat',P('The viva voce is a short conversation with your supervisor about your process. Draw a question, start the timer and answer out loud.')+rxViva())+
+ box('Rules at a glance','shield',rxRules())+
+ '<div class="note i"><b>Ready to work?</b><p>The <a href="#rp-tools">RP workbench</a> has your milestones, word budget, criteria self-check, hours, supervisor log, source log and learning journal.</p></div>'+pager('rp')};
 document.getElementById('menu').addEventListener('click',function(){var o=navEl.classList.toggle('on');this.setAttribute('aria-expanded',o)});
 document.getElementById('logoI').innerHTML=ic('layers');document.getElementById('srI').innerHTML=ic('search');document.getElementById('menuI').innerHTML=ic('menu');
 var _fb=document.getElementById('fBy');if(_fb)_fb.textContent='Created by '+CFG.name+' | '+CFG.role;
