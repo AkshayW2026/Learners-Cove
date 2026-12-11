@@ -872,6 +872,11 @@ html:has(.sc-home){scroll-behavior:smooth}
 .sc-app footer#foot .soc a{color:var(--ink)}
 .sc-app .inner{padding-bottom:10px}
 </style>
+<script>/* embed mode: used when this page is shown inside the DP Core Hub */
+(function(){if(!/[?&]embed=1/.test(location.search))return;var d=document.documentElement;d.classList.add('lc-embed');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(!h||h.charAt(0)==='#'||/^(mailto|tel|javascript):/i.test(h))return;if(!a.target)a.target='_top'},true);})();</script>
+<style>.lc-embed .sc-skip,.lc-embed .sc-util,.lc-embed .sc-mast,.lc-embed .sc-nav,.lc-embed .sc-hero,.lc-embed .sc-next,.lc-embed .sc-foot,.lc-embed #side,.lc-embed .top,.lc-embed #visitBox,.lc-embed #foot{display:none!important}
+.lc-embed,.lc-embed body{background:transparent!important;overflow:hidden}.lc-embed .app{display:block!important;min-height:0!important;border:0!important}.lc-embed main{margin:0!important}.lc-embed .inner{max-width:none!important;padding:4px 2px 0!important}.lc-embed .sc-app{padding:0!important}</style>
 </head>
 <body class="sc-page sc-page--ee">
 <a class="sc-skip" href="#sc-main">Skip to content</a>
@@ -914,6 +919,7 @@ html:has(.sc-home){scroll-behavior:smooth}
       <a href="senior-personal-project.html#crit-a">Success criteria and action plan</a>
       <a href="senior-personal-project.html#report">Build your report</a>
       <div class="sc-grp">Grades 11&ndash;12 &middot; DP</div>
+      <a href="dp-hub.html">DP Core Hub<small>TOK, extended essay and CAS</small></a>
       <a href="senior-ee-ai-integrity.html#ee-stages">Extended essay: stages and AI</a>
       <a href="senior-ee-ai-integrity.html#supervisor-mode">EE supervisor mode</a>
       <div class="sc-grp">Grades 11&ndash;12 &middot; CP</div>
