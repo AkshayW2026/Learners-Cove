@@ -986,6 +986,139 @@ html:has(.sc-home){scroll-behavior:smooth}
 .dx-aihint{font-size:14px;color:var(--mut);display:flex;gap:6px;align-items:center;margin:8px 0 0}
 @media(max-width:700px){.dx-aip,.dx-tl3{grid-template-columns:1fr}}
 #eeai.xo{height:1500px}
+/* ===== TOK studio ===== */
+.bld2{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dx-tog button[aria-pressed=true]{background:var(--deep);color:#fff}
+.tk-lab{display:block;font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--pc,var(--maroon));margin-bottom:3px}
+.tk-c{text-align:center;margin:6px 0 0}
+.tk-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center;background:radial-gradient(circle at 85% 15%,rgba(198,161,91,.28),transparent 40%),linear-gradient(135deg,#132720 0%,#1E3A31 50%,#5A1626 100%);color:#fff;border-radius:16px;padding:clamp(22px,4vw,42px);margin:4px 0 22px;position:relative;overflow:hidden}
+.tk-hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.4px);background-size:22px 22px;mask-image:linear-gradient(90deg,transparent 40%,#000);-webkit-mask-image:linear-gradient(90deg,transparent 40%,#000);pointer-events:none}
+.tk-hero>div{position:relative}
+.tk-hero h1{font-size:clamp(28px,3.8vw,44px);color:#fff;margin:6px 0 12px;line-height:1.1}.tk-hero h1 em{color:var(--gold)}
+.tk-hero p{color:#D8E0DA;max-width:60ch}
+.tk-hb{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.tk-hb .btn.gh{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3)}.tk-hb .btn.gh:hover{background:rgba(255,255,255,.2)}
+.tk-hr{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}
+.tk-hs{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:baseline}.tk-hs b{font:700 26px var(--display);color:#fff;text-align:right}.tk-hs b small{font-size:14px;opacity:.7}.tk-hs span{font-size:13.5px;color:#C9D4CD}
+.tk-trail{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;margin:0 0 26px;counter-reset:s;position:relative}
+.tk-st{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;text-decoration:none;color:var(--mut);font-size:13px;line-height:1.3;padding:0 4px;position:relative}
+.tk-st::before{content:"";position:absolute;top:19px;left:-50%;width:100%;height:3px;background:var(--line);z-index:0}
+.tk-st:first-child::before{display:none}
+.tk-st.done::before{background:var(--g)}
+.tk-st b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);font:700 15px var(--display);color:var(--ink);position:relative;z-index:1;transition:transform .2s}
+.tk-st b svg{width:18px;height:18px}
+.tk-st.done b{background:var(--g);border-color:var(--g);color:#fff}
+.tk-st.cur b{border-color:var(--maroon);box-shadow:0 0 0 5px color-mix(in srgb,var(--maroon) 18%,transparent);animation:tkPulse 2s ease-in-out infinite}
+.tk-st.cur span{color:var(--ink);font-weight:700}
+.tk-st:hover b,.tk-st:focus-visible b{transform:scale(1.08)}.tk-st:focus-visible{outline:none}.tk-st:focus-visible span{text-decoration:underline}
+@keyframes tkPulse{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--maroon) 6%,transparent)}}
+.tk-mapw{display:grid;grid-template-columns:minmax(280px,440px) 1fr;gap:26px;align-items:center}
+.tk-map{width:100%;height:auto;display:block}
+.tk-map .o1,.tk-map .o2{fill:none;stroke:var(--line);stroke-dasharray:3 5}
+.tk-map .ln{stroke:var(--line);stroke-width:1.2}.tk-map .ln.d{stroke-dasharray:2 4}
+.tk-node{cursor:pointer}.tk-node circle{fill:var(--c);fill-opacity:.88;transition:fill-opacity .2s,transform .2s;transform-box:fill-box;transform-origin:center}
+.tk-node text{fill:#fff;font:700 10.5px var(--body);pointer-events:none}
+.tk-node:hover circle:first-child{fill-opacity:1;transform:scale(1.06)}
+.tk-node.on circle:first-child{fill-opacity:1;stroke:#fff;stroke-width:3;filter:drop-shadow(0 3px 8px rgba(0,0,0,.25))}
+.tk-node .rg{fill:none;stroke:var(--gold);stroke-width:3}
+.tk-node:focus{outline:none}.tk-node:focus-visible circle:first-child{stroke:var(--gold);stroke-width:4}
+.tk-md{animation:pxIn .3s ease}
+.tk-fq{list-style:none;padding:0!important;margin:0 0 4px!important}.tk-fq li{padding:8px 0;border-bottom:1px dotted var(--line);margin:0}.tk-fq small{display:block;font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--pc)}
+.tk-fw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tk-fw>div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tk-fw span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--forest);color:#fff;font:700 13px var(--display);margin-right:6px}.tk-fw b{font-family:var(--display);font-size:17px}.tk-fw p{font-size:14px;margin:6px 0}.tk-fw q{font-style:italic;font-size:14px;color:var(--maroon)}
+.tk-con{margin-top:12px;background:var(--tint);border-radius:12px;padding:14px 16px;animation:pxIn .3s ease}.tk-con h3{margin:0 0 6px!important;color:var(--forest)}.tk-con q{display:block;font-family:var(--display);font-style:italic;font-size:17px;margin:0 0 8px}
+.tk-split{display:flex;gap:8px;margin:0 0 14px}.tk-split a,.tk-split i{border-radius:12px;padding:14px 16px;color:#fff;text-decoration:none;display:flex;flex-direction:column;gap:2px;background:linear-gradient(135deg,#2B5866,#1E3A31)}
+.tk-split a:last-child{background:linear-gradient(135deg,#8C1D2F,#5A1626)}.tk-split a:hover{filter:brightness(1.1)}
+.tk-split small{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.8}.tk-split b{font:700 22px var(--display)}.tk-split span{font-size:14px;opacity:.9}
+.tk-split.sm i{position:relative;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:0;height:44px;overflow:hidden;font-style:normal}
+.tk-split.sm i::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--f);background:linear-gradient(90deg,#2B5866,#8C1D2F);transition:width .5s}
+.tk-split.sm i span{position:relative;padding:12px;font-weight:700;color:var(--ink);mix-blend-mode:normal}
+.tk-tl{list-style:none;padding:0!important;margin:0 0 12px!important;border-left:3px solid var(--gold);max-width:none!important}
+.tk-tl li{position:relative;padding:0 0 14px 20px;margin:0}.tk-tl li::before{content:"";position:absolute;left:-8px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--gold)}
+.tk-tl small{font:600 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}.tk-tl p{margin:2px 0 4px}.tk-tl a{font-weight:700;font-size:14px;display:inline-flex;gap:4px;align-items:center;color:var(--maroon)}
+.tk-tl a svg,.tk-acts a svg{width:14px;height:14px}
+.tk-tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid var(--line);margin:8px 0 14px}
+.tk-tabs button{border:0;background:none;padding:9px 12px;font:600 14px var(--body);color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:6px;align-items:center}
+.tk-tabs button span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--bg);font-size:11px}
+.tk-tabs button.on{color:var(--pc);border-color:var(--pc)}.tk-tabs button.on span{background:var(--pc);color:#fff}
+.tk-tabs button:focus-visible{outline:2px solid var(--maroon)}
+.tk-el{animation:pxIn .3s ease}
+.tk-kqr{display:flex;gap:10px;align-items:center;background:var(--tint);border-radius:10px;padding:10px 12px;margin:8px 0}.tk-kqr q{flex:1;font-family:var(--display);font-style:italic;font-size:16.5px}.tk-kqr .ib{flex:none;width:32px;height:32px}
+.ib svg{width:16px;height:16px}.ib.on{background:var(--gold);border-color:var(--gold);color:var(--deep)}.ib:disabled{opacity:.35;cursor:default}
+.tk-mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}.tk-mini a{border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink);background:var(--paper)}.tk-mini a:hover{border-color:var(--maroon)}.tk-mini small{display:block;color:var(--mut)}
+.tk-cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 12px}.tk-cmp>div{border:1px solid var(--line);border-top:5px solid var(--pc);border-radius:10px;padding:12px 14px;background:var(--paper)}
+.tk-cmp small{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--pc)}.tk-cmp p{font-size:14.5px;margin:6px 0}.tk-cmp q{display:block;font-style:italic;margin:0 0 6px}.tk-cmp .mu{font-size:13.5px}
+.tk-gq{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.tk-gq small{flex-basis:100%;font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}.tk-gq q{flex:1;font-family:var(--display);font-style:italic;font-size:18px;min-width:220px}
+.tk-grid{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}.tk-grid th,.tk-grid td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tk-grid thead th{background:var(--deep);color:#fff;font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.tk-grid tbody th{font-family:var(--display);font-size:15.5px;white-space:nowrap}.tk-grid tbody th i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pc);margin-right:8px}
+.tk-grid tbody tr:nth-child(even){background:var(--paper)}
+.tk-feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 22px}.tk-feat>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative;overflow:hidden}
+.tk-feat b{position:absolute;right:10px;top:-6px;font:700 54px var(--display);color:var(--tint)}.tk-feat span{display:block;font:700 17px var(--display);position:relative;color:var(--maroon)}.tk-feat small{display:block;color:var(--mut);font-size:13.5px;position:relative;margin-top:4px}
+.tk-lad{list-style:none;padding:0!important;margin:0!important;counter-reset:l;max-width:none!important}
+.tk-lad>li{counter-increment:l;position:relative;padding:0 0 18px 48px;margin:0}
+.tk-lad>li::before{content:counter(l);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;font:700 15px var(--display)}
+.tk-lad>li::after{content:"";position:absolute;left:16px;top:36px;bottom:2px;width:2px;background:var(--line)}.tk-lad>li:last-child::after{display:none}
+.tk-lad>li>b{display:block;margin:6px 0 8px;font-family:var(--display);font-size:17px}
+.tk-lad textarea,.tk-lad select{font:15px var(--body);padding:10px 12px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);width:100%}
+.tk-opts{display:grid;gap:2px}
+.tk-meter{display:flex;gap:12px;align-items:center;margin:4px 0 10px}.tk-meter>div{display:flex;gap:4px;flex:1}.tk-meter i{flex:1;height:10px;border-radius:5px;background:var(--line)}.tk-meter i.on{background:var(--g)}.tk-meter b{font-family:var(--display)}
+.tk-tests{list-style:none;padding:0!important;margin:0 0 10px!important}.tk-tests li{display:flex;gap:10px;align-items:flex-start;margin:6px 0;color:var(--a)}.tk-tests li.ok{color:var(--g)}.tk-tests svg{width:18px;height:18px;flex:none;margin-top:2px}
+.tk-tests span{color:var(--ink)}.tk-tests small{display:block;color:var(--mut);font-size:13.5px}
+.tk-sortg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 10px}
+.tk-bank{padding-left:24px!important;max-width:none!important}.tk-bank li{display:list-item;margin:4px 0;padding:8px 0;border-bottom:1px dotted var(--line)}.tk-bank li>span{font-style:italic}.tk-bank li>div{float:right;display:flex;gap:4px;margin-left:10px}.tk-bank li::after{content:"";display:block;clear:both}
+.tk-filt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 16px;display:grid;gap:12px}.tk-filt.sm{background:var(--paper);padding:12px 14px}.tk-filt .fld{margin:0}
+.tk-fl{display:block;font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.px-chip[style*="--pc"]{border-left:4px solid var(--pc)}.px-chip[style*="--pc"].on{background:var(--pc);border-color:var(--pc)}
+.tk-exg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:24px}
+.tk-ex{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--pc);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;animation:pxIn .3s ease both}
+.tk-ex.hl{box-shadow:0 0 0 3px var(--gold)}
+.tk-ex header{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:start}.tk-ex header small{font:600 12px var(--mono);color:var(--mut);grid-column:1}.tk-ex h3{font-size:18px;grid-column:1;margin:2px 0 8px}.tk-ex header .ib{grid-column:2;grid-row:1/span 2}
+.tk-ex>p{font-size:14.5px;margin:0 0 8px}.tk-ex q{display:block;font-family:var(--display);font-style:italic;background:var(--tint);border-radius:8px;padding:8px 10px;margin:0 0 8px}
+.tk-use{font-size:14px;color:var(--mut)}.tk-use b{display:block;color:var(--ink);font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.tk-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:6px}.tk-tags span{font:600 11.5px var(--body);padding:3px 9px;border-radius:20px;background:color-mix(in srgb,var(--pc) 14%,transparent);color:var(--pc)}.tk-tags .cn{background:var(--bg);color:var(--mut);border:1px solid var(--line)}
+.tk-steps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}.tk-steps>div{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 14px 5px 5px;font-weight:600;font-size:14px}
+.tk-steps b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font:700 13px var(--display)}.tk-steps b svg{width:14px;height:14px}.tk-steps .ok b{background:var(--g);color:#fff}
+.tk-chosen{background:linear-gradient(135deg,var(--deep),#2B5866);color:#fff;border-radius:12px;padding:16px 18px;margin:0 0 14px}.tk-chosen small{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}.tk-chosen q{display:block;font:italic 22px var(--display);margin:6px 0 10px}.tk-chosen .btn.o{color:#fff;border-color:rgba(255,255,255,.4)}
+.tk-pr{list-style:none;padding:0!important;margin:0!important;max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:10px;max-width:none!important}
+.tk-pr li{display:grid;grid-template-columns:36px 1fr auto auto;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);margin:0}.tk-pr li:last-child{border:0}
+.tk-pr li>b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--tint);font:700 14px var(--display);color:var(--forest)}
+.tk-pr li span small{display:block;color:var(--mut);font-size:12.5px}.tk-pr li.on{background:var(--gbg)}.tk-pr li.on>b{background:var(--g);color:#fff}
+.tk-ideas{display:flex;flex-wrap:wrap;gap:8px}.tk-ideas span{background:var(--paper);border:1px dashed var(--gold);border-radius:8px;padding:8px 12px;font-size:14.5px}
+.tk-obj{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start}
+.tk-img img{width:100%;border-radius:10px;display:block;margin-bottom:8px;border:1px solid var(--line)}
+.tk-drop{display:grid;place-items:center;gap:6px;text-align:center;aspect-ratio:4/3;border:2px dashed var(--line);border-radius:12px;color:var(--mut);cursor:pointer;background:var(--paper);font-size:14px;padding:10px}
+.tk-drop:hover,.tk-drop:focus-within{border-color:var(--maroon);color:var(--maroon)}.tk-drop svg{width:30px;height:30px}.tk-drop input{position:absolute;opacity:0;width:1px;height:1px}
+.tk-ow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.tk-ck{display:inline-flex;gap:5px;align-items:center;font-size:13px;padding:3px 9px;border-radius:20px;background:var(--abg);color:var(--a)}.tk-ck svg{width:13px;height:13px}.tk-ck.ok{background:var(--gbg);color:var(--g)}
+.tk-wbar{display:flex;height:30px;border-radius:8px;overflow:hidden;background:var(--bg);border:1px solid var(--line);margin:6px 0}.tk-wbar i{display:grid;place-items:center;color:#fff;font:700 12px var(--mono);transition:width .4s}
+.tk-gal .ph{display:grid;place-items:center;overflow:hidden}.tk-gal .ph img{width:100%;height:100%;object-fit:cover}.tk-gal .ph span{padding:10px;text-align:center;font-size:13px;color:#bbb}.tk-gal .ph svg{width:34px;height:34px;color:#666}
+.tk-gal header h2 span{display:block;font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#999;margin-bottom:4px}.tk-gal .cx{font-style:italic;color:#aaa}
+.tk-dec{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:4px 0 12px}
+.tk-ttl{font:italic 20px/1.45 var(--display);margin:0 0 12px!important}.tk-ttl mark{background:color-mix(in srgb,var(--gold) 35%,transparent);padding:0 3px;border-radius:3px}.tk-ttl mark.c{background:color-mix(in srgb,var(--maroon) 20%,transparent);color:var(--maroon)}
+.tk-pt{padding-left:22px!important}.tk-pt li{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dotted var(--line)}
+.tk-amg{display:grid;gap:14px;margin:0 0 14px}.tk-amg.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.tk-amg.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tk-sec{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--paper)}.tk-sec h3{margin:0 0 10px!important;color:var(--maroon)}
+.tk-sm{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut)}.tk-sm .pg{flex:1;margin:0}.tk-sm b{color:var(--ink)}
+.tk-gym{background:var(--tint);border-radius:12px;padding:16px 18px}.tk-gym small{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}.tk-gym q{display:block;font:italic 20px var(--display);margin:6px 0 12px}
+.tk-gym .px-ex{--pc:var(--maroon);background:var(--card)}
+.tk-da{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 12px}.tk-da>div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}.tk-da b{display:block;font:700 22px var(--display);color:#2B5866}.tk-da span{font-size:12.5px;color:var(--mut)}.tk-da .pg{margin:6px 0 0}
+.tk-tip{display:flex;gap:8px;align-items:flex-start;background:var(--abg);border-radius:8px;padding:8px 12px;font-size:14px}.tk-tip svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--a)}
+.tk-insts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 22px}
+.tk-inst{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}.tk-inst header{background:var(--pc);color:#fff;padding:16px 20px}.tk-inst header small{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.85}.tk-inst header h2{color:#fff;font:italic 20px/1.35 var(--display);margin:6px 0 0}
+.tk-inst>div,.tk-inst>.dx-b2{padding:0 20px}.tk-inst .tk-lvd{padding:4px 20px 14px}.tk-inst .dx-b2{padding-bottom:16px}
+.tk-scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;padding:16px 20px 10px!important}
+.tk-scale button{border:1px solid var(--line);background:var(--bg);border-radius:8px;height:40px;font:700 15px var(--display);cursor:pointer;color:var(--ink)}
+.tk-scale button:hover{border-color:var(--pc)}.tk-scale button:focus-visible{outline:2px solid var(--maroon)}
+.tk-scale .l0{border-bottom:4px solid #2E7D4F}.tk-scale .l1{border-bottom:4px solid #5E9A6E}.tk-scale .l2{border-bottom:4px solid #C6A15B}.tk-scale .l3{border-bottom:4px solid #C98A4A}.tk-scale .l4{border-bottom:4px solid #B3261E}
+.tk-scale button.on{background:var(--pc);border-color:var(--pc);color:#fff}
+.tk-lvd{animation:pxIn .3s ease}.tk-lvd .px-n{color:var(--pc)}.tk-lvd .px-ex{--pc:var(--gold)}
+.tk-wt p{margin-top:8px}
+.tk-start{background:linear-gradient(135deg,var(--deep),#2B5866);color:#fff;border-radius:14px;padding:22px 24px;margin-top:12px;animation:pxIn .3s ease}.tk-start small{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}.tk-start q{display:block;font:italic clamp(20px,2.4vw,28px)/1.3 var(--display);margin-top:8px}.tk-start p{color:#D8E0DA;margin:8px 0 0}
+.tk-acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:14px}.tk-acts article{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--paper);display:flex;flex-direction:column}
+.tk-acts small{font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}.tk-acts h3{margin:4px 0 6px!important;font-size:18px}.tk-acts p{font-size:14.5px}.tk-acts ol{font-size:14px;padding-left:20px!important}.tk-acts a{margin-top:auto;font-weight:700;font-size:14px;display:inline-flex;gap:4px;align-items:center;color:var(--maroon)}
+@media(max-width:1000px){.tk-trail{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:18px}.tk-st:nth-child(5)::before{display:none}.tk-da{grid-template-columns:repeat(3,minmax(0,1fr))}.tk-feat{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.tk-hero,.tk-mapw,.tk-insts,.tk-cmp,.tk-amg.n2,.tk-amg.n3{grid-template-columns:1fr}.tk-obj{grid-template-columns:1fr}.tk-img{max-width:320px}}
+@media(max-width:600px){.tk-trail{grid-template-columns:repeat(2,minmax(0,1fr))}.tk-st:nth-child(odd)::before{display:none}.tk-fw,.tk-feat{grid-template-columns:1fr}.tk-split{flex-direction:column}.tk-scale{grid-template-columns:repeat(6,minmax(0,1fr))}.tk-pr li{grid-template-columns:32px 1fr;}.tk-pr li .ib,.tk-pr li .btn{grid-column:2;justify-self:start}.dx-b3,.dx-b4{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.tk-st.cur b{animation:none}}
 
 </style>
 </head>
@@ -1192,33 +1325,69 @@ var IC2={
 Object.assign(IC,IC2);
 
 /* ---- TOK ---- */
+/* ================= TOK STUDIO: DATA ================= */
 var TOKT=[
- {k:'Knowledge and the knower',g:'core',c:'#8C1D2F',d:'The core theme. You reflect on yourself as a knower: what shapes your perspective, how you know what you claim to know, and where your knowledge comes from.',
-  q:['What makes me the knower I am, and how far does my community shape what I count as knowledge?','How do my own perspectives and biases affect what I notice and what I ignore?','What methods do I rely on to decide whether a claim is true?','What responsibilities do I have as a knower, and to whom?']},
- {k:'Knowledge and technology',g:'opt',c:'#2B5866',d:'How technology changes what we can know, how we know it, who controls knowledge and what we trust.',
-  q:['Has technology widened or narrowed what counts as knowledge?','Whose perspectives are amplified, and whose are silenced, by algorithms?','Can a machine be said to know something?','Who is responsible when knowledge produced by technology causes harm?']},
- {k:'Knowledge and language',g:'opt',c:'#3E6B4F',d:'How language makes knowledge possible, shapes what we can think and can also limit or distort it.',
-  q:['Are there things we can know but cannot put into words?','Does the language I speak shape the way I see the world?','How do labels and classifications change what we know about something?','Is it ever ethical to use language to persuade rather than inform?']},
- {k:'Knowledge and politics',g:'opt',c:'#6B4A7A',d:'How power, authority and political structures influence the production, spread and acceptance of knowledge.',
-  q:['Who gets to decide what knowledge is taught, and why?','Can political knowledge ever be neutral?','How do states and institutions use evidence to justify decisions?','Do people with knowledge have a duty to speak truth to power?']},
- {k:'Knowledge and religion',g:'opt',c:'#9A7424',d:'How religious knowledge systems make sense of the world, what they share with other ways of knowing and where they differ.',
-  q:['What kinds of questions do religions try to answer that other areas of knowledge do not?','Can someone outside a faith understand it fully?','What role do faith, revelation and interpretation play in religious knowledge?','How should conflicting religious claims be handled respectfully?']},
- {k:'Knowledge and indigenous societies',g:'opt',c:'#7A5A1E',d:'How indigenous communities produce, keep and pass on knowledge, and how outsiders should engage with it.',
-  q:['What makes knowledge indigenous, and who has the right to define it?','How might indigenous perspectives challenge dominant knowledge systems?','How is knowledge kept and passed on through oral tradition and practice?','What ethical responsibilities come with researching indigenous knowledge?']},
- {k:'History',g:'aok',c:'#5A3E2B',d:'Knowledge of the past, built from incomplete and interpreted evidence.',
-  q:['Can we ever know the past as it really was?','How does the historian’s own time and place shape the history they write?','What makes one source more reliable than another?','Do historians have a duty to judge the people they study?']},
- {k:'The human sciences',g:'aok',c:'#2E5E8C',d:'Knowledge about human behaviour and societies: psychology, economics, sociology and more.',
-  q:['Can human behaviour be predicted in the way physical events can?','How does the observer affect what is observed in human sciences?','How reliable are surveys, experiments and models of people?','Where should the line be drawn in research involving people?']},
- {k:'The natural sciences',g:'aok',c:'#2E7D4F',d:'Knowledge about the natural world built through observation, experiment and theory.',
-  q:['Is scientific knowledge ever final?','Is there one scientific method or many?','How far can we trust models of things we cannot observe directly?','Should some scientific research not be done at all?']},
- {k:'The arts',g:'aok',c:'#B3261E',d:'Knowledge expressed and gained through creating and responding to works of art.',
-  q:['Can art give us knowledge that nothing else can?','Does the meaning of a work depend on the artist, the audience or both?','How do we judge the quality of a work of art?','Should artists be free to create anything, whatever the consequences?']},
- {k:'Mathematics',g:'aok',c:'#14284B',d:'Knowledge built through proof and abstract reasoning.',
-  q:['Is mathematics discovered or invented?','Why does mathematics describe the physical world so well?','What makes a proof convincing to mathematicians?','Are mathematicians responsible for how their work is used?']}
+ {k:'Knowledge and the knower',g:'core',c:'#8C1D2F',x:'kn',s:'The knower',d:'The core theme. You reflect on yourself as a knower: what shapes your perspective, how you know what you claim to know, and where your knowledge comes from.',
+  q:['What makes me the knower I am, and how far does my community shape what I count as knowledge?','How do my own perspectives and biases affect what I notice and what I ignore?','What methods do I rely on to decide whether a claim is true?','What responsibilities do I have as a knower, and to whom?'],
+  q2:['Is it possible to know something without being able to explain how you know it?','To what extent can we ever step outside our own perspective?','When should we trust the testimony of others over our own experience?','Do we have a duty to change our beliefs when we meet new evidence?'],
+  n:['You as a knower: the communities, experiences and assumptions that shape what you know.','How age, language, culture, nationality and belief shape what each knower takes as true.','The everyday tools knowers use: perception, memory, reasoning, testimony, intuition and trust.','What it means to be a responsible knower: honesty, open-mindedness and caring about truth.'],
+  h:['A family story about a migration, a recipe or a festival: how do you know it is true?','Two friends from different cities describe the same cricket match quite differently.','The Müller-Lyer illusion still fools people who know the two lines are equal.','A forwarded message shared on a family group chat without anyone checking it.']},
+ {k:'Knowledge and technology',g:'opt',c:'#2B5866',x:'te',s:'Technology',d:'How technology changes what we can know, how we know it, who controls knowledge and what we trust.',
+  q:['Has technology widened or narrowed what counts as knowledge?','Whose perspectives are amplified, and whose are silenced, by algorithms?','Can a machine be said to know something?','Who is responsible when knowledge produced by technology causes harm?'],
+  q2:['Does having information at our fingertips mean we know more?','Are algorithms neutral, or do they carry the perspectives of their makers?','How far can we trust knowledge produced by a process we cannot see inside?','Who owns the knowledge created from our personal data?'],
+  n:['How tools from writing to the internet to AI extend, store and change knowledge.','Who designs the technology we rely on, and whose interests and assumptions are built in.','Search engines, sensors, databases, models and machine learning as ways of producing knowledge.','Privacy, surveillance, data ownership and responsibility for automated decisions.'],
+  h:['A chatbot gives a confident answer that cites a source which does not exist.','Face-analysis systems made far more errors on darker-skinned women (Gender Shades study, 2018).','AlphaFold predicted the 3D shapes of proteins from their sequences (2020).','A deepfake video of a public figure spreads before it is debunked.']},
+ {k:'Knowledge and language',g:'opt',c:'#3E6B4F',x:'la',s:'Language',d:'How language makes knowledge possible, shapes what we can think and can also limit or distort it.',
+  q:['Are there things we can know but cannot put into words?','Does the language I speak shape the way I see the world?','How do labels and classifications change what we know about something?','Is it ever ethical to use language to persuade rather than inform?'],
+  q2:['Can a translation ever carry exactly the same knowledge as the original?','Does knowing a second language give you a second perspective on the world?','How do metaphors help, or mislead, scientists and historians?','Is it ever acceptable to use words to soften or hide the truth?'],
+  n:['Language as a way of naming, classifying and sharing what we know.','How different languages and registers frame the world, and whose voices are heard.','Definitions, metaphors, translation and technical vocabulary as tools of knowledge.','Persuasion, propaganda, euphemism and the responsibility of speakers.'],
+  h:['Words that resist translation, such as “jugaad” in Hindi or “wabi-sabi” in Japanese.','News outlets describe the same crowd as “protesters”, “rioters” or “activists”.','Scientists call DNA a “code” or a “blueprint”: how far does the metaphor hold?','Military phrases such as “collateral damage” used in place of civilian deaths.']},
+ {k:'Knowledge and politics',g:'opt',c:'#6B4A7A',x:'po',s:'Politics',d:'How power, authority and political structures influence the production, spread and acceptance of knowledge.',
+  q:['Who gets to decide what knowledge is taught, and why?','Can political knowledge ever be neutral?','How do states and institutions use evidence to justify decisions?','Do people with knowledge have a duty to speak truth to power?'],
+  q2:['Is knowledge ever free from the influence of power?','Can we judge a political claim fairly if we already belong to one side?','How reliable are opinion polls as a way of knowing what people think?','Should governments ever restrict access to knowledge?'],
+  n:['How power and authority shape what is known, taught and believed.','Political perspectives and ideologies, and the voices that are included or left out.','Statistics, polls, official records and the media as tools of political knowledge.','Censorship, propaganda, whistle-blowing and the duty to inform.'],
+  h:['School history textbooks are rewritten after a change of government.','Fact-checkers rate the same speech differently depending on their sources.','Exit polls in a national election differ from the final count.','The Soviet state backed Lysenko’s rejection of genetics, with lasting harm to science and farming.']},
+ {k:'Knowledge and religion',g:'opt',c:'#9A7424',x:'re',s:'Religion',d:'How religious knowledge systems make sense of the world, what they share with other ways of knowing and where they differ.',
+  q:['What kinds of questions do religions try to answer that other areas of knowledge do not?','Can someone outside a faith understand it fully?','What role do faith, revelation and interpretation play in religious knowledge?','How should conflicting religious claims be handled respectfully?'],
+  q2:['Can religious knowledge and scientific knowledge answer the same questions?','How does interpretation change the meaning of a sacred text over time?','Can personal religious experience count as evidence for others?','Should religious knowledge be open to critical questioning by outsiders?'],
+  n:['The questions religions address: meaning, purpose, morality and the sacred.','Insider and outsider perspectives, and the variety of views within each tradition.','Scripture, revelation, interpretation, ritual, tradition and religious experience.','Religious freedom, tolerance and how faith shapes moral choices.'],
+  h:['Different readings of the same verse lead communities to different practices.','Scholars of religion debate whether an outsider can describe a faith accurately.','The Dead Sea Scrolls, found from 1947, changed how scholars date and compare biblical texts.','In 1992 the Catholic Church formally acknowledged errors in its treatment of Galileo.']},
+ {k:'Knowledge and indigenous societies',g:'opt',c:'#7A5A1E',x:'in',s:'Indigenous societies',d:'How indigenous communities produce, keep and pass on knowledge, and how outsiders should engage with it.',
+  q:['What makes knowledge indigenous, and who has the right to define it?','How might indigenous perspectives challenge dominant knowledge systems?','How is knowledge kept and passed on through oral tradition and practice?','What ethical responsibilities come with researching indigenous knowledge?'],
+  q2:['Is knowledge passed on orally less reliable than written knowledge?','Can someone outside a community ever fully understand its knowledge?','How does practical, embodied knowledge differ from knowledge found in books?','Who should benefit when indigenous knowledge is used commercially?'],
+  n:['Knowledge that is local, collective, tested over generations and tied to land and community.','Whose voices define indigenous knowledge, and how colonial history shaped what counted as knowledge.','Oral tradition, story, song, practice, apprenticeship and close observation of the environment.','Consent, ownership, cultural property and respectful research partnerships.'],
+  h:['Navigators sailed the Hōkūleʻa canoe from Hawaiʻi to Tahiti in 1976 without instruments.','Aboriginal Australian cultural burning is now studied for wildfire management.','Warli and Gond paintings carry stories and knowledge from one generation to the next.','A US patent on turmeric for wound healing was revoked in 1997 because the use was traditional knowledge.']},
+ {k:'History',g:'aok',c:'#5A3E2B',x:'hi',s:'History',d:'Knowledge of the past, built from incomplete and interpreted evidence.',
+  q:['Can we ever know the past as it really was?','How does the historian’s own time and place shape the history they write?','What makes one source more reliable than another?','Do historians have a duty to judge the people they study?'],
+  q2:['Is the past knowable if every source is incomplete?','How do national perspectives shape the way the same war is remembered?','What makes one historian’s interpretation more convincing than another’s?','Should statues of controversial historical figures be removed?'],
+  n:['Knowledge of the past and why it matters to the present.','Whose stories are recorded, by whom, and from which vantage point.','Sources, corroboration, interpretation, oral history and historiography.','Judging the past, memory, commemoration and representing victims fairly.'],
+  h:['The 1947 Partition Archive has recorded thousands of eyewitness accounts of Partition.','The events of 1857 are called a “mutiny” in some accounts and a “war of independence” in others.','DNA evidence has revised older accounts of ancient migrations.','Protesters in Bristol pulled down the statue of slave trader Edward Colston in 2020.']},
+ {k:'The human sciences',g:'aok',c:'#2E5E8C',x:'hs',s:'Human sciences',d:'Knowledge about human behaviour and societies: psychology, economics, sociology and more.',
+  q:['Can human behaviour be predicted in the way physical events can?','How does the observer affect what is observed in the human sciences?','How reliable are surveys, experiments and models of people?','Where should the line be drawn in research involving people?'],
+  q2:['Can a model of human behaviour be both simple and accurate?','How does a researcher’s culture influence what they treat as “normal”?','Why do some well-known psychology findings fail to replicate?','Is it ethical to “nudge” people towards choices without telling them?'],
+  n:['Knowledge about human behaviour, minds, economies and societies.','How culture, ideology and the researcher’s own position affect findings.','Surveys, experiments, statistics, models, observation and interviews.','Consent, deception, privacy and using findings to shape behaviour.'],
+  h:['GDP measures market output but leaves out unpaid care work and well-being.','Much psychology research has relied on samples from a narrow group of Western countries.','A 2015 project repeated 100 psychology studies and reproduced fewer than half of the results.','The Stanford prison experiment (1971) is now criticised for both its methods and its ethics.']},
+ {k:'The natural sciences',g:'aok',c:'#2E7D4F',x:'ns',s:'Natural sciences',d:'Knowledge about the natural world built through observation, experiment and theory.',
+  q:['Is scientific knowledge ever final?','Is there one scientific method or many?','How far can we trust models of things we cannot observe directly?','Should some scientific research not be done at all?'],
+  q2:['Is scientific knowledge certain, or only the best explanation so far?','How does the scientific community decide when a new idea should replace an old one?','What is lost when a model simplifies nature?','Who should decide which scientific research gets funded?'],
+  n:['Knowledge about the natural world, and the limits of what science can explain.','Scientific communities, peer review, consensus and who gets to do science.','Observation, experiment, measurement, models, theories and instruments.','Research ethics, dual-use discoveries and scientists’ responsibility to society.'],
+  h:['Astronomers reclassified Pluto as a dwarf planet in 2006.','Wegener proposed continental drift in 1912; it was widely rejected until plate tectonics in the 1960s.','The Event Horizon Telescope linked telescopes worldwide to image a black hole (2019).','Semmelweis showed in the 1840s that handwashing cut deaths, but many doctors rejected his findings.']},
+ {k:'The arts',g:'aok',c:'#B3261E',x:'ar',s:'The arts',d:'Knowledge expressed and gained through creating and responding to works of art.',
+  q:['Can art give us knowledge that nothing else can?','Does the meaning of a work depend on the artist, the audience or both?','How do we judge the quality of a work of art?','Should artists be free to create anything, whatever the consequences?'],
+  q2:['Can a novel teach us something true even though its events never happened?','Does the meaning of a work change when it is seen in another culture or era?','Are there standards for judging art, or is it all taste?','Should art be judged separately from the life of the artist?'],
+  n:['What the arts can tell us about the world, ourselves and other people.','The artist, the audience and the critic: whose interpretation counts?','Creation, performance, interpretation, criticism and the conventions of each art form.','Censorship, offence, cultural appropriation and the purpose of art.'],
+  h:['Picasso’s Guernica (1937) shapes how many people imagine the bombing of the town.','Marcel Duchamp submitted a urinal titled Fountain to an exhibition in 1917.','An AI-generated image won a digital art prize at the Colorado State Fair in 2022.','Banksy’s Girl with Balloon shredded itself just after being sold at auction in 2018.']},
+ {k:'Mathematics',g:'aok',c:'#14284B',x:'ma',s:'Mathematics',d:'Knowledge built through proof and abstract reasoning.',
+  q:['Is mathematics discovered or invented?','Why does mathematics describe the physical world so well?','What makes a proof convincing to mathematicians?','Are mathematicians responsible for how their work is used?'],
+  q2:['If a theorem has been proved, can it ever turn out to be wrong?','Do mathematicians from different cultures produce the same mathematics?','Is a computer-assisted proof as convincing as one a person can check?','Can statistics mislead even when every number is correct?'],
+  n:['What mathematics is about, and why it applies so well to the world.','The mathematical community, proof checking and the cultural history of mathematics.','Axioms, definitions, proof, conjecture, computation and intuition.','Responsibility for how mathematics is used, from statistics to cryptography.'],
+  h:['Andrew Wiles’s proof of Fermat’s Last Theorem (1994) came about 350 years after the problem was posed.','Ramanujan reached results by intuition that others later spent years proving.','The four colour theorem (1976) was the first major proof to rely on a computer.','Algorithms that set exam grades, such as the UK’s 2020 A-level algorithm, were challenged as unfair.']}
 ];
 var TOKEL=['Scope','Perspectives','Methods and tools','Ethics'];
 var TOKELD={Scope:'What the area is about, its boundaries, and the problems it tries to solve.',Perspectives:'Who produces this knowledge, from which positions, and whose voices are missing.','Methods and tools':'How knowledge is produced and checked: the methods, tools and standards of evidence.',Ethics:'The ethical questions raised in producing, sharing and using knowledge.'};
+var TOKELQ={Scope:'What is this area of knowledge about, and what can it not tell us?',Perspectives:'Whose knowledge is this, and whose is missing?','Methods and tools':'How is this knowledge produced and checked?',Ethics:'What is the right thing to do with this knowledge?'};
 var TOKC=['evidence','certainty','truth','interpretation','power','justification','explanation','objectivity','perspective','culture','values','responsibility'];
+var TOKCD={evidence:['Information that supports or challenges a claim.','How do we decide when we have enough evidence?'],certainty:['How confident we can be that a claim is right.','Is certainty possible in any area of knowledge?'],truth:['What makes a claim match how things are, fit with other claims, or work in practice.','Can a claim be true for one community and false for another?'],interpretation:['Making sense of evidence, texts or events; the same facts can be read in different ways.','Why do experts interpret the same evidence differently?'],power:['The ability to shape what is known, believed and taught.','Who has the power to decide what counts as knowledge?'],justification:['The reasons we give for holding a belief.','What makes one justification stronger than another?'],explanation:['An account of why or how something happens.','What makes an explanation a good one?'],objectivity:['Knowledge that does not depend on one knower’s feelings or position.','Is objectivity a realistic goal or an ideal?'],perspective:['A point of view shaped by experience, culture and values.','Does including more perspectives always lead to better knowledge?'],culture:['The shared practices, values and assumptions of a group.','How does culture shape what we accept as knowledge?'],values:['What we consider important or worthwhile.','Can the production of knowledge ever be value-free?'],responsibility:['The obligations that come with knowing and sharing knowledge.','Does having knowledge create a duty to act?']};
 var KQSTEM=[
  function(a,b,s){return'To what extent does '+a+' depend on '+b+' in '+s+'?'},
  function(a,b,s){return'How does '+a+' shape '+b+' in '+s+'?'},
@@ -1234,8 +1403,158 @@ var KQSORT=[
  ['How do historians decide between conflicting accounts of the same event?','k'],
  ['Why did the Mughal empire decline?','r'],
  ['To what extent can certainty be reached in the natural sciences?','k'],
- ['What is the boiling point of water at the top of Everest?','r']];
-
+ ['What is the boiling point of water at the top of Everest?','r'],
+ ['What is the population of Hyderabad?','r'],
+ ['To what extent does the language we use shape what we can know?','k'],
+ ['When did Picasso paint Guernica?','r'],
+ ['How can we decide which expert to trust when experts disagree?','k']];
+/* the 35 IA prompts for the TOK exhibition, with the TOK concepts each one draws on (for filtering) */
+var PROMPTS=[
+ ['What counts as knowledge?',['justification','truth']],
+ ['Are some types of knowledge more useful than others?',['values']],
+ ['What features of knowledge have an impact on its reliability?',['evidence','certainty']],
+ ['On what grounds might we doubt a claim?',['evidence','justification']],
+ ['What counts as good evidence for a claim?',['evidence']],
+ ['How does the way that we organize or classify knowledge affect what we know?',['interpretation','culture']],
+ ['What are the implications of having, or not having, knowledge?',['responsibility','power']],
+ ['To what extent is certainty attainable?',['certainty']],
+ ['Are some types of knowledge less open to interpretation than others?',['interpretation','objectivity']],
+ ['What challenges are raised by the dissemination and/or communication of knowledge?',['power','perspective']],
+ ['Can new knowledge change established values or beliefs?',['values','culture']],
+ ['Is bias inevitable in the production of knowledge?',['objectivity','perspective']],
+ ['How can we know that current knowledge is an improvement upon past knowledge?',['truth','explanation']],
+ ['Does some knowledge belong only to particular communities of knowers?',['culture','perspective','power']],
+ ['What constraints are there on the pursuit of knowledge?',['power','values']],
+ ['Should some knowledge not be sought on ethical grounds?',['responsibility','values']],
+ ['Why do we seek knowledge?',['values']],
+ ['Are some things unknowable?',['certainty','truth']],
+ ['What counts as a good justification for a claim?',['justification']],
+ ['What is the relationship between personal experience and knowledge?',['perspective','evidence']],
+ ['What is the relationship between knowledge and culture?',['culture']],
+ ['What role do experts play in influencing our consumption or acquisition of knowledge?',['power','justification']],
+ ['How important are material tools in the production or acquisition of knowledge?',['evidence','explanation']],
+ ['How might the context in which knowledge is presented influence whether it is accepted or rejected?',['interpretation','power']],
+ ['How can we distinguish between knowledge, belief and opinion?',['justification','truth']],
+ ['Does our knowledge depend on our interactions with other knowers?',['perspective','culture']],
+ ['Does all knowledge impose ethical obligations on those who know it?',['responsibility']],
+ ['To what extent is objectivity possible in the production or acquisition of knowledge?',['objectivity']],
+ ['Who owns knowledge?',['power','responsibility']],
+ ['What role does imagination play in producing knowledge about the world?',['explanation','interpretation']],
+ ['How can we judge when evidence is adequate?',['evidence','certainty']],
+ ['What makes a good explanation?',['explanation']],
+ ['How is current knowledge shaped by its historical development?',['interpretation','culture']],
+ ['In what ways do our values affect our acquisition of knowledge?',['values','perspective']],
+ ['In what ways do values affect the production of knowledge?',['values','objectivity']]];
+var OBJIDEA={
+ 'Knowledge and the knower':['A school report card that belonged to a parent or grandparent','Your first library card, or a well-worn childhood book','A family recipe written by hand, with notes in the margin','The sleep or step data from your own fitness tracker on a named day'],
+ 'Knowledge and technology':['A chatbot conversation saved on a named date','A navigation app that rerouted you on a named day','The edit history page of a specific Wikipedia article','A CAPTCHA you had to solve to prove you were human'],
+ 'Knowledge and language':['A bilingual or trilingual street sign in your city','A dictionary entry for a word added in a recent year','A restaurant menu with a translation that misses the meaning','A government form that offers only fixed categories'],
+ 'Knowledge and politics':['A voter information leaflet from a specific election','A redacted page from a released official document','A page from a named edition of a history textbook','A photograph of a placard at a named public event'],
+ 'Knowledge and religion':['A festival calendar that differs between two communities','One verse of a sacred text in two translations','A prayer-times app that calculates times from your location','A notice board outside a named place of worship'],
+ 'Knowledge and indigenous societies':['A Warli or Gond painting bought from a named artist','A community seed register or seed bank record','A recording of a folk song passed down orally in your family or region','A traditional calendar used to time sowing and harvest']};
+var TAGS={kn:'The knower',te:'Technology',la:'Language',po:'Politics',re:'Religion',in:'Indigenous societies',hi:'History',hs:'Human sciences',ns:'Natural sciences',ar:'The arts',ma:'Mathematics'};
+var TAGC={};TOKT.forEach(t=>{TAGC[t.x]=t.c});
+/* real-world example bank: title, year, tags, concepts, summary, knowledge question, how to use it */
+var EXB=[
+ ['Pluto loses its planet status','2006',['ns','la'],['interpretation','certainty'],'The International Astronomical Union redefined “planet” in 2006 and Pluto became a dwarf planet. Nothing about Pluto changed; the definition did.','How does the way we classify knowledge affect what we know?','A claim that scientific knowledge rests on human definitions, with the counterclaim that the observations underneath stayed the same.'],
+ ['The replication crisis','2015',['hs'],['evidence','certainty'],'A large project repeated 100 published psychology studies and reproduced fewer than half of the original results.','How far can a single published study be trusted?','A counterclaim to “peer review guarantees reliability”, and also evidence that science corrects itself.'],
+ ['Fermat’s Last Theorem','1994',['ma'],['justification','certainty'],'Andrew Wiles announced a proof in 1993. Reviewers found a gap, and he and Richard Taylor closed it in 1994, about 350 years after Fermat stated the problem.','What makes a proof convincing to the mathematical community?','Shows that certainty in mathematics still depends on people checking the work.'],
+ ['The four colour theorem','1976',['ma','te'],['justification','evidence'],'Appel and Haken proved that four colours are enough for any map by having a computer check a large number of cases, too many to check by hand.','Is a proof that no person can fully check still knowledge?','Pairs mathematics with technology: tools change what counts as justification.'],
+ ['Ramanujan’s notebooks','1913',['ma','kn'],['justification','culture'],'Srinivasa Ramanujan sent pages of results to G. H. Hardy in 1913, many without proofs. Some took mathematicians decades to prove.','What role does intuition play in producing mathematical knowledge?','Claim: intuition can come before proof. Counterclaim: the results only became knowledge once proved.'],
+ ['The first image of a black hole','2019',['ns','te'],['evidence','interpretation'],'The Event Horizon Telescope linked radio telescopes around the world to image the black hole in galaxy M87. The picture was reconstructed from data by algorithms.','How much do instruments shape what scientists “see”?','Methods and tools: does an image reconstructed by software count as observation?'],
+ ['Semmelweis and handwashing','1847',['ns','po'],['evidence','power'],'Ignaz Semmelweis found that handwashing with chlorinated lime sharply cut deaths on a maternity ward, but many senior doctors rejected his findings.','Why might good evidence be rejected by experts?','Authority and existing beliefs can slow the acceptance of new knowledge.'],
+ ['Continental drift','1912',['ns'],['evidence','explanation'],'Alfred Wegener proposed in 1912 that continents move. Without a mechanism, most geologists rejected the idea until plate tectonics in the 1960s.','Is evidence enough without an explanation?','The difference between evidence and an accepted explanation.'],
+ ['The Mpemba effect','1963',['ns','kn'],['evidence','certainty'],'Tanzanian student Erasto Mpemba reported that hot ice-cream mix froze faster than cold. Physicists still debate when, and whether, the effect happens.','Whose observations count in science?','The knower and science together: a student’s observation entered the scientific literature.'],
+ ['Oral histories of Partition','1947',['hi','kn'],['perspective','evidence'],'The 1947 Partition Archive has recorded thousands of interviews with people who lived through the Partition of India, alongside the official records.','How do personal memories add to or challenge official history?','Compare oral history with documents as historical methods.'],
+ ['Naming the events of 1857','1857',['hi','la','po'],['interpretation','perspective'],'Many British accounts called the events of 1857 the “Sepoy Mutiny”; many Indian accounts call them the “First War of Independence”.','How does naming an event shape how it is understood?','Language and politics: the label carries a judgement.'],
+ ['The Colston statue','2020',['hi','po'],['values','perspective'],'In June 2020 protesters in Bristol pulled down the statue of Edward Colston, a slave trader also remembered in the city as a benefactor.','Who decides how the past is remembered in public spaces?','Ethics in history, memory and commemoration.'],
+ ['The undeciphered Indus script','Ongoing',['hi','la'],['certainty','interpretation'],'The script of the Indus Valley Civilisation has not been deciphered, despite many proposals, partly because the surviving inscriptions are short.','Are some things about the past unknowable?','The limits of historical knowledge; works well with prompt 18.'],
+ ['Duchamp’s Fountain','1917',['ar'],['values','interpretation'],'Marcel Duchamp submitted a factory-made urinal, signed “R. Mutt”, to an exhibition in 1917. It became one of the most discussed artworks of the century.','Who decides what counts as art?','Claim: context and institutions make art. Counterclaim: skill and intention still matter.'],
+ ['Banksy’s self-shredding painting','2018',['ar'],['values','interpretation'],'Banksy’s Girl with Balloon shredded itself just after selling at auction in 2018. Renamed Love is in the Bin, it later sold for far more.','Does the value of a work of art depend on its story?','How the art world produces value and meaning.'],
+ ['AI image wins an art prize','2022',['ar','te'],['values','responsibility'],'Jason Allen won a digital art category at the Colorado State Fair with an image made using the AI tool Midjourney, which started a debate about authorship.','Can a machine produce art, and who is the artist?','Links the arts with knowledge and technology.'],
+ ['Picasso’s Guernica','1937',['ar','hi'],['truth','perspective'],'Picasso painted Guernica in response to the bombing of the Basque town during the Spanish Civil War. For many people it is how they know the event.','Can art give us knowledge of historical events?','Compare artistic and historical knowledge of the same event.'],
+ ['Wikipedia','Since 2001',['te','po'],['justification','power'],'Wikipedia is written by volunteers and every change is kept in a public edit history. Studies have compared its accuracy with traditional encyclopedias.','Can knowledge produced by a crowd be as reliable as knowledge produced by experts?','Expertise (prompt 22) and the spread of knowledge (prompt 10).'],
+ ['AlphaFold','2020',['te','ns'],['explanation','evidence'],'DeepMind’s AlphaFold predicted protein structures with accuracy close to laboratory methods. Two of its creators shared the 2024 Nobel Prize in Chemistry.','Is a prediction we cannot fully explain still scientific knowledge?','Contrast prediction with explanation in the sciences.'],
+ ['Invented court cases','2023',['te','la'],['truth','justification'],'Lawyers in a New York case submitted a brief citing court cases that a chatbot had invented. The judge fined them in 2023.','How should we judge claims made by systems that sound confident?','Reliability, testimony and responsibility for checking.'],
+ ['Gender Shades','2018',['te','po'],['objectivity','power'],'Joy Buolamwini and Timnit Gebru found commercial face-analysis systems were far less accurate for darker-skinned women than for lighter-skinned men.','Can technology be more objective than the people who build it?','A strong counterclaim to “machines remove human bias”.'],
+ ['Deepfakes in elections','Ongoing',['te','po'],['evidence','truth'],'Realistic AI-made videos and voice clones of public figures have spread online during elections in several countries.','What happens to evidence when images and recordings can be faked?','Evidence, trust and the spread of knowledge.'],
+ ['Lysenko and Soviet science','1930s–1960s',['ns','po'],['power','truth'],'In the Soviet Union, Trofim Lysenko’s rejection of genetics had state backing. Geneticists were dismissed or imprisoned and agriculture suffered.','What happens to knowledge when political power decides what is true?','Politics shaping science.'],
+ ['Galileo’s trial','1633',['re','ns','po'],['power','evidence'],'Galileo was tried in 1633 for supporting a sun-centred model. In 1992 Pope John Paul II acknowledged the Church’s errors in the case.','How should conflicts between religious and scientific claims be resolved?','Use with care: historians show the case also involved politics and personalities.'],
+ ['The Dead Sea Scrolls','1947',['re','hi'],['interpretation','evidence'],'Scrolls found near Qumran from 1947 include the oldest known manuscripts of many Hebrew Bible texts, so scholars can compare versions across centuries.','How does new evidence change the interpretation of sacred texts?','Religion and history together.'],
+ ['The turmeric patent','1997',['in','po'],['power','responsibility'],'India’s CSIR challenged a US patent on using turmeric to heal wounds. It was revoked in 1997 because the use was already traditional knowledge. India later built the Traditional Knowledge Digital Library.','Who owns traditional knowledge?','Prompt 29, and power in the production of knowledge.'],
+ ['The voyage of the Hōkūleʻa','1976',['in'],['explanation','culture'],'The Hōkūleʻa canoe sailed from Hawaiʻi to Tahiti in 1976, guided by navigator Mau Piailug using stars, swells and birds instead of instruments.','Is knowledge held in practice and memory as reliable as knowledge held in instruments?','Methods and tools in indigenous knowledge.'],
+ ['A river with legal rights','2017',['in','po','la'],['values','culture'],'New Zealand passed a law in 2017 recognising the Whanganui River as a legal person, reflecting the Māori view of the river as an ancestor.','Can legal systems recognise different ways of knowing the natural world?','Knowledge, values and law.'],
+ ['Measuring well-being','Ongoing',['hs','po'],['values','explanation'],'GDP measures market output but leaves out unpaid care work and environmental damage. Bhutan also measures Gross National Happiness.','What is lost when we measure human well-being with one number?','Values in the human sciences.'],
+ ['The Stanford prison experiment','1971',['hs'],['responsibility','evidence'],'Philip Zimbardo’s 1971 study was stopped early. Later work in its archives raised doubts about how the guards were instructed.','Should a study with ethical and methodological flaws still be taught?','Ethics and methods in the human sciences.'],
+ ['The Müller-Lyer illusion','1960s',['kn','hs'],['culture','perspective'],'Two equal lines look different in length. Studies in the 1960s found that people from different environments were not equally fooled.','How far does culture shape what we perceive?','The knower: even perception depends on experience.'],
+ ['How the IPCC expresses confidence','2021',['ns','la'],['certainty','evidence'],'IPCC climate reports use set phrases such as “likely” (66–100%) and “very likely” (90–100%) to express how confident scientists are.','How can scientists communicate uncertainty honestly?','Language and certainty in the natural sciences.'],
+ ['The retracted MMR paper','1998–2010',['ns','hs','te'],['evidence','responsibility'],'A 1998 paper linking the MMR vaccine to autism was retracted in 2010 after it was found to be fraudulent, but the claim still circulates online.','Why does false knowledge persist after it has been corrected?','The spread of knowledge (prompt 10).'],
+ ['The placebo effect','Ongoing',['hs','ns','kn'],['evidence','explanation'],'Patients given inactive pills often report real improvements, so clinical trials use placebos and blinding to separate a treatment’s effect from expectation.','How do we know a treatment works, rather than our belief that it works?','Methods: blinding as a tool against bias.']];
+var GYM=[
+ ['Scientific knowledge is more reliable than historical knowledge because it can be tested by experiment.','Astronomy and geology cannot run experiments on stars or continents, yet they reach strong conclusions; and history reaches claims few doubt by corroborating independent sources.'],
+ ['Mathematics gives us certainty because its results are proved.','Every proof rests on axioms that are chosen, and long proofs have contained errors that went unnoticed for years.'],
+ ['Personal experience is the most trustworthy source of knowledge.','Memory reconstructs events and perception can be fooled, so personal experience often has to be checked against other people’s testimony and evidence.'],
+ ['Technology makes us more knowledgeable.','Easy access can replace understanding with looking things up, and algorithms can narrow what we see.'],
+ ['Art cannot produce knowledge because it is subjective.','Art can give knowledge of experience and perspective, such as what an event felt like, which other areas struggle to capture.'],
+ ['More evidence always leads to more certainty.','More evidence can reveal complexity and reduce certainty, and evidence gathered with the same bias adds no independent support.'],
+ ['Experts should decide what counts as knowledge.','Experts have been wrong and have excluded outsiders who turned out to be right, as with Semmelweis or indigenous fire management.'],
+ ['Knowledge should be shared freely with everyone.','Some knowledge, such as how to make a dangerous pathogen, or sacred knowledge held by a community, may carry good reasons to restrict it.'],
+ ['The human sciences cannot be objective because humans study humans.','Random sampling, blinding and peer review reduce the researcher’s influence, even if they cannot remove it.'],
+ ['History is written by the victors.','Oral histories, the archives of the defeated and later historians often recover the perspectives that victors left out.']];
+var PTITLES=[
+ 'To what extent does the use of models limit what we can know? Discuss with reference to two areas of knowledge.',
+ '“The more widely knowledge is shared, the less it can be trusted.” Discuss with reference to two areas of knowledge.',
+ 'Is disagreement among experts a weakness or a strength in the production of knowledge? Discuss with reference to the natural sciences and one other area of knowledge.',
+ 'How far does the language used to present knowledge decide whether it is accepted? Discuss with reference to history and one other area of knowledge.',
+ '“Without imagination there would be no new knowledge.” Evaluate this claim with reference to the arts and one other area of knowledge.',
+ 'Is it the role of the knower to question accepted knowledge? Discuss with reference to two areas of knowledge.',
+ 'Can we have knowledge of things we cannot observe? Discuss with reference to mathematics and the natural sciences.',
+ 'To what extent should the possible consequences of knowledge limit its pursuit? Discuss with reference to two areas of knowledge.'];
+/* assessment instruments, paraphrased from the TOK guide (first assessment 2022) */
+var TKLV=[[9,10,'Excellent'],[7,8,'Good'],[5,6,'Satisfactory'],[3,4,'Basic'],[1,2,'Rudimentary'],[0,0,'Zero']];
+var INST={
+ exh:{q:'Can the student show how TOK manifests in the world around us?',c:'#8C1D2F',t:'Exhibition',
+  d:['Three objects and their specific real-world contexts are clearly identified. Each link to the chosen IA prompt is clear and well explained. The particular contribution of each object is strongly justified. Nearly all points are supported by evidence and refer explicitly to the prompt.',
+   'The objects and their real-world contexts are identified. Links to the prompt are explained, though not always convincingly. Each object’s contribution is justified. Many points are supported by evidence and refer to the prompt.',
+   'The objects are identified, though contexts may be general. Links to the prompt are made but may be weak or only partly explained. There is some justification for including each object. Some points are supported and refer to the prompt.',
+   'The objects are identified but contexts are vague. Links to the prompt are made but not well explained. Justification is limited or repeats the same reasons for each object. Few points are supported.',
+   'The objects are identified, but links to the prompt are minimal or unexplained, and there is little or no justification for including them.',
+   'The exhibition does not reach the standard of the levels above, or it does not use one of the IA prompts.'],
+  up:['Keep it: sharpen the most general sentence in each commentary and check every point names the prompt.','Make the strongest object’s justification the model for the other two: what does each add that the others cannot?','Make each real-world context specific (who, where, when) and tie every paragraph back to the prompt in its own words.','Stop repeating the same reason for each object. Give each one a distinct angle on the prompt.','Choose objects with clear real-world contexts and explain, in full sentences, how each one raises the prompt.','Use one of the 35 IA prompts exactly as written, and build the exhibition around it.']},
+ ess:{q:'Does the student provide a clear, coherent and critical exploration of the essay title?',c:'#2B5866',t:'Essay',
+  d:['A sustained focus on the title, linked effectively to areas of knowledge. Arguments are clear, coherent and supported by specific examples. The implications of the arguments are considered. Different points of view are clearly recognised and evaluated.',
+   'A focus on the title, linked to areas of knowledge. Arguments are clear and supported by examples. There is some awareness and evaluation of different points of view.',
+   'The essay is mostly focused on the title, with some links to areas of knowledge. Arguments are offered and partly supported. There is some awareness of different points of view, with some evaluation.',
+   'The essay connects to the title only loosely and makes few links to areas of knowledge. Arguments are often unsupported or unconvincing. There is little awareness of other points of view.',
+   'The connection to the title is weak. The essay is mostly descriptive, with unsupported claims and little or no awareness of other points of view.',
+   'The essay does not reach the standard of the levels above, or it does not respond to a prescribed title for the session.'],
+  ch:[['insightful','convincing','accomplished','lucid'],['pertinent','relevant','analytical','organized'],['acceptable','mainstream','adequate','competent'],['underdeveloped','basic','superficial','limited'],['ineffective','descriptive','incoherent','formless'],[]],
+  up:['Keep it: test each implication you draw. Does it follow from your argument, and does it matter?','Evaluate counterclaims rather than listing them: say how far each one weakens your claim, and why.','Support every claim with a specific, named real-world example, and link each section explicitly to an area of knowledge.','Decode the title again. Make sure each paragraph answers it, and replace general statements with arguments and examples.','Answer the title directly. Plan two clear claims, each with an example and a counterclaim.','Respond to one of the six prescribed titles for your session, exactly as set.']}};
+var SCHK={e:['My exhibition is built on the core theme or one optional theme','I use one IA prompt, word for word','Each object is specific, with a real-world context: who, where, when','Each commentary explains how the object links to the prompt','Each commentary justifies what this object adds that the others do not','I refer back to the prompt explicitly in every commentary','I stay within 950 words','Every image and source is cited'],
+ s:['I answer the title exactly as set, without changing it','I define the key terms in the context of the title','Each section makes a clear claim linked to an area of knowledge','Every claim is supported by a specific real-world example','I evaluate counterclaims instead of just listing them','I show awareness of different perspectives','I consider the implications of my argument','I stay within 1,600 words and cite every source']};
+var TKTL=[
+ ['DP1','Term 1','Start with the core theme: you as a knower, and what a knowledge question is.','tok-kq','Knowledge question lab'],
+ ['DP1','Term 1–2','Optional themes and the knowledge framework: scope, perspectives, methods and tools, ethics.','tok-explore','Knowledge explorer'],
+ ['DP1','Term 2','Areas of knowledge. Start collecting real-world examples that you can use later.','tok-examples','Example bank'],
+ ['DP1','Term 2–3','Exhibition: choose a prompt and three objects, then draft your commentaries.','tok-exhibition','Exhibition studio'],
+ ['DP1','Term 3','Exhibition final version, marked by your teacher. Self-assess against the instrument.','tok-assess','Assessment'],
+ ['DP2','Term 1','The IB publishes six prescribed titles for your session. Choose one and decode it.','tok-essay','Essay studio'],
+ ['DP2','Term 1–2','Plan and draft the essay. Your teacher records three interactions on the planning and progress form.','tok-essay','Essay studio'],
+ ['DP2','Term 2','Final essay submitted for external assessment. Check it against the instrument first.','tok-assess','Assessment']];
+var TKACT=[
+ ['Knowledge autobiography','core','40 min','Students see where their beliefs come from.',['Each student lists five things they are sure of.','Beside each, they note how they came to know it: experience, testimony, reasoning or faith.','Pairs compare and sort their sources, then discuss which they trust most and why.'],'tok-explore'],
+ ['Claim, support, question','any','20 min','Turn any example into TOK thinking.',['Show one example from the example bank.','Students write one claim about it, the support for that claim and one question it raises.','Turn the strongest questions into knowledge questions.'],'tok-examples'],
+ ['Real-life or knowledge question?','core','15 min','Fix the difference between a subject question and a knowledge question.',['Students play the sorting game in the knowledge question lab.','Draw out the features of a knowledge question: open, general, about knowledge.','Students rewrite two real-life questions as knowledge questions.'],'tok-kq'],
+ ['Spectrum of certainty','aok','30 min','Compare what certainty means across areas of knowledge.',['Place claims from five areas of knowledge on a line from uncertain to certain.','Students justify each placement aloud.','Ask what kind of certainty each area is aiming for.'],'tok-explore'],
+ ['Same event, different sources','aok','45 min','Practise historical method and perspective.',['Give groups three short accounts of the same event.','Groups identify each account’s perspective, purpose and evidence.','Discuss what a historian would need to do next.'],'tok-examples'],
+ ['Object show and tell','exh','50 min','Start the exhibition from real objects.',['Each student brings one specific object with a story.','Partners suggest three IA prompts it could fit.','Students draft a 100-word commentary on the strongest link.'],'tok-exhibition'],
+ ['Prompt speed-dating','exh','30 min','Match objects with prompts quickly.',['Post the 35 IA prompts around the room.','Students rotate with their object, noting two prompts that fit.','The class votes on the strongest object–prompt links.'],'tok-exhibition'],
+ ['Concept line-up','core','25 min','Make the twelve concepts usable.',['Give each group one of the twelve TOK concepts.','Groups find it at work in two areas of knowledge.','Each group writes one knowledge question using its concept.'],'tok-kq'],
+ ['Perspective swap','opt','35 min','Understand a view you do not hold.',['Choose an issue from the example bank.','Students argue it from a perspective that is not their own.','Debrief: what did the swap reveal about the issue and about knowing?'],'tok-examples'],
+ ['Counterclaim relay','ess','25 min','Build the habit of evaluating counterclaims.',['Teams get a claim card from the counterclaim gym.','Each member adds in turn a counterclaim, an example and an evaluation.','Teams score another team’s chain against the essay instrument.'],'tok-essay'],
+ ['Title decoding workshop','ess','40 min','Read a title closely before planning.',['Students paste a practice title into the title decoder.','They define each key term in the context of the title.','Groups compare definitions and see how each changes the essay.'],'tok-essay'],
+ ['Bias hunt in the news','opt','30 min','See bias in how knowledge is presented.',['Give two news reports of the same story.','Students mark word choices, omissions and images.','Link what they find to IA prompt 12 on bias.'],'tok-examples']];
+var TKU={all:'All',core:'Core theme',opt:'Optional themes',aok:'Areas of knowledge',exh:'Exhibition',ess:'Essay',any:'Any unit'};
 /* ---- EE (guide for first assessment 2027) ---- */
 var EECRIT=[
  {k:'A',t:'Framework for the essay',m:6,c:'#2B5866',q:'Do the research question, research methods and structural conventions give the essay an effective framework?',look:['A focused, researchable question that the essay actually answers','Methods that suit the question and the subject (or both subjects)','Structure, headings, citations and presentation that help the reader'],trap:'A broad topic dressed up as a question, or methods that cannot answer it.'},
@@ -1340,6 +1659,9 @@ function defaults(){
  var T=ST.tok=ST.tok||{};T.sel=T.sel||'Knowledge and the knower';T.el=T.el||'Scope';T.opt=T.opt||[];T.kq=T.kq||{a:'evidence',b:'certainty',s:0,ctx:'the natural sciences'};T.bank=T.bank||[];T.sort=T.sort||{};T.chk=T.chk||'';
  T.ex=T.ex||{};var X=T.ex;if(X.theme==null)X.theme='Knowledge and the knower';if(X.prompt==null)X.prompt='';X.obj=X.obj||[];for(var i=0;i<3;i++)X.obj[i]=X.obj[i]||{t:'',w:'',src:'',txt:''};X.chk=X.chk||{};if(X.view==null)X.view='edit';if(X.due==null)X.due='';
  T.es=T.es||{};var E=T.es;['title','a1','a2','impl','draft','due'].forEach(k=>{if(E[k]==null)E[k]=''});E.m=E.m||{};E.bud=E.bud||{i:150,b1:600,b2:600,c:250};E.self=E.self||{exh:0,ess:0};E.ppf=E.ppf||[{d:'',n:''},{d:'',n:''},{d:'',n:''}];
+ if(T.con==null)T.con='evidence';if(T.yr==null)T.yr='DP1';T.cmp=T.cmp||{a:'Natural sciences',b:'History',el:'Methods and tools'};T.lad=T.lad||{s:'',c:'',a:'',cs:[]};T.lad.cs=T.lad.cs||[];T.exf=T.exf||{a:'all',c:'all',q:'',fav:false};T.fav=T.fav||[];T.myx=T.myx||[];if(T.exo==null)T.exo='';T.tch=T.tch||{u:'all',r:''};T.sc=T.sc||{e:{},s:{}};T.tm=T.tm||{exh:'',ess:''};
+ if(X.pf==null)X.pf='all';if(X.pq==null)X.pq='';X.short=X.short||[];if(X.pi==null)X.pi=0;X.obj.forEach(o=>{['ctx','p1','p2','p3','img','w','src','t','txt'].forEach(k=>{if(o[k]==null)o[k]=''});if(o.txt&&!o.p1&&!o.p2&&!o.p3){o.p2=o.txt;o.txt=''}});
+ if(E.a3==null)E.a3='';if(E.n==null)E.n=2;E.defs=E.defs||{};E.gym=E.gym||{i:0,show:false,a:{}};E.gym.a=E.gym.a||{};if(E.bud.b3==null)E.bud.b3=400;if(E.self.exh==null)E.self.exh=0;if(E.self.ess==null)E.self.ess=0;
  var R=ST.ee=ST.ee||{};['path','s1','s2','topic','rq','rpf','draft','sup'].forEach(k=>{if(R[k]==null)R[k]=''});if(!R.path)R.path='Subject-focused';R.st=R.st||{};R.due=R.due||{};if(R.sel==null)R.sel=0;R.crit=R.crit||{};if(R.csel==null)R.csel='D';R.pq=R.pq||{};R.jr=R.jr||[];R.src=R.src||[];R.sess=R.sess||[{d:'',n:''},{d:'',n:''},{d:'',n:''}];R.viva=R.viva||{i:0,n:{}};R.hrs=R.hrs||[];
  var C=ST.cas=ST.cas||{};C.exp=C.exp||[];if(C.stage==null)C.stage='Investigation';if(C.start==null)C.start='';C.proj=C.proj||{};var Pj=C.proj;['t','goal','need','team','from','to'].forEach(k=>{if(Pj[k]==null)Pj[k]=''});Pj.st=Pj.st||{};Pj.lo=Pj.lo||[];C.int=C.int||[{d:'',n:'',done:false},{d:'',n:'',done:false},{d:'',n:'',done:false}];C.jr=C.jr||[];C.quiz=C.quiz||{};if(C.ref==null)C.ref=0;if(C.filter==null)C.filter='all';
  var S=ST.pts=ST.pts||{};S.g=S.g||[5,5,5,5,5,5];S.hl=S.hl||[true,true,true,false,false,false];if(S.ee==null)S.ee='B';if(S.tok==null)S.tok='B';if(S.cas==null)S.cas=true;
@@ -1373,7 +1695,7 @@ function wrapL(t,n){return String(t).split(' ').reduce((acc,w)=>{var L=acc[acc.l
 var NAV=[
  ['home','Home','home'],
  ['core','The DP core','layers'],['points','Core points calculator','target',1],
- ['tok','Theory of knowledge','bulb'],['tok-explore','Knowledge explorer','compass',1],['tok-exhibition','Exhibition builder','eye',1],['tok-essay','Essay planner','edit',1],
+ ['tok','Theory of knowledge','bulb'],['tok-explore','Knowledge explorer','compass',1],['tok-kq','Knowledge question lab','tool',1],['tok-examples','Real-world example bank','book',1],['tok-exhibition','Exhibition studio','eye',1],['tok-essay','Essay studio','edit',1],['tok-assess','Assessment and self-check','star',1],['tok-teach','TOK teacher toolkit','users',1],
  ['ee','Extended essay','pen'],['ee-studio','EE studio','tool',1],['ee-reflect','Reflection and viva','chat',1],['ee-ai','AI integrity','shield',1],
  ['cas','Creativity, activity, service','heart'],['cas-log','CAS planner and log','list',1],['cas-project','CAS project','users',1],
  ['connect','Core connections','link'],
@@ -1386,11 +1708,6 @@ function tile(id,i,t,d,c){return'<a class="tile" href="#'+id+'"'+(c?' style="--t
 var PAGES={};
 
 /* ================= progress model ================= */
-function tokProg(){var X=ST.tok.ex,E=ST.tok.es,parts=[];
- var objs=X.obj.filter(o=>o.t&&words(o.txt)>=80).length;parts.push(['Exhibition',(X.prompt?1:0)+objs,4]);
- var map=['c1','x1','cc1','c2','x2','cc2'].filter(k=>(E.m[k]||'').trim()).length;parts.push(['Essay plan',(E.title?1:0)+(E.a1&&E.a2?1:0)+map,8]);
- parts.push(['Planning form',ST.tok.es.ppf.filter(p=>p.d).length,3]);
- var got=0,tot=0;parts.forEach(p=>{got+=Math.min(p[1],p[2]);tot+=p[2]});return{p:got/tot,parts:parts}}
 function eeProg(){var R=ST.ee,done=EES.filter((s,i)=>num(R.st[i])===2).length,half=EES.filter((s,i)=>num(R.st[i])===1).length;return{p:(done+half*.5)/EES.length,done:done}}
 function casProg(){var C=ST.cas,lo=loCover(),strands={c:0,a:0,s:0};C.exp.forEach(e=>{['c','a','s'].forEach(k=>{if(e[k])strands[k]++})});
  var bal=['c','a','s'].filter(k=>strands[k]>0).length,ints=C.int.filter(x=>x.done).length,proj=Object.keys(C.proj.st).filter(k=>C.proj.st[k]).length;
@@ -1398,7 +1715,7 @@ function casProg(){var C=ST.cas,lo=loCover(),strands={c:0,a:0,s:0};C.exp.forEach
 function loCover(){var a=[0,0,0,0,0,0,0];ST.cas.exp.forEach(e=>{(e.lo||[]).forEach(i=>{a[i]++})});(ST.cas.proj.lo||[]).forEach(i=>{a[i]++});return a}
 function nextMoves(){var m=[],R=ST.ee,X=ST.tok.ex,C=ST.cas;
  var ci=EES.findIndex((s,i)=>num(R.st[i])<2);if(ci>-1)m.push(['ee-studio','pen','EE: '+EES[ci].k,EES[ci].a[0]]);
- if(!X.prompt)m.push(['tok-exhibition','eye','TOK exhibition','Choose your theme and IA prompt']);else{var oi=X.obj.findIndex(o=>!o.t||words(o.txt)<80);if(oi>-1)m.push(['tok-exhibition','eye','TOK exhibition','Develop object '+(oi+1)+' and its commentary'])}
+ if(!X.prompt)m.push(['tok-exhibition','eye','TOK exhibition','Choose your theme and IA prompt']);else{var oi=X.obj.findIndex(o=>!o.t||words(objText(o))<80);if(oi>-1)m.push(['tok-exhibition','eye','TOK exhibition','Develop object '+(oi+1)+' and its commentary'])}
  var lo=loCover(),miss=lo.map((v,i)=>v?null:i).filter(x=>x!=null);if(!C.exp.length)m.push(['cas-log','heart','CAS','Log your first CAS experience']);else if(miss.length)m.push(['cas-log','heart','CAS','Find evidence for “'+CASLOS[miss[0]]+'”']);
  var ai=aiProg();if(num(R.st[0])>=1&&ai.sec<ai.tot)m.push(['ee-ai','shield','EE AI integrity','Work through the next section of the learning path']);
  if(!ST.tok.es.title)m.push(['tok-essay','edit','TOK essay','Pick a title and map your first claim']);
@@ -1425,7 +1742,7 @@ PAGES.home=function(){var t=tokProg(),e=eeProg(),c=casProg(),mv=nextMoves();
  '<section class="box"><h2>'+ic('layers')+'The DP model</h2><div><p class="mu">Click a part of the core to explore it.</p><div class="dx-mw">'+dpModel(_model)+'<div id="mdet">'+modelDetail()+'</div></div></div></section>'+
  '<div class="dx-two eq"><section class="box"><h2>'+ic('flag')+'Your next moves</h2><div>'+(mv.length?'<div class="dx-moves">'+mv.map(x=>'<a href="#'+x[0]+'"><span class="ic">'+ic(x[1])+'</span><span><b>'+x[2]+'</b><small>'+esc(x[3])+'</small></span>'+ic('arrow')+'</a>').join('')+'</div>':'<p>You are on top of everything. Well done.</p>')+'</div></section>'+
  '<section class="box"><h2>'+ic('clock')+'Coming up</h2><div>'+(dl.length?'<ul class="dx-dl">'+dl.map(d=>'<li><a href="#'+d[2]+'">'+esc(d[0])+'</a>'+dueTag(d[1])+'</li>').join('')+'</ul>':'<p class="mu">Add your school’s deadlines in the exhibition builder, essay planner and EE studio and they will count down here.</p>')+'</div></section></div>'+
- '<h2 class="sh">For students</h2><div class="tiles">'+tile('tok-explore','compass','Knowledge explorer','Spin the themes and areas of knowledge, and build knowledge questions.','#8C1D2F')+tile('tok-exhibition','eye','Exhibition builder','Three objects, one prompt, 950 words. Build it with live word counts.','#8C1D2F')+tile('tok-essay','edit','TOK essay planner','Map claims and counterclaims across two areas of knowledge.','#8C1D2F')+tile('ee-studio','tool','EE studio','Stage trail, question tester and criteria self-check for the 2027 guide.','#2B5866')+tile('ee-reflect','chat','Reflection and viva','Reflection space, reflection statement counter and viva practice.','#2B5866')+tile('ee-ai','shield','AI integrity in the EE','Traffic light, 13 scenarios, case studies and the final check.','#2B5866')+tile('cas-log','heart','CAS planner and log','Log experiences, balance your strands and cover all seven outcomes.','#2E7D4F')+tile('points','target','Core points calculator','See how TOK and EE combine, and check a full diploma total.','#9A7424')+tile('tracker','chart','My dashboard','Everything in one view, with a spreadsheet you can download.','#9A7424')+'</div>'+
+ '<h2 class="sh">For students</h2><div class="tiles">'+tile('tok','bulb','TOK studio','Course map, journey tracker and eight tools for knowledge questions, examples, the exhibition and the essay.','#8C1D2F')+tile('tok-exhibition','eye','Exhibition studio','All 35 IA prompts, three objects with images and a gallery preview.','#8C1D2F')+tile('tok-essay','edit','TOK essay studio','Decode the title, map claims and counterclaims, and analyse your draft.','#8C1D2F')+tile('ee-studio','tool','EE studio','Stage trail, question tester and criteria self-check for the 2027 guide.','#2B5866')+tile('ee-reflect','chat','Reflection and viva','Reflection space, reflection statement counter and viva practice.','#2B5866')+tile('ee-ai','shield','AI integrity in the EE','Traffic light, 13 scenarios, case studies and the final check.','#2B5866')+tile('cas-log','heart','CAS planner and log','Log experiences, balance your strands and cover all seven outcomes.','#2E7D4F')+tile('points','target','Core points calculator','See how TOK and EE combine, and check a full diploma total.','#9A7424')+tile('tracker','chart','My dashboard','Everything in one view, with a spreadsheet you can download.','#9A7424')+'</div>'+
  '<h2 class="sh">For teachers and supervisors</h2><div class="tiles">'+tile('staff','users','Supervisor toolkit','Reflection session prompts, checklists, meeting log and a cohort tracker.')+tile('timeline','cal','Two-year roadmap','Month by month across DP1 and DP2.')+tile('library','search','Research and library','Databases, citing, AI integrity and research skills for the core.')+'</div>'};
 
 /* ================= CORE ================= */
@@ -1451,79 +1768,288 @@ PAGES.points=function(){var S=ST.pts;return head('Core points calculator','Click
  pager('points')};
 
 /* ================= TOK ================= */
+/* ================= TOK STUDIO: PAGES ================= */
+Object.assign(IC,{
+ shuffle:'<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
+ img:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+ up:'<path d="m18 15-6-6-6 6"/>',
+ filter:'<path d="M22 3H2l8 9.46V19l4 2v-8.54z"/>',
+ mark:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'});
 function tokGet(k){return TOKT.find(t=>t.k===k)||TOKT[0]}
-PAGES.tok=function(){return head('Theory of knowledge','TOK asks one big question in many ways: how do we know what we claim to know? You explore it through a core theme, two optional themes and five areas of knowledge.')+
- '<div class="dx-tmap"><div class="col"><h3>Core theme</h3><a href="#tok-explore" data-a="tsel" data-k="Knowledge and the knower" class="pill" style="--c:#8C1D2F">Knowledge and the knower</a></div><div class="col"><h3>Optional themes <small>(study two)</small></h3>'+TOKT.filter(t=>t.g==='opt').map(t=>'<a href="#tok-explore" data-a="tsel" data-k="'+esc(t.k)+'" class="pill" style="--c:'+t.c+'">'+t.k+'</a>').join('')+'</div><div class="col"><h3>Areas of knowledge</h3>'+TOKT.filter(t=>t.g==='aok').map(t=>'<a href="#tok-explore" data-a="tsel" data-k="'+esc(t.k)+'" class="pill" style="--c:'+t.c+'">'+t.k+'</a>').join('')+'</div></div>'+
- box('The knowledge framework','layers',P('Every theme and area of knowledge is explored through the same four elements.')+'<div class="dx-four">'+TOKEL.map((e,i)=>'<div><span>'+(i+1)+'</span><b>'+e+'</b><p>'+TOKELD[e]+'</p></div>').join('')+'</div>')+
- box('Twelve concepts that run through TOK','spark','<div class="px-chips">'+TOKC.map(c=>'<span class="px-chip">'+c+'</span>').join('')+'</div>'+P('Use these words when you build knowledge questions. They keep a question about knowledge rather than about a subject topic.'))+
- box('Assessment','check',table(['','Exhibition','Essay'],[['Weight','One third','Two thirds'],['Task','Three objects that show how TOK appears in the world, linked to one IA prompt','A response to one of six prescribed titles for your exam session'],['Length','Up to 950 words, plus images and references','Up to 1,600 words'],['Marked by','Your TOK teacher, moderated by the IB','IB examiners'],['Marks','10, using global impression levels','10, using global impression levels']])+
- '<div class="dx-lv">'+[['9–10','Excellent'],['7–8','Good'],['5–6','Satisfactory'],['3–4','Basic'],['1–2','Rudimentary']].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div>')+
- '<div class="tiles">'+tile('tok-explore','compass','Knowledge explorer','The wheel, sample knowledge questions and a question builder.','#8C1D2F')+tile('tok-exhibition','eye','Exhibition builder','Plan, write and preview your exhibition.','#8C1D2F')+tile('tok-essay','edit','Essay planner','Title, argument map, word budget and planning form.','#8C1D2F')+'</div>'+pager('tok')};
+function objText(o){var p=[o.p1,o.p2,o.p3].filter(x=>String(x||'').trim());return p.length?p.join('\n\n'):String(o.txt||'')}
+function exTotal(){return ST.tok.ex.obj.reduce((a,o)=>a+words(objText(o)),0)}
+function lvIdx(m){m=num(m);return m>=9?0:m>=7?1:m>=5?2:m>=3?3:m>=1?4:5}
+function tkSlug(t){return String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'term'}
+function aoks(){return TOKT.filter(t=>t.g==='aok')}
+function tkChip(on,a,k,label,c){return'<button class="px-chip'+(on?' on':'')+'" data-a="'+a+'" data-k="'+esc(k)+'" aria-pressed="'+!!on+'"'+(c?' style="--pc:'+c+'"':'')+'>'+label+'</button>'}
 
-function tokDetail(){var T=ST.tok,t=tokGet(T.sel),ei=TOKEL.indexOf(T.el);if(ei<0)ei=0;var isOpt=t.g==='opt',picked=T.opt.indexOf(t.k)>-1;
- return'<div class="px-detail" style="--c:'+t.c+'"><p class="px-n">'+(t.g==='core'?'Core theme':t.g==='opt'?'Optional theme':'Area of knowledge')+'</p><h3>'+t.k+'</h3><p>'+t.d+'</p>'+
- '<div class="px-tabs" role="tablist">'+TOKEL.map((e,i)=>'<button class="px-tb'+(i===ei?' on':'')+'" role="tab" aria-selected="'+(i===ei)+'" data-a="tel" data-k="'+e+'">'+e+'</button>').join('')+'</div>'+
- '<div class="dx-kq"><small>'+TOKELD[TOKEL[ei]]+'</small><q>'+t.q[ei]+'</q><button class="btn sm o" data-a="kqsave" data-t="'+esc(t.q[ei])+'">'+ic('star')+'Save to my questions</button></div>'+
- (isOpt?'<button class="btn sm'+(picked?'':' o')+'" data-a="topt" data-k="'+esc(t.k)+'">'+(picked?ic('check')+'One of my two optional themes':ic('plus')+'Mark as one of my optional themes')+'</button>':'')+'</div>'}
+/* progress across the whole TOK course */
+function tkJourney(){var T=ST.tok,X=T.ex,E=T.es,m=E.m;
+ return[
+  ['Choose two optional themes',T.opt.length>=2,'tok-explore'],
+  ['Save five knowledge questions',T.bank.length>=5,'tok-kq'],
+  ['Collect five real-world examples',(T.fav.length+T.myx.length)>=5,'tok-examples'],
+  ['Choose your IA prompt',!!X.prompt,'tok-exhibition'],
+  ['Draft three object commentaries',X.obj.every(o=>o.t&&words(objText(o))>=80),'tok-exhibition'],
+  ['Decode your essay title',!!E.title&&Object.keys(E.defs).filter(k=>String(E.defs[k]).trim()).length>=2,'tok-essay'],
+  ['Map claims and counterclaims',!!(m.c1&&m.cc1&&m.c2&&m.cc2),'tok-essay'],
+  ['Self-assess both components',num(E.self.exh)>0&&num(E.self.ess)>0,'tok-assess']]}
+function tokProg(){var j=tkJourney(),X=ST.tok.ex,E=ST.tok.es,parts=[];
+ parts.push(['Journey steps',j.filter(s=>s[1]).length,j.length]);
+ parts.push(['Exhibition',(X.prompt?1:0)+X.obj.filter(o=>o.t&&words(objText(o))>=80).length,4]);
+ parts.push(['Essay plan',(E.title?1:0)+['c1','x1','cc1','c2','x2','cc2'].filter(k=>(E.m[k]||'').trim()).length+(E.impl?1:0),8]);
+ parts.push(['Planning form',E.ppf.filter(p=>p.d).length,3]);
+ var got=0,tot=0;parts.forEach(p=>{got+=Math.min(p[1],p[2]);tot+=p[2]});return{p:got/tot,parts:parts}}
+function tkTrail(){var j=tkJourney(),n=j.length,W=900,cur=j.findIndex(s=>!s[1]);
+ var h='<div class="tk-trail" role="list">';j.forEach((s,i)=>{h+='<a role="listitem" href="#'+s[2]+'" class="tk-st'+(s[1]?' done':'')+(i===cur?' cur':'')+'"><b>'+(s[1]?ic('check'):(i+1))+'</b><span>'+s[0]+'</span></a>'});return h+'</div>'}
+
+/* course map: core theme in the centre, optional themes, then areas of knowledge */
+function tkMap(sel){var cx=210,cy=210,h='<svg class="tk-map" viewBox="0 0 420 420" role="group" aria-label="TOK course map: the core theme, five optional themes and five areas of knowledge">';
+ h+='<circle cx="210" cy="210" r="112" class="o1"/><circle cx="210" cy="210" r="182" class="o2"/>';
+ var opt=TOKT.filter(t=>t.g==='opt'),ak=aoks(),pos={};
+ opt.forEach((t,i)=>{var a=-Math.PI/2+i*2*Math.PI/5;pos[t.k]=[cx+112*Math.cos(a),cy+112*Math.sin(a),30]});
+ ak.forEach((t,i)=>{var a=-Math.PI/2+Math.PI/5+i*2*Math.PI/5;pos[t.k]=[cx+182*Math.cos(a),cy+182*Math.sin(a),31]});
+ pos['Knowledge and the knower']=[cx,cy,54];
+ opt.forEach(t=>{var p=pos[t.k];h+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" class="ln"/>'});
+ ak.forEach(t=>{var p=pos[t.k];h+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" class="ln d"/>'});
+ TOKT.forEach(t=>{var p=pos[t.k],on=t.k===sel,pk=ST.tok.opt.indexOf(t.k)>-1,L=wrapL(t.s,t.g==='core'?11:12);
+  h+='<g class="tk-node'+(on?' on':'')+(pk?' pk':'')+'" tabindex="0" role="button" aria-pressed="'+on+'" aria-label="'+esc(t.k)+'" data-a="tkmap" data-k="'+esc(t.k)+'" style="--c:'+t.c+'"><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+p[2]+'"/>'+(pk?'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(p[2]+6)+'" class="rg"/>':'')+
+  '<text x="'+p[0].toFixed(1)+'" y="'+(p[1]-(L.length-1)*6+4).toFixed(1)+'" text-anchor="middle">'+L.map((l,j)=>'<tspan x="'+p[0].toFixed(1)+'" dy="'+(j?12:0)+'">'+esc(l)+'</tspan>').join('')+'</text></g>'});
+ return h+'</svg>'}
+function tkMapDet(){var t=tokGet(ST.tok.sel),kind=t.g==='core'?'Core theme · everyone studies it':t.g==='opt'?'Optional theme · you study two':'Area of knowledge · you study all five';
+ return'<div class="px-detail tk-md" style="--pc:'+t.c+'"><div class="px-dh"><p class="px-n">'+kind+'</p><h3>'+t.k+'</h3><p class="px-q">'+t.d+'</p></div><div class="px-db"><h4>One question for each element of the framework</h4><ol class="tk-fq">'+TOKEL.map((e,i)=>'<li><small>'+e+'</small>'+t.q[i]+'</li>').join('')+'</ol><div class="bld2"><button class="btn sm" data-a="tsel" data-k="'+esc(t.k)+'">'+ic('compass')+'Open in the explorer</button></div></div></div>'}
+function tkConDet(){var c=ST.tok.con,d=TOKCD[c],pr=PROMPTS.map((p,i)=>[p,i]).filter(x=>x[0][1].indexOf(c)>-1);
+ return'<div class="tk-con"><h3>'+c[0].toUpperCase()+c.slice(1)+'</h3><p>'+d[0]+'</p><q>'+d[1]+'</q><p class="mu">IA prompts that draw on '+c+': '+pr.map(x=>'<b>'+(x[1]+1)+'</b>').join(', ')+'</p><div class="bld2"><button class="btn sm o" data-a="kqsave" data-t="'+esc(d[1])+'">'+ic('star')+'Save the question</button><button class="btn sm o" data-a="tkconkq" data-k="'+c+'">'+ic('tool')+'Build a question with it</button></div></div>'}
+
+PAGES.tok=function(){var T=ST.tok,t=tokProg(),j=tkJourney(),nd=j.filter(s=>s[1]).length,nx=j.find(s=>!s[1]);
+ return'<p class="crumb"><a href="#home">DP Core Hub</a> / Theory of knowledge</p>'+
+ '<section class="tk-hero"><div><p class="eyebrow">Theory of knowledge · DP1 and DP2</p><h1>How do we <em>know</em> what we claim to know?</h1><p>TOK asks that question across your subjects and your own life. Map the course, build knowledge questions, collect real-world examples, then plan your exhibition and essay against the way they are assessed.</p>'+
+ '<div class="tk-hb">'+(nx?'<a class="btn" href="#'+nx[2]+'">'+ic('arrow')+'Next: '+nx[0]+'</a>':'<span class="tag g">Every journey step done</span>')+'<a class="btn gh" href="#tok-kq">'+ic('tool')+'Knowledge question lab</a></div></div>'+
+ '<div class="tk-hr">'+ring(t.p,'#E0B567','TOK','overall')+'<div class="tk-hs"><b>'+nd+'<small>/'+j.length+'</small></b><span>journey steps</span><b>'+T.bank.length+'</b><span>knowledge questions saved</span><b>'+exTotal()+'</b><span>exhibition words</span></div></div></section>'+
+ '<h2 class="sh">Your TOK journey</h2>'+tkTrail()+
+ box('The course at a glance','compass',P('One core theme for everyone, two optional themes chosen by your school, and all five areas of knowledge. Select any part of the map. A gold ring marks your two optional themes.')+'<div class="tk-mapw"><div>'+tkMap(T.sel)+'</div><div id="tkmd">'+tkMapDet()+'</div></div>')+
+ '<div class="dx-two eq">'+box('The knowledge framework','layers',P('Every theme and area of knowledge is explored through the same four elements. Use them to compare areas of knowledge.')+'<div class="tk-fw">'+TOKEL.map((e,i)=>'<div><span>'+(i+1)+'</span><b>'+e+'</b><p>'+TOKELD[e]+'</p><q>'+TOKELQ[e]+'</q></div>').join('')+'</div>')+
+ box('Twelve TOK concepts','spark',P('Select a concept to see what it means, a question it raises and the exhibition prompts that draw on it.')+'<div class="px-chips">'+TOKC.map(c=>tkChip(T.con===c,'tkcon',c,c)).join('')+'</div><div id="tkcd">'+tkConDet()+'</div>')+'</div>'+
+ box('How TOK is assessed','check','<div class="tk-split"><a href="#tok-exhibition" style="flex:1"><small>Internal · one third</small><b>Exhibition</b><span>3 objects · 1 IA prompt · up to 950 words</span></a><a href="#tok-essay" style="flex:2"><small>External · two thirds</small><b>Essay</b><span>1 of 6 prescribed titles · up to 1,600 words</span></a></div>'+
+  P('Both are marked out of 10 using global impression levels, then combined into a grade from A to E. With your extended essay grade, that gives up to 3 core points.')+'<div class="dx-lv">'+TKLV.slice(0,5).map(x=>'<div><b>'+x[0]+'–'+x[1]+'</b><span>'+x[2]+'</span></div>').join('')+'</div><div class="bld2"><a class="btn sm o" href="#tok-assess">'+ic('star')+'See both instruments and self-assess</a><a class="btn sm o" href="#points">'+ic('target')+'Core points calculator</a></div>')+
+ box('TOK across two years','cal','<div class="dx-tog" role="group" aria-label="Year">'+['DP1','DP2'].map(y=>'<button data-a="tkyr" data-k="'+y+'" aria-pressed="'+(T.yr===y)+'" class="'+(T.yr===y?'on':'')+'">'+y+'</button>').join('')+'</div><ol class="tk-tl">'+TKTL.filter(x=>x[0]===T.yr).map(x=>'<li><small>'+x[0]+' · '+x[1]+'</small><p>'+x[2]+'</p><a href="#'+x[3]+'">'+x[4]+ic('arrow')+'</a></li>').join('')+'</ol>'+P('<span class="mu">Your school sets the exact dates. Add your deadlines in the exhibition and essay studios and they count down on the hub’s home page.</span>'))+
+ '<h2 class="sh">TOK studio</h2><div class="tiles">'+
+  tile('tok-explore','compass','Knowledge explorer','Every theme and area of knowledge through the four framework elements, with a compare tool.','#8C1D2F')+
+  tile('tok-kq','tool','Knowledge question lab','Climb from a real-life situation to a knowledge question, test it and bank it.','#8C1D2F')+
+  tile('tok-examples','book','Real-world example bank','Over thirty checked examples, filtered by area of knowledge, theme and concept.','#8C1D2F')+
+  tile('tok-exhibition','eye','Exhibition studio','All 35 IA prompts, three objects with images, commentary scaffolds and a gallery view.','#2B5866')+
+  tile('tok-essay','edit','Essay studio','Decode the title, map claims and counterclaims, train counterclaims and analyse your draft.','#2B5866')+
+  tile('tok-assess','star','Assessment and self-check','Both instruments explained, level by level, with what to do to move up.','#9A7424')+
+  tile('tok-teach','users','TOK teacher toolkit','Activity bank, class starters and the TOK process at a glance.','#2A3A33')+'</div>'+pager('tok')};
+
+/* ---- explorer ---- */
+function tokDetail(){var T=ST.tok,t=tokGet(T.sel),ei=TOKEL.indexOf(T.el);if(ei<0)ei=0;var isOpt=t.g==='opt',picked=T.opt.indexOf(t.k)>-1,ex=EXB.filter(e=>e[2].indexOf(t.x)>-1).slice(0,3);
+ return'<div class="px-detail" style="--pc:'+t.c+'"><div class="px-dh"><p class="px-n">'+(t.g==='core'?'Core theme':t.g==='opt'?'Optional theme':'Area of knowledge')+'</p><h3>'+t.k+'</h3><p class="px-q">'+t.d+'</p></div><div class="px-db">'+
+ '<div class="tk-tabs" role="tablist">'+TOKEL.map((e,i)=>'<button role="tab" class="'+(i===ei?'on':'')+'" aria-selected="'+(i===ei)+'" data-a="tel" data-k="'+e+'"><span>'+(i+1)+'</span>'+e+'</button>').join('')+'</div>'+
+ '<div class="tk-el"><p>'+t.n[ei]+'</p>'+[t.q[ei],t.q2[ei]].map(q=>'<div class="tk-kqr"><q>'+q+'</q><button class="ib" data-a="kqsave" data-t="'+esc(q)+'" aria-label="Save this question" title="Save to my questions">'+ic(T.bank.indexOf(q)>-1?'check':'star')+'</button></div>').join('')+
+ '<div class="px-ex"><b class="tk-lab">Real-world hook</b>'+t.h[ei]+'</div></div>'+
+ (ex.length?'<h4>From the example bank</h4><div class="tk-mini">'+ex.map(e=>'<a href="#tok-examples" data-a="exjump" data-k="'+esc(e[0])+'"><b>'+e[0]+'</b><small>'+e[1]+'</small></a>').join('')+'</div>':'')+
+ (isOpt?'<div class="bld2"><button class="btn sm'+(picked?'':' o')+'" data-a="topt" data-k="'+esc(t.k)+'">'+(picked?ic('check')+'One of my two optional themes':ic('plus')+'Mark as one of my optional themes')+'</button></div>':'')+'</div></div>'}
+var CMPQ={Scope:function(a,b){return'What kinds of problems can '+a+' address that '+b+' cannot, and why?'},Perspectives:function(a,b){return'How far do the perspectives of the knowers involved shape knowledge differently in '+a+' and '+b+'?'},'Methods and tools':function(a,b){return'How do the methods of '+a+' and '+b+' differ in the certainty they can provide?'},Ethics:function(a,b){return'Do knowers have different ethical responsibilities in '+a+' and in '+b+'?'}};
+CALC.cmp=function(){var C=ST.tok.cmp,a=tokGet(C.a),b=tokGet(C.b),ei=Math.max(0,TOKEL.indexOf(C.el)),q=CMPQ[TOKEL[ei]](a.k.toLowerCase(),b.k.toLowerCase());
+ if(a.k===b.k)return'<p class="mu">Choose two different areas to compare.</p>';
+ return'<div class="tk-cmp">'+[a,b].map(t=>'<div style="--pc:'+t.c+'"><small>'+t.k+'</small><p>'+t.n[ei]+'</p><q>'+t.q[ei]+'</q><span class="mu">'+t.h[ei]+'</span></div>').join('')+'</div><div class="dx-gen tk-gq"><small>Comparative knowledge question</small><q>'+esc(q)+'</q><button class="btn sm" data-a="kqsave" data-t="'+esc(q)+'">'+ic('star')+'Save</button></div>'};
+PAGES['tok-explore']=function(){var T=ST.tok,items=TOKT.map(t=>({k:t.k,c:t.c,s:t.s}));
+ return head('Knowledge explorer','Choose a theme or an area of knowledge on the wheel, then move through the four elements of the knowledge framework. Save any question to your bank.','<a href="#tok">Theory of knowledge</a>')+
+ '<div class="px-ex-wrap"><div class="px-wheel">'+wheel(items,T.sel,'tsel',158,60,'TOK themes and areas of knowledge')+'<div class="dx-key"><span><i style="background:#8C1D2F"></i>Core</span><span><i style="background:#2B5866"></i>Optional</span><span><i style="background:#2E7D4F"></i>Area of knowledge</span></div><p class="mu tk-c">My optional themes: '+(T.opt.length?T.opt.map(esc).join(' and '):'not chosen yet')+'</p></div><div id="tdet">'+tokDetail()+'</div></div>'+
+ box('Compare two areas of knowledge','scale',P('Strong TOK essays compare how areas of knowledge work. Pick two areas and one element of the framework.')+'<div class="dx-b3">'+F('First',bs('tok.cmp.a',TOKT.map(t=>t.k)))+F('Second',bs('tok.cmp.b',TOKT.map(t=>t.k)))+F('Element',bs('tok.cmp.el',TOKEL))+'</div>'+calc('cmp'))+
+ box('The four elements side by side','layers','<div class="tw"><table class="tk-grid"><thead><tr><th scope="col">Area of knowledge</th>'+TOKEL.map(e=>'<th scope="col">'+e+'</th>').join('')+'</tr></thead><tbody>'+aoks().map(t=>'<tr><th scope="row" style="--pc:'+t.c+'"><i></i>'+t.k+'</th>'+t.q.map(q=>'<td>'+q+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>')+pager('tok-explore')};
+
+/* ---- knowledge question lab ---- */
+var KQSECOND=/\b(know|knowledge|knower|knowing|claim|claims|evidence|justif|certain|belief|believe|truth|true|interpret|reliab|objectiv|perspective|bias|explain|explanation|method|accept|trust|value|values)/i;
 function kqBuild(){var K=ST.tok.kq;return KQSTEM[num(K.s)%KQSTEM.length](K.a,K.b,K.ctx||'this area of knowledge')}
-function kqCheck(t){t=String(t||'').trim();if(!t)return'<p class="mu">Type or paste a question to check it.</p>';var tips=[],good=[],w=t.toLowerCase();
- if(!/\?$/.test(t))tips.push('End with a question mark.');
- if(/^(is|are|does|do|did|can|was|were|has|have)\b/i.test(t))tips.push('It starts like a yes/no question. Try “To what extent…”, “How…” or “Why…”.');else good.push('Open question form.');
- var con=TOKC.filter(c=>w.indexOf(c)>-1);if(con.length)good.push('Uses TOK concepts: '+con.join(', ')+'.');else tips.push('Add a TOK concept such as evidence, certainty or interpretation.');
- if(/know|knowledge|knower/.test(w))good.push('It is about knowledge.');
- var mid=t.split(/\s+/).slice(1).filter(x=>/^[A-Z][a-z]/.test(x)&&!/^(TOK|I)$/.test(x));if(mid.length||/\b(1[0-9]{3}|20[0-9]{2})\b/.test(t))tips.push('It names something specific ('+(mid.slice(0,3).join(', ')||'a date')+'). That belongs in your real-life example, not the knowledge question.');
- if(words(t)>30)tips.push('Shorten it. Most strong knowledge questions are under 25 words.');
- var score=Math.max(0,Math.min(4,good.length+(tips.length?0:1)));
- return'<div class="dx-meter"><span>Strength</span>'+[0,1,2,3].map(i=>'<i class="'+(i<score?'on':'')+'"></i>').join('')+'</div>'+(good.length?'<p class="dx-ok">'+ic('check')+good.join(' ')+'</p>':'')+(tips.length?U(tips):'<p class="dx-ok">'+ic('star')+'Looks like a well-formed knowledge question.</p>')}
+function kqCheck(t){t=String(t||'').trim();if(!t)return'<p class="mu">Type or paste a question to check it.</p>';var w=t.toLowerCase(),con=TOKC.filter(c=>w.indexOf(c)>-1),
+ mid=t.split(/\s+/).slice(1).filter(x=>/^[A-Z][a-z]/.test(x)&&!/^(TOK|I)$/.test(x)),spec=mid.length||/\b(1[0-9]{3}|20[0-9]{2})\b/.test(t),
+ tests=[['Ends with a question mark',/\?$/.test(t),'Make it a question.'],
+  ['Open, not yes or no',!/^(is|are|does|do|did|can|was|were|has|have|should|will|would)\b/i.test(t)||/^(is|are|does|do|can|should)\b.*\b(to what extent|how far)\b/i.test(t),'Try “To what extent…”, “How…” or “Why…”.'],
+  ['About knowledge',KQSECOND.test(t),'Ask about how we know, not about the topic itself.'],
+  ['Uses a TOK concept',con.length>0,'Add a concept such as evidence, certainty or interpretation.'],
+  ['General, not a single case',!spec,'It names something specific'+(mid.length?' ('+esc(mid.slice(0,3).join(', '))+')':'')+'. Keep that for your real-life example.'],
+  ['Concise',words(t)<=25,'Most strong knowledge questions are under 25 words.']],score=tests.filter(x=>x[1]).length;
+ return'<div class="tk-meter"><div>'+tests.map(x=>'<i class="'+(x[1]?'on':'')+'"></i>').join('')+'</div><b>'+['Not yet','Not yet','Developing','Developing','Getting there','Strong','Excellent'][score]+'</b></div><ul class="tk-tests">'+tests.map(x=>'<li class="'+(x[1]?'ok':'')+'">'+ic(x[1]?'check':'alert')+'<span><b>'+x[0]+'</b>'+(x[1]?'':'<small>'+x[2]+'</small>')+'</span></li>').join('')+'</ul>'+(score>=5?'<button class="btn sm" data-a="kqsave" data-t="'+esc(t)+'">'+ic('star')+'Save to my questions</button>':'')}
 CALC.kqchk=function(){return kqCheck(ST.tok.chk)};
-CALC.kqgen=function(){return'<q class="dx-gen">'+esc(kqBuild())+'</q>'};
+CALC.kqgen=function(){var q=kqBuild();return'<div class="dx-gen tk-gq"><small>Generated question</small><q>'+esc(q)+'</q></div>'};
+CALC.ladgen=function(){var L=ST.tok.lad,cs=L.cs.slice(0,2),area=(L.a||'').toLowerCase();if(!cs.length)return'<p class="mu">Choose one or two concepts to see knowledge questions.</p>';
+ var a=cs[0],b=cs[1]||(a==='evidence'?'certainty':'evidence'),ctx=area||'different areas of knowledge',out=KQSTEM.map(f=>f(a,b,ctx));
+ return'<div class="tk-opts">'+out.map(q=>'<div class="tk-kqr"><q>'+esc(q)+'</q><button class="ib" data-a="kqsave" data-t="'+esc(q)+'" aria-label="Save this question">'+ic(ST.tok.bank.indexOf(q)>-1?'check':'star')+'</button><button class="ib" data-a="kqtest" data-t="'+esc(q)+'" aria-label="Test this question" title="Test it">'+ic('search')+'</button></div>').join('')+'</div>'};
 function kqSort(){var S=ST.tok.sort,score=0,done=0;KQSORT.forEach((x,i)=>{if(S[i]){done++;if(S[i]===x[1])score++}});
- return'<div class="px-qtop"><span>'+done+' of '+KQSORT.length+' sorted · '+score+' correct</span>'+bar(score,KQSORT.length)+'</div>'+KQSORT.map((x,i)=>{var a=S[i],ok=a===x[1];return'<div class="dx-sq'+(a?(ok?' ok':' no'):'')+'"><p>'+x[0]+'</p><div><button class="px-chip'+(a==='r'?' on':'')+'" data-a="sort" data-i="'+i+'" data-v="r">Real-life or subject question</button><button class="px-chip'+(a==='k'?' on':'')+'" data-a="sort" data-i="'+i+'" data-v="k">Knowledge question</button></div>'+(a?'<small>'+(ok?'Correct. ':'Not quite. ')+(x[1]==='k'?'It is open, general and about knowledge.':'It asks about a specific fact or case, not about knowledge itself.')+'</small>':'')+'</div>'}).join('')+(done?'<button class="btn sm o" data-a="sortreset">Try again</button>':'')}
-PAGES['tok-explore']=function(){var T=ST.tok,SH={'Knowledge and the knower':'The knower','Knowledge and technology':'Technology','Knowledge and language':'Language','Knowledge and politics':'Politics','Knowledge and religion':'Religion','Knowledge and indigenous societies':'Indigenous societies','History':'History','The human sciences':'Human sciences','The natural sciences':'Natural sciences','The arts':'The arts','Mathematics':'Maths'},items=TOKT.map(t=>({k:t.k,c:t.c,s:SH[t.k]}));
- return head('Knowledge explorer','Choose a theme or area of knowledge on the wheel, then switch between the four elements of the knowledge framework.','<a href="#tok">Theory of knowledge</a>')+
- '<div class="px-ex-wrap"><div class="px-wheel">'+wheel(items,T.sel,'tsel',158,60,'TOK themes and areas of knowledge')+'<div class="dx-key"><span><i style="background:#8C1D2F"></i>Core</span><span><i style="background:#2B5866"></i>Optional</span><span><i style="background:#2E5E8C"></i>Area of knowledge</span></div></div><div id="tdet">'+tokDetail()+'</div></div>'+
- box('Knowledge question builder','tool','<div class="dx-b3">'+F('Concept 1',bs('tok.kq.a',TOKC,' data-r="kq"'))+F('Concept 2',bs('tok.kq.b',TOKC,' data-r="kq"'))+F('Context',bs('tok.kq.ctx',TOKT.filter(t=>t.g==='aok').map(t=>t.k.toLowerCase()).concat(['the arts and the sciences','history and the human sciences','the knower’s own community']),' data-r="kq"'))+'</div>'+calc('kqgen')+'<div class="bld"><button class="btn sm o" data-a="kqspin">'+ic('dice')+'Try another wording</button><button class="btn sm" data-a="kqsavegen">'+ic('star')+'Save this question</button></div>')+
- box('Check my knowledge question','search',F('Your question',bt('tok.chk','e.g. To what extent does evidence lead to certainty in the natural sciences?',2))+calc('kqchk'))+
- box('My knowledge questions','star',(T.bank.length?'<ol class="dx-bank">'+T.bank.map((q,i)=>'<li><span>'+esc(q)+'</span><button class="ib" data-a="kqdel" data-i="'+i+'" aria-label="Remove">'+ic('trash')+'</button></li>').join('')+'</ol><button class="btn sm o" data-a="copybank">'+ic('copy')+'Copy all</button>':'<p class="mu">Saved questions appear here. Use them in your exhibition and essay.</p>'))+
- box('Real-life question or knowledge question?','dice',calc('kqsort'))+pager('tok-explore')};
+ return'<div class="px-qtop"><span>'+done+' of '+KQSORT.length+' sorted · '+score+' correct</span>'+bar(score,KQSORT.length)+'</div><div class="tk-sortg">'+KQSORT.map((x,i)=>{var a=S[i],ok=a===x[1];return'<div class="dx-sq'+(a?(ok?' ok':' no'):'')+'"><p>'+x[0]+'</p><div><button class="px-chip'+(a==='r'?' on':'')+'" data-a="sort" data-i="'+i+'" data-v="r">Real-life question</button><button class="px-chip'+(a==='k'?' on':'')+'" data-a="sort" data-i="'+i+'" data-v="k">Knowledge question</button></div>'+(a?'<small>'+(ok?'Correct. ':'Not quite. ')+(x[1]==='k'?'It is open, general and about knowledge itself.':'It asks about a specific fact or case, not about knowledge.')+'</small>':'')+'</div>'}).join('')+'</div>'+(done?'<button class="btn sm o" data-a="sortreset">Try again</button>':'')}
 CALC.kqsort=kqSort;
+CALC.kqbank=function(){var B=ST.tok.bank;return B.length?'<ol class="tk-bank">'+B.map((q,i)=>'<li><span>'+esc(q)+'</span><div><button class="ib" data-a="kqmv" data-i="'+i+'" data-v="-1" aria-label="Move up"'+(i?'':' disabled')+'>'+ic('up')+'</button><button class="ib" data-a="kqdel" data-i="'+i+'" aria-label="Remove">'+ic('trash')+'</button></div></li>').join('')+'</ol><div class="bld2"><button class="btn sm o" data-a="copybank">'+ic('copy')+'Copy all</button></div>':'<p class="mu">Saved questions appear here. Use them in class, in your exhibition and in your essay.</p>'};
+PAGES['tok-kq']=function(){var T=ST.tok,L=T.lad;
+ return head('Knowledge question lab','A knowledge question is open, general and about knowledge itself. Climb from something that happened to a question TOK can explore, test it, then bank it.','<a href="#tok">Theory of knowledge</a>')+
+ '<div class="tk-feat"><div><b>1</b><span>Open</span><small>It invites a range of answers, not yes or no.</small></div><div><b>2</b><span>About knowledge</span><small>It asks how we know, not what happened.</small></div><div><b>3</b><span>General</span><small>It goes beyond one case, so it travels across areas.</small></div><div><b>4</b><span>Uses TOK concepts</span><small>Evidence, certainty, interpretation, power…</small></div></div>'+
+ box('The ladder: from a real-life situation to a knowledge question','flag','<ol class="tk-lad"><li><b>Real-life situation</b>'+bt('tok.lad.s','e.g. A chatbot told me a book existed, but the library has no record of it.',2)+'</li><li><b>The knowledge claim inside it</b>'+bt('tok.lad.c','e.g. Fluent, confident answers must be true.',2)+'</li><li><b>Concepts it raises</b> <small class="mu">choose up to two</small><div class="px-chips">'+TOKC.map(c=>tkChip(L.cs.indexOf(c)>-1,'ladc',c,c)).join('')+'</div></li><li><b>Where it applies</b>'+bs('tok.lad.a',[['','Across areas of knowledge']].concat(TOKT.map(t=>[t.k,t.k])),' data-r="kq"')+'</li><li><b>Knowledge questions</b>'+calc('ladgen')+'</li></ol>')+
+ '<div class="dx-two">'+box('Test a knowledge question','search',F('Your question',bt('tok.chk','e.g. To what extent does evidence lead to certainty in the natural sciences?',2,' id="kqchk"'))+calc('kqchk'))+
+ box('Quick builder','tool','<div class="dx-b3">'+F('Concept 1',bs('tok.kq.a',TOKC,' data-r="kq"'))+F('Concept 2',bs('tok.kq.b',TOKC,' data-r="kq"'))+F('Context',bs('tok.kq.ctx',aoks().map(t=>t.k.toLowerCase()).concat(['the arts and the sciences','history and the human sciences','the knower’s own community']),' data-r="kq"'))+'</div>'+calc('kqgen')+'<div class="bld2"><button class="btn sm o" data-a="kqspin">'+ic('dice')+'Another wording</button><button class="btn sm" data-a="kqsavegen">'+ic('star')+'Save</button></div>')+'</div>'+
+ box('Real-life question or knowledge question?','dice',calc('kqsort'))+
+ box('My knowledge questions','star',calc('kqbank'))+pager('tok-kq')};
 
-/* ---- exhibition ---- */
-function exTotal(){return ST.tok.ex.obj.reduce((a,o)=>a+words(o.txt),0)}
-CALC.exw=function(){var w=exTotal(),cls=w>950?'bad':(w>=700?'ok':'');return'<div class="dx-wc"><b>'+w+'</b> / 950 words'+bar(w,950,cls)+(w>950?'<p class="dx-f">'+ic('alert')+'Over the limit by '+(w-950)+' words. Anything past 950 words is not read.</p>':'')+'</div>'};
-for(let i=0;i<3;i++)CALC['exo'+i]=function(){var o=ST.tok.ex.obj[i],w=words(o.txt),tips=[];if(o.t&&!/\d|[A-Z][a-z]+\s[A-Z]/.test(o.t))tips.push('Make the object more specific: whose, where, when?');if(w&&!/prompt|this object|shows|suggests|because/i.test(o.txt))tips.push('Link back to the prompt explicitly.');if(w&&!o.src)tips.push('Add the image source or citation.');
- return'<div class="dx-ow"><span class="tag '+(w>380?'r':w>=200?'g':'a')+'">'+w+' words</span>'+(tips.length?'<small>'+tips.join(' ')+'</small>':(w?'<small class="dx-ok">'+ic('check')+'Specific, linked and cited.</small>':''))+'</div>'};
-var EXCHK=['All three objects connect to the same theme','Every object links clearly to my one IA prompt','Each object is specific, with a real-world context','I explain why I chose each object','Images are clear and labelled','Every image and source is cited','The exhibition is my own work and words'];
+/* ---- example bank ---- */
+function exMatch(e){var f=ST.tok.exf,q=String(f.q||'').trim().toLowerCase();if(f.a!=='all'&&e[2].indexOf(f.a)<0)return false;if(f.c!=='all'&&e[3].indexOf(f.c)<0)return false;if(f.fav&&ST.tok.fav.indexOf(e[0])<0)return false;if(q&&(e[0]+' '+e[4]+' '+e[5]+' '+e[1]).toLowerCase().indexOf(q)<0)return false;return true}
+function exCard(e){var fav=ST.tok.fav.indexOf(e[0])>-1,c=TAGC[e[2][0]];return'<article class="tk-ex'+(ST.tok.exo===e[0]?' hl':'')+'" style="--pc:'+c+'" id="ex-'+tkSlug(e[0])+'"><header><small>'+e[1]+'</small><h3>'+e[0]+'</h3><button class="ib'+(fav?' on':'')+'" data-a="exfav" data-k="'+esc(e[0])+'" aria-pressed="'+fav+'" aria-label="Save to my examples">'+ic('star')+'</button></header><p>'+e[4]+'</p><q>'+e[5]+'</q><p class="tk-use"><b>Use it for</b>'+e[6]+'</p><div class="tk-tags">'+e[2].map(x=>'<span style="--pc:'+TAGC[x]+'">'+TAGS[x]+'</span>').join('')+e[3].map(x=>'<span class="cn">'+x+'</span>').join('')+'</div><div class="bld2"><button class="btn sm o" data-a="kqsave" data-t="'+esc(e[5])+'">'+ic(ST.tok.bank.indexOf(e[5])>-1?'check':'star')+'Save the question</button></div></article>'}
+CALC.exlist=function(){var r=EXB.filter(exMatch);return'<p class="mu tk-c">'+r.length+' of '+EXB.length+' examples</p>'+(r.length?'<div class="tk-exg">'+r.map(exCard).join('')+'</div>':'<p>No examples match. Clear a filter or try another word.</p>')};
+PAGES['tok-examples']=function(){var T=ST.tok,f=T.exf;
+ return head('Real-world example bank','Examiners reward specific, real examples. Each one here comes with a knowledge question and a way to use it. Save the ones you like, and add your own from your subjects and your life.','<a href="#tok">Theory of knowledge</a>')+
+ '<div class="tk-filt"><div class="fld"><label for="exq">Search</label><input id="exq" data-b="tok.exf.q" type="search" value="'+esc(f.q)+'" placeholder="e.g. proof, statue, algorithm"></div><div><span class="tk-fl">Theme or area of knowledge</span><div class="px-chips">'+tkChip(f.a==='all','exa','all','All')+TOKT.map(t=>tkChip(f.a===t.x,'exa',t.x,t.s,t.c)).join('')+'</div></div><div><span class="tk-fl">Concept</span><div class="px-chips">'+tkChip(f.c==='all','exc','all','All')+TOKC.map(c=>tkChip(f.c===c,'exc',c,c)).join('')+'</div></div><div class="bld2"><button class="btn sm o" data-a="exrand">'+ic('shuffle')+'Surprise me</button><button class="btn sm'+(f.fav?'':' o')+'" data-a="exfavf" aria-pressed="'+!!f.fav+'">'+ic('star')+'My saved examples ('+T.fav.length+')</button></div></div>'+
+ calc('exlist')+
+ box('My own examples','plus',P('The best examples come from your own subjects, reading and life. Record what happened, when, and the knowledge question it raises.')+(T.myx.length?'<div class="tk-myx">'+T.myx.map((x,i)=>'<div class="dx-exp1"><div class="dx-b3">'+F('What happened',bi('tok.myx.'+i+'.t','e.g. Our chemistry practical gave a different value from the textbook'))+F('When and where',bi('tok.myx.'+i+'.w','e.g. Grade 11 lab, October'))+F('Theme or area of knowledge',bs('tok.myx.'+i+'.a',TOKT.map(t=>t.k)))+'</div>'+F('Knowledge question it raises',bi('tok.myx.'+i+'.q','e.g. When should we trust our own data over an accepted value?'))+'<div class="bld2"><button class="ib" data-a="del" data-p="tok.myx" data-i="'+i+'" aria-label="Remove example">'+ic('trash')+'</button></div></div>').join('')+'</div>':'<p class="mu">No examples of your own yet.</p>')+'<button class="btn sm o" data-a="add" data-p="tok.myx" data-k="myx">'+ic('plus')+'Add an example</button>')+pager('tok-examples')};
+
+/* ---- exhibition studio ---- */
+CALC.prlist=function(){var X=ST.tok.ex,q=String(X.pq||'').trim().toLowerCase(),f=X.pf,sh=X.short;
+ var r=PROMPTS.map((p,i)=>[p,i]).filter(x=>(f==='all'||(f==='short'?sh.indexOf(x[1])>-1:x[0][1].indexOf(f)>-1))&&(!q||x[0][0].toLowerCase().indexOf(q)>-1||String(x[1]+1)===q));
+ return'<p class="mu tk-c">'+r.length+' of 35 prompts</p><ol class="tk-pr">'+r.map(x=>{var on=X.prompt===x[0][0],st=sh.indexOf(x[1])>-1;return'<li class="'+(on?'on':'')+'"><b>'+(x[1]+1)+'</b><span>'+x[0][0]+'<small>'+x[0][1].join(' · ')+'</small></span><button class="ib'+(st?' on':'')+'" data-a="prshort" data-i="'+x[1]+'" aria-pressed="'+st+'" aria-label="Shortlist prompt '+(x[1]+1)+'">'+ic('star')+'</button><button class="btn sm'+(on?'':' o')+'" data-a="prsel" data-i="'+x[1]+'">'+(on?ic('check')+'Chosen':'Choose')+'</button></li>'}).join('')+'</ol>'};
+function exChecks(o,X){var p1=String(o.p1||''),p2=String(o.p2||''),p3=String(o.p3||''),all=objText(o),pw=String(X.prompt||'').toLowerCase().replace(/[^a-z ]/g,'').split(' ').filter(w=>w.length>4&&!/^(there|which|what|about|their|these|those|other|might|should|whether)$/.test(w));
+ var linked=/prompt/i.test(p2+p3)||pw.filter(w=>all.toLowerCase().indexOf(w)>-1).length>=2;
+ return[['Specific context',/\d|[A-Z][a-z]+/.test(String(o.ctx||''))&&String(o.ctx||'').trim().length>8],['Linked to the prompt',!!all.trim()&&linked],['Justified',/\b(because|unlike|adds|contribut|unique|whereas|different|only this|shows that)/i.test(p3)],['Cited',!!String(o.src||'').trim()]]}
+for(let i=0;i<3;i++)CALC['exo'+i]=function(){var X=ST.tok.ex,o=X.obj[i],w=words(objText(o)),ck=exChecks(o,X);
+ return'<div class="tk-ow"><span class="tag '+(w>380?'r':w>=200?'g':'a')+'">'+w+' words</span>'+ck.map(c=>'<span class="tk-ck'+(c[1]?' ok':'')+'">'+ic(c[1]?'check':'alert')+c[0]+'</span>').join('')+'</div>'};
+CALC.exw=function(){var X=ST.tok.ex,w=exTotal(),cols=['#8C1D2F','#2B5866','#9A7424'];
+ return'<div class="dx-wc"><b>'+w+'</b> / 950 words</div><div class="tk-wbar">'+X.obj.map((o,i)=>{var n=words(objText(o));return n?'<i style="width:'+(Math.min(n,950)/Math.max(950,w)*100).toFixed(1)+'%;background:'+cols[i]+'" title="Object '+(i+1)+': '+n+' words"><span>'+n+'</span></i>':''}).join('')+'</div><div class="dx-key">'+X.obj.map((o,i)=>'<span><i style="background:'+cols[i]+'"></i>Object '+(i+1)+'</span>').join('')+'</div>'+(w>950?'<p class="dx-f">'+ic('alert')+'Over the limit by '+(w-950)+' words. Examiners stop reading at 950.</p>':w>=600?'<p class="dx-f ok">'+ic('check')+'A good length. Keep each commentary balanced.</p>':'')};
+var EXCHK=SCHK.e;
 CALC.exchk=function(){var c=ST.tok.ex.chk,n=EXCHK.filter((x,i)=>c[i]).length;return'<div class="stat"><b>'+n+'</b> of '+EXCHK.length+' checks done</div>'+bar(n,EXCHK.length,n===EXCHK.length?'ok':'')};
-function exPreview(){var X=ST.tok.ex;return'<div class="dx-exp"><header><small>'+esc(X.theme)+'</small><h2>'+(X.prompt?esc(X.prompt):'<span class="mu">Your IA prompt</span>')+'</h2></header><div class="g">'+X.obj.map((o,i)=>'<article><div class="ph">'+(o.w?'<span>'+esc(o.w)+'</span>':ic('eye'))+'</div><h3>Object '+(i+1)+': '+(o.t?esc(o.t):'<span class="mu">untitled</span>')+'</h3>'+(o.txt?o.txt.split(/\n+/).map(p=>'<p>'+esc(p)+'</p>').join(''):'<p class="mu">Commentary goes here.</p>')+(o.src?'<small>Source: '+esc(o.src)+'</small>':'')+'</article>').join('')+'</div><footer>'+exTotal()+' words</footer></div>'}
-PAGES['tok-exhibition']=function(){var X=ST.tok.ex,themes=TOKT.filter(t=>t.g!=='aok').map(t=>t.k),pv=X.view==='preview';
- return head('Exhibition builder','Your exhibition shows how TOK appears in the world around you: three objects, one IA prompt, one theme, up to 950 words.','<a href="#tok">Theory of knowledge</a>')+
- '<div class="dx-steps4">'+[['1','Theme','Core or one optional theme'],['2','Prompt','Exactly one of the 35 IA prompts'],['3','Objects','Three specific, real objects'],['4','Commentary','Why each object, and how it links']].map(s=>'<div><b>'+s[0]+'</b><span>'+s[1]+'</span><small>'+s[2]+'</small></div>').join('')+'</div>'+
- '<div class="dx-tog" role="tablist"><button role="tab" aria-selected="'+!pv+'" data-a="exview" data-v="edit">'+ic('edit')+'Build</button><button role="tab" aria-selected="'+pv+'" data-a="exview" data-v="preview">'+ic('eye')+'Preview</button></div>'+
- (pv?exPreview():
- box('Theme, prompt and deadline','target','<div class="dx-b3">'+F('Theme',bs('tok.ex.theme',themes))+F('Internal deadline',bi('tok.ex.due','','date'))+'<div class="fld"><label>&nbsp;</label>'+calc('exdue')+'</div></div>'+F('IA prompt (copy it word for word from the list your teacher gives you)',bi('tok.ex.prompt','e.g. paste your chosen prompt here')))+
- X.obj.map((o,i)=>box('Object '+(i+1),'eye','<div class="dx-b2">'+F('What is it? Be specific',bi('tok.ex.obj.'+i+'.t','e.g. My grandmother’s 1978 ration card from Pune'))+F('Image description or file name',bi('tok.ex.obj.'+i+'.w','e.g. photo of the card, front side'))+'</div>'+F('Commentary: why this object, and how does it link to the prompt?',bt('tok.ex.obj.'+i+'.txt','Explain the object’s real-world context, then show how it raises or answers the prompt…',6))+F('Source or citation',bi('tok.ex.obj.'+i+'.src','e.g. Family collection, photographed by me, 2027'))+calc('exo'+i))).join(''))+
- '<div class="dx-two">'+box('Word count','list',calc('exw'))+box('Final checks','check','<div class="chks">'+EXCHK.map((c,i)=>bc('tok.ex.chk.'+i,c)).join('')+'</div>'+calc('exchk'))+'</div>'+
- '<div class="bld"><button class="btn o" data-a="excopy">'+ic('copy')+'Copy exhibition text</button></div>'+pager('tok-exhibition')};
 CALC.exdue=function(){return dueTag(ST.tok.ex.due)};
+function exPreview(){var X=ST.tok.ex,pi=PROMPTS.findIndex(p=>p[0]===X.prompt);return'<div class="dx-exp tk-gal"><header><small>'+esc(X.theme)+'</small><h2>'+(X.prompt?(pi>-1?'<span>IA prompt '+(pi+1)+'</span>':'')+esc(X.prompt):'<span class="mu">Choose your IA prompt</span>')+'</h2></header><div class="g">'+X.obj.map((o,i)=>'<article><div class="ph">'+(o.img?'<img src="'+esc(o.img)+'" alt="'+esc(o.w||o.t||'Object '+(i+1))+'">':(o.w?'<span>'+esc(o.w)+'</span>':ic('img')))+'</div><h3>Object '+(i+1)+': '+(o.t?esc(o.t):'<span class="mu">untitled</span>')+'</h3>'+(o.ctx?'<p class="cx">'+esc(o.ctx)+'</p>':'')+(objText(o)?objText(o).split(/\n+/).map(p=>'<p>'+esc(p)+'</p>').join(''):'<p class="mu">Commentary goes here.</p>')+(o.src?'<small>Source: '+esc(o.src)+'</small>':'')+'</article>').join('')+'</div><footer>'+exTotal()+' words</footer></div>'}
+function exSteps(){var X=ST.tok.ex,s=[['Theme',!!X.theme],['IA prompt',!!X.prompt],['Three objects',X.obj.every(o=>o.t&&o.ctx)],['Commentaries',X.obj.every(o=>words(objText(o))>=150)],['Checks',EXCHK.every((x,i)=>X.chk[i])]];
+ return'<div class="tk-steps">'+s.map((x,i)=>'<div class="'+(x[1]?'ok':'')+'"><b>'+(x[1]?ic('check'):i+1)+'</b><span>'+x[0]+'</span></div>').join('')+'</div>'}
+PAGES['tok-exhibition']=function(){var X=ST.tok.ex,pv=X.view==='preview',themes=TOKT.filter(t=>t.g!=='aok').map(t=>t.k),ideas=OBJIDEA[X.theme]||[];
+ var head1=head('Exhibition studio','Show how TOK appears in the world around you: three objects, one IA prompt, up to 950 words. Build it here, preview it as a gallery and check it against the assessment instrument.','<a href="#tok">Theory of knowledge</a>')+exSteps()+'<div class="dx-tog" role="group" aria-label="View">'+[['edit','Build'],['preview','Gallery preview']].map(v=>'<button data-a="exview" data-v="'+v[0]+'" class="'+(X.view===v[0]?'on':'')+'" aria-pressed="'+(X.view===v[0])+'">'+v[1]+'</button>').join('')+'</div>';
+ if(pv)return head1+exPreview()+'<div class="dx-two">'+box('Word count','list',calc('exw'))+box('Final checks','check','<div class="chks">'+EXCHK.map((c,i)=>bc('tok.ex.chk.'+i,c)).join('')+'</div>'+calc('exchk'))+'</div><div class="bld2"><button class="btn o" data-a="excopy">'+ic('copy')+'Copy exhibition text</button></div>'+pager('tok-exhibition');
+ return head1+
+ box('1. Theme and deadline','target','<div class="dx-b3">'+F('Theme: the core theme or one optional theme',bs('tok.ex.theme',themes,' data-r="1"'))+F('Internal deadline',bi('tok.ex.due','','date'))+'<div class="fld"><label>&nbsp;</label>'+calc('exdue')+'</div></div>'+note('i','One theme for the whole exhibition','All three objects connect to the theme you choose here and to one IA prompt. Use the same prompt for every object.'))+
+ box('2. Choose your IA prompt','flag',(X.prompt?'<div class="tk-chosen"><small>Your IA prompt'+(X.pi?' · number '+X.pi:'')+'</small><q>'+esc(X.prompt)+'</q><button class="btn sm o" data-a="prclear">Change prompt</button></div>':P('Filter the 35 prompts by concept, star the ones you like, then choose one. Your exhibition must use it exactly as written.'))+
+  '<div class="tk-filt sm"><div class="fld"><label for="prq">Search prompts</label><input id="prq" type="search" data-b="tok.ex.pq" value="'+esc(X.pq)+'" placeholder="e.g. evidence, culture, 22"></div><div class="px-chips">'+tkChip(X.pf==='all','prf','all','All 35')+tkChip(X.pf==='short','prf','short','My shortlist ('+X.short.length+')')+TOKC.map(c=>tkChip(X.pf===c,'prf',c,c)).join('')+'</div></div>'+calc('prlist'))+
+ (ideas.length?box('Object ideas for '+esc(X.theme.toLowerCase()),'bulb',P('Starting points only. Make yours specific to you: whose object, where, and when.')+'<div class="tk-ideas">'+ideas.map(x=>'<span>'+x+'</span>').join('')+'</div>'):'')+
+ X.obj.map((o,i)=>box('3. Object '+(i+1),'eye','<div class="tk-obj"><div class="tk-img">'+(o.img?'<img src="'+esc(o.img)+'" alt="'+esc(o.w||o.t||'Object '+(i+1))+'"><button class="btn sm o" data-a="imgdel" data-i="'+i+'">'+ic('trash')+'Remove image</button>':'<label class="tk-drop">'+ic('img')+'<span>Add a photo of the object</span><input type="file" accept="image/*" data-img="'+i+'"></label>')+'<p class="mu" id="imsg'+i+'" role="status"></p></div><div>'+
+  '<div class="dx-b2">'+F('What is it? Be specific',bi('tok.ex.obj.'+i+'.t','e.g. My grandmother’s 1978 ration card'))+F('Real-world context: who, where, when',bi('tok.ex.obj.'+i+'.ctx','e.g. Issued in Pune in 1978; kept by my family'))+'</div>'+
+  F('Image description',bi('tok.ex.obj.'+i+'.w','e.g. Photo of the front of the card'))+
+  F('a) Identify the object and its real-world context',bt('tok.ex.obj.'+i+'.p1','What is it, where does it come from and why is it significant?',3))+
+  F('b) Link it to the IA prompt',bt('tok.ex.obj.'+i+'.p2','How does this object raise or answer the prompt? Use the prompt’s own words.',4))+
+  F('c) Justify its place in the exhibition',bt('tok.ex.obj.'+i+'.p3','What does this object add that the other two do not?',3))+
+  F('Source or citation',bi('tok.ex.obj.'+i+'.src','e.g. Family collection, photographed by me, 2027'))+calc('exo'+i)+'</div></div>')).join('')+
+ '<div class="dx-two">'+box('4. Word count','list',calc('exw'))+box('5. Final checks','check','<div class="chks">'+EXCHK.map((c,i)=>bc('tok.ex.chk.'+i,c)).join('')+'</div>'+calc('exchk'))+'</div>'+
+ '<div class="bld2"><button class="btn o" data-a="excopy">'+ic('copy')+'Copy exhibition text</button><a class="btn o" href="#tok-assess">'+ic('star')+'Self-assess against the instrument</a></div>'+pager('tok-exhibition')};
 
-/* ---- essay ---- */
-var AOKS=TOKT.filter(t=>t.g==='aok').map(t=>t.k);
-CALC.esbud=function(){var b=ST.tok.es.bud,t=num(b.i)+num(b.b1)+num(b.b2)+num(b.c),parts=[['i','Introduction','#9A7424'],['b1','Area of knowledge 1','#8C1D2F'],['b2','Area of knowledge 2','#2B5866'],['c','Conclusion','#3E6B4F']];
- return'<div class="dx-stack">'+parts.map(p=>'<i style="flex:'+Math.max(1,num(b[p[0]]))+';background:'+p[2]+'" title="'+p[1]+'"><span>'+num(b[p[0]])+'</span></i>').join('')+'</div><p class="'+(t>1600?'dx-f':'mu')+'">'+t+' of 1,600 words planned'+(t>1600?' — over the limit':'')+'</p>'};
-CALC.esdraft=function(){var w=words(ST.tok.es.draft);return'<div class="dx-wc"><b>'+w+'</b> / 1,600 words'+bar(w,1600,w>1600?'bad':w>1300?'ok':'')+'</div>'};
-CALC.esmap=function(){var E=ST.tok.es,m=E.m;function col(n,a){return'<div class="dx-am"><h4>'+(a?esc(a):'Area of knowledge '+n)+'</h4>'+[['c','Claim','#2E7D4F'],['x','Example','#5C6660'],['cc','Counterclaim','#B3261E'],['cx','Example','#5C6660'],['mc','Mini-conclusion','#9A7424']].map(r=>'<div class="n" style="--c:'+r[2]+'"><small>'+r[1]+'</small>'+(m[r[0]+n]?esc(m[r[0]+n]):'<span class="mu">…</span>')+'</div>').join('')+'</div>'}
- return'<div class="dx-arg"><div class="t">'+(E.title?esc(E.title):'Your prescribed title')+'</div><div class="dx-b2">'+col(1,E.a1)+col(2,E.a2)+'</div><div class="t c">'+(E.impl?esc(E.impl):'Conclusion and implications')+'</div></div>'};
-CALC.esself=function(){var s=ST.tok.es.self;function lv(v){v=num(v);return v>=9?'Excellent':v>=7?'Good':v>=5?'Satisfactory':v>=3?'Basic':v>=1?'Rudimentary':'Not yet judged'}return'<p>Exhibition: <b>'+num(s.exh)+'/10</b> · '+lv(s.exh)+'</p><p>Essay: <b>'+num(s.ess)+'/10</b> · '+lv(s.ess)+'</p>'};
-PAGES['tok-essay']=function(){var E=ST.tok.es;function rowF(n){return'<div class="dx-am-in"><h3>'+(n===1?'First':'Second')+' area of knowledge</h3>'+F('Area of knowledge',bs('tok.es.a'+n,[['','Choose…']].concat(AOKS),' data-r="1"'))+F('Claim',bt('tok.es.m.c'+n,'A claim that answers the title in this area…',2))+F('Example',bt('tok.es.m.x'+n,'A specific real-life example…',2))+F('Counterclaim',bt('tok.es.m.cc'+n,'The strongest objection…',2))+F('Example',bt('tok.es.m.cx'+n,'An example for the counterclaim…',2))+F('Mini-conclusion',bt('tok.es.m.mc'+n,'Where does this leave the argument?',2))+'</div>'}
- return head('TOK essay planner','Respond to one prescribed title in up to 1,600 words. Map your argument across two areas of knowledge, budget your words and log your planning conversations.','<a href="#tok">Theory of knowledge</a>')+
- box('Title and deadline','target','<div class="dx-b3">'+F('Prescribed title (copy it exactly)',bi('tok.es.title','Paste the title you have chosen'))+F('Internal deadline',bi('tok.es.due','','date'))+'<div class="fld"><label>&nbsp;</label>'+calc('esdue')+'</div></div>'+note('i','Read the title closely','Underline the key terms and decide what each means in this title. Most essays that go wrong answer a different question from the one set.'))+
- box('Argument map','layers','<div class="dx-b2">'+rowF(1)+rowF(2)+'</div>'+F('Conclusion and implications',bt('tok.es.impl','What is your overall answer, and why does it matter?',2))+'<h3>Your argument at a glance</h3>'+calc('esmap'))+
- box('Word budget','scale','<div class="dx-b4">'+[['i','Introduction'],['b1','Area of knowledge 1'],['b2','Area of knowledge 2'],['c','Conclusion']].map(p=>F(p[1],bi('tok.es.bud.'+p[0],'','number',' min="0" max="1600" step="50"'))).join('')+'</div>'+calc('esbud'))+
- box('Draft word count','list',F('Paste your draft',bt('tok.es.draft','Paste the essay text to count words…',5))+calc('esdraft'))+
- box('Planning and progress form','users',P('Your teacher records three interactions with you about the essay. Note the date and the main point of each.')+E.ppf.map((p,i)=>'<div class="dx-b2">'+F('Interaction '+(i+1)+' date',bi('tok.es.ppf.'+i+'.d','','date'))+F('What we discussed and what I will do next',bi('tok.es.ppf.'+i+'.n',['Title choice and initial ideas','Plan or outline feedback','Draft feedback'][i]))+'</div>').join(''))+
- box('Self-assessment','star',P('Judge your own work against the global impression levels, then compare with your teacher’s view.')+'<div class="dx-b2">'+F('Exhibition',bi('tok.es.self.exh','','range',' min="0" max="10"'))+F('Essay',bi('tok.es.self.ess','','range',' min="0" max="10"'))+'</div>'+calc('esself'))+pager('tok-essay')};
+/* ---- essay studio ---- */
+var CMDT=[['to what extent','Weigh how far the claim holds. Expect a nuanced answer, not yes or no.'],['how far','Weigh how far the claim holds. Expect a nuanced answer, not yes or no.'],['evaluate','Make a judgement on the claim, weighing its strengths and limits.'],['discuss','Offer a balanced review that includes a range of arguments and a conclusion.'],['in what ways','Identify and explain several ways, then judge which matter most.'],['how','Explain the processes or reasons involved, then evaluate them.'],['why','Explain the reasons, then test how good they are.'],['is it','A closed opening: answer it with “to what extent”, never just yes or no.'],['can ','A closed opening: explore the conditions under which it can and cannot.'],['should','A question of values: weigh the reasons and their implications.']];
+var TKTERMS=['knowledge','knower','knowers','know','evidence','certainty','truth','interpretation','power','justification','explanation','objectivity','perspective','perspectives','culture','values','responsibility','bias','model','models','experts','expert','imagination','methods','method','belief','beliefs','opinion','facts','fact','reliable','reliability','disagreement','observation','proof','language','consensus','progress','accepted','claim'];
+function tkDecode(t){t=String(t||'');var w=t.toLowerCase(),cmd=CMDT.filter(c=>w.indexOf(c[0])>-1)[0],terms=TKTERMS.filter(x=>new RegExp('\\b'+x+'\\b','i').test(t)),
+ ak=TOKT.filter(x=>w.indexOf(x.k.toLowerCase().replace(/^the /,''))>-1).map(x=>x.k),two=/two areas of knowledge/i.test(t),quote=/[“"]([^”"]+)[”"]/.exec(t);
+ var seen={};terms=terms.filter(x=>{var r=x.replace(/s$/,'');if(seen[r])return false;seen[r]=1;return true}).slice(0,6);
+ var hl=esc(t);terms.forEach(x=>{hl=hl.replace(new RegExp('\\b('+x+')\\b','gi'),'<mark>$1</mark>')});if(cmd)hl=hl.replace(new RegExp('('+cmd[0].trim()+')','i'),'<mark class="c">$1</mark>');
+ return{cmd:cmd,terms:terms,ak:ak,two:two,quote:quote&&quote[1],hl:hl}}
+CALC.esdec=function(){var E=ST.tok.es;if(!String(E.title||'').trim())return'<p class="mu">Paste a title to decode it.</p>';var d=tkDecode(E.title);
+ return'<div class="tk-dec"><p class="tk-ttl">'+d.hl+'</p><ul class="tk-tests">'+
+ (d.cmd?'<li class="ok">'+ic('flag')+'<span><b>Command: “'+d.cmd[0].trim()+'”</b><small>'+d.cmd[1]+'</small></span></li>':'<li>'+ic('alert')+'<span><b>No command term found</b><small>Read the title for what it asks you to do: weigh, evaluate, explain or discuss.</small></span></li>')+
+ (d.quote?'<li class="ok">'+ic('chat')+'<span><b>A quoted claim</b><small>Evaluate “'+esc(d.quote.slice(0,90))+'”. Agree, disagree or qualify it, and say why.</small></span></li>':'')+
+ '<li class="ok">'+ic('compass')+'<span><b>Areas of knowledge</b><small>'+(d.ak.length?'The title names: '+d.ak.join(', ')+'.'+(d.two&&d.ak.length<2?' Choose one more.':''):d.two?'Choose any two areas of knowledge.':'No area is named. Choose the areas that let you answer the title best.')+'</small></span></li>'+
+ '<li class="ok">'+ic('mark')+'<span><b>Key terms to define</b><small>'+(d.terms.length?d.terms.join(', '):'Mark the words the essay depends on.')+'</small></span></li></ul></div>'};
+function esN(){return Math.min(3,Math.max(2,num(ST.tok.es.n)||2))}
+function esAreas(){return[['','Choose…']].concat(aoks().map(t=>[t.k,t.k])).concat(TOKT.filter(t=>t.g!=='aok').map(t=>[t.k,t.k+' (theme)']))}
+function esStrength(n){var m=ST.tok.es.m,f=['c','x','cc','cx','mc'].filter(k=>String(m[k+n]||'').trim()).length,sp=[m['x'+n],m['cx'+n]].filter(x=>/\d|[A-Z][a-z]+ [A-Z]?[a-z]*/.test(String(x||''))).length;return Math.round((f/5*0.75+sp/2*0.25)*100)}
+for(let n=1;n<=3;n++)CALC['ess'+n]=function(){var s=esStrength(n);return'<div class="tk-sm"><span>Section strength</span>'+bar(s,100,s>=80?'ok':'')+'<b>'+s+'%</b></div>'};
+CALC.esmap=function(){var E=ST.tok.es,m=E.m,N=esN();function col(n){var a=E['a'+n];return'<div class="dx-am"><h4>'+(a?esc(a):'Section '+n)+'</h4>'+[['c','Claim','#2E7D4F'],['x','Example','#5C6660'],['cc','Counterclaim','#B3261E'],['cx','Example','#5C6660'],['mc','Evaluation','#9A7424']].map(r=>'<div class="n" style="--c:'+r[2]+'"><small>'+r[1]+'</small>'+(m[r[0]+n]?esc(m[r[0]+n]):'<span class="mu">…</span>')+'</div>').join('')+'</div>'}
+ var cols=[];for(var i=1;i<=N;i++)cols.push(col(i));return'<div class="dx-arg"><div class="t">'+(E.title?esc(E.title):'Your prescribed title')+'</div><div class="tk-amg n'+N+'">'+cols.join('')+'</div><div class="t c">'+(E.impl?esc(E.impl):'Conclusion and implications')+'</div></div>'};
+CALC.esbud=function(){var b=ST.tok.es.bud,N=esN(),parts=[['i','Introduction','#9A7424'],['b1','Section 1','#8C1D2F'],['b2','Section 2','#2B5866']].concat(N===3?[['b3','Section 3','#6B4A7A']]:[]).concat([['c','Conclusion','#3E6B4F']]),t=parts.reduce((a,p)=>a+num(b[p[0]]),0);
+ return'<div class="dx-stack">'+parts.map(p=>'<i style="flex:'+Math.max(1,num(b[p[0]]))+';background:'+p[2]+'" title="'+p[1]+'"><span>'+num(b[p[0]])+'</span></i>').join('')+'</div><p class="'+(t>1600?'dx-f':'mu')+'">'+t+' of 1,600 words planned'+(t>1600?': over the limit':'')+'</p>'};
+CALC.esdraft=function(){var E=ST.tok.es,t=String(E.draft||''),w=words(t);if(!w)return'<p class="mu">Paste your draft to see word count, structure and balance.</p>';
+ var paras=t.split(/\n\s*\n/).filter(x=>x.trim()).length,sents=(t.match(/[.!?]+(\s|$)/g)||[]).length||1,avg=Math.round(w/sents),lw=t.toLowerCase(),cnt=function(re){return(lw.match(re)||[]).length};
+ var d=tkDecode(E.title),terms=d.terms.map(x=>[x,cnt(new RegExp('\\b'+x,'g'))]),cc=cnt(/\b(however|on the other hand|counterclaim|nevertheless|yet|critics|conversely|in contrast|although)\b/g),eg=cnt(/\b(for example|for instance|such as|e\.g\.|consider|in \d{4})\b/g),ak=aoks().map(a=>[a.s,cnt(new RegExp(a.s.toLowerCase().replace(/s$/,''),'g'))]).filter(x=>x[1]),con=TOKC.filter(c=>lw.indexOf(c)>-1);
+ return'<div class="tk-da"><div><b>'+w+'</b><span>words of 1,600</span>'+bar(w,1600,w>1600?'bad':w>1300?'ok':'')+'</div><div><b>'+paras+'</b><span>paragraphs</span></div><div><b>'+avg+'</b><span>words per sentence</span></div><div><b>'+cc+'</b><span>counterclaim signals</span></div><div><b>'+eg+'</b><span>example signals</span></div><div><b>'+con.length+'</b><span>TOK concepts used</span></div></div>'+
+ (w>1600?'<p class="dx-f">'+ic('alert')+'Over the limit by '+(w-1600)+' words. Examiners stop reading at 1,600.</p>':'')+
+ (terms.length?'<p><b>Key terms from the title:</b> '+terms.map(x=>'<span class="tk-ck'+(x[1]?' ok':'')+'">'+x[0]+' × '+x[1]+'</span>').join(' ')+'</p>':'')+
+ '<p><b>Areas of knowledge mentioned:</b> '+(ak.length?ak.map(x=>x[0]+' × '+x[1]).join(' · '):'none found')+'</p>'+
+ (cc<2?'<p class="tk-tip">'+ic('bulb')+'Few counterclaim signals. Make sure each section weighs a real objection.</p>':'')+(eg<2?'<p class="tk-tip">'+ic('bulb')+'Few examples signalled. Every claim needs a specific, real one.</p>':'')+(avg>32?'<p class="tk-tip">'+ic('bulb')+'Long sentences on average. Split some to keep the argument clear.</p>':'')};
+CALC.esgym=function(){var G=ST.tok.es.gym,c=GYM[num(G.i)%GYM.length],sh=G.show;return'<div class="tk-gym"><small>Claim '+(num(G.i)%GYM.length+1)+' of '+GYM.length+'</small><q>'+c[0]+'</q>'+F('Your counterclaim',bt('tok.es.gym.a.'+(num(G.i)%GYM.length),'The strongest objection to this claim is…',3))+(sh?'<div class="px-ex"><b class="tk-lab">One possible counterclaim</b>'+c[1]+'</div>':'')+'<div class="bld2"><button class="btn sm o" data-a="gymshow">'+ic('eye')+(sh?'Hide':'Show')+' a model counterclaim</button><button class="btn sm" data-a="gymnext">'+ic('dice')+'Next claim</button></div></div>'};
 CALC.esdue=function(){return dueTag(ST.tok.es.due)};
+PAGES['tok-essay']=function(){var E=ST.tok.es,N=esN(),d=tkDecode(E.title);
+ function sec(n){return'<div class="tk-sec"><h3>Section '+n+'</h3>'+F('Area of knowledge (or theme, if the title allows)',bs('tok.es.a'+n,esAreas(),' data-r="1"'))+F('Claim',bt('tok.es.m.c'+n,'A claim that answers the title in this area…',2))+F('Example',bt('tok.es.m.x'+n,'A specific, real example: who, what, when…',2))+F('Counterclaim',bt('tok.es.m.cc'+n,'The strongest objection…',2))+F('Example',bt('tok.es.m.cx'+n,'An example that supports the counterclaim…',2))+F('Evaluation and mini-conclusion',bt('tok.es.m.mc'+n,'How far does the counterclaim weaken the claim? Where does this leave the answer?',2))+calc('ess'+n)+'</div>'}
+ var secs=[];for(var i=1;i<=N;i++)secs.push(sec(i));
+ return head('Essay studio','Respond to one of the six prescribed titles for your session in up to 1,600 words. Decode the title, map your argument, train your counterclaims and check your draft.','<a href="#tok">Theory of knowledge</a>')+
+ box('1. Title and deadline','target','<div class="dx-b3">'+F('Prescribed title (copy it exactly)',bi('tok.es.title','Paste the title you have chosen',null,' data-r="1"'))+F('Internal deadline',bi('tok.es.due','','date'))+'<div class="fld"><label>&nbsp;</label>'+calc('esdue')+'</div></div>'+calc('esdec')+
+  (d.terms.length?'<h3>Define your key terms in the context of this title</h3><div class="dx-b2">'+d.terms.map(x=>F(x,bt('tok.es.defs.'+tkSlug(x),'In this essay, “'+x+'” means…',2))).join('')+'</div>':'')+
+  '<details class="dx-det"><summary>Practice titles</summary>'+P('These titles were written for practice on this hub. They are not IB prescribed titles. Use your session’s six prescribed titles for the real essay.')+'<ol class="tk-pt">'+PTITLES.map((t,i)=>'<li><span>'+t+'</span><button class="btn sm o" data-a="ptuse" data-i="'+i+'">Practise</button></li>').join('')+'</ol></details>')+
+ box('2. Argument map','layers','<div class="dx-tog" role="group" aria-label="Number of sections">'+[2,3].map(k=>'<button data-a="esn" data-v="'+k+'" class="'+(N===k?'on':'')+'" aria-pressed="'+(N===k)+'">'+k+' sections</button>').join('')+'</div><div class="tk-amg n'+N+'">'+secs.join('')+'</div>'+F('Conclusion and implications',bt('tok.es.impl','What is your overall answer, and why does it matter beyond this essay?',2))+'<h3>Your argument at a glance</h3>'+calc('esmap'))+
+ box('3. Counterclaim gym','dice',P('Strong essays evaluate counterclaims rather than list them. Write the strongest objection you can, then compare with a model.')+calc('esgym'))+
+ '<div class="dx-two">'+box('4. Word budget','scale','<div class="dx-b4">'+[['i','Introduction'],['b1','Section 1'],['b2','Section 2']].concat(N===3?[['b3','Section 3']]:[]).concat([['c','Conclusion']]).map(p=>F(p[1],bi('tok.es.bud.'+p[0],'','number',' min="0" max="1600" step="50"'))).join('')+'</div>'+calc('esbud'))+
+ box('5. Planning and progress form','users',P('Your teacher records three interactions with you about the essay. Note the date and the main point of each.')+E.ppf.map((p,i)=>'<div class="dx-b2">'+F('Interaction '+(i+1)+' date',bi('tok.es.ppf.'+i+'.d','','date'))+F('What we discussed, and what I will do next',bi('tok.es.ppf.'+i+'.n',['Title choice and first ideas','Feedback on my plan','Feedback on my draft'][i]))+'</div>').join(''))+'</div>'+
+ box('6. Draft analyser','chart',F('Paste your draft',bt('tok.es.draft','Paste the essay text here…',7))+calc('esdraft'))+
+ '<div class="bld2"><a class="btn o" href="#tok-assess">'+ic('star')+'Self-assess against the instrument</a></div>'+pager('tok-essay')};
+
+/* ---- assessment ---- */
+function instPanel(k){var I=INST[k],v=num(ST.tok.es.self[k]),li=lvIdx(v),L=TKLV[li],tm=ST.tok.tm[k];
+ return'<section class="tk-inst" style="--pc:'+I.c+'"><header><small>'+I.t+' · '+(k==='exh'?'one third':'two thirds')+'</small><h2>'+I.q+'</h2></header><div class="tk-scale" role="group" aria-label="'+I.t+' mark">'+[0,1,2,3,4,5,6,7,8,9,10].map(m=>'<button data-a="lvl" data-k="'+k+'" data-v="'+m+'" class="'+(m===v?'on ':'')+'l'+lvIdx(m)+'" aria-pressed="'+(m===v)+'">'+m+'</button>').join('')+'</div>'+
+ '<div class="tk-lvd"><p class="px-n">'+(v?L[2]+' · '+(L[0]===L[1]?L[0]:L[0]+'–'+L[1]):'Choose a mark to see the level')+'</p>'+(v?'<p>'+I.d[li]+'</p>'+(I.ch&&I.ch[li]&&I.ch[li].length?'<div class="tk-tags">'+I.ch[li].map(x=>'<span class="cn">'+x+'</span>').join('')+'</div>':'')+'<div class="px-ex"><b class="tk-lab">To move up</b>'+I.up[li]+'</div>':'')+'</div>'+
+ '<div class="dx-b2">'+F('Teacher’s mark (when you have it)',bi('tok.tm.'+k,'','number',' min="0" max="10"'))+'<div class="fld"><label>&nbsp;</label>'+calc('tm'+k)+'</div></div></section>'}
+['exh','ess'].forEach(k=>{CALC['tm'+k]=function(){var s=num(ST.tok.es.self[k]),t=ST.tok.tm[k];if(t===''||t==null)return'';var d=s-num(t);return'<span class="tag '+(Math.abs(d)<=1?'g':'a')+'">'+(d===0?'Same as your teacher':d>0?'You marked '+d+' higher':'You marked '+(-d)+' lower')+'</span>'}});
+CALC.tkw=function(){var s=ST.tok.es.self,e=num(s.exh),q=num(s.ess),w=(e/10)/3+(q/10)*2/3;return'<div class="tk-wt"><div class="tk-split sm"><i style="flex:1;--f:'+(e*10)+'%"><span>Exhibition '+e+'/10</span></i><i style="flex:2;--f:'+(q*10)+'%"><span>Essay '+q+'/10</span></i></div><p><b>'+Math.round(w*100)+'%</b> weighted TOK score from your self-assessment. The IB sets the grade boundaries for each session, so treat this as a guide, not a grade.</p></div>'};
+['e','s'].forEach(k=>{CALC['sc'+k]=function(){var c=ST.tok.sc[k],n=SCHK[k].filter((x,i)=>c[i]).length;return'<div class="stat"><b>'+n+'</b> of 8</div>'+bar(n,8,n===8?'ok':'')}});
+PAGES['tok-assess']=function(){
+ return head('Assessment and self-check','Both components are marked out of 10 with global impression marking: the examiner asks one question and judges the work as a whole. Choose the mark you think your work deserves and see what would move it up.','<a href="#tok">Theory of knowledge</a>')+
+ note('i','How global impression marking works','There are no separate criteria to add up. The marker reads the whole piece, finds the level description that fits best, then places it within that level.')+
+ '<div class="tk-insts">'+instPanel('exh')+instPanel('ess')+'</div>'+
+ box('Your weighted TOK score','scale',calc('tkw')+'<div class="bld2"><a class="btn sm o" href="#points">'+ic('target')+'See how TOK combines with the EE</a></div>')+
+ '<div class="dx-two eq">'+box('Exhibition self-check','eye','<div class="chks">'+SCHK.e.map((c,i)=>bc('tok.sc.e.'+i,c)).join('')+'</div>'+calc('sce'))+box('Essay self-check','edit','<div class="chks">'+SCHK.s.map((c,i)=>bc('tok.sc.s.'+i,c)).join('')+'</div>'+calc('scs'))+'</div>'+
+ box('Academic integrity in TOK','shield',U(['Both the exhibition and the essay must be your own work and words.','Cite every image, source and quotation, including where an AI tool shaped your thinking.','Your teacher authenticates the work, so keep your notes, plans and drafts.','Check your school’s policy and the IB’s guidance on AI tools before you use them.'])+'<div class="bld2"><a class="btn sm o" href="citation-compass/">'+ic('book')+'Citation Compass</a><a class="btn sm o" href="senior-integrity.html">'+ic('shield')+'Citing and integrity</a></div>')+pager('tok-assess')};
+
+/* ---- teacher toolkit ---- */
+CALC.tkstart=function(){var r=ST.tok.tch.r;if(!r)return'<p class="mu">Choose a starter for today’s lesson.</p>';var p=r.split(':'),i=+p[1],h='';
+ if(p[0]==='p')h='<small>IA prompt '+(i+1)+'</small><q>'+PROMPTS[i][0]+'</q>';
+ else if(p[0]==='k'){var t=TOKT[i%TOKT.length],e=Math.floor(i/TOKT.length)%4;h='<small>'+t.k+' · '+TOKEL[e]+'</small><q>'+t.q[e]+'</q>'}
+ else if(p[0]==='x'){var x=EXB[i];h='<small>'+x[0]+' · '+x[1]+'</small><p>'+x[4]+'</p><q>'+x[5]+'</q>'}
+ else if(p[0]==='g')h='<small>Counterclaim challenge</small><q>'+GYM[i][0]+'</q>';
+ return'<div class="tk-start">'+h+'</div>'};
+PAGES['tok-teach']=function(){var C=ST.tok.tch,acts=TKACT.filter(a=>C.u==='all'||a[1]===C.u||a[1]==='any');
+ return head('TOK teacher toolkit','Ready-to-run activities that link to the student tools, lesson starters for the board, and the course at a glance.','<a href="#tok">Theory of knowledge</a>')+
+ box('Lesson starter','play','<div class="bld2">'+[['p','A random IA prompt'],['k','A random knowledge question'],['x','A real-world example'],['g','A claim to challenge']].map(x=>'<button class="btn sm o" data-a="tkr" data-k="'+x[0]+'">'+ic('shuffle')+x[1]+'</button>').join('')+'</div>'+calc('tkstart'))+
+ box('Activity bank','list','<div class="px-chips">'+Object.keys(TKU).filter(k=>k!=='any').map(k=>tkChip(C.u===k,'tku',k,TKU[k])).join('')+'</div><div class="tk-acts">'+acts.map(a=>'<article><header><small>'+TKU[a[1]]+' · '+a[2]+'</small><h3>'+a[0]+'</h3></header><p>'+a[3]+'</p><ol>'+a[4].map(s=>'<li>'+s+'</li>').join('')+'</ol><a href="#'+a[5]+'">'+TITLES[a[5]]+ic('arrow')+'</a></article>').join('')+'</div>')+
+ '<div class="dx-two eq">'+box('Exhibition process','eye',U(['Share the 35 IA prompts and the instrument early in DP1.','Students choose the core theme or one optional theme, and one prompt.','Give feedback on one draft, as your school’s policy allows.','Mark with the global impression levels and standardise with colleagues.','Keep exhibitions for moderation, as the IB requests.']))+
+ box('Essay process','edit',U(['The IB publishes six prescribed titles for each session.','Students choose one and must not change its wording.','Record three interactions on the planning and progress form.','Give feedback on one draft only.','Students submit the essay for external assessment by the IB.']))+'</div>'+
+ box('Class overview','users',P('Track TOK progress for the class alongside the EE and CAS in the cohort tracker on the teachers and supervisors page.')+'<div class="bld2"><a class="btn sm o" href="#staff">'+ic('users')+'Teachers and supervisors</a><a class="btn sm o" href="#timeline">'+ic('cal')+'Two-year roadmap</a></div>')+pager('tok-teach')};
+
+/* ---- images for exhibition objects (kept small so the browser can save them) ---- */
+function tkImg(inp){var i=+inp.getAttribute('data-img'),f=inp.files&&inp.files[0],msg=document.getElementById('imsg'+i);if(!f)return;if(!/^image\//.test(f.type)){if(msg)msg.textContent='Choose an image file.';return}
+ var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  var u=c.toDataURL('image/jpeg',.72);ST.tok.ex.obj[i].img=u;try{localStorage.setItem(KEY,JSON.stringify(ST));render(true)}catch(e){ST.tok.ex.obj[i].img='';if(msg)msg.textContent='This browser has no room to keep the image. Add a description instead.'}};im.onerror=function(){if(msg)msg.textContent='That image could not be read.'};im.src=rd.result};rd.readAsDataURL(f)}
+
+/* ---- actions ---- */
+function tokAct(a,b,k,i,v){var T=ST.tok;switch(a){
+ case'tkmap':T.sel=k;saveST();view.querySelectorAll('.tk-node').forEach(g=>{var on=g.getAttribute('data-k')===k;g.classList.toggle('on',on);g.setAttribute('aria-pressed',on)});swap('tkmd',tkMapDet());return true;
+ case'tkcon':T.con=k;saveST();view.querySelectorAll('[data-a=tkcon]').forEach(x=>{var on=x.getAttribute('data-k')===k;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});swap('tkcd',tkConDet());return true;
+ case'tkconkq':T.lad.cs=[k];saveST();location.hash='tok-kq';return true;
+ case'tkyr':T.yr=k;saveST();render(true);return true;
+ case'kqsave':var q=b.getAttribute('data-t');if(T.bank.indexOf(q)<0)T.bank.push(q);saveST();b.innerHTML=ic('check')+(b.classList.contains('ib')?'':'Saved');upd();return true;
+ case'kqsavegen':var g=kqBuild();if(T.bank.indexOf(g)<0)T.bank.push(g);saveST();b.innerHTML=ic('check')+'Saved';upd();return true;
+ case'kqdel':T.bank.splice(i,1);saveST();upd();return true;
+ case'kqmv':if(i>0){var tmp=T.bank[i-1];T.bank[i-1]=T.bank[i];T.bank[i]=tmp;saveST()}upd();return true;
+ case'kqtest':T.chk=b.getAttribute('data-t');saveST();var ta=document.getElementById('kqchk');if(ta){ta.value=T.chk;upd();ta.scrollIntoView({block:'center'})}return true;
+ case'ladc':var L=T.lad.cs,x=L.indexOf(k);if(x>-1)L.splice(x,1);else{L.push(k);if(L.length>2)L.shift()}saveST();view.querySelectorAll('[data-a=ladc]').forEach(c=>{var on=L.indexOf(c.getAttribute('data-k'))>-1;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)});upd();return true;
+ case'exa':T.exf.a=k;saveST();render(true);return true;
+ case'exc':T.exf.c=k;saveST();render(true);return true;
+ case'exfavf':T.exf.fav=!T.exf.fav;saveST();render(true);return true;
+ case'exfav':var fi=T.fav.indexOf(k);if(fi>-1)T.fav.splice(fi,1);else T.fav.push(k);saveST();render(true);return true;
+ case'exrand':T.exf={a:'all',c:'all',q:'',fav:false};T.exo=EXB[Math.floor(Math.random()*EXB.length)][0];saveST();render(true);var el=document.getElementById('ex-'+tkSlug(T.exo));if(el)el.scrollIntoView({block:'center'});return true;
+ case'exjump':T.exf={a:'all',c:'all',q:'',fav:false};T.exo=k;saveST();location.hash='tok-examples';setTimeout(function(){var el=document.getElementById('ex-'+tkSlug(k));if(el)el.scrollIntoView({block:'center'})},60);return true;
+ case'prf':T.ex.pf=k;saveST();render(true);return true;
+ case'prshort':var s=T.ex.short,si=s.indexOf(i);if(si>-1)s.splice(si,1);else s.push(i);saveST();upd();return true;
+ case'prsel':T.ex.prompt=PROMPTS[i][0];T.ex.pi=i+1;saveST();render(true);return true;
+ case'prclear':T.ex.prompt='';T.ex.pi=0;saveST();render(true);return true;
+ case'imgdel':T.ex.obj[i].img='';saveST();render(true);return true;
+ case'excopy':var X=T.ex;copyText('Theme: '+X.theme+'\nIA prompt: '+X.prompt+'\n\n'+X.obj.map((o,j)=>'Object '+(j+1)+': '+o.t+(o.ctx?' ('+o.ctx+')':'')+'\n'+objText(o)+(o.src?'\nSource: '+o.src:'')).join('\n\n')+'\n\nWord count: '+exTotal(),b);return true;
+ case'esn':T.es.n=+v;saveST();render(true);return true;
+ case'gymnext':T.es.gym.i=(num(T.es.gym.i)+1)%GYM.length;T.es.gym.show=false;saveST();upd();return true;
+ case'gymshow':T.es.gym.show=!T.es.gym.show;saveST();upd();return true;
+ case'ptuse':T.es.title=PTITLES[i];saveST();render(true);return true;
+ case'lvl':T.es.self[k]=+v;saveST();render(true);return true;
+ case'tku':T.tch.u=k;saveST();render(true);return true;
+ case'tkr':var n=k==='p'?PROMPTS.length:k==='k'?TOKT.length*4:k==='x'?EXB.length:GYM.length;T.tch.r=k+':'+Math.floor(Math.random()*n);saveST();upd();return true;
+ }return false}
+
 
 /* ================= EE ================= */
 var EEST=['Not started','In progress','Done'];
@@ -1736,13 +2262,13 @@ function saveXlsx(){var m=document.getElementById('xmsg');if(typeof ExcelJS==='u
  var t=tokProg(),e=eeProg(),c=casProg(),X=ST.tok.ex,E=ST.tok.es,R=ST.ee,C=ST.cas,d=today();
  var ws=sheet('Dashboard','FF1E3A31','DP core dashboard · '+d,[{v:['Component','Progress','Key figure'],h:1},{v:['Theory of knowledge',Math.round(t.p*100)/100,'Exhibition '+exTotal()+'/950 words']},{v:['Extended essay',Math.round(e.p*100)/100,'Stage: '+(EES[eeCur()]?EES[eeCur()].k:'Done')]},{v:['CAS',Math.round(c.p*100)/100,c.lo.filter(x=>x).length+'/7 outcomes, '+C.exp.length+' experiences']}],[28,14,50]);
  [3,4,5].forEach(r=>{ws.getCell(r+1,2).numFmt='0%'});ws.addConditionalFormatting({ref:'B4:B6',rules:[{type:'dataBar',priority:1,gradient:false,cfvo:[{type:'num',value:0},{type:'num',value:1}],color:{argb:'FF2E7D4F'}}]});
- sheet('TOK','FF8C1D2F','Theory of knowledge',[{v:['Exhibition'],s:1},{v:['Theme',X.theme]},{v:['IA prompt',X.prompt]}].concat(X.obj.map((o,i)=>({v:['Object '+(i+1),o.t,words(o.txt)+' words',o.src]}))).concat([{v:[]},{v:['Essay'],s:1},{v:['Title',E.title]},{v:['Areas of knowledge',[E.a1,E.a2].filter(Boolean).join(', ')]},{v:['Draft words',words(E.draft)]},{v:[]},{v:['My knowledge questions'],s:1}]).concat(ST.tok.bank.map(q=>({v:['',q]}))),[24,60,16,30]);
+ sheet('TOK','FF8C1D2F','Theory of knowledge',[{v:['Exhibition'],s:1},{v:['Theme',X.theme]},{v:['IA prompt',X.prompt]}].concat(X.obj.map((o,i)=>({v:['Object '+(i+1),o.t,words(objText(o))+' words',o.src]}))).concat([{v:[]},{v:['Essay'],s:1},{v:['Title',E.title]},{v:['Areas of knowledge',[E.a1,E.a2,num(E.n)===3?E.a3:''].filter(Boolean).join(', ')]},{v:['Self-assessment','Exhibition '+num(E.self.exh)+'/10, essay '+num(E.self.ess)+'/10']},{v:['Draft words',words(E.draft)]},{v:[]},{v:['My knowledge questions'],s:1}]).concat(ST.tok.bank.map(q=>({v:['',q]}))),[24,60,16,30]);
  sheet('EE','FF2B5866','Extended essay',[{v:['Pathway',R.path]},{v:['Subject(s)',[R.s1,R.path==='Interdisciplinary'?R.s2:''].filter(Boolean).join(' + ')]},{v:['Topic',R.topic]},{v:['Research question',R.rq]},{v:['Words',words(R.draft)]},{v:['AI integrity sections',aiProg().sec+'/'+aiProg().tot]},{v:['AI final check',aiProg().fc*10+'%']},{v:[]},{v:['Stage','Status','Deadline'],h:1}].concat(EES.map((s,i)=>({v:[s.k,EEST[num(R.st[i])],R.due[i]||'']}))).concat([{v:[]},{v:['Criterion','Self-assessed','Out of'],h:1}]).concat(EECRIT.map(k=>({v:[k.k+': '+k.t,num(R.crit[k.k]),k.m]}))).concat([{v:[]},{v:['Source','Type','Judgement'],h:1}]).concat(R.src.map(s=>({v:[s.c,s.t,s.r]}))),[34,50,16]);
  sheet('CAS','FF2E7D4F','CAS',[{v:['Experience','Start','End','Strands','Outcomes','Status'],h:1}].concat(C.exp.map(x=>({v:[x.t,x.d1,x.d2,['c','a','s'].filter(k=>x[k]).map(k=>({c:'C',a:'A',s:'S'})[k]).join(''),(x.lo||[]).map(j=>j+1).join(', '),x.st||'Planned']}))).concat([{v:[]},{v:['Outcome','Pieces of evidence'],h:1}]).concat(loCover().map((v,i)=>({v:[(i+1)+'. '+CASLOS[i],v]}))),[36,12,12,10,16,12]);
  wb.xlsx.writeBuffer().then(buf=>{var b=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='DP-core-dashboard-'+d+'.xlsx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);m.textContent='Downloaded.'}).catch(()=>{m.textContent='Could not create the file.'})}
 
 /* ================= ENGINE ================= */
-var FACT={src:()=>({c:'',t:'Book',r:'Not yet judged'}),hr:()=>({d:today(),h:'',n:''}),jr:()=>({d:today(),k:'Decision',t:''}),exp:()=>({t:'',d1:today(),d2:'',c:false,a:false,s:false,lo:[],n:'',st:'Planned'}),log:()=>({d:today(),s:'',n:''}),coh:()=>({id:'',ee:'EE: not started',tok:'TOK: not started',lo:''})};
+var FACT={myx:()=>({t:'',w:'',a:'Knowledge and the knower',q:''}),src:()=>({c:'',t:'Book',r:'Not yet judged'}),hr:()=>({d:today(),h:'',n:''}),jr:()=>({d:today(),k:'Decision',t:''}),exp:()=>({t:'',d1:today(),d2:'',c:false,a:false,s:false,lo:[],n:'',st:'Planned'}),log:()=>({d:today(),s:'',n:''}),coh:()=>({id:'',ee:'EE: not started',tok:'TOK: not started',lo:''})};
 var view=document.getElementById('view'),navEl=document.getElementById('nav');
 function buildNav(cur){navEl.innerHTML='<h2>DP Core Hub</h2><ul>'+NAV.map(n=>'<li><a href="#'+n[0]+'" class="'+(n[3]?'sub ':'')+(n[0]===cur?'on':'')+'"'+(n[0]===cur?' aria-current="page"':'')+'>'+(n[3]?'':ic(n[2]))+n[1]+'</a></li>').join('')+'</ul>'}
 function scToApp(){var el=document.getElementById('sc-app');if(!el){window.scrollTo(0,0);return}var y=el.getBoundingClientRect().top+window.pageYOffset;if(location.hash||window.pageYOffset>y)window.scrollTo(0,y)}
@@ -1755,8 +2281,10 @@ function onField(e){var t=e.target,p=t.getAttribute&&t.getAttribute('data-b');
  if(!p){if(t.getAttribute&&t.getAttribute('data-a2')==='pq'){ST.ee.pq[t.getAttribute('data-i')]=t.checked?'y':'';saveST();upd()}return}
  var v=t.type==='checkbox'?t.checked:t.value;sp(p,v);saveST();upd();var r=t.getAttribute('data-r');if(e.type==='change'&&r){if(r==='trail')swap('etrail',eeTrail());else if(r!=='kq')render(true)}}
 view.addEventListener('input',onField);view.addEventListener('change',onField);
+view.addEventListener('change',function(e){if(e.target.matches&&e.target.matches('input[data-img]'))tkImg(e.target)});
 var rstArm=0,_vt=null;
 function act(b){var a=b.getAttribute('data-a'),k=b.getAttribute('data-k'),i=+b.getAttribute('data-i'),v=b.getAttribute('data-v'),p=b.getAttribute('data-p');
+ if(tokAct(a,b,k,i,v))return;
  switch(a){
  case'model':_model=k;view.querySelectorAll('.dx-model .core').forEach(g=>{var on=g.getAttribute('data-k')===k;g.classList.toggle('on',on);g.setAttribute('aria-pressed',on)});swap('mdet',modelDetail());break;
  case'mx':ST.pts.ee=b.getAttribute('data-e');ST.pts.tok=b.getAttribute('data-t');saveST();render(true);break;
