@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IBCP Hub · Senior Cove · Learners Cove</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="description" content="Senior Cove, the Grade 9 and above library at The Shri Ram Academy: research skills, AI literacy and integrity guides for MYP, DP and CP students.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -348,6 +352,70 @@ html:has(.sc-home){scroll-behavior:smooth}
 .note.g{background:var(--gbg);border-color:var(--g)}
 .note.a{background:var(--abg);border-color:var(--a)}
 .note.r{background:var(--rbg);border-color:var(--r)}
+/* ---- feedback update (Dec 2026) ---- */
+.kx-cts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.kx-ct{background:var(--card,#fff);border:1px solid var(--line,#ddd);border-top:4px solid var(--kc);border-radius:6px;padding:14px 16px}
+.kx-ct p{margin:6px 0 0;font-size:14.5px}
+.kx-role{display:block;font:600 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--kc)}
+.kx-nm{display:block;font-family:var(--display);font-size:20px;margin-top:4px}
+.kx-em{display:flex;align-items:center;gap:6px;font-size:13.5px!important;word-break:break-all}
+.kx-em svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
+.kx-qs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.kx-ans{border-left:4px solid var(--maroon,#8C1D2F);background:var(--abg,#F7EDD3);padding:10px 14px;border-radius:0 6px 6px 0}
+.kx-ans p{margin:4px 0}
+.kx-next{display:flex;gap:8px;align-items:center;background:var(--gbg,#E4EFE8);padding:10px 14px;border-radius:6px}
+.kx-next svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;flex:none}
+.kx-months{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:12px}
+.kx-mon{border:1px solid var(--line,#ddd);border-radius:6px;background:var(--card,#fff);padding:10px 14px}
+.kx-mon h3{font-size:16px;margin:0 0 8px}
+.kx-mon ul{list-style:none;margin:0;padding:0}
+.kx-mon li{display:grid;grid-template-columns:28px 10px 1fr;gap:8px;align-items:start;padding:6px 0;border-top:1px dashed var(--line,#ddd);font-size:14px}
+.kx-mon li:first-child{border-top:0}
+.kx-mon li.past{opacity:.55}
+.kx-mon small{display:block;color:#5b6660}
+.kx-day{font:700 15px var(--mono);text-align:right}
+.kx-dot{width:10px;height:10px;border-radius:50%;margin-top:5px}
+.kx-ms{display:grid;gap:10px}
+.kx-m{display:grid;grid-template-columns:130px 1fr 150px;gap:14px;border:1px solid var(--line,#ddd);border-left:5px solid var(--kc);border-radius:6px;background:var(--card,#fff);padding:12px 14px}
+.kx-m .w{font:600 12px var(--mono);letter-spacing:.04em;color:#4a5550}
+.kx-m h4{margin:0 0 4px;font-size:15.5px}
+.kx-m p{margin:3px 0;font-size:14px}
+.kx-m .why{color:#3d4843}
+.kx-m .d{font-size:13px}
+.kx-m .chk{margin-top:6px}
+.kx-term{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:18px 0 8px;color:var(--maroon,#8C1D2F)}
+.kx-my{display:grid;gap:8px;margin-bottom:10px}
+.kx-myr{display:grid;grid-template-columns:170px 1fr 40px;gap:8px}
+.kx-place{display:flex;gap:12px;border:2px dashed var(--a,#9A6A14);background:var(--abg,#F7EDD3);border-radius:6px;padding:12px 14px;margin:10px 0}
+.kx-place svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--a,#9A6A14);stroke-width:1.8}
+.kx-place p{margin:4px 0 0}
+.kx-sub{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.kx-sub .cd2{border:1px solid var(--line,#ddd);border-radius:6px;background:var(--card,#fff);padding:12px 16px}
+.kx-sub h3{margin:0 0 6px;font-size:16.5px}
+.kx-sub h4{margin:10px 0 4px;font:600 11.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#4a5550}
+.kx-step{counter-reset:k;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.kx-step li{counter-increment:k;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.kx-step li:before{content:counter(k);font:700 14px var(--mono);background:var(--maroon,#8C1D2F);color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
+.kx-book{display:grid;gap:10px}
+.kx-bk{border:1px solid var(--line,#ddd);border-radius:6px;background:var(--card,#fff);padding:10px 14px}
+.kx-bk b{font-family:var(--display);font-size:16.5px}
+.kx-bk p{margin:4px 0 0;font-size:14px}
+.kx-bk .tag{margin-right:6px}
+.kx-mis{display:grid;gap:10px}
+.kx-mi{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line,#ddd);border-radius:6px;overflow:hidden}
+.kx-mi>div{padding:10px 14px;font-size:14.5px}
+.kx-mi>div:first-child{background:var(--rbg,#F6E3E1)}
+.kx-mi>div:last-child{background:var(--gbg,#E4EFE8)}
+.kx-mi small{display:block;font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.kx-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.kx-dl .cd2{border:1px solid var(--line,#ddd);border-radius:6px;background:var(--card,#fff);padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.kx-dl .cd2 h3{margin:0;font-size:16px}
+.kx-dl .cd2 p{margin:0;font-size:14px;flex:1}
+@media(max-width:720px){.kx-m{grid-template-columns:1fr}.kx-mi{grid-template-columns:1fr}.kx-myr{grid-template-columns:1fr 40px}.kx-myr input[type=date]{grid-column:1/3}}
+@media print{.kx-qs,.kx-myr button,[data-x]{display:none!important}}
+
+.tbd{display:inline-block;border:1px dashed var(--a);background:var(--abg);color:var(--a);font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:3px;white-space:nowrap}
+
 .note p{margin:0}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin:8px 0 34px}
 .tile{display:flex;flex-direction:column;gap:10px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:3px;text-decoration:none;color:var(--ink);min-height:150px;transition:border-color .15s,transform .15s}
@@ -1166,7 +1234,7 @@ function bi(path,ph,type,extra){return'<input data-b="'+path+'" type="'+(type||'
 function bt(path,ph,rows){return'<textarea data-b="'+path+'" rows="'+(rows||3)+'" placeholder="'+esc(ph||'')+'">'+esc(gp(path))+'</textarea>'}
 function bs(path,opts){var v=gp(path);return'<select data-b="'+path+'">'+opts.map(function(o){var a=typeof o==='string'?[o,o]:o;return'<option value="'+esc(a[0])+'"'+(String(v)===String(a[0])?' selected':'')+'>'+esc(a[1])+'</option>'}).join('')+'</select>'}
 function bc(path,label){return'<div class="chk"><input type="checkbox" data-b="'+path+'" id="c_'+path.replace(/\./g,'_')+'"'+(gp(path)?' checked':'')+'><label for="c_'+path.replace(/\./g,'_')+'">'+label+'</label></div>'}
-function F(label,inner,id){return'<div class="fld"><label>'+label+'</label>'+inner+'</div>'}
+function F(label,inner,id){var m=/<(input|select|textarea)\b(?![^>]*\sid=)/.exec(inner);if(!m)return'<div class="fld"><label>'+label+'</label>'+inner+'</div>';var fid='fx'+(++F.n);inner=inner.slice(0,m.index)+m[0]+' id="'+fid+'"'+inner.slice(m.index+m[0].length);return'<div class="fld"><label for="'+fid+'">'+label+'</label>'+inner+'</div>'}F.n=0;
 function bar(v,max,cls){var p=max>0?Math.max(0,Math.min(100,v/max*100)):0;return'<div class="pg'+(cls?' '+cls:'')+'" role="img" aria-label="'+Math.round(p)+' percent"><i style="width:'+p+'%"></i></div>'}
 function calc(name,html){return'<div data-calc="'+name+'"></div>'}
 /* ---------- hours + journal + LO + review widgets ---------- */
@@ -1293,11 +1361,11 @@ var TL=[
  ['t14','Year 2','School confirms PPS, CE, LCS and CRS completion; coordinator uploads RP to eCoursework','Term 2']];
 var NAV=[
  ['home','Home','home'],
- ['framework','The CP framework','layers'],['dp','DP courses','book',1],['crs','Career-related study','brief',1],['core','The CP core','target',1],
+ ['framework','The CP framework','layers'],['dp','DP courses','book',1],['crs','Career-related study','brief',1],['core','The CP core','target',1],['contacts','Key contacts','users',1],
  ['pps','Personal and professional skills','users'],['ce','Community engagement','heart'],['lcs','Language and cultural studies','globe'],
- ['rp','Reflective project','pen'],['rp-course','RP mini course','spark',1],['rp-tsra','RP at TSRA','book',1],['rp-tools','RP workbench','edit',1],
- ['tracker','My CP tracker','chart'],['timeline','Two-year roadmap','cal'],
- ['staff','Teachers and coordinators','users'],['library','Research and library','search'],['help','Glossary and FAQ','help']];
+ ['rp','Reflective project','pen'],['rp-course','RP mini course','spark',1],['rp-tsra','RP at TSRA','book',1],['rp-tools','RP workbench','edit',1],['subjects','The core in your career field','brief'],
+ ['tracker','My CP tracker','chart'],['assess-guide','Assessment and exemplars','star'],['timeline','Calendar and milestones','cal'],
+ ['staff','Teachers and coordinators','users'],['staff-guide','Roles, records and staff FAQ','list',1],['parents','For parents and families','heart'],['library','Research and library','search'],['help','FAQ, glossary and challenges','help']];
 var TITLES={};NAV.forEach(function(n){TITLES[n[0]]=n[1]});
 function pager(id){var seq=NAV.map(function(n){return n[0]});var i=seq.indexOf(id),p=seq[i-1],n=seq[i+1];return'<div class="pager">'+(p?'<a href="#'+p+'">'+ic('left')+TITLES[p]+'</a>':'<span></span>')+(n?'<a href="#'+n+'">'+TITLES[n]+ic('arrow')+'</a>':'')+'</div>'}
 function head(id,t,lead,crumb){return'<p class="crumb"><a href="#home">IBCP Hub</a>'+(crumb?' / '+crumb:'')+'</p><h1>'+t+'</h1><p class="lead">'+lead+'</p>'}
@@ -1333,7 +1401,7 @@ PAGES.home=function(){
  return'<div class="hero"><p class="eyebrow">International Baccalaureate · Career-related Programme</p><h1>IBCP Hub</h1><p>Everything for the CP in one place: the framework, the career-related study and all four core components. Log your hours, evidence your outcomes and plan your reflective project. Teachers get planning tools too.</p></div>'+
  diagram()+
  note('i','How the Hub works','Your hours, journals, checklists and notes are saved in this browser on this device only. Nothing is sent anywhere. Download your colourful dashboard as an Excel file from <a href="#tracker">My CP tracker</a> to keep a copy. Do not type private or sensitive details about anyone.')+
- '<h2 class="sh">Your progress</h2>'+calc('sum')+
+ '<h2 class="sh">Your progress</h2>'+calc('sum')+cpContactBox(1)+
  '<h2 class="sh">For students</h2><div class="tiles">'+
  tile('framework','layers','The CP framework','What makes up the CP and what you need for the certificate, with a live certificate check.')+
  tile('crs','brief','Career-related study','Your career pathway: providers, questions to ask and an hours log.')+
@@ -1344,11 +1412,15 @@ PAGES.home=function(){
  tile('rp-course','spark','RP mini course','Seven missions with games and badges that take you from your first idea to the viva voce.')+
  tile('rp-tsra','book','RP at TSRA','The five stages, workshops, roles, meeting plan and internal calendar at our school.')+
  tile('rp-tools','edit','RP workbench','Self-check, word budget, dilemma builder, source log and milestones.')+
- tile('timeline','cal','Two-year roadmap','Add your own dates to the main milestones and tick them off.')+
+ tile('timeline','cal','Calendar and milestones','Every milestone with why it matters, your dates and a calendar download.')+
+ tile('subjects','brief','The core in your career field','How your DP courses, CRS and the core connect, with RP dilemma examples.')+
+ tile('assess-guide','star','Assessment and exemplars','How each part is assessed, official IB guidance and common mistakes.')+
+ tile('contacts','users','Key contacts','Who to ask about the RP, research, PPS, CE, LCS and the CRS.')+
  '</div><h2 class="sh">For teachers and coordinators</h2><div class="tiles">'+
  tile('staff','users','Teachers and coordinators','Bring the CP core into DP lessons: unit rows, classroom moves, lesson planner and a cohort tracker.')+
  tile('library','search','Research and library','Source evaluation, referencing, AI integrity and official IB links.')+
- tile('help','help','Glossary and FAQ','Plain answers to common CP questions.')+'</div>'+
+ tile('staff-guide','list','Roles, records and staff FAQ','Who does what, RP supervision records, templates to download and a teacher FAQ.')+
+ tile('help','help','FAQ and challenges','Answers by component, common challenges and the glossary.')+'</div><h2 class="sh">For parents and families</h2><div class="tiles">'+tile('parents','heart','For parents and families','The CP in brief, how to help at home, academic integrity and who to contact.')+'</div>'+
  src('IB CP curriculum pages, CP core brief and CP passing criteria.')};
 PAGES.framework=function(){
  return head('framework','The CP framework','The CP has three parts that work together. You complete all of them to earn the IB Career-related Programme Certificate.')+diagram()+
@@ -1468,7 +1540,7 @@ PAGES.staff=function(){
  box('Keep it authentic','shield','<div class="cols"><div><h3>Do</h3>'+U(['Plan links as a department, unit by unit.','Co-plan with the CP coordinator and career-study staff.','Keep links light and genuine.','Invite CP students to share career expertise.','Help students capture evidence for PPS, CE and LCS journals.'])+'</div><div><h3>Avoid</h3>'+U(['Bolting on extra tasks or worksheets.','Treating it as only for CP students.','Grading CP core work inside DP assessments.','Forcing all four components into every unit.','Letting core links displace DP content.'])+'</div></div>')+
  box('Cohort tracker','users',note('a','Privacy','Use student codes, not names. This table saves only in this browser on this device, so it is a working aid and not a school record.')+calc('coh')+(co||'<p class="mu">No students added yet.</p>')+'<div class="act"><button class="btn o sm" data-act="add" data-p="cohort" data-k="stu">'+ic('plus')+'Add a student</button><button class="btn o sm" data-act="copycsv">'+ic('copy')+'Copy as CSV</button><button class="btn o sm" data-act="xlcoh">'+ic('chart')+'Download cohort spreadsheet</button></div><p class="mu" id="xmsg2" role="status"></p><div style="display:none"></div><p class="mu">Targets used: PPS '+COMP.pps.tot+' h, CE '+COMP.ce.gmin+' guided h, LCS '+COMP.lcs.tot+' total and '+COMP.lcs.gmin+' guided h, RP about '+COMP.rp.ind+' h plus the viva.</p>')+pager('staff')};
 PAGES.library=function(){
- var L=[['IB Career-related Programme curriculum','https://ibo.org/programmes/career-related-programme/curriculum/'],['Career-related studies (providers)','https://ibo.org/programmes/career-related-programme/curriculum/the-career-related-studies/'],['CP passing criteria','https://ibo.org/about-the-ib/what-it-means-to-be-an-ib-student/recognizing-student-achievement/about-assessment/cp-passing-criteria/'],['CP core brief (PDF)','https://ibo.org/globalassets/new-structure/university-admission/pdfs/cp_core-brief_en.pdf'],['Reflective project guide, first teaching 2025 (PDF)','https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/cp-reflective-project-first-teaching-2025-guide-sbs.pdf'],['CP 2026 general regulations (PDF)','https://ibo.org/globalassets/new-structure/become-an-ib-school/pdfs/cp-2026-general-regulations.pdf']];
+ var L=[['IB Career-related Programme curriculum','https://ibo.org/programmes/career-related-programme/curriculum/'],['Career-related studies (providers)','https://ibo.org/programmes/career-related-programme/curriculum/the-career-related-studies/'],['CP passing criteria','https://ibo.org/about-the-ib/what-it-means-to-be-an-ib-student/recognizing-student-achievement/about-assessment/cp-passing-criteria/'],['CP core brief (PDF)','https://ibo.org/globalassets/new-structure/university-admission/pdfs/cp_core-brief_en.pdf'],['Reflective project guide, first teaching 2025 (PDF)','https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/cp-reflective-project-first-teaching-2025-guide-sbs.pdf'],['CP assessment procedures 2026, with the general regulations (PDF)','https://ibo.org/globalassets/new-structure/become-an-ib-school/pdfs/cp-2026-general-regulations.pdf'],['IB academic integrity policy (PDF)','https://www.ibo.org/globalassets/new-structure/programmes/shared-resources/pdfs/academic-integrity-policy-en.pdf'],['AI in learning, teaching and assessment','https://www.ibo.org/programmes/artificial-intelligence-ai-in-learning-teaching-and-assessment/']];
  return head('library','Research and library','Support for finding, judging and using sources, plus the official IB documents.')+
  box('Researching an ethical dilemma','search',O(['<b>Name the dilemma and the people affected.</b> List the groups before you search.','<b>Search for different viewpoints on purpose.</b> Look for a source that supports, one that challenges and one from the people affected.','<b>Use varied source types.</b> Professional codes of conduct, laws and policies, news, academic articles and interviews each add something.','<b>Log every source</b> in the <a href="#rp-tools">RP workbench</a> as you go, with a note on reliability.','<b>Ask your librarian</b> for databases and search strategies once you have a draft question.']))+
  box('Judging a source','shield',P('Screen each source with <b>ABCDE</b>: Authority, Bias, Content, Date, Evaluation.')+acc([['A: Authority. Who made it, and why?','<p>Check the author’s expertise, the publisher and any interest they have in the outcome.</p>',1],['B: Bias. What slant or purpose does it have?','<p>Look for the viewpoint, funding or audience. Whose voice is missing? Look for a source that gives them a voice.</p>'],['C: Content. What evidence does it use?','<p>Look for data, named sources and methods you can check.</p>'],['D: Date. How current and relevant is it?','<p>Does it match the place and time of your dilemma? Laws and practices change.</p>'],['E: Evaluation. How will you use it?','<p>Decide how reliable it is and what it adds to your argument, then note that in your source log.</p>']]))+
@@ -1511,9 +1583,75 @@ PAGES['rp-tsra']=function(){
  box('Phase 3: Development','edit',P('Development is where two common problems appear. Strategies help you fix them, and tools help your supervisor and coordinator monitor progress.')+'<div class="cc">'+DEVT.wrong.map(function(w,i){return'<div class="cd wr"><small>What goes wrong '+(i+1)+(i===1?' · the common one':'')+'</small><h3>'+w[0]+'</h3><p>'+w[1]+'</p></div>'}).join('')+'</div>'+h3('Strategies to support')+'<div class="cc">'+strat+'</div>'+h3('Tools to monitor')+'<div class="cc">'+tools+'</div>'+note('a','The constraint behind all of this','Your supervisor reads and comments on one complete draft, once. No proofreading, no correcting citations and no rewriting. Every strategy and tool here exists so that the one draft is worth reviewing when it arrives.')+'<p>Try the Criterion C strategies in the <a href="#rp-tools">RP workbench</a>.</p>')+
  box('Supervisor meeting plan','users',P('A 13-week model of five meetings. Each is tied to specific skills and a concrete deliverable, so you get structured guidance while you keep ownership of the work.')+'<div class="two" style="max-width:520px"><div class="stat"><b>5</b> meetings</div><div class="stat"><b>4 h 50 min</b> in total, inside the IB’s 3 to 6 hour range</div></div>'+wkbar()+'<div class="cc">'+mc+'</div>'+table(['Meeting','Focus','Week(s)','Duration'],MEET.map(function(m){return[m.n,m.t,m.w.replace('Weeks ','').replace('Week ',''),m.m+' min']}).concat([['','<b>Total</b>','','<b>4 hrs 50 min</b>']]))+'<p>The supervisor guides, questions and checks compliance. They do not direct. Log your meetings in the <a href="#rp-tools">RP workbench</a>.</p>')+
  box('Who does what','users',table(['Role','Responsibility'],roles))+
- box('Monitoring and academic integrity','shield',P('The RP coordinator publishes an internal calendar of deadlines at the start of CP1. Your progress is monitored through:')+U(['<b>Learning journal.</b> Dated entries recording decisions, sources, feedback and reflections. It is reviewed at every supervisor meeting.','<b>Supervisor meeting log.</b> Date, length and outcome of every meeting, so total supervision stays within 3 to 6 hours.','<b>Milestone checks.</b> Proposal, research update, draft, presentation and final submission.','<b>Early support.</b> If you miss a milestone, you meet the RP coordinator and the CP coordinator, and parents are informed.'])+h3('Integrity at TSRA')+U(['Acknowledge all sources with one consistent style: APA 7th edition.','Drafts are checked with the school’s similarity-checking tool.','AI tools may not write the project. Permitted uses, such as checking spelling or formatting references, must be acknowledged under the school’s AI policy.','The viva voce and your learning journal help confirm that the work is yours. Suspected malpractice is reported to the CP coordinator.']))+
+ box('Monitoring and academic integrity','shield',P('The RP coordinator publishes an internal calendar of deadlines at the start of CP1. Your progress is monitored through:')+U(['<b>Learning journal.</b> Dated entries recording decisions, sources, feedback and reflections. It is reviewed at every supervisor meeting.','<b>Supervisor meeting log.</b> Date, length and outcome of every meeting, so total supervision stays within 3 to 6 hours.','<b>Milestone checks.</b> Proposal, research update, draft, presentation and final submission.','<b>Early support.</b> If you miss a milestone, you meet the RP coordinator and the CP coordinator, and parents are informed.'])+h3('Integrity at TSRA')+U(['Acknowledge all sources with one consistent style: MLA 9th edition, TSRA’s house style.','Drafts are checked with the school’s similarity-checking tool.','AI tools may not write the project. Permitted uses, such as checking spelling or formatting references, must be acknowledged under the school’s AI policy.','The viva voce and your learning journal help confirm that the work is yours. Suspected malpractice is reported to the CP coordinator.']))+
  box('Connecting your RP to your CRS','brief',P('Every RP explores an ethical dilemma inside a career-related issue. You begin spotting dilemmas from your CRS field in PPS Unit 8 and develop them in RP Unit 2. CRS teachers and providers help you find real issues and people to interview.')+h3('Examples of the kind of question you might develop')+U(['Should hotels use guests’ personal data to personalise services?','Should designers use AI-generated imagery in client work?','Should businesses source cheaper materials when working conditions in the supply chain are uncertain?'])+h3('Links to the rest of the core')+U(['<b>PPS:</b> ethics, critical thinking and information literacy (PPS Units 7 and 8).','<b>Community engagement:</b> dilemmas met in real community settings can become RP topics.','<b>Language and cultural studies:</b> sources and interviews in other languages add local and global perspectives.']))+
  box('Internal RP calendar','cal',table(['When','Stage','Milestone','Supervisor contact'],cal)+'<p>The final internal deadline is set by the school ahead of the IB eCoursework deadline for the May session of Year 2. Add your exact dates to the <a href="#timeline">two-year roadmap</a>.</p>')+pager('rp-tsra')};
+
+/* ---------- TSRA details: fill these in as the school confirms them ---------- */
+/* Leave a value as '' and the page shows a "To be added" mark in its place. */
+var TSRA={
+ cpCoord:'',      /* CP coordinator: name and school email */
+ rpCoord:'Mr Akshay', /* RP coordinator, if different from the CP coordinator */
+ research:'Mr Akshay', /* research support and library */
+ ppsLead:'',      /* PPS teacher */
+ lcsLead:'',      /* Language and cultural studies lead */
+ crsLead:'',      /* Career-related study lead or provider contact */
+ ceLead:'',       /* Community engagement lead */
+ libEmail:'library@tsrahyderabad.com',
+ calendar:'',     /* Link to the CP internal calendar, when published */
+ policies:{integrity:'',assessment:'',language:'',inclusion:'',admissions:''}, /* links to TSRA policy pages or PDFs */
+ email:{cp:'',rp:'',crs:'',ce:'',pps:'',lcs:''}, /* school email for each contact; leave '' until confirmed */
+ /* School events shown on Calendar and milestones. One per line, e.g.
+    {d:'2027-08-20',t:'CP information evening',c:'cp',n:'For students and parents'}
+    c can be 'rp', 'pps', 'ce', 'lcs', 'crs' or 'cp'. Dates are YYYY-MM-DD. */
+ events:[],
+ /* Student reflections, shared with permission, e.g.
+    {q:'My CE partner changed how I saw my RP dilemma.',who:'CP Year 2 student, 2028',c:'ce'} */
+ reflections:[]
+};
+function tbd(v,t){return v?v:'<span class="tbd">'+(t||'To be added')+'</span>'}
+function tlink(u,t){return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>':t+' '+tbd('')}
+PAGES.parents=function(){
+ var C=COMP;
+ return head('parents','For parents and families','What the Career-related Programme asks of your child over two years, and how you can help at home.')+
+ box('The CP in brief','layers',P('The CP combines at least two Diploma Programme courses with a career-related study and the CP core. The core builds the skills, values and reflection that tie the two together.')+table(['Part','What your child does','Who confirms or assesses it'],[
+  ['DP courses','At least two DP courses at Standard or Higher Level','IB examinations and coursework'],
+  ['Career-related study','A course in a chosen career field, taken with a school-approved provider','The provider and the school'],
+  ['Personal and professional skills','About '+C.pps.tot+' hours on skills for work and life, such as ethics, communication and thinking skills','The school'],
+  ['Community engagement','At least '+C.ce.gmin+' guided hours working with a community partner on a real need','The school'],
+  ['Language and cultural studies','About '+C.lcs.tot+' hours of language and cultural learning, at least '+C.lcs.gmin+' of them guided','The school'],
+  ['Reflective project','An ethical dilemma from a career field, in up to 4,000 words or an equivalent visual, audio or audio-visual format, with a final reflection and a short viva voce','IB examiners, graded A to E']])+
+  '<p>To earn the certificate your child needs a grade D or higher in the reflective project and must complete every other part. See the full list on <a href="#framework">The CP framework</a>.</p>')+
+ box('How you can help at home','heart',U([
+  '<b>Ask about their career field.</b> What do people in that work argue about? Everyday conversations are where good reflective project ideas start.',
+  '<b>Help them spot ethical dilemmas.</b> When a news story or a family business decision has no easy answer, talk it through together and let them argue both sides.',
+  '<b>Open doors, not drafts.</b> You may know people your child could interview. Introduce them, and let your child plan and ask the questions.',
+  '<b>Protect a weekly routine.</b> Hours for the core and the project add up over two years. A regular slot each week works better than a rush before deadlines.',
+  '<b>Use your home languages.</b> Conversations, family stories and media in another language can feed language and cultural studies.',
+  '<b>Ask to see the journal.</b> A short, dated entry after each session is a good habit. Ask what they decided and why.']))+
+ box('Academic integrity and AI','shield',P('Everything your child submits must be their own work. The supervisor comments on one complete draft of the reflective project, once, and the viva voce helps confirm that the work is theirs. Please do not write, rewrite or correct the project for them.')+U([
+  'Every source is cited in MLA 9th edition, TSRA’s house style.',
+  'AI tools may not write the project. Any permitted use must be acknowledged.',
+  'Drafts are checked with the school’s similarity-checking tool.'])+'<p>Read the IB’s <a href="https://www.ibo.org/globalassets/new-structure/programmes/shared-resources/pdfs/academic-integrity-policy-en.pdf" target="_blank" rel="noopener">academic integrity policy</a> and its <a href="https://www.ibo.org/programmes/artificial-intelligence-ai-in-learning-teaching-and-assessment/" target="_blank" rel="noopener">guidance on AI in learning and assessment</a>.</p>')+
+ box('The two years at a glance','cal',table(['When','What happens'],[
+  ['Year 1','Your child confirms their DP courses and career-related study, and starts PPS, community engagement and language and cultural studies. The reflective project begins with workshops, a proposal and a first supervisor meeting, then research. The first review point for community engagement and language and cultural studies falls in this year.'],
+  ['Year 2','Two more review points. A complete project draft gets written comments from the supervisor, once, followed by a presentation of up to 10 minutes. Then come final submission, the final reflection and the viva voce. The school confirms that the core and the career-related study are complete.']])+
+  '<p>The school sets the exact dates. '+(TSRA.calendar?'See the <a href="'+esc(TSRA.calendar)+'" target="_blank" rel="noopener">CP internal calendar</a>.':'CP internal calendar link: '+tbd(''))+' Students can also see the <a href="#timeline">two-year roadmap</a> and <a href="#rp-tsra">RP at TSRA</a>.</p>')+
+ box('Who to contact','users',table(['For','Contact'],[
+  ['The CP and certificate requirements',tbd(TSRA.cpCoord)],
+  ['The reflective project',tbd(TSRA.rpCoord||TSRA.cpCoord)],
+  ['Research support and library',tbd(TSRA.research)],
+  ['Career-related study and providers',tbd(TSRA.crsLead)],
+  ['Community engagement',tbd(TSRA.ceLead)],
+  ['Research, sources and citing','The library: <a href="mailto:'+TSRA.libEmail+'">'+TSRA.libEmail+'</a>']]))+
+ box('School policies','book',U([tlink(TSRA.policies.integrity,'Academic integrity policy'),tlink(TSRA.policies.assessment,'Assessment policy'),tlink(TSRA.policies.language,'Language policy'),tlink(TSRA.policies.inclusion,'Inclusion policy'),tlink(TSRA.policies.admissions,'Admissions policy')]))+
+ box('Questions parents often ask','help',acc([
+  ['Is the CP the same as the IB Diploma?','<p>No. Both are IB programmes for the last two years of school. CP students take at least two DP courses, plus a career-related study and the CP core, instead of the full six-subject Diploma.</p>',1],
+  ['Do universities recognise the CP?','<p>Universities and employers around the world recognise the CP. Entry requirements differ by university and course, so check each one your child is interested in.</p>'],
+  ['Can I help with the reflective project?','<p>Yes, by talking, listening and asking questions. Please do not write, edit or correct any part of it, because the IB assesses your child’s own work.</p>'],
+  ['What happens if a deadline is missed?','<p>Your child meets the RP coordinator and the CP coordinator to agree a plan, and parents are informed.</p>'],
+  ['Where can we read the official IB information?','<p>See <a href="#library">Research and library</a> for the IB’s CP pages and documents.</p>']]))+
+ pager('parents')};
 
 /* ---------- spreadsheet export ---------- */
 function yn(b){return b?'Yes':'No'}
@@ -1699,6 +1837,24 @@ function saveCohort(msgId){var m=document.getElementById(msgId);if(typeof ExcelJ
 var FACT={hour:function(){return{d:today(),h:'',g:false,n:''}},jr:function(){return{d:today(),t:''}},sup:function(){return{d:today(),m:'',n:''}},src:function(){return{c:'',p:'Supports',n:''}},stu:function(){return{id:'',pps:'',ceg:'',lcs:'',lcsg:'',rp:'',viva:false}},seg:function(){return{m:'',s:'',c:'',k:'DP content'}}};
 var view=document.getElementById('view'),navEl=document.getElementById('nav');
 function buildNav(cur){navEl.innerHTML='<h2>IBCP Hub</h2><ul>'+NAV.map(function(n){return'<li><a href="#'+n[0]+'" class="'+(n[3]?'sub ':'')+(n[0]===cur?'on':'')+'" '+(n[0]===cur?'aria-current="page"':'')+'>'+(n[3]?'':ic(n[2]))+n[1]+'</a></li>'}).join('')+'</ul>'}
+var A11Y_MAP=[[/^rc\.spark\.f$/,'Career field'],[/^rp\.src\.\d+\.p$/,'Viewpoint']];
+/* ---------- accessible names for every form field ---------- */
+function a11yGuess(el){
+ var b0=el.getAttribute('data-b')||'';for(var k=0;k<A11Y_MAP.length;k++){if(A11Y_MAP[k][0].test(b0))return A11Y_MAP[k][1]}
+ var f=el.closest('.fld');if(f){var l=f.querySelector('label');if(l&&l.textContent.trim())return l.textContent.trim()}
+ var td=el.closest('td');if(td){var tr=td.parentNode,tb=tr.closest('table'),i=Array.prototype.indexOf.call(tr.children,td),th=tb&&tb.querySelector('thead tr')?tb.querySelector('thead tr').children[i]:null,rh=(tr.children[0]&&tr.children[0]!==td)?tr.children[0].textContent.trim():'',ht=th?th.textContent.trim():'';if(ht||rh)return(rh?rh+(ht?': ':''):'')+ht}
+ var p=el.previousElementSibling;if(p&&/^(LABEL|SPAN|B|STRONG|SMALL|H3|H4|P)$/.test(p.tagName)){var pt=p.textContent.trim();if(pt&&pt.length<90&&!/^\d+$/.test(pt))return pt}
+ var ph=el.getAttribute('placeholder');if(ph&&ph.trim())return ph.trim().replace(/^e\.g\.\s*/i,'Example: ').slice(0,90);
+ if(el.type==='date')return'Date';
+ if(el.tagName==='SELECT'&&el.options.length)return'Choose: '+el.options[0].textContent.trim();
+ var b=el.getAttribute('data-b')||el.name||el.id||'';b=b.split('.').filter(function(x){return!/^\d+$/.test(x)}).slice(-1)[0]||'';
+ return b?b.replace(/[_-]+/g,' '):'Field'}
+function a11yName(root){(root||document).querySelectorAll('input,select,textarea').forEach(function(el){
+ if(el.type==='hidden'||el.getAttribute('aria-label')||el.getAttribute('aria-labelledby')||el.closest('label')||el.getAttribute('title'))return;
+ if(el.id&&document.querySelector('label[for="'+el.id+'"]'))return;
+ var t=a11yGuess(el);if(t)el.setAttribute('aria-label',t)})}
+if(window.MutationObserver){new MutationObserver(function(){a11yName(document.body)}).observe(document.body,{childList:true,subtree:true})}
+
 function render(keep){var id=(location.hash||'').replace('#','');if(!PAGES[id])id='home';var y=window.scrollY;loadSTkeep();view.innerHTML=PAGES[id]();buildNav(/^rp-m\d$/.test(id)?'rp-course':id);document.title=(id==='home'?'IBCP Hub':TITLES[id]+' | IBCP Hub');navEl.classList.remove('on');document.getElementById('menu').setAttribute('aria-expanded','false');
  view.querySelectorAll('.acc button').forEach(function(b){b.onclick=function(){var o=b.parentNode.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
  upd();try{if(keep)window.scrollTo(0,y);else scToApp()}catch(e){}}
@@ -2490,6 +2646,291 @@ document.getElementById('menu').addEventListener('click',function(){var o=navEl.
 document.getElementById('logoI').innerHTML=ic('layers');document.getElementById('srI').innerHTML=ic('search');document.getElementById('menuI').innerHTML=ic('menu');
 var _fb=document.getElementById('fBy');if(_fb)_fb.textContent='Created by '+CFG.name+' | '+CFG.role;
 window.addEventListener('hashchange',function(){render(false)});
+/* ================= KX COMMON (feedback update) ================= */
+/* ================= Feedback update (Dec 2026): shared helpers ================= */
+/* Contacts, calendar, downloads and templates. Plain ES5 so it runs in both hubs. */
+(function(){var add={star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ dl:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
+ flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+ print:'<path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/>'};
+ for(var k in add){if(!IC[k])IC[k]=add[k]}})();
+function kxEsc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+/* ---- contacts ---- */
+function kxMail(e){return e?'<a href="mailto:'+kxEsc(e)+'">'+kxEsc(e)+'</a>':'<span class="tbd">Email to be added</span>'}
+function kxCard(c){return'<div class="kx-ct" style="--kc:'+(c.col||'var(--maroon)')+'"><span class="kx-role">'+c.role+'</span><b class="kx-nm">'+(c.name?kxEsc(c.name):'<span class="tbd">Name to be added</span>')+'</b><p>'+c.about+'</p><p class="kx-em">'+ic('mail')+kxMail(c.email)+'</p></div>'}
+function kxCards(list){return'<div class="kx-cts">'+list.map(kxCard).join('')+'</div>'}
+function kxFinder(list,qs){var cur=gp('ux.kxq');var i=qs.findIndex?qs.findIndex(function(q){return q[0]===cur}):-1;
+ var h='<div class="kx-qs" role="group" aria-label="What do you need help with?">'+qs.map(function(q){return'<button type="button" class="chip'+(q[0]===cur?' on':'')+'" data-x="kxq" data-k="'+kxEsc(q[0])+'" aria-pressed="'+(q[0]===cur)+'">'+q[0]+'</button>'}).join('')+'</div>';
+ var q=null;for(var j=0;j<qs.length;j++)if(qs[j][0]===cur)q=qs[j];
+ if(q){var c=null;for(var m=0;m<list.length;m++)if(list[m].id===q[1])c=list[m];
+  h+='<div class="kx-ans" role="status"><p><b>Ask: '+(c?(c.name?kxEsc(c.name)+', '+c.role.toLowerCase():c.role):'')+'</b></p><p>'+q[2]+'</p>'+(c?'<p class="kx-em">'+ic('mail')+kxMail(c.email)+'</p>':'')+'</div>'}
+ else h+='<p class="mu" role="status">Choose a question to see who can help.</p>';
+ return h}
+/* ---- calendar ---- */
+function kxParse(d){if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d))return null;var p=d.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+var KXMON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function kxFmt(d){var x=kxParse(d);return x?x.getDate()+' '+KXMON[x.getMonth()].slice(0,3)+' '+x.getFullYear():''}
+function kxCalView(items,cols){/* items: [{d,t,c,n}] */
+ var it=items.filter(function(x){return kxParse(x.d)}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
+ if(!it.length)return'<p class="mu">No dated items yet. Dates appear here when the school adds them, or when you add your own below.</p>';
+ var t=new Date();t.setHours(0,0,0,0);var groups={},order=[];it.forEach(function(x){var k=x.d.slice(0,7);if(!groups[k]){groups[k]=[];order.push(k)}groups[k].push(x)});
+ var nx=null;for(var i=0;i<it.length;i++){if(kxParse(it[i].d)>=t){nx=it[i];break}}
+ return(nx?'<p class="kx-next">'+ic('clock')+'<span>Next: <b>'+kxEsc(nx.t)+'</b> on '+kxFmt(nx.d)+' ('+Math.round((kxParse(nx.d)-t)/864e5)+' days)</span></p>':'')+
+ '<div class="kx-months">'+order.map(function(k){var p=k.split('-');return'<div class="kx-mon"><h3>'+KXMON[+p[1]-1]+' '+p[0]+'</h3><ul>'+groups[k].map(function(x){var past=kxParse(x.d)<t;return'<li class="'+(past?'past':'')+'"><span class="kx-day">'+(+x.d.slice(8))+'</span><span class="kx-dot" style="background:'+(cols[x.c]||'#777')+'" aria-hidden="true"></span><span><b>'+kxEsc(x.t)+'</b>'+(x.n?'<small>'+kxEsc(x.n)+'</small>':'')+'</span></li>'}).join('')+'</ul></div>'}).join('')+'</div>'}
+function kxIcs(items,cal){var it=items.filter(function(x){return kxParse(x.d)});
+ var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Learners Cove//'+cal+'//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:'+cal];
+ var st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ it.forEach(function(x,i){var d=x.d.replace(/-/g,''),n=kxParse(x.d);n.setDate(n.getDate()+1);var e=n.getFullYear()+('0'+(n.getMonth()+1)).slice(-2)+('0'+n.getDate()).slice(-2);
+  function f(s){return String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
+  L.push('BEGIN:VEVENT','UID:lc-'+d+'-'+i+'@learners-cove','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+e,'SUMMARY:'+f(x.t),'DESCRIPTION:'+f(x.n||''),'END:VEVENT')});
+ L.push('END:VCALENDAR');return L.join('\r\n')}
+function kxSave(name,text,type){try{var b=new Blob([text],{type:type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},500);return true}catch(e){return false}}
+function kxMyList(path){var a=gp(path);if(!Array.isArray(a)){a=[];sp(path,a)}return a}
+function kxMyDates(path){var a=kxMyList(path);return(a.length?'<div class="kx-my">'+a.map(function(x,i){var p=path+'.'+i;return'<div class="kx-myr"><input type="date" data-b="'+p+'.d" value="'+kxEsc(x.d)+'" aria-label="Date"><input type="text" data-b="'+p+'.t" value="'+kxEsc(x.t)+'" placeholder="What is due or happening" aria-label="What is due or happening"><button type="button" class="ib" data-x="kxdel" data-p="'+path+'" data-i="'+i+'" aria-label="Remove this date">'+ic('trash')+'</button></div>'}).join('')+'</div>':'<p class="mu">No personal dates yet.</p>')+'<button type="button" class="btn sm o" data-x="kxadd" data-p="'+path+'">'+ic('plus')+'Add a date</button>'}
+/* ---- printable templates (open in Word or Google Docs) ---- */
+function kxDoc(title,sub,sections){var css='body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#17231D}h1{font-size:18pt;color:#8C1D2F;margin:0 0 4pt}h2{font-size:12.5pt;color:#1E3A31;border-bottom:1px solid #C6A15B;padding-bottom:2pt;margin:14pt 0 6pt}p.s{color:#555;margin:0 0 10pt}table{border-collapse:collapse;width:100%;margin-bottom:8pt}td,th{border:1px solid #999;padding:6pt;vertical-align:top;text-align:left}th{background:#F2EFE8;width:32%}td.big{height:70pt}td.mid{height:40pt}p.f{font-size:9pt;color:#666;margin-top:14pt}';
+ var body=sections.map(function(s){return'<h2>'+s[0]+'</h2>'+(s[2]?'<p>'+s[2]+'</p>':'')+'<table>'+s[1].map(function(r){return r.length>2?'<tr>'+r.map(function(c){return'<th style="width:auto">'+c+'</th>'}).join('')+'</tr>':'<tr><th>'+r[0]+'</th><td class="'+(r[1]||'')+'">&nbsp;</td></tr>'}).join('')+'</table>'}).join('');
+ return'<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>'+title+'</title><style>'+css+'</style></head><body><h1>'+title+'</h1><p class="s">'+sub+'</p>'+body+'<p class="f">Learners Cove · The Shri Ram Academy. Use student codes or names as your school’s data policy allows. Keep records in the school’s official system.</p></body></html>'}
+function kxRowsTable(head,n){var r=[head];for(var i=0;i<n;i++)r.push(head.map(function(){return'&nbsp;'}));return r}
+function kxDocTable(title,sub,head,n,extra){var css='body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt}h1{font-size:16pt;color:#8C1D2F}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:5pt;height:22pt;text-align:left;vertical-align:top}th{background:#F2EFE8}';
+ var rows='';for(var i=0;i<n;i++)rows+='<tr>'+head.map(function(){return'<td>&nbsp;</td>'}).join('')+'</tr>';
+ return'<html><head><meta charset="utf-8"><title>'+title+'</title><style>'+css+'</style></head><body><h1>'+title+'</h1><p>'+sub+'</p><table><tr>'+head.map(function(h){return'<th>'+h+'</th>'}).join('')+'</tr>'+rows+'</table>'+(extra||'')+'</body></html>'}
+function kxCsv(head,rows){function q(v){v=String(v==null?'':v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}return[head].concat(rows).map(function(r){return r.map(q).join(',')}).join('\r\n')}
+/* ---- one click handler for everything in this update ---- */
+var KXACT={};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-x]');if(!b)return;var a=b.getAttribute('data-x');
+ if(a==='kxq'){sp('ux.kxq',gp('ux.kxq')===b.getAttribute('data-k')?'':b.getAttribute('data-k'));saveST();render(true);return}
+ if(a==='kxf'){sp(b.getAttribute('data-p'),b.getAttribute('data-k'));saveST();render(true);return}
+ if(a==='kxadd'){kxMyList(b.getAttribute('data-p')).push({d:'',t:''});saveST();render(true);return}
+ if(a==='kxdel'){kxMyList(b.getAttribute('data-p')).splice(+b.getAttribute('data-i'),1);saveST();render(true);return}
+ if(KXACT[a]){e.preventDefault();KXACT[a](b)}});
+function kxMsg(id,t){var m=document.getElementById(id);if(m)m.textContent=t}
+function kxChips(path,opts,def){var v=gp(path)||def;return'<div class="kx-qs" role="group" aria-label="Filter">'+opts.map(function(o){return'<button type="button" class="chip'+(o[0]===v?' on':'')+'" data-x="kxf" data-p="'+path+'" data-k="'+o[0]+'" aria-pressed="'+(o[0]===v)+'">'+o[1]+'</button>'}).join('')+'</div>'}
+function kxPlace(t,who){return'<div class="kx-place">'+ic('edit')+'<div><b>'+t+'</b><p>'+who+'</p></div></div>'}
+
+/* ================= Feedback update (Dec 2026): CP pages ================= */
+var CPC={rp:'#8C1D2F',pps:'#2B5866',ce:'#2E7D4F',lcs:'#6B4E9B',crs:'#9A7424',cp:'#1E3A31',my:'#B4532A',ev:'#C08A1E'};
+var CPL={rp:'RP',pps:'PPS',ce:'CE',lcs:'LCS',crs:'CRS',cp:'Programme',my:'My date',ev:'School event'};
+function cpTag(c){return'<span class="tag" style="background:'+CPC[c]+';color:#fff">'+CPL[c]+'</span>'}
+function cpDate(v){return v?(kxFmt(v)||kxEsc(v)):''}
+function cpContacts(){var E=TSRA.email||{};return[
+ {id:'rp',role:'Reflective project (RP) coordinator',name:TSRA.rpCoord,email:E.rp,col:CPC.rp,about:'The RP from proposal to viva voce: supervisors, internal deadlines, the learning journal and the RP/FRF.'},
+ {id:'res',role:'Research support and library',name:TSRA.research,email:TSRA.libEmail,col:CPC.crs,about:'Research questions, databases, judging sources, citing in MLA 9, research ethics and acknowledging AI use.'},
+ {id:'cp',role:'CP coordinator',name:TSRA.cpCoord,email:E.cp,col:CPC.cp,about:'Certificate requirements, IB registration, school deadlines, access arrangements and anything not covered here.'},
+ {id:'crs',role:'Career-related study (CRS)',name:TSRA.crsLead,email:E.crs,col:'#7A5C12',about:'Your CRS course and provider, placements and how your career field links to the RP.'},
+ {id:'pps',role:'Personal and professional skills (PPS)',name:TSRA.ppsLead,email:E.pps,col:CPC.pps,about:'The PPS course, its five learning outcomes and your portfolio.'},
+ {id:'ce',role:'Community engagement (CE)',name:TSRA.ceLead,email:E.ce,col:CPC.ce,about:'Finding a community partner, your CE learning journal and the three review points.'},
+ {id:'lcs',role:'Language and cultural studies (LCS)',name:TSRA.lcsLead,email:E.lcs,col:CPC.lcs,about:'Choosing your LCS area, guided hours, your journal and the review points.'}]}
+var CPQ=[
+ ['Finding an ethical dilemma for my RP','rp','Your RP coordinator runs the launch workshop and can help you turn an issue from your CRS field into a clear ethical dilemma.'],
+ ['My RP research question is not working','res','Book a research session in the library. Bring your issue, your draft question and two sources, then take the improved question to your supervisor.'],
+ ['Finding or judging sources','res','The library can show you the right databases and how to check reliability and bias. Log each source in the RP workbench.'],
+ ['Citing a source or an AI tool','res','TSRA uses MLA 9th edition. Citation Compass builds references, and the library can check tricky ones, including AI acknowledgements.'],
+ ['Interviews or surveys for my RP','rp','Any primary research with people needs approval and informed consent first. Talk to your supervisor and the RP coordinator before you start.'],
+ ['Choosing my RP format','rp','Your supervisor and the RP coordinator help you choose between a written essay and a visual, audio or audio-visual format, and its conventions.'],
+ ['Finding a community partner','ce','Your CE lead can suggest partners and check that the partnership is safe and meets a real need.'],
+ ['What counts for LCS?','lcs','Your LCS lead explains the three areas (career, community, personal) and what counts towards guided and independent hours.'],
+ ['My CRS course or provider','crs','Your CRS lead handles the course, the provider and any placements.'],
+ ['I am going to miss a deadline','cp','Tell your supervisor and the CP coordinator as early as you can. The school’s assessment policy explains what happens next.']];
+function cpContactBox(compact){return box('Key contacts for the CP','users',(compact?'':P('Not sure who to ask? Start here. Names marked “to be added” will appear when the school confirms them.'))+kxCards(cpContacts())+(compact?'<p><a class="btn sm o" href="#contacts">'+ic('help')+'Who do I ask about…?</a></p>':''))}
+function cpContactNote(k){var c=cpContacts().filter(function(x){return x.id===k})[0];if(!c)return'';return note('i','Your contact',(c.name?'<b>'+kxEsc(c.name)+'</b>, ':'')+c.role+'. '+c.about+' Email: '+kxMail(c.email)+'. See all <a href="#contacts">key contacts</a>.')}
+PAGES.contacts=function(){
+ return head('contacts','Key contacts','Who to ask about each part of the CP, and how to get the most from their help.','<a href="#framework">The CP framework</a>')+
+ cpContactBox()+
+ box('Who do I ask about…?','help',P('Choose what you need help with.')+kxFinder(cpContacts(),CPQ))+
+ box('Before you ask','check',U(['<b>Check the hub first.</b> Many answers are in the RP workbench, the <a href="#help">FAQ</a> and the <a href="#timeline">calendar</a>.','<b>Bring something.</b> A journal entry, a question, your source log or a plan makes a short meeting useful.','<b>Ask early.</b> Your supervisor comments on one complete RP draft, once, so ask your questions before it.','<b>Write it down.</b> Note what was agreed in your learning journal.']))+
+ box('Library research support','search',P('The library supports the RP at every stage and helps with research for the CRS, CE and LCS. Email '+kxMail(TSRA.libEmail)+' to book a session'+(TSRA.research?' with '+kxEsc(TSRA.research):'')+', or see <a href="#library">Research and library</a>.'))+
+ pager('contacts')};
+
+/* ---------- calendar and milestones ---------- */
+var CPTLX={
+ t1:['cp','Your DP courses and CRS shape your career pathway, and the RP dilemma will come from your CRS field.','Your course choices and CRS provider details.'],
+ t2:['pps','PPS runs across both years and builds the skills the RP and CE draw on.','A portfolio or folder for PPS evidence.'],
+ t3:['ce','CE is built around a real partnership, so meeting the partner early shapes everything after.','The partner’s contact and the need they describe.'],
+ t4:['lcs','Your chosen area decides which guided and independent activities count.','An idea of your area and a journal.'],
+ t5:['rp','The launch explains the requirements, the five stages and criteria A to E.','A learning journal, set up from day one.'],
+ t6:['rp','A clear ethical dilemma and question frame the whole project (criterion A).','A draft question, a plan and your proposal.'],
+ t7:['rp','Research approval protects the people you interview and the quality of your evidence.','A source log, consent forms for any primary research, journal entries.'],
+ t8:['ce','Review points check progress and evidence of the learning outcomes.','Journal entries and evidence so far.'],
+ t9:['lcs','The second review point checks growth and plans the next steps.','Journal entries and evidence so far.'],
+ t10:['rp','Your supervisor comments on this one complete draft only, so it must be finished.','A complete draft, cited in MLA 9, within the word limit.'],
+ t11:['rp','Feedback from peers and supervisors helps you sharpen your argument before final submission.','A presentation of up to 10 minutes.'],
+ t12:['ce','The final review point confirms completion.','Your completed journal and evidence.'],
+ t13:['rp','The RP is the only part of the core assessed by the IB, graded A to E; you need D or higher.','The final RP, the RP/FRF of up to 1,000 words, and your journal for the viva voce.'],
+ t14:['cp','The certificate needs every part of the core completed and confirmed.','Nothing outstanding in PPS, CE, LCS or the CRS.']};
+function cpCalItems(){var it=[];
+ TL.forEach(function(m){var d=gp('tl.'+m[0]+'.date');if(kxParse(d))it.push({d:d,t:m[2],c:(CPTLX[m[0]]||['cp'])[0],n:'My date for this milestone'})});
+ (TSRA.events||[]).forEach(function(e){if(kxParse(e.d))it.push({d:e.d,t:e.t,c:e.c&&CPC[e.c]?e.c:'ev',n:e.n||'School event'})});
+ kxMyList('cal.my').forEach(function(x){if(kxParse(x.d))it.push({d:x.d,t:x.t||'My date',c:'my',n:'My date'})});
+ return it}
+KXACT.cpics=function(){var it=cpCalItems();if(!it.length){kxMsg('kxcalmsg','There are no dated items to export yet. Add dates to the milestones first.');return}
+ kxMsg('kxcalmsg',kxSave('cp-calendar.ics',kxIcs(it,'CP calendar'),'text/calendar')?'Calendar file downloaded. Open it to add the dates to Google, Outlook or Apple Calendar.':'Your browser blocked the download.')};
+PAGES.timeline=function(){var f=gp('ux.calf')||'all',h='';
+ ['Year 1','Year 2'].forEach(function(y){var rows=TL.filter(function(m){return m[1]===y&&(f==='all'||(CPTLX[m[0]]||['cp'])[0]===f)});if(!rows.length)return;
+  h+='<p class="kx-term">'+y+'</p>'+rows.map(function(m){var x=CPTLX[m[0]]||['cp','',''],id='tl'+m[0];
+   return'<div class="kx-m" style="--kc:'+CPC[x[0]]+'"><div><span class="w">'+y+(m[3]?' · '+m[3]:'')+'</span><p>'+cpTag(x[0])+'</p></div><div><h4>'+m[2]+'</h4>'+(x[1]?'<p class="why"><b>Why it matters:</b> '+x[1]+'</p>':'')+(x[2]?'<p><b>You need:</b> '+x[2]+'</p>':'')+'</div><div class="d"><label for="'+id+'d"><b>My date</b></label><input type="date" id="'+id+'d" data-b="tl.'+m[0]+'.date" value="'+esc(gp('tl.'+m[0]+'.date'))+'"><div class="chk"><input type="checkbox" data-b="tl.'+m[0]+'.done" id="'+id+'"'+(gp('tl.'+m[0]+'.done')?' checked':'')+'><label for="'+id+'">Done</label></div></div></div>'}).join('')});
+ var ev=TSRA.events||[];
+ return head('timeline','Calendar and milestones','Every CP milestone across Year 1 and Year 2 in one place: what happens, why it matters and what you need. Add the dates your coordinator announces, then download them to your own calendar.')+
+ box('Key milestones','flag',calc('tl')+P('The RP rows follow the TSRA internal RP calendar. The IB gives the sequence but no calendar dates, so add the exact dates your coordinator announces. Review-point timing is set by your coordinator.')+kxChips('ux.calf',[['all','All'],['rp','RP'],['pps','PPS'],['ce','CE'],['lcs','LCS'],['cp','Programme']],'all')+'<div class="kx-ms">'+h+'</div>')+
+ box('Calendar view','cal',P('Your milestone dates, school events and your own dates, month by month.')+kxCalView(cpCalItems(),CPC)+'<div class="bld"><button type="button" class="btn sm" data-x="cpics">'+ic('dl')+'Add to my calendar (.ics)</button>'+(TSRA.calendar?'<a class="btn sm o" href="'+esc(TSRA.calendar)+'" target="_blank" rel="noopener">'+ic('link')+'School CP calendar</a>':'')+'</div><p class="mu" id="kxcalmsg" role="status"></p>')+
+ box('My own dates','edit',P('Add personal deadlines, such as a CE visit or a CRS placement day. They are saved in this browser only.')+kxMyDates('cal.my'))+
+ box('School events, meetings and workshops','users',ev.length?table(['Date','Event','For'],ev.map(function(e){return[cpDate(e.d)||tbd(''),esc(e.t)+(e.n?'<br><small>'+esc(e.n)+'</small>':''),e.c&&CPL[e.c]?CPL[e.c]:'CP']})):P('The CP coordinator will list information evenings, RP workshops and core meetings here. '+tbd('')))+
+ pager('timeline')};
+
+/* ---------- the core in your career field ---------- */
+var CPFIELD=[
+ {f:'Business, hospitality and tourism',crs:'A business or hospitality qualification with a recognised provider',dp:'Business management, economics, a language B',rp:'Should hotels use guests’ personal data to personalise services without asking each time?',ce:'Help a local café or self-help group plan a simple budget or marketing campaign.',lcs:'Learn the hospitality phrases and customs of visitors from one region you serve.',pps:'Ethical thinking, intercultural understanding and effective communication.'},
+ {f:'Design, media and the arts',crs:'A design, media or creative arts qualification',dp:'Visual arts, film, language and literature',rp:'Should designers use AI-generated imagery in client work without telling the client?',ce:'Design posters or a website for an NGO, planned with its staff.',lcs:'Study how visual symbols and colours carry different meanings across cultures.',pps:'Creativity, intellectual property and personal development.'},
+ {f:'Technology and computing',crs:'A computing or IT qualification',dp:'Computer science, mathematics: applications and interpretation',rp:'Should apps for teenagers be designed to keep users online as long as possible?',ce:'Run digital-skills sessions for older residents, shaped by what they ask for.',lcs:'Learn technical vocabulary in another language, or how tech culture differs between countries.',pps:'Thinking critically, digital citizenship and problem solving.'},
+ {f:'Health, sport and wellbeing',crs:'A sport, fitness or health-care qualification',dp:'Biology, sports, exercise and health science, psychology',rp:'Should gyms share members’ fitness-tracker data with insurance companies?',ce:'Plan a sports day with a children’s home, deciding the activities with the staff.',lcs:'Explore how ideas of health and diet differ between cultures in your city.',pps:'Wellbeing, teamwork and ethical thinking.'},
+ {f:'Engineering, environment and sustainability',crs:'An engineering or environmental qualification',dp:'Physics, environmental systems and societies, mathematics',rp:'Should a city clear informal settlements to build flood defences?',ce:'Work with a residents’ group on waste segregation or a lake clean-up.',lcs:'Learn how local communities name and care for their land and water.',pps:'Sustainability, collaboration and decision making.'}];
+var CPETH=[
+ ['Michael J. Sandel','Justice: What’s the Right Thing to Do?','2009','Clear, case-based introduction to ethical theories. Good for framing a dilemma.'],
+ ['Peter Singer','Practical Ethics','1979','Applies ethical reasoning to real issues such as animals, poverty and the environment.'],
+ ['Simon Blackburn','Ethics: A Very Short Introduction','2001','A short guide to the main ideas and challenges in ethics.'],
+ ['Julian Baggini and Peter S. Fosl','The Ethics Toolkit','2007','Short entries on ethical concepts and arguments you can use in an RP.']];
+PAGES.subjects=function(){var i=+(gp('ux.cpf')||0)%CPFIELD.length,S=CPFIELD[i];
+ return head('subjects','The core in your career field','The CP works best when every part connects. See how your DP courses, your career-related study and the core link up, with example RP dilemmas for each field.','<a href="#framework">The CP framework</a>')+
+ box('Choose a career field','brief',kxChips('ux.cpf',CPFIELD.map(function(c,j){return[String(j),c.f]}),'0')+
+  '<div class="kx-sub"><div class="cd2"><h3>'+S.f+'</h3><h4>Career-related study</h4><p>'+S.crs+'</p><h4>DP courses that often fit</h4><p>'+S.dp+'</p><h4>PPS links</h4><p>'+S.pps+'</p></div>'+
+  '<div class="cd2"><h3>Linking the core</h3><ol class="kx-step"><li><span><b>An RP dilemma:</b> '+S.rp+'</span></li><li><span><b>A CE idea:</b> '+S.ce+'</span></li><li><span><b>An LCS idea:</b> '+S.lcs+'</span></li></ol><p class="mu">These are examples to start from. Your RP dilemma must come from your own CRS field and be agreed with your supervisor.</p></div></div>')+
+ box('From a CRS issue to an RP dilemma','bulb',O(['<b>Spot an issue</b> in your CRS field: in class, on a placement or in the news.','<b>Find the dilemma:</b> who is affected, and what are the competing rights, duties or outcomes?','<b>Ask a question</b> that has more than one reasonable answer, such as “Should…?” or “To what extent…?”','<b>Check it with sources:</b> is there enough evidence on different sides? Then take it to your supervisor.'])+P('Practise with the dilemma builder in the <a href="#rp-tools">RP workbench</a> and the <a href="#rp-course">RP mini course</a>.'))+
+ box('Interdisciplinary examples','link',table(['Field and DP courses','RP dilemma','Core links'],[
+  ['Business and environmental systems','Should a hotel chain switch to costlier local suppliers to cut its carbon footprint?','CE with a farmers’ group; LCS on local food culture'],
+  ['Computing and psychology','Should schools use AI to flag students at risk of dropping out?','PPS on digital ethics; CE in digital-skills sessions'],
+  ['Health and economics','Should a hospital charge more for faster appointments?','CE with a health camp; LCS on health beliefs in the community'],
+  ['Design and history','Should a city restore a heritage building in its original style, or modernise it for use?','CE with a heritage walk group; LCS on local architecture']]))+
+ box('Ethics reading list','book',P('Books that help you understand ethical reasoning. Check the library catalogue for copies, or ask the library to order one.')+'<div class="kx-book">'+CPETH.map(function(b){return'<div class="kx-bk"><span class="tag a">Ethics</span><b>'+b[1]+'</b><p>'+b[0]+', '+b[2]+'</p><p>'+b[3]+'</p></div>'}).join('')+'</div>')+
+ box('For DP and CRS teachers','users',U(['<b>Raise dilemmas in lessons.</b> Real cases from your subject give students RP ideas.','<b>Connect to the core.</b> Use the CP core row in your unit planner on <a href="#staff">Teachers and coordinators</a>.','<b>Share contacts.</b> Industry contacts and community links help with interviews, CE partners and placements.','See <a href="#staff-guide">roles, records and staff FAQ</a> for more.']))+
+ pager('subjects')};
+
+/* ---------- assessment, exemplars and common mistakes ---------- */
+var CPMIS={
+ rp:['Reflective project',[
+  ['Going over 4,000 words, including the reflection.','Examiners do not assess beyond the limit. Plan a word budget in the RP workbench and edit before you submit.'],
+  ['A very brief or shallow project.','Spend the expected 50 or more hours and explore the dilemma from several perspectives.'],
+  ['Sources not acknowledged, or cited inconsistently.','Cite every source in MLA 9 as you go, and use one style throughout.'],
+  ['AI-written or bought content.','The project must be your own. Acknowledge any permitted AI use under the school’s AI policy.'],
+  ['Working too closely with others (collusion).','Discuss ideas, but write and produce your own project.'],
+  ['Reusing work from a DP course or the CRS.','You can build on what you learned, but the RP must be new work.'],
+  ['No transcript for audio or audio-visual work.','Add a full transcript as required by the IB.'],
+  ['A superficial final reflection, or not recording how you responded to feedback.','Use your learning journal to show decisions, setbacks and how feedback changed your work.']]],
+ pps:['PPS',[
+  ['Collecting evidence only at the end.','Add evidence and reflections to your portfolio after each unit.'],
+  ['Evidence that does not link to a learning outcome.','Label each piece of evidence with the outcome it shows.'],
+  ['Treating PPS as separate from the CRS.','Use PPS skills in your CRS and RP, and say so in your reflections.']]],
+ ce:['Community engagement',[
+  ['Planning the activity without asking the partner.','Find out what the community actually needs, and plan with them.'],
+  ['A journal that only lists what you did.','Reflect on what you learned, how you felt and what you would change.'],
+  ['Missing a review point.','Put all three review points in your calendar as soon as they are set.'],
+  ['Photos of people shared without consent.','Ask before you take or share any photo, especially of children.']]],
+ lcs:['LCS',[
+  ['Counting activities that do not fit your chosen area.','Check with your LCS lead which activities count for career, community or personal LCS.'],
+  ['Logging hours without reflection.','Write a short journal entry after each guided or independent session.'],
+  ['Focusing on language only, not culture.','Note what you learned about the culture as well as the language.']]],
+ crs:['Career-related study',[
+  ['Not linking the CRS to the rest of the CP.','Use your CRS field for your RP dilemma and connect it in PPS reflections.'],
+  ['Missing provider deadlines or placement paperwork.','Add CRS dates to your calendar and keep copies of every form.']]]};
+PAGES['assess-guide']=function(){var k=gp('ux.mis')||'rp';if(!CPMIS[k])k='rp';var M=CPMIS[k];
+ return head('assess-guide','Assessment and exemplars','How each part of the CP is assessed, where to find official IB guidance and examples, and the mistakes students make most often, with how to avoid them.')+
+ box('How the CP is assessed','star',table(['Component','What you complete','How it is judged'],[
+  ['Reflective project','An ethical dilemma from your career field: up to 4,000 words or the equivalent in another format, including the RP/FRF reflection of up to 1,000 words','IB examiners, graded A to E. You need grade D or higher.'],
+  ['DP courses','At least two DP courses','IB assessment, graded 1 to 7. You need grade 3 or higher in at least two.'],
+  ['Career-related study','The CRS course with your provider','The school confirms completion'],
+  ['PPS, CE and LCS','The course, partnership and journals, with review points','The school confirms completion']])+
+  h3('RP assessment criteria')+table(['Criterion','Focus'],[['A','Focus on the ethical dilemma'],['B','Knowledge and understanding through research'],['C','Critical thinking'],['D','Communication of ideas'],['E','Reflective practice']])+P('The RP/FRF is assessed under criterion E. The learning journal is not assessed, but it supports your reflection and the viva voce. Check the full criteria and marks in the RP guide.')+'<div class="bld"><a class="btn sm o" href="#rp-tools">'+ic('star')+'RP self-check</a></div>')+
+ box('Where to find official guidance and examples','book',P('This hub links to IB material rather than copying it, because the IB owns the copyright.')+table(['Resource','What it shows','Access'],[
+  ['<a href="https://ibo.org/globalassets/new-structure/university-admission/pdfs/rp-grade-descriptors-2027.pdf" target="_blank" rel="noopener">RP grade descriptors 2027</a>','What work at each grade from A to E looks like','Free PDF on the IB website'],
+  ['<a href="https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/cp-reflective-project-first-teaching-2025-guide-sbs.pdf" target="_blank" rel="noopener">Reflective project guide</a>','Requirements, criteria, formats and integrity rules','Free PDF on the IB website'],
+  ['<a href="https://resources.ibo.org/" target="_blank" rel="noopener">Programme Resource Centre</a>','The RP teacher support material and toolkit, and other examples','Staff log-in from the CP coordinator']])+note('a','Use examples with care','Read examples to see how criteria are applied, not as models to copy. Your RP must come from your own career field and your own research.'))+
+ box('Common mistakes and how to avoid them','alert',kxChips('ux.mis',Object.keys(CPMIS).map(function(x){return[x,CPMIS[x][0]]}),'rp')+'<div class="kx-mis">'+M[1].map(function(m){return'<div class="kx-mi"><div><small>Mistake</small>'+m[0]+'</div><div><small>How to avoid it</small>'+m[1]+'</div></div>'}).join('')+'</div>')+
+ box('Ask about your work','users',P('Bring questions about your own work to your supervisor or contact: see <a href="#contacts">key contacts</a>.'))+
+ pager('assess-guide')};
+
+/* ---------- roles, records and staff FAQ ---------- */
+var CPTPL={
+ rpmeet:['RP supervision meeting record','Use one record per meeting. Keep the total supervision time within the IB’s 3 to 6 hours, including the viva voce.',[['Meeting details','',''],['Student','mid'],['Supervisor','mid'],['Date and length of meeting','mid'],['Type: formal meeting, check-in or viva voce','mid']],[['Discussion','',''],['Student’s update and learning journal entries reviewed','big'],['Points discussed (questions asked, not answers given)','big'],['Integrity check: sources, citations, research ethics and any AI use','mid']],[['Agreed actions','',''],['Student actions and deadline','big'],['Supervisor actions','mid'],['Running total of supervision time','mid']]],
+ rpdraft:['RP draft feedback record','Record feedback on the one complete draft. Ask questions and point to the criteria; do not edit or correct the work.',[['Draft details','',''],['Student','mid'],['Format','mid'],['Date draft received','mid'],['Date feedback returned','mid']],[['Feedback by criterion','',''],['A: Focus on the ethical dilemma','big'],['B: Knowledge and understanding through research','big'],['C: Critical thinking','big'],['D: Communication of ideas','big'],['E: Reflective practice (notes for the RP/FRF)','mid']],[['Integrity','',''],['Sources and citations checked','mid'],['AI use acknowledged where relevant','mid']]],
+ rpviva:['RP viva voce notes','The viva voce is a short interview after submission. It is not assessed, but it helps confirm the work is the student’s own.',[['Details','',''],['Student','mid'],['Date','mid']],[['Discussion','',''],['Authenticity: questions about sources, decisions and ideas','big'],['Process: what went well, what was hard, what changed','big'],['Learning: skills developed and growth','big']],[['After the viva','',''],['Concerns to raise with the CP coordinator (if any)','mid']]],
+ review:['CE or LCS review point record','One record per review point. Keep it with the student’s journal.',[['Details','',''],['Student','mid'],['Component: CE or LCS','mid'],['Review point: first, second or third','mid'],['Date','mid']],[['Discussion','',''],['Progress and evidence of the learning outcomes','big'],['Hours so far (guided and independent)','mid'],['Reflections discussed','big']],[['Next steps','',''],['Agreed actions','big'],['Concerns to follow up','mid']]]};
+var CPTRK=['Student code','Supervisor','CRS field','RP proposal (date)','Meeting 1 (date)','Research approved','Draft received','Feedback returned','Presentation','Final RP and RP/FRF','Viva voce (date)','Supervision hours','PPS complete','CE review points (of 3)','LCS review points (of 3)','Status (G/A/R)','Notes'];
+KXACT.cptpl=function(b){var k=b.getAttribute('data-k'),T=CPTPL[k];if(!T)return;var secs=T.slice(2).map(function(s){return[s[0][0],s.slice(1),s[0][2]]});
+ kxMsg('kxtplmsg',kxSave(k+'-template.doc',kxDoc(T[0],T[1],secs),'application/msword')?T[0]+' downloaded. It opens in Word or Google Docs.':'Your browser blocked the download.')};
+KXACT.cptrk=function(){kxMsg('kxtplmsg',kxSave('cp-progress-tracker.csv','﻿'+kxCsv(CPTRK,[]),'text/csv')?'Progress tracker downloaded. Open it in Excel or Google Sheets.':'Your browser blocked the download.')};
+var CPSFAQ=[
+ ['How much time should an RP supervisor spend with each student?','The IB range is 3 to 6 hours per student, including the viva voce. Students do at least 50 hours of independent work.'],
+ ['How many drafts can an RP supervisor read?','One complete draft. Give comments that ask questions and point to the criteria. Do not edit, correct or rewrite the work.'],
+ ['What happens at the viva voce?','A short interview after the student submits. It is not assessed, but it helps confirm authenticity and supports the supervisor’s comments.'],
+ ['What must the supervisor sign?','The supervisor initials and dates the RP/FRF and gives a predicted grade. Check the current RP guide for the exact requirements.'],
+ ['What if a student wants to interview people?','Primary research with people needs approval and informed consent first. Check research ethics with the RP coordinator before the student starts.'],
+ ['What should I do if I suspect academic misconduct?','Raise it early with the CP coordinator, before the work is submitted. Note what you saw, and use the learning journal and the viva voce to discuss the process.'],
+ ['Can a student use AI?','AI may not write the project. Permitted uses must be acknowledged under the school’s AI policy. See <a href="#library">Research and library</a>.'],
+ ['Who confirms PPS, CE, LCS and the CRS?','The school confirms completion. The IB assesses only the RP.'],
+ ['Where are the official guides and support material?','In the IB Programme Resource Centre. Ask the CP coordinator for a log-in. Free IB documents are linked on <a href="#assess-guide">Assessment and exemplars</a>.']];
+PAGES['staff-guide']=function(){
+ return head('staff-guide','Roles, records and staff FAQ','Who does what in the CP, how to keep supervision records and document feedback, templates to download, and answers to common staff questions.','<a href="#staff">Teachers and coordinators</a>')+
+ box('Roles and responsibilities','users',table(['Role','At TSRA','Responsibilities'],[
+  ['CP coordinator',tbd(esc(TSRA.cpCoord)),'Runs the programme, registers students with the IB, sets the internal calendar and uploads the RP to eCoursework.'],
+  ['RP coordinator',tbd(esc(TSRA.rpCoord)),'Runs RP workshops, allocates and trains supervisors, sets RP deadlines and monitors progress.'],
+  ['RP supervisor','Assigned to each student','Holds meetings within 3 to 6 hours, comments on one complete draft, conducts the viva voce, initials the RP/FRF and gives a predicted grade.'],
+  ['Research support and library',tbd(esc(TSRA.research)),'Teaches research skills, source evaluation, citing in MLA 9, research ethics and AI acknowledgement.'],
+  ['PPS teacher',tbd(esc(TSRA.ppsLead)),'Teaches the PPS course and checks portfolio evidence for its learning outcomes.'],
+  ['CE lead',tbd(esc(TSRA.ceLead)),'Approves community partners, runs review points and confirms completion.'],
+  ['LCS lead',tbd(esc(TSRA.lcsLead)),'Guides the chosen area, runs review points and confirms completion.'],
+  ['CRS lead',tbd(esc(TSRA.crsLead)),'Works with the provider and links the CRS field to the rest of the CP.'],
+  ['DP teachers','All CP students’ DP teachers','Raise ethical dilemmas and core links in lessons, and advise on sources in their subject.']]))+
+ box('RP supervision records','list',P('Keep a record of every meeting. Good records protect the student and the supervisor, keep supervision within the IB’s 3 to 6 hours and help confirm authenticity.')+U(['<b>Formal meetings and check-ins:</b> log the date, length, focus and agreed actions. TSRA’s plan uses five meetings across 13 weeks; see <a href="#rp-tsra">RP at TSRA</a>.','<b>The learning journal:</b> ask the student to bring it to every meeting. It is not assessed, but it supports the RP/FRF and the viva voce.','<b>One draft:</b> comment on one complete draft, then record the date you returned it.','<b>Viva voce and sign-off:</b> after submission, hold the viva, then initial and date the RP/FRF and give a predicted grade.'])+'<div class="two"><div><h3>Documenting feedback: do</h3>'+U(['Ask questions that help the student think.','Link comments to the criteria, A to E.','Date every comment, and keep a copy.','Note integrity and research-ethics checks.'])+'</div><div><h3>Documenting feedback: avoid</h3>'+U(['Editing, rewriting or correcting the work.','Supplying the dilemma, the argument or sources.','Comments on more than one draft.','Feedback only in conversation, with no record.'])+'</div></div>')+
+ box('Templates to download','dl',P('Each record opens in Word or Google Docs. Use student codes or names as the school’s data policy allows, and keep official records in the school’s system.')+'<div class="kx-dl">'+Object.keys(CPTPL).map(function(k){return'<div class="cd2"><h3>'+CPTPL[k][0]+'</h3><p>'+CPTPL[k][1]+'</p><button type="button" class="btn sm" data-x="cptpl" data-k="'+k+'">'+ic('dl')+'Download (.doc)</button></div>'}).join('')+'<div class="cd2"><h3>CP progress tracker</h3><p>A spreadsheet with one row per student: RP stages, supervision hours, PPS, CE and LCS review points, and a status column.</p><button type="button" class="btn sm" data-x="cptrk">'+ic('dl')+'Download (.csv)</button></div></div><p class="mu" id="kxtplmsg" role="status"></p>')+
+ box('Monitoring progress','chart',table(['Status','What it looks like','What to do'],[
+  ['<span class="tag g">On track</span>','Milestones met on time; journal kept up to date.','Keep to the plan and recognise progress.'],
+  ['<span class="tag a">Watch</span>','One milestone late, a thin journal, or the same problem raised twice.','Agree a short catch-up plan with a date, and record it.'],
+  ['<span class="tag r">Act now</span>','Two or more milestones missed, no draft near the deadline, or integrity concerns.','The student meets the RP coordinator and the CP coordinator, and parents are informed.']]))+
+ box('Teacher and supervisor FAQ','help',acc(CPSFAQ.map(function(q,i){return[q[0],P(q[1]),i===0]})))+
+ pager('staff-guide')};
+
+/* ---------- FAQ, challenges and reflections ---------- */
+var CPGLOSS=[['CP','Career-related Programme'],['CRS','Career-related study'],['PPS','Personal and professional skills'],['CE','Community engagement (formerly service learning)'],['LCS','Language and cultural studies (formerly language development)'],['RP','Reflective project'],['RP/FRF','The form on which you write your final reflection on the RP'],['Viva voce','A concluding interview about your RP with your supervisor'],['AO','Assessment objective'],['eCoursework','The IB system through which the coordinator uploads RP documents'],['Guided hours','Hours led or supported by a teacher or facilitator'],['Reflexive practice','Thinking critically about your own assumptions and role, as well as what happened']];
+var CPFAQ2={
+ gen:['General',[
+  ['Who do I go to for help?','See <a href="#contacts">key contacts</a>. It lists who to ask about each part of the CP and has a quick “who do I ask?” finder.'],
+  ['Can I do the CP and the IB Diploma?','No. A student cannot be registered for the Diploma and the CP at the same time.'],
+  ['What do I need for the CP certificate?','Grade 3 or higher in at least two DP courses, grade D or higher in the RP, and confirmed completion of PPS, CE, LCS and the CRS.'],
+  ['Where do I find the school deadlines?','On <a href="#timeline">Calendar and milestones</a>. Add the dates your coordinator announces and download them to your calendar.'],
+  ['What if my school still says service learning?','Service learning is now community engagement, and language development is now language and cultural studies.']]],
+ rp:['RP',[
+  ['How long can my RP be?','Up to 4,000 words, or the equivalent in another format, including the RP/FRF reflection of up to 1,000 words.'],
+  ['How many times will my supervisor read my RP?','Once, as a complete draft. Ask your questions at meetings before then.'],
+  ['Is my learning journal assessed?','No, but it supports your RP/FRF reflection, which is assessed under criterion E, and your viva voce.'],
+  ['When is the viva voce?','After you submit. It is not assessed, but it helps confirm the work is yours.'],
+  ['Can I use AI for my RP?','You cannot use AI to write the assessed work. You can use AI output as a resource if you acknowledge and cite it.']]],
+ core:['PPS, CE and LCS',[
+  ['Does the IB mark my core hours?','No. The IB assesses only the RP. The school confirms PPS, CE, LCS and the CRS.'],
+  ['How many review points are there for CE and LCS?','Three for each, with timing set by your coordinator.'],
+  ['Can one activity count for both CE and LCS?','Ask your coordinator. Some activities can support both, but each needs its own evidence and reflection.']]],
+ hub:['Using the hub',[
+  ['Where is my data stored?','Only in this browser on this device. Export a backup from <a href="#tracker">My CP tracker</a> before you clear your browser data.'],
+  ['Can my teacher see my work in the hub?','No. Download your tracker as a spreadsheet and share it if your teacher asks.']]]};
+var CPCHAL=[
+ ['Finding an ethical dilemma','Start from a real issue in your CRS field, then use the dilemma builder in the <a href="#rp-tools">RP workbench</a>.'],
+ ['Too many sources, or not enough','Book a library session and keep a source log from the start.'],
+ ['Balancing the CRS, DP courses and the core','Put every date in <a href="#timeline">Calendar and milestones</a> and plan a little each week.'],
+ ['A community partner who goes quiet','Tell your CE lead early, so you can find another partner or adjust the plan.'],
+ ['Reflection feels repetitive','Write about one decision, one surprise or one change each time, not a list of tasks.'],
+ ['The temptation to let AI write','Ask before you use a tool, and acknowledge any permitted use.']];
+function cpRefl(){var a=TSRA.reflections||[];if(!a.length)return kxPlace('Student reflections will be added here','TSRA’s first CP students have not yet started. Their reflections will be shared here, with their permission, as the cohort moves through the two years.');
+ return'<div class="kx-book">'+a.map(function(r){return'<div class="kx-bk">'+(r.c&&CPL[r.c]?cpTag(r.c):'')+'<p>“'+esc(r.q)+'”</p><p class="mu">'+esc(r.who||'')+'</p></div>'}).join('')+'</div>'}
+PAGES.help=function(){var k=gp('ux.faq')||'gen';if(!CPFAQ2[k])k='gen';
+ return head('help','FAQ, glossary and challenges','Answers to common questions, the terms you will meet in the CP, common challenges with ways through them, and reflections from students.')+
+ box('Frequently asked questions','help',kxChips('ux.faq',Object.keys(CPFAQ2).map(function(x){return[x,CPFAQ2[x][0]]}),'gen')+acc(CPFAQ2[k][1].map(function(q,i){return[q[0],P(q[1]),i===0]}))+'<p>Teachers and supervisors: see the <a href="#staff-guide">staff FAQ</a>.</p>')+
+ box('Common challenges and how to get through them','bulb',table(['Challenge','What helps'],CPCHAL.map(function(c){return['<b>'+c[0]+'</b>',c[1]]})))+
+ box('Student reflections','chat',cpRefl())+
+ box('Glossary','list',table(['Term','Meaning'],CPGLOSS.map(function(g){return['<b>'+g[0]+'</b>',g[1]]})))+
+ pager('help')};
+
+/* contact note on the core pages */
+[['rp','rp'],['pps','pps'],['ce','ce'],['lcs','lcs'],['crs','crs']].forEach(function(x){var f=PAGES[x[0]];if(!f)return;PAGES[x[0]]=function(){var h=f(),i=h.lastIndexOf('<div class="pager">');return i<0?h:h.slice(0,i)+cpContactNote(x[1])+h.slice(i)}});
+
 loadST();buildIdx();render(false);
 
 </script>

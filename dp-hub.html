@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DP Core Hub · Senior Cove · Learners Cove</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="description" content="Senior Cove, the Grade 9 and above library at The Shri Ram Academy: research skills, AI literacy and integrity guides for MYP, DP and CP students.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -348,6 +352,70 @@ html:has(.sc-home){scroll-behavior:smooth}
 .note.g{background:var(--gbg);border-color:var(--g)}
 .note.a{background:var(--abg);border-color:var(--a)}
 .note.r{background:var(--rbg);border-color:var(--r)}
+/* ---- feedback update (Dec 2026) ---- */
+.kx-cts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.kx-ct{background:var(--card,#fff);border:1px solid var(--line,#ddd);border-top:4px solid var(--kc);border-radius:6px;padding:14px 16px}
+.kx-ct p{margin:6px 0 0;font-size:14.5px}
+.kx-role{display:block;font:600 11px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--kc)}
+.kx-nm{display:block;font-family:var(--display);font-size:20px;margin-top:4px}
+.kx-em{display:flex;align-items:center;gap:6px;font-size:13.5px!important;word-break:break-all}
+.kx-em svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
+.kx-qs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.kx-ans{border-left:4px solid var(--maroon,#8C1D2F);background:var(--abg,#F7EDD3);padding:10px 14px;border-radius:0 6px 6px 0}
+.kx-ans p{margin:4px 0}
+.kx-next{display:flex;gap:8px;align-items:center;background:var(--gbg,#E4EFE8);padding:10px 14px;border-radius:6px}
+.kx-next svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;flex:none}
+.kx-months{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:12px}
+.kx-mon{border:1px solid var(--line,#ddd);border-radius:6px;background:var(--card,#fff);padding:10px 14px}
+.kx-mon h3{font-size:16px;margin:0 0 8px}
+.kx-mon ul{list-style:none;margin:0;padding:0}
+.kx-mon li{display:grid;grid-template-columns:28px 10px 1fr;gap:8px;align-items:start;padding:6px 0;border-top:1px dashed var(--line,#ddd);font-size:14px}
+.kx-mon li:first-child{border-top:0}
+.kx-mon li.past{opacity:.55}
+.kx-mon small{display:block;color:#5b6660}
+.kx-day{font:700 15px var(--mono);text-align:right}
+.kx-dot{width:10px;height:10px;border-radius:50%;margin-top:5px}
+.kx-ms{display:grid;gap:10px}
+.kx-m{display:grid;grid-template-columns:130px 1fr 150px;gap:14px;border:1px solid var(--line,#ddd);border-left:5px solid var(--kc);border-radius:6px;background:var(--card,#fff);padding:12px 14px}
+.kx-m .w{font:600 12px var(--mono);letter-spacing:.04em;color:#4a5550}
+.kx-m h4{margin:0 0 4px;font-size:15.5px}
+.kx-m p{margin:3px 0;font-size:14px}
+.kx-m .why{color:#3d4843}
+.kx-m .d{font-size:13px}
+.kx-m .chk{margin-top:6px}
+.kx-term{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:18px 0 8px;color:var(--maroon,#8C1D2F)}
+.kx-my{display:grid;gap:8px;margin-bottom:10px}
+.kx-myr{display:grid;grid-template-columns:170px 1fr 40px;gap:8px}
+.kx-place{display:flex;gap:12px;border:2px dashed var(--a,#9A6A14);background:var(--abg,#F7EDD3);border-radius:6px;padding:12px 14px;margin:10px 0}
+.kx-place svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--a,#9A6A14);stroke-width:1.8}
+.kx-place p{margin:4px 0 0}
+.kx-sub{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.kx-sub .cd2{border:1px solid var(--line,#ddd);border-radius:6px;background:var(--card,#fff);padding:12px 16px}
+.kx-sub h3{margin:0 0 6px;font-size:16.5px}
+.kx-sub h4{margin:10px 0 4px;font:600 11.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#4a5550}
+.kx-step{counter-reset:k;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.kx-step li{counter-increment:k;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.kx-step li:before{content:counter(k);font:700 14px var(--mono);background:var(--maroon,#8C1D2F);color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
+.kx-book{display:grid;gap:10px}
+.kx-bk{border:1px solid var(--line,#ddd);border-radius:6px;background:var(--card,#fff);padding:10px 14px}
+.kx-bk b{font-family:var(--display);font-size:16.5px}
+.kx-bk p{margin:4px 0 0;font-size:14px}
+.kx-bk .tag{margin-right:6px}
+.kx-mis{display:grid;gap:10px}
+.kx-mi{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line,#ddd);border-radius:6px;overflow:hidden}
+.kx-mi>div{padding:10px 14px;font-size:14.5px}
+.kx-mi>div:first-child{background:var(--rbg,#F6E3E1)}
+.kx-mi>div:last-child{background:var(--gbg,#E4EFE8)}
+.kx-mi small{display:block;font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.kx-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.kx-dl .cd2{border:1px solid var(--line,#ddd);border-radius:6px;background:var(--card,#fff);padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.kx-dl .cd2 h3{margin:0;font-size:16px}
+.kx-dl .cd2 p{margin:0;font-size:14px;flex:1}
+@media(max-width:720px){.kx-m{grid-template-columns:1fr}.kx-mi{grid-template-columns:1fr}.kx-myr{grid-template-columns:1fr 40px}.kx-myr input[type=date]{grid-column:1/3}}
+@media print{.kx-qs,.kx-myr button,[data-x]{display:none!important}}
+
+.tbd{display:inline-block;border:1px dashed var(--a);background:var(--abg);color:var(--a);font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:3px;white-space:nowrap}
+
 .note p{margin:0}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin:8px 0 34px}
 .tile{display:flex;flex-direction:column;gap:10px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:3px;text-decoration:none;color:var(--ink);min-height:150px;transition:border-color .15s,transform .15s}
@@ -1952,7 +2020,7 @@ function bi(p,ph,type,ex){return'<input data-b="'+p+'" type="'+(type||'text')+'"
 function bt(p,ph,rows,ex){return'<textarea data-b="'+p+'" rows="'+(rows||3)+'" placeholder="'+esc(ph||'')+'"'+(ex||'')+'>'+esc(gp(p))+'</textarea>'}
 function bs(p,opts,ex){var v=gp(p);return'<select data-b="'+p+'"'+(ex||'')+'>'+opts.map(o=>{var a=typeof o==='string'?[o,o]:o;return'<option value="'+esc(a[0])+'"'+(String(v)===String(a[0])?' selected':'')+'>'+a[1]+'</option>'}).join('')+'</select>'}
 function bc(p,label){var id='c_'+p.replace(/\W/g,'_');return'<div class="chk"><input type="checkbox" data-b="'+p+'" id="'+id+'"'+(gp(p)?' checked':'')+'><label for="'+id+'">'+label+'</label></div>'}
-function F(label,inner){return'<div class="fld"><label>'+label+'</label>'+inner+'</div>'}
+function F(label,inner,id){var m=/<(input|select|textarea)\b(?![^>]*\sid=)/.exec(inner);if(!m)return'<div class="fld"><label>'+label+'</label>'+inner+'</div>';var fid='fx'+(++F.n);inner=inner.slice(0,m.index)+m[0]+' id="'+fid+'"'+inner.slice(m.index+m[0].length);return'<div class="fld"><label for="'+fid+'">'+label+'</label>'+inner+'</div>'}F.n=0;
 function bar(v,max,cls){var p=max>0?Math.max(0,Math.min(100,v/max*100)):0;return'<div class="pg'+(cls?' '+cls:'')+'" role="img" aria-label="'+Math.round(p)+' per cent"><i style="width:'+p+'%"></i></div>'}
 function calc(name){return'<div data-calc="'+name+'"></div>'}
 var CALC={};
@@ -1969,13 +2037,13 @@ function wrapL(t,n){return String(t).split(' ').reduce((acc,w)=>{var L=acc[acc.l
 /* ================= navigation ================= */
 var NAV=[
  ['home','Home','home'],
- ['core','The DP core','layers'],['points','Core points calculator','target',1],
- ['tok','Theory of knowledge','bulb'],['tok-explore','Knowledge explorer','compass',1],['tok-kq','Knowledge question lab','tool',1],['tok-examples','Real-world example bank','book',1],['tok-exhibition','Exhibition studio','eye',1],['tok-essay','Essay studio','edit',1],['tok-assess','Assessment and self-check','star',1],['tok-teach','TOK teacher toolkit','users',1],
+ ['core','The DP core','layers'],['points','Core points calculator','target',1],['dp-tsra','DP at TSRA','flag',1],['contacts','Key contacts','users',1],
+ ['tok','Theory of knowledge','bulb'],['tok-explore','Knowledge explorer','compass',1],['tok-kq','Knowledge question lab','tool',1],['tok-examples','Real-world example bank','book',1],['tok-exhibition','Exhibition studio','eye',1],['tok-essay','Essay studio','edit',1],['tok-assess','Assessment and self-check','star',1],['tok-read','Reading list and resources','book',1],['tok-teach','TOK teacher toolkit','users',1],
  ['ee','Extended essay','pen'],['ee-studio','EE studio','tool',1],['ee-subjects','Subjects and pathways','compass',1],['ee-question','Research question lab','search',1],['ee-sources','Sources and search','book',1],['ee-write','Writing studio','edit',1],['ee-assess','Criteria and self-check','star',1],['ee-reflect','Reflection and viva','chat',1],['ee-ai','AI integrity','shield',1],['ee-teach','EE supervisor toolkit','users',1],
  ['cas','Creativity, activity, service','heart'],['cas-ideas','Experience planner','spark',1],['cas-log','CAS log and balance','list',1],['cas-reflect','Reflection studio','chat',1],['cas-project','CAS project','users',1],['cas-portfolio','Portfolio and interviews','brief',1],['cas-teach','CAS coordinator toolkit','users',1],
- ['connect','Core connections','link'],
- ['tracker','My DP core dashboard','chart'],['timeline','Two-year roadmap','cal'],
- ['staff','Teachers and supervisors','users'],['library','Research and library','search'],['help','Glossary and FAQ','help']];
+ ['connect','Core connections','link'],['subjects','The core in your subjects','compass',1],
+ ['tracker','My DP core dashboard','chart'],['assess-guide','Assessment and exemplars','star'],['timeline','Calendar and milestones','cal'],
+ ['staff','Teachers and supervisors','users'],['staff-guide','Roles, records and staff FAQ','list',1],['parents','For parents and families','heart'],['library','Research and library','search'],['help','FAQ, glossary and challenges','help']];
 var TITLES={};NAV.forEach(n=>{TITLES[n[0]]=n[1]});
 function pager(id){var seq=NAV.map(n=>n[0]);var i=seq.indexOf(id),p=seq[i-1],n=seq[i+1];return'<div class="pager">'+(p?'<a href="#'+p+'">'+ic('left')+TITLES[p]+'</a>':'<span></span>')+(n?'<a href="#'+n+'">'+TITLES[n]+ic('arrow')+'</a>':'')+'</div>'}
 function head(t,lead,crumb){return'<p class="crumb"><a href="#home">DP Core Hub</a>'+(crumb?' / '+crumb:'')+'</p><h1>'+t+'</h1><p class="lead">'+lead+'</p>'}
@@ -2011,9 +2079,9 @@ PAGES.home=function(){var t=tokProg(),e=eeProg(),c=casProg(),mv=nextMoves();
  return'<section class="dx-hero"><div><p class="eyebrow">DP core · Grades 11–12</p><h1>The DP core: <em>know, research, act</em></h1><p>Theory of knowledge, the extended essay and creativity, activity, service sit at the centre of the Diploma Programme. Explore each one, build your work step by step, and track it all in this browser.</p><div class="dx-hl"><a class="btn" href="#tok">'+ic('bulb')+'Theory of knowledge</a><a class="btn" href="#ee">'+ic('pen')+'Extended essay</a><a class="btn" href="#cas">'+ic('heart')+'CAS</a></div></div><div class="dx-rings">'+ring(t.p,'#C9707F','TOK','exhibition and essay')+ring(e.p,'#7FB0BF','EE',e.done+' of '+EES.length+' stages')+ring(c.p,'#8CC2A0','CAS',c.lo.filter(x=>x).length+' of 7 outcomes')+'</div></section>'+
  '<section class="box"><h2>'+ic('layers')+'The DP model</h2><div><p class="mu">Click a part of the core to explore it.</p><div class="dx-mw">'+dpModel(_model)+'<div id="mdet">'+modelDetail()+'</div></div></div></section>'+
  '<div class="dx-two eq"><section class="box"><h2>'+ic('flag')+'Your next moves</h2><div>'+(mv.length?'<div class="dx-moves">'+mv.map(x=>'<a href="#'+x[0]+'"><span class="ic">'+ic(x[1])+'</span><span><b>'+x[2]+'</b><small>'+esc(x[3])+'</small></span>'+ic('arrow')+'</a>').join('')+'</div>':'<p>You are on top of everything. Well done.</p>')+'</div></section>'+
- '<section class="box"><h2>'+ic('clock')+'Coming up</h2><div>'+(dl.length?'<ul class="dx-dl">'+dl.map(d=>'<li><a href="#'+d[2]+'">'+esc(d[0])+'</a>'+dueTag(d[1])+'</li>').join('')+'</ul>':'<p class="mu">Add your school’s deadlines in the exhibition builder, essay planner and EE studio and they will count down here.</p>')+'</div></section></div>'+
- '<h2 class="sh">For students</h2><div class="tiles">'+tile('tok','bulb','TOK studio','Course map, journey tracker and eight tools for knowledge questions, examples, the exhibition and the essay.','#8C1D2F')+tile('tok-exhibition','eye','Exhibition studio','All 35 IA prompts, three objects with images and a gallery preview.','#8C1D2F')+tile('tok-essay','edit','TOK essay studio','Decode the title, map claims and counterclaims, and analyse your draft.','#8C1D2F')+tile('ee','pen','EE studio','Journey tracker, subject guide, question lab, writing studio and criteria self-check for the 2027 guide.','#2B5866')+tile('ee-question','search','Research question lab','Funnel a topic into a question and test it against six checks.','#2B5866')+tile('ee-ai','shield','AI integrity in the EE','Traffic light, 13 scenarios, case studies and the final check.','#2B5866')+tile('cas','heart','CAS studio','Journey tracker, experience ideas, reflection studio, project planner and portfolio.','#2E7D4F')+tile('points','target','Core points calculator','See how TOK and EE combine, and check a full diploma total.','#9A7424')+tile('tracker','chart','My dashboard','Everything in one view, with a spreadsheet you can download.','#9A7424')+'</div>'+
- '<h2 class="sh">For teachers and supervisors</h2><div class="tiles">'+tile('staff','users','Supervisor toolkit','Reflection session prompts, checklists, meeting log and a cohort tracker.')+tile('timeline','cal','Two-year roadmap','Month by month across DP1 and DP2.')+tile('library','search','Research and library','Databases, citing, AI integrity and research skills for the core.')+'</div>'};
+ '<section class="box"><h2>'+ic('clock')+'Coming up</h2><div>'+(dl.length?'<ul class="dx-dl">'+dl.map(d=>'<li><a href="#'+d[2]+'">'+esc(d[0])+'</a>'+dueTag(d[1])+'</li>').join('')+'</ul>':'<p class="mu">Add your school’s deadlines in the exhibition builder, essay planner and EE studio and they will count down here.</p>')+'</div></section></div>'+dpContactBox(1)+
+ '<h2 class="sh">For students</h2><div class="tiles">'+tile('tok','bulb','TOK studio','Course map, journey tracker and eight tools for knowledge questions, examples, the exhibition and the essay.','#8C1D2F')+tile('tok-exhibition','eye','Exhibition studio','All 35 IA prompts, three objects with images and a gallery preview.','#8C1D2F')+tile('tok-essay','edit','TOK essay studio','Decode the title, map claims and counterclaims, and analyse your draft.','#8C1D2F')+tile('ee','pen','EE studio','Journey tracker, subject guide, question lab, writing studio and criteria self-check for the 2027 guide.','#2B5866')+tile('ee-question','search','Research question lab','Funnel a topic into a question and test it against six checks.','#2B5866')+tile('ee-ai','shield','AI integrity in the EE','Traffic light, 13 scenarios, case studies and the final check.','#2B5866')+tile('cas','heart','CAS studio','Journey tracker, experience ideas, reflection studio, project planner and portfolio.','#2E7D4F')+tile('points','target','Core points calculator','See how TOK and EE combine, and check a full diploma total.','#9A7424')+tile('dp-tsra','flag','DP at TSRA','Who supports you, school deadlines, policies and the official IB documents.','#9A7424')+tile('tracker','chart','My dashboard','Everything in one view, with a spreadsheet you can download.','#9A7424')+tile('timeline','cal','Calendar and milestones','Every core milestone across DP1 and DP2, with school dates and a calendar download.','#9A7424')+tile('subjects','compass','The core in your subjects','How TOK, the EE and CAS connect to each subject group.','#2B5866')+tile('assess-guide','star','Assessment and exemplars','How each part is assessed, official IB examples and common mistakes.','#8C1D2F')+tile('help','help','FAQ and challenges','Answers by component, common challenges and the glossary.','#2E7D4F')+'</div>'+
+ '<h2 class="sh">For teachers and supervisors</h2><div class="tiles">'+tile('staff','users','Supervisor toolkit','Reflection session prompts, checklists, meeting log and a cohort tracker.')+tile('staff-guide','list','Roles, records and staff FAQ','Who does what, supervision records, templates to download and a teacher FAQ.')+tile('tok-read','book','TOK reading list','Course books, wider reading and discussion formats.')+tile('contacts','users','Key contacts','Who to ask about TOK, the EE, CAS and research.')+tile('library','search','Research and library','Databases, citing, AI integrity, research skills and official IB documents.')+'</div><h2 class="sh">For parents and families</h2><div class="tiles">'+tile('parents','heart','For parents and families','The DP core in brief, how to help at home, academic integrity and who to contact.')+'</div>'};
 
 /* ================= CORE ================= */
 PAGES.core=function(){return head('The DP core','Three elements every diploma student completes alongside six subjects. Together they broaden your learning and connect your subjects to each other and to the world.')+
@@ -2779,13 +2847,498 @@ CALC.coh=function(){var a=ST.staff.coh;if(!a.length)return'';var lo=a.reduce((s,
 
 /* ================= LIBRARY ================= */
 PAGES.library=function(){function L(h,t,d){return'<a class="sc-nx dx-ln" href="'+h+'"><b>'+t+'</b><span class="d">'+d+'</span></a>'}
- return head('Research and library','Senior Cove pages and tools that support TOK, the EE and CAS.')+
+ return head('Research and library','Senior Cove pages and tools that support TOK, the EE and CAS, plus the official IB documents.')+
  box('For the extended essay','pen','<div class="dx-lns">'+L('senior-research.html','Research skills overview','The full research process, step by step')+L('senior-where.html','Where to search','Choosing the right place for each kind of source')+L('senior-search.html','How to search','Keywords, Boolean operators and filters')+L('senior-evaluate.html','Evaluate evidence','Judge reliability, bias and relevance')+L('senior-methods.html','Research methods','Primary and secondary methods for your subject')+L('senior-databases.html','Databases','Journals, e-books and archives for DP research')+'</div>')+
  box('Citing and integrity','shield','<div class="dx-lns">'+L('citation-compass/','Citation Compass','Build references and bibliographies in several styles')+L('senior-cite.html','Cite and keep track','Managing sources from day one')+L('senior-integrity.html','Citing, integrity and the RRS','House style and how to cite AI output')+L('#ee-ai','EE AI Integrity','Traffic light, scenarios and final check, inside the EE section')+L('senior-ai-guide.html#responsible','AI acknowledgement formatter','Write an acknowledgement for any AI use')+'</div>')+
- box('For TOK and CAS','bulb','<div class="dx-lns">'+L('index.html#catalogue','Library catalogue','Books for TOK areas of knowledge and themes')+L('databases.html','All databases','News sources for real-life situations and exhibition objects')+L('senior-borrowing.html','Borrowing and study spaces','Spaces for research and group CAS planning')+'</div>')+pager('library')};
+ box('For TOK and CAS','bulb','<div class="dx-lns">'+L('index.html#catalogue','Library catalogue','Books for TOK areas of knowledge and themes')+L('databases.html','All databases','News sources for real-life situations and exhibition objects')+L('senior-borrowing.html','Borrowing and study spaces','Spaces for research and group CAS planning')+'</div>')+box('Official IB documents','link',P('Guides, briefs and rules published by the IB. School deadlines and policies are on <a href="#dp-tsra">DP at TSRA</a>.')+ibDocs())+pager('library')};
+
+/* ---------- TSRA details: fill these in as the school confirms them ---------- */
+/* Leave a value as '' and the page shows a "To be added" mark in its place. */
+var TSRA={
+ dpCoord:'',     /* DP coordinator: name and school email */
+ tokLead:'Ms Chandrani', /* TOK teacher or coordinator */
+ eeCoord:'Ms Neetu',  /* EE coordinator */
+ casCoord:'Mr Amit',  /* CAS coordinator */
+ research:'Mr Akshay', /* research support and library */
+ email:{dp:'',tok:'',ee:'',cas:''}, /* school email for each contact; leave '' until confirmed */
+ libEmail:'library@tsrahyderabad.com',
+ firstCohort:'', /* e.g. the month and year the first DP cohort starts */
+ calendar:'',    /* link to the DP internal calendar, when published */
+ dates:{tokEx:'',tokEs:'',eeProp:'',eeR1:'',eeR2:'',eeDraft:'',eeViva:'',eeFinal:'',casInt1:'',casInt2:'',casInt3:'',casEnd:''},
+ policies:{integrity:'',assessment:'',language:'',inclusion:'',admissions:'',ai:''},
+ /* School events shown on Calendar and milestones. One per line, e.g.
+    {d:'2027-08-20',t:'DP core information evening',c:'dp',n:'For students and parents'}
+    c can be 'tok', 'ee', 'cas', 'dp' or 'lib'. Dates are YYYY-MM-DD. */
+ events:[],
+ /* TOK worked examples from TSRA sessions, e.g.
+    {s:'Biology',content:'The model of the cell membrane has changed',kq:'If scientific models keep changing, in what sense do they give us knowledge?'} */
+ tokExamples:[],
+ /* Student reflections, shared with permission, e.g.
+    {q:'Starting my RRS early made the viva easy.',who:'DP2 student, 2028',c:'ee'} */
+ reflections:[]
+};
+function tbd(v,t){return v?v:'<span class="tbd">'+(t||'To be added')+'</span>'}
+function tlink(u,t){return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>':t+' '+tbd('')}
+var IBDOCS=[
+ ['The DP core','https://www.ibo.org/programmes/diploma-programme/curriculum/dp-core/','IB overview of TOK, the extended essay and CAS'],
+ ['Theory of knowledge','https://www.ibo.org/programmes/diploma-programme/curriculum/dp-core/theory-of-knowledge/','IB page for the TOK course'],
+ ['TOK subject brief (PDF)','https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/tok-sb-english.pdf','Aims, framework and assessment, first assessment 2022'],
+ ['Extended essay','https://www.ibo.org/programmes/diploma-programme/curriculum/dp-core/extended-essay/','IB page for the extended essay'],
+ ['Extended essay guide, first assessment 2027 (PDF)','https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/extended-essay-first-assessment-2027-guide-sbs.pdf','The current guide, published by the IB'],
+ ['Extended essay subject brief (PDF)','https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/ee_subjectbrief_en.pdf','Two-page summary of the 2027 EE'],
+ ['Creativity, activity, service','https://www.ibo.org/programmes/diploma-programme/curriculum/dp-core/creativity-activity-and-service/','IB page for CAS'],
+ ['CAS project guidance','https://www.ibo.org/programmes/diploma-programme/curriculum/dp-core/creativity-activity-and-service/cas-projects/','What counts as a CAS project'],
+ ['DP passing criteria','https://www.ibo.org/about-the-ib/what-it-means-to-be-an-ib-student/recognizing-student-achievement/about-assessment/dp-passing-criteria/','How the diploma is awarded, including the core points'],
+ ['DP assessment procedures 2026, with the general regulations (PDF)','https://ibo.org/globalassets/new-structure/become-an-ib-school/pdfs/dp-2026-general-regulations.pdf','The IB rules for students and schools in the DP'],
+ ['Academic integrity policy (PDF)','https://www.ibo.org/globalassets/new-structure/programmes/shared-resources/pdfs/academic-integrity-policy-en.pdf','The IB policy on academic integrity and misconduct'],
+ ['AI in learning, teaching and assessment','https://www.ibo.org/programmes/artificial-intelligence-ai-in-learning-teaching-and-assessment/','The IB position on using AI tools']];
+function ibDocs(){return'<div class="dx-lns">'+IBDOCS.map(d=>'<a class="sc-nx dx-ln" href="'+d[1]+'" target="_blank" rel="noopener"><b>'+d[0]+'</b><span class="d">'+d[2]+'</span></a>').join('')+'</div>'}
+
+PAGES['dp-tsra']=function(){var D=TSRA.dates;
+ return head('DP at TSRA','How the Diploma Programme core runs at The Shri Ram Academy: who supports you, the school’s own deadlines and the policies that apply. The school adds its details here as they are confirmed.','<a href="#core">The DP core</a>')+
+ box('At a glance','layers',table(['','At TSRA'],[
+  ['First DP cohort',tbd(TSRA.firstCohort)],
+  ['Referencing style','MLA 9th edition, TSRA’s house style. Build references with <a href="citation-compass/">Citation Compass</a>.'],
+  ['Internal calendar',TSRA.calendar?'<a href="'+esc(TSRA.calendar)+'" target="_blank" rel="noopener">Open the DP internal calendar</a>':tbd('')]]))+
+ box('Who supports you','users',table(['Role','How they help','Contact'],[
+  ['DP coordinator','Runs the programme, registers you with the IB, sets internal deadlines and handles questions about requirements.',tbd(TSRA.dpCoord)],
+  ['TOK teacher','Teaches the course and guides the exhibition and the essay, including the planning and progress form.',tbd(TSRA.tokLead)],
+  ['EE coordinator','Matches you with a supervisor and oversees the EE timeline.',tbd(TSRA.eeCoord)],
+  ['EE supervisor','Holds the three reflection sessions, comments on one draft and conducts the viva voce.','Assigned to each student'],
+  ['CAS coordinator','Approves experiences, holds the three CAS interviews and confirms completion.',tbd(TSRA.casCoord)],
+  ['Research support and library',(TSRA.research?esc(TSRA.research)+'. ':'')+'Research questions, databases, judging sources, citing and AI integrity.','<a href="mailto:'+TSRA.libEmail+'">'+TSRA.libEmail+'</a>']])+'<p><a href="#contacts">See all key contacts</a></p>')+
+ box('TSRA internal deadlines','cal',P('These are the school’s own deadlines. They fall before the IB’s deadlines so that there is time for checks and uploads. Add them to your plans in the <a href="#ee-studio">EE studio</a>, the <a href="#tok-exhibition">exhibition studio</a> and the <a href="#tok-essay">essay studio</a>.')+table(['Milestone','Component','TSRA date'],[
+  ['TOK exhibition final submission','TOK',tbd(D.tokEx)],
+  ['TOK essay final submission','TOK',tbd(D.tokEs)],
+  ['EE topic, question and proposal','EE',tbd(D.eeProp)],
+  ['EE first reflection session','EE',tbd(D.eeR1)],
+  ['EE interim reflection session','EE',tbd(D.eeR2)],
+  ['EE complete draft to supervisor','EE',tbd(D.eeDraft)],
+  ['EE viva voce and final reflection','EE',tbd(D.eeViva)],
+  ['EE final submission','EE',tbd(D.eeFinal)],
+  ['CAS first interview','CAS',tbd(D.casInt1)],
+  ['CAS second interview','CAS',tbd(D.casInt2)],
+  ['CAS third interview','CAS',tbd(D.casInt3)],
+  ['CAS portfolio complete','CAS',tbd(D.casEnd)]]))+
+ box('School policies','book',P('Read these before you start your core work.')+U([tlink(TSRA.policies.integrity,'Academic integrity policy'),tlink(TSRA.policies.ai,'Guidance on using AI tools'),tlink(TSRA.policies.assessment,'Assessment policy'),tlink(TSRA.policies.language,'Language policy'),tlink(TSRA.policies.inclusion,'Inclusion policy'),tlink(TSRA.policies.admissions,'Admissions policy')]))+
+ box('Official IB documents','link',ibDocs())+
+ pager('dp-tsra')};
+
+PAGES.parents=function(){
+ return head('For parents and families','What the DP core asks of your child over two years, and how you can help at home.')+
+ box('The DP in brief','layers',P('Diploma students take six subjects and complete the DP core: theory of knowledge (TOK), the extended essay (EE) and creativity, activity, service (CAS). The core connects the subjects to each other and to the world.')+table(['Core element','What your child does','How it counts'],[
+  ['Theory of knowledge','A course on how we know what we claim to know. Your child creates an exhibition of three objects (up to 950 words) and writes an essay on a prescribed title (up to 1,600 words).','Graded A to E. Together with the EE, it can add up to 3 points to the diploma.'],
+  ['Extended essay','An independent research essay of up to 4,000 words on a question your child chooses, with three reflection sessions, a short viva voce and a written reflection of up to 500 words.','Graded A to E. Combined with TOK for the core points.'],
+  ['Creativity, activity, service','About 18 months of experiences across creativity, activity and service, including a CAS project, with reflections and evidence of seven learning outcomes.','Not graded, but it must be completed to receive the diploma.']])+
+  '<p>See the <a href="#points">core points calculator</a> and the IB’s <a href="https://www.ibo.org/about-the-ib/what-it-means-to-be-an-ib-student/recognizing-student-achievement/about-assessment/dp-passing-criteria/" target="_blank" rel="noopener">DP passing criteria</a> for how the diploma is awarded.</p>')+
+ box('How you can help at home','heart',U([
+  '<b>Ask “how do you know?”</b> TOK is about questioning knowledge claims. Dinner-table questions about the news are good practice.',
+  '<b>Talk about the EE question.</b> Ask what your child is investigating and why it matters to them. Explaining it out loud helps them sharpen it.',
+  '<b>Plan around the deadlines.</b> The core runs alongside six subjects. A shared calendar of school deadlines helps avoid a last-minute rush.',
+  '<b>Encourage real CAS experiences.</b> Help your child find activities that stretch them and serve a genuine need, and ask what they learned.',
+  '<b>Let the work be theirs.</b> Talk and listen, but please do not write, rewrite or correct any part of the TOK or EE work.']))+
+ box('Academic integrity and AI','shield',P('All submitted work must be your child’s own. The EE supervisor comments on one draft only, and the viva voce helps confirm authorship.')+U([
+  'Every source is cited in MLA 9th edition, TSRA’s house style.',
+  'Any use of AI tools must follow school rules and be acknowledged. AI may not write the work.',
+  'The <a href="#ee-ai">AI integrity section</a> of this hub explains what is allowed in the EE.'])+'<p>Read the IB’s <a href="https://www.ibo.org/globalassets/new-structure/programmes/shared-resources/pdfs/academic-integrity-policy-en.pdf" target="_blank" rel="noopener">academic integrity policy</a> and its <a href="https://www.ibo.org/programmes/artificial-intelligence-ai-in-learning-teaching-and-assessment/" target="_blank" rel="noopener">guidance on AI in learning and assessment</a>.</p>')+
+ box('Who to contact','users',table(['For','Contact'],[
+  ['The DP and diploma requirements',tbd(TSRA.dpCoord)],
+  ['Theory of knowledge',tbd(TSRA.tokLead)],
+  ['The extended essay',tbd(TSRA.eeCoord)],
+  ['CAS',tbd(TSRA.casCoord)],
+  ['Research, sources and citing','The library: <a href="mailto:'+TSRA.libEmail+'">'+TSRA.libEmail+'</a>']])+'<p>School deadlines and policies are on <a href="#dp-tsra">DP at TSRA</a>.</p>')+
+ box('Questions parents often ask','help',acc([
+  ['How many points is the diploma worth?','<p>Each of the six subjects is graded 1 to 7, and TOK and the EE together add up to 3 points, so the maximum is 45. The IB’s passing criteria set the conditions for the award.</p>',1],
+  ['Can I help with the extended essay?','<p>Yes, by asking questions and helping your child plan their time. Please do not edit or correct the essay, because the IB assesses your child’s own work.</p>'],
+  ['Does CAS need a set number of hours?','<p>No. The IB does not set a number of hours for CAS. Your child shows the seven learning outcomes through reflections and evidence, which the CAS coordinator reviews.</p>'],
+  ['Where can we read the official IB information?','<p>See <a href="#library">Research and library</a> for the IB’s DP pages and documents.</p>']]))+
+ pager('parents')};
 
 /* ================= HELP ================= */
 PAGES.help=function(){return head('Glossary and FAQ','The terms you will meet in the DP core, and answers to common questions.')+box('Glossary','book',acc(GLOSS.map(g=>[g[0],P(g[1])])))+box('Frequently asked questions','help',acc(FAQ.map(g=>[g[0],P(g[1])])))+pager('help')};
+
+/* ================= KX COMMON (feedback update) ================= */
+/* ================= Feedback update (Dec 2026): shared helpers ================= */
+/* Contacts, calendar, downloads and templates. Plain ES5 so it runs in both hubs. */
+(function(){var add={star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ dl:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
+ flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+ print:'<path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/>'};
+ for(var k in add){if(!IC[k])IC[k]=add[k]}})();
+function kxEsc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+/* ---- contacts ---- */
+function kxMail(e){return e?'<a href="mailto:'+kxEsc(e)+'">'+kxEsc(e)+'</a>':'<span class="tbd">Email to be added</span>'}
+function kxCard(c){return'<div class="kx-ct" style="--kc:'+(c.col||'var(--maroon)')+'"><span class="kx-role">'+c.role+'</span><b class="kx-nm">'+(c.name?kxEsc(c.name):'<span class="tbd">Name to be added</span>')+'</b><p>'+c.about+'</p><p class="kx-em">'+ic('mail')+kxMail(c.email)+'</p></div>'}
+function kxCards(list){return'<div class="kx-cts">'+list.map(kxCard).join('')+'</div>'}
+function kxFinder(list,qs){var cur=gp('ux.kxq');var i=qs.findIndex?qs.findIndex(function(q){return q[0]===cur}):-1;
+ var h='<div class="kx-qs" role="group" aria-label="What do you need help with?">'+qs.map(function(q){return'<button type="button" class="chip'+(q[0]===cur?' on':'')+'" data-x="kxq" data-k="'+kxEsc(q[0])+'" aria-pressed="'+(q[0]===cur)+'">'+q[0]+'</button>'}).join('')+'</div>';
+ var q=null;for(var j=0;j<qs.length;j++)if(qs[j][0]===cur)q=qs[j];
+ if(q){var c=null;for(var m=0;m<list.length;m++)if(list[m].id===q[1])c=list[m];
+  h+='<div class="kx-ans" role="status"><p><b>Ask: '+(c?(c.name?kxEsc(c.name)+', '+c.role.toLowerCase():c.role):'')+'</b></p><p>'+q[2]+'</p>'+(c?'<p class="kx-em">'+ic('mail')+kxMail(c.email)+'</p>':'')+'</div>'}
+ else h+='<p class="mu" role="status">Choose a question to see who can help.</p>';
+ return h}
+/* ---- calendar ---- */
+function kxParse(d){if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d))return null;var p=d.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+var KXMON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function kxFmt(d){var x=kxParse(d);return x?x.getDate()+' '+KXMON[x.getMonth()].slice(0,3)+' '+x.getFullYear():''}
+function kxCalView(items,cols){/* items: [{d,t,c,n}] */
+ var it=items.filter(function(x){return kxParse(x.d)}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
+ if(!it.length)return'<p class="mu">No dated items yet. Dates appear here when the school adds them, or when you add your own below.</p>';
+ var t=new Date();t.setHours(0,0,0,0);var groups={},order=[];it.forEach(function(x){var k=x.d.slice(0,7);if(!groups[k]){groups[k]=[];order.push(k)}groups[k].push(x)});
+ var nx=null;for(var i=0;i<it.length;i++){if(kxParse(it[i].d)>=t){nx=it[i];break}}
+ return(nx?'<p class="kx-next">'+ic('clock')+'<span>Next: <b>'+kxEsc(nx.t)+'</b> on '+kxFmt(nx.d)+' ('+Math.round((kxParse(nx.d)-t)/864e5)+' days)</span></p>':'')+
+ '<div class="kx-months">'+order.map(function(k){var p=k.split('-');return'<div class="kx-mon"><h3>'+KXMON[+p[1]-1]+' '+p[0]+'</h3><ul>'+groups[k].map(function(x){var past=kxParse(x.d)<t;return'<li class="'+(past?'past':'')+'"><span class="kx-day">'+(+x.d.slice(8))+'</span><span class="kx-dot" style="background:'+(cols[x.c]||'#777')+'" aria-hidden="true"></span><span><b>'+kxEsc(x.t)+'</b>'+(x.n?'<small>'+kxEsc(x.n)+'</small>':'')+'</span></li>'}).join('')+'</ul></div>'}).join('')+'</div>'}
+function kxIcs(items,cal){var it=items.filter(function(x){return kxParse(x.d)});
+ var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Learners Cove//'+cal+'//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:'+cal];
+ var st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ it.forEach(function(x,i){var d=x.d.replace(/-/g,''),n=kxParse(x.d);n.setDate(n.getDate()+1);var e=n.getFullYear()+('0'+(n.getMonth()+1)).slice(-2)+('0'+n.getDate()).slice(-2);
+  function f(s){return String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
+  L.push('BEGIN:VEVENT','UID:lc-'+d+'-'+i+'@learners-cove','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+e,'SUMMARY:'+f(x.t),'DESCRIPTION:'+f(x.n||''),'END:VEVENT')});
+ L.push('END:VCALENDAR');return L.join('\r\n')}
+function kxSave(name,text,type){try{var b=new Blob([text],{type:type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},500);return true}catch(e){return false}}
+function kxMyList(path){var a=gp(path);if(!Array.isArray(a)){a=[];sp(path,a)}return a}
+function kxMyDates(path){var a=kxMyList(path);return(a.length?'<div class="kx-my">'+a.map(function(x,i){var p=path+'.'+i;return'<div class="kx-myr"><input type="date" data-b="'+p+'.d" value="'+kxEsc(x.d)+'" aria-label="Date"><input type="text" data-b="'+p+'.t" value="'+kxEsc(x.t)+'" placeholder="What is due or happening" aria-label="What is due or happening"><button type="button" class="ib" data-x="kxdel" data-p="'+path+'" data-i="'+i+'" aria-label="Remove this date">'+ic('trash')+'</button></div>'}).join('')+'</div>':'<p class="mu">No personal dates yet.</p>')+'<button type="button" class="btn sm o" data-x="kxadd" data-p="'+path+'">'+ic('plus')+'Add a date</button>'}
+/* ---- printable templates (open in Word or Google Docs) ---- */
+function kxDoc(title,sub,sections){var css='body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#17231D}h1{font-size:18pt;color:#8C1D2F;margin:0 0 4pt}h2{font-size:12.5pt;color:#1E3A31;border-bottom:1px solid #C6A15B;padding-bottom:2pt;margin:14pt 0 6pt}p.s{color:#555;margin:0 0 10pt}table{border-collapse:collapse;width:100%;margin-bottom:8pt}td,th{border:1px solid #999;padding:6pt;vertical-align:top;text-align:left}th{background:#F2EFE8;width:32%}td.big{height:70pt}td.mid{height:40pt}p.f{font-size:9pt;color:#666;margin-top:14pt}';
+ var body=sections.map(function(s){return'<h2>'+s[0]+'</h2>'+(s[2]?'<p>'+s[2]+'</p>':'')+'<table>'+s[1].map(function(r){return r.length>2?'<tr>'+r.map(function(c){return'<th style="width:auto">'+c+'</th>'}).join('')+'</tr>':'<tr><th>'+r[0]+'</th><td class="'+(r[1]||'')+'">&nbsp;</td></tr>'}).join('')+'</table>'}).join('');
+ return'<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>'+title+'</title><style>'+css+'</style></head><body><h1>'+title+'</h1><p class="s">'+sub+'</p>'+body+'<p class="f">Learners Cove · The Shri Ram Academy. Use student codes or names as your school’s data policy allows. Keep records in the school’s official system.</p></body></html>'}
+function kxRowsTable(head,n){var r=[head];for(var i=0;i<n;i++)r.push(head.map(function(){return'&nbsp;'}));return r}
+function kxDocTable(title,sub,head,n,extra){var css='body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt}h1{font-size:16pt;color:#8C1D2F}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:5pt;height:22pt;text-align:left;vertical-align:top}th{background:#F2EFE8}';
+ var rows='';for(var i=0;i<n;i++)rows+='<tr>'+head.map(function(){return'<td>&nbsp;</td>'}).join('')+'</tr>';
+ return'<html><head><meta charset="utf-8"><title>'+title+'</title><style>'+css+'</style></head><body><h1>'+title+'</h1><p>'+sub+'</p><table><tr>'+head.map(function(h){return'<th>'+h+'</th>'}).join('')+'</tr>'+rows+'</table>'+(extra||'')+'</body></html>'}
+function kxCsv(head,rows){function q(v){v=String(v==null?'':v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}return[head].concat(rows).map(function(r){return r.map(q).join(',')}).join('\r\n')}
+/* ---- one click handler for everything in this update ---- */
+var KXACT={};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-x]');if(!b)return;var a=b.getAttribute('data-x');
+ if(a==='kxq'){sp('ux.kxq',gp('ux.kxq')===b.getAttribute('data-k')?'':b.getAttribute('data-k'));saveST();render(true);return}
+ if(a==='kxf'){sp(b.getAttribute('data-p'),b.getAttribute('data-k'));saveST();render(true);return}
+ if(a==='kxadd'){kxMyList(b.getAttribute('data-p')).push({d:'',t:''});saveST();render(true);return}
+ if(a==='kxdel'){kxMyList(b.getAttribute('data-p')).splice(+b.getAttribute('data-i'),1);saveST();render(true);return}
+ if(KXACT[a]){e.preventDefault();KXACT[a](b)}});
+function kxMsg(id,t){var m=document.getElementById(id);if(m)m.textContent=t}
+function kxChips(path,opts,def){var v=gp(path)||def;return'<div class="kx-qs" role="group" aria-label="Filter">'+opts.map(function(o){return'<button type="button" class="chip'+(o[0]===v?' on':'')+'" data-x="kxf" data-p="'+path+'" data-k="'+o[0]+'" aria-pressed="'+(o[0]===v)+'">'+o[1]+'</button>'}).join('')+'</div>'}
+function kxPlace(t,who){return'<div class="kx-place">'+ic('edit')+'<div><b>'+t+'</b><p>'+who+'</p></div></div>'}
+
+/* ================= Feedback update (Dec 2026): DP pages ================= */
+var KXC={tok:'#8C1D2F',ee:'#2B5866',cas:'#2E7D4F',dp:'#9A7424',lib:'#1E3A31',my:'#6B4E9B',ev:'#C08A1E'};
+var KXL={tok:'TOK',ee:'EE',cas:'CAS',dp:'Programme',lib:'Library',my:'My date',ev:'School event'};
+function kxTag(c){return'<span class="tag" style="background:'+KXC[c]+';color:#fff">'+KXL[c]+'</span>'}
+function kxDate(v){return v?(kxFmt(v)||kxEsc(v)):''}
+function dpContacts(){var E=TSRA.email||{};return[
+ {id:'tok',role:'Theory of knowledge (TOK)',name:TSRA.tokLead,email:E.tok,col:KXC.tok,about:'The TOK course, knowledge questions, the exhibition, the essay and its planning and progress form.'},
+ {id:'ee',role:'Extended essay (EE)',name:TSRA.eeCoord,email:E.ee,col:KXC.ee,about:'Choosing a subject and pathway, supervisor allocation, the EE timeline, the three reflection sessions and the reflection and progress form.'},
+ {id:'cas',role:'Creativity, activity, service (CAS)',name:TSRA.casCoord,email:E.cas,col:KXC.cas,about:'Approving experiences and CAS projects, the three CAS interviews and your portfolio.'},
+ {id:'res',role:'Research support and library',name:TSRA.research,email:TSRA.libEmail,col:KXC.dp,about:'Research questions, databases, judging sources, citing in MLA 9, academic integrity and acknowledging AI use.'},
+ {id:'dp',role:'DP coordinator',name:TSRA.dpCoord,email:E.dp,col:KXC.lib,about:'Diploma requirements, IB registration, school deadlines, access arrangements and anything not covered here.'}]}
+var DPQ=[
+ ['Choosing an EE subject or supervisor','ee','Your EE contact matches you with a supervisor and explains the timeline. Bring two or three topic ideas and the subjects they fit.'],
+ ['My research question is not working','res','Book a research session in the library. Bring your topic, your draft question and two sources you have found. Then take the improved question to your supervisor.'],
+ ['Finding or judging sources','res','The library can show you the right databases and how to check reliability. Log what you find in the EE studio as you go.'],
+ ['Citing a source or an AI tool','res','TSRA uses MLA 9th edition. Citation Compass builds references, and the library can check tricky ones, including AI acknowledgements.'],
+ ['Understanding a TOK title or IA prompt','tok','Your TOK teacher can help you unpack the key terms. Try the title decoder in the essay studio first, then bring your notes.'],
+ ['Feedback on my TOK exhibition plan','tok','Your TOK teacher gives feedback on your exhibition. Bring your prompt, three objects and a draft commentary.'],
+ ['Does this count for CAS?','cas','Your CAS contact can tell you whether an experience counts and which learning outcomes it might show.'],
+ ['My CAS project needs approval','cas','Share your project plan with your CAS contact before you start: the need, the team, the roles and how it will last at least a month.'],
+ ['I am going to miss a deadline','dp','Tell your teacher or supervisor and the DP coordinator as early as you can. The school’s assessment policy explains what happens next.'],
+ ['Access arrangements or extra time','dp','The DP coordinator handles inclusive access arrangements with the IB. Ask early, because the IB needs evidence and time to approve them.']];
+function dpContactBox(compact){var L=dpContacts();return box('Key contacts for the DP core','users',(compact?'':P('Not sure who to ask? Start here. Names marked “to be added” will appear when the school confirms them.'))+kxCards(L)+(compact?'<p><a class="btn sm o" href="#contacts">'+ic('help')+'Who do I ask about…?</a></p>':''))}
+function dpContactNote(k){var c=dpContacts().filter(function(x){return x.id===k})[0];if(!c)return'';return note('i','Your contact for '+(k==='res'?'research':c.role.replace(/ \(.*\)/,'')),(c.name?'<b>'+kxEsc(c.name)+'</b>. ':'')+c.about+' Email: '+kxMail(c.email)+'. See all <a href="#contacts">key contacts</a>.')}
+PAGES.contacts=function(){var L=dpContacts();
+ return head('Key contacts','Who to ask about each part of the DP core, and how to get the most from their help.','<a href="#core">The DP core</a>')+
+ dpContactBox()+
+ box('Who do I ask about…?','help',P('Choose what you need help with.')+kxFinder(L,DPQ))+
+ box('Before you ask','check',U(['<b>Check the hub first.</b> Many answers are in the studios, the <a href="#help">FAQ</a> and the <a href="#timeline">calendar</a>.','<b>Bring something.</b> A draft, a question, your source log or your plan makes a short meeting useful.','<b>Ask early.</b> Your supervisor reads one complete EE draft, once. Questions before the draft get the most out of that review.','<b>Write it down.</b> Note what was agreed in your researcher’s reflection space, CAS reflections or TOK notes.']))+
+ box('Library research support','search',P('The library helps with every part of the core: finding sources for the EE, real-world examples for TOK and evidence for CAS. Email '+kxMail(TSRA.libEmail)+' to book a session'+(TSRA.research?' with '+kxEsc(TSRA.research):'')+', or see <a href="#library">Research and library</a>.'))+
+ pager('contacts')};
+
+/* ---------- calendar and milestones ---------- */
+var DPM=[
+ {id:'m1',c:'dp',y:'DP1',t:'Term 1',w:'Core induction: TOK, the EE and CAS explained, with academic integrity and the AI policy.',why:'You know the rules and the shape of the two years before any work counts.',n:'Read the academic integrity and AI policies.',dk:''},
+ {id:'m2',c:'cas',y:'DP1',t:'Term 1',w:'First CAS interview and your CAS plan.',why:'The first of three required interviews. It sets up a balanced programme across creativity, activity and service.',n:'Interests, goals and two or three planned experiences.',dk:'casInt1'},
+ {id:'m3',c:'tok',y:'DP1',t:'Term 1',w:'TOK begins with the core theme, knowledge and the knower.',why:'The core theme is the base for the exhibition and for every area of knowledge that follows.',n:'A TOK notebook for examples and knowledge questions.',dk:''},
+ {id:'m4',c:'lib',y:'DP1',t:'Term 1',w:'Library session on research, databases and citing in MLA 9.',why:'Good research habits before the EE starts save weeks later.',n:'Sign in to the school databases and try Citation Compass.',dk:''},
+ {id:'m5',c:'ee',y:'DP1',t:'Term 2',w:'Choose your EE subject or pathway; a supervisor is allocated.',why:'Your subject sets the methods and the criteria interpretation your essay must follow.',n:'Two or three topic ideas and the subject each fits.',dk:''},
+ {id:'m6',c:'ee',y:'DP1',t:'Term 2',w:'EE topic, research question and proposal.',why:'A focused question is the frame for the whole essay (criterion A).',n:'A draft research question, a method and a short plan.',dk:'eeProp'},
+ {id:'m7',c:'ee',y:'DP1',t:'Term 2',w:'EE first reflection session with your supervisor.',why:'One of three required sessions, recorded on the reflection and progress form (RPF).',n:'Notes from your researcher’s reflection space (RRS).',dk:'eeR1'},
+ {id:'m8',c:'tok',y:'DP1',t:'Term 2',w:'TOK exhibition: choose your theme, IA prompt and three objects.',why:'Strong objects with real contexts are the heart of the exhibition.',n:'One IA prompt, word for word, and three specific objects.',dk:''},
+ {id:'m9',c:'cas',y:'DP1',t:'Term 2',w:'CAS project planned and approved.',why:'A CAS project is required. It must be collaborative and last at least a month.',n:'The need, the team, roles and the five CAS stages.',dk:''},
+ {id:'m10',c:'tok',y:'DP1',t:'Term 3',w:'TOK exhibition final submission.',why:'The exhibition is internally assessed and worth one third of the TOK grade.',n:'Three objects, commentaries of up to 950 words in total, every image cited.',dk:'tokEx'},
+ {id:'m11',c:'cas',y:'DP1',t:'Term 3',w:'Second CAS interview.',why:'You review balance and evidence for the seven learning outcomes and plan DP2.',n:'Your reflections and evidence so far.',dk:'casInt2'},
+ {id:'m12',c:'ee',y:'DP1',t:'Term 3 and break',w:'EE research and writing continue.',why:'Most EE research happens between the first and second sessions.',n:'A growing source log and dated RRS entries.',dk:''},
+ {id:'m13',c:'ee',y:'DP2',t:'Term 1',w:'EE interim reflection session.',why:'The second required session. You discuss progress, problems and your argument.',n:'A detailed outline or partial draft and your source log.',dk:'eeR2'},
+ {id:'m14',c:'ee',y:'DP2',t:'Term 1',w:'Complete EE draft to your supervisor.',why:'Your supervisor reads and comments on one complete draft only, so it must be finished.',n:'A complete draft, with citations, within 4,000 words.',dk:'eeDraft'},
+ {id:'m15',c:'tok',y:'DP2',t:'Term 1',w:'TOK prescribed titles: choose one and plan; planning and progress form interactions begin.',why:'The IB releases six titles for each exam session. The form records three interactions with your teacher.',n:'Your chosen title, key terms defined and a claim–counterclaim plan.',dk:''},
+ {id:'m16',c:'tok',y:'DP2',t:'Term 2',w:'TOK essay final submission.',why:'The essay is externally assessed and worth two thirds of the TOK grade.',n:'An essay of up to 1,600 words on the title exactly as set.',dk:'tokEs'},
+ {id:'m17',c:'ee',y:'DP2',t:'Term 1',w:'Final EE handed in to your supervisor.',why:'The viva voce and your reflection statement come after the essay is finished.',n:'The final essay, within 4,000 words, fully cited.',dk:''},
+ {id:'m18',c:'ee',y:'DP2',t:'Term 2',w:'EE viva voce and reflection statement.',why:'The viva is the third and final reflection session. Your reflection statement of up to 500 words on the RPF is assessed under criterion E.',n:'Your final essay and your RRS.',dk:'eeViva'},
+ {id:'m18b',c:'ee',y:'DP2',t:'Term 2',w:'EE final submission, with the RPF complete.',why:'The school’s deadline falls before the IB’s, so there is time for checks and the upload.',n:'Final essay and completed reflection and progress form.',dk:'eeFinal'},
+ {id:'m19',c:'cas',y:'DP2',t:'Term 2',w:'Third CAS interview and portfolio complete.',why:'CAS must be completed for the diploma to be awarded.',n:'Evidence for all seven learning outcomes and your CAS project.',dk:'casInt3'},
+ {id:'m20',c:'cas',y:'DP2',t:'Term 2',w:'CAS completion confirmed.',why:'The school confirms completion to the IB.',n:'A complete portfolio.',dk:'casEnd'},
+ {id:'m21',c:'dp',y:'DP2',t:'Term 3',w:'Uploads to the IB, then the May examinations.',why:'The coordinator uploads core work by the IB’s deadlines. Results, including core points, come in July.',n:'Nothing left outstanding for the core.',dk:''}];
+function dpCalItems(){var D=TSRA.dates||{},it=[];
+ DPM.forEach(function(m){if(m.dk&&kxParse(D[m.dk]))it.push({d:D[m.dk],t:m.w.replace(/\.$/,''),c:m.c,n:'TSRA deadline'})});
+ (TSRA.events||[]).forEach(function(e){if(kxParse(e.d))it.push({d:e.d,t:e.t,c:e.c&&KXC[e.c]?e.c:'ev',n:e.n||'School event'})});
+ kxMyList('cal.my').forEach(function(x){if(kxParse(x.d))it.push({d:x.d,t:x.t||'My date',c:'my',n:'My date'})});
+ if(ST.tok&&ST.tok.ex&&kxParse(ST.tok.ex.due))it.push({d:ST.tok.ex.due,t:'My TOK exhibition date',c:'my',n:'From the exhibition studio'});
+ if(ST.tok&&ST.tok.es&&kxParse(ST.tok.es.due))it.push({d:ST.tok.es.due,t:'My TOK essay date',c:'my',n:'From the essay studio'});
+ if(ST.ee&&ST.ee.due)EES.forEach(function(s,i){if(kxParse(ST.ee.due[i]))it.push({d:ST.ee.due[i],t:'My EE date: '+s.k,c:'my',n:'From the EE studio'})});
+ return it}
+KXACT.dpics=function(){var it=dpCalItems();if(!it.filter(function(x){return kxParse(x.d)}).length){kxMsg('kxcalmsg','There are no dated items to export yet.');return}
+ kxMsg('kxcalmsg',kxSave('dp-core-calendar.ics',kxIcs(it,'DP core calendar'),'text/calendar')?'Calendar file downloaded. Open it to add the dates to Google, Outlook or Apple Calendar.':'Your browser blocked the download.')};
+PAGES.timeline=function(){var f=gp('ux.calf')||'all',D=TSRA.dates||{},cols={tok:'#8C1D2F',ee:'#2B5866',cas:'#2E7D4F'};
+ var list=DPM.filter(function(m){return f==='all'||m.c===f}),h='',last='';
+ list.forEach(function(m){var k=m.y+' · '+m.t;if(k!==last){h+='<p class="kx-term">'+k+'</p>';last=k}
+  h+='<div class="kx-m" style="--kc:'+KXC[m.c]+'"><div><span class="w">'+m.y+' · '+m.t+'</span><p>'+kxTag(m.c)+'</p></div><div><h4>'+m.w+'</h4><p class="why"><b>Why it matters:</b> '+m.why+'</p><p><b>You need:</b> '+m.n+'</p></div><div class="d"><b>TSRA date</b><br>'+(m.dk?tbd(kxDate(D[m.dk])):'<span class="mu">Set by your teacher</span>')+bc('cal.done.'+m.id,'Done')+'</div></div>'});
+ var ev=(TSRA.events||[]);
+ return head('Calendar and milestones','Every DP core milestone across DP1 and DP2 in one place: what happens, when, why it matters and what you need. School dates appear as the school confirms them, and you can add your own.')+
+ box('Key milestones','flag',P('Terms give the usual order. Your teachers and the DP coordinator set the exact dates, which appear in the TSRA date column. Tick each milestone as you finish it.')+kxChips('ux.calf',[['all','All'],['tok','TOK'],['ee','EE'],['cas','CAS'],['dp','Programme'],['lib','Library']],'all')+'<div class="kx-ms">'+h+'</div>')+
+ box('Calendar view','cal',P('School deadlines, school events and your own dates, month by month. Dates from your exhibition, essay and EE studios are included.')+kxCalView(dpCalItems(),KXC)+'<div class="bld"><button type="button" class="btn sm" data-x="dpics">'+ic('dl')+'Add to my calendar (.ics)</button>'+(TSRA.calendar?'<a class="btn sm o" href="'+kxEsc(TSRA.calendar)+'" target="_blank" rel="noopener">'+ic('link')+'School DP calendar</a>':'')+'</div><p class="mu" id="kxcalmsg" role="status"></p>')+
+ box('My own dates','edit',P('Add personal deadlines, such as when you will finish a section or meet a CAS partner. They are saved in this browser only.')+kxMyDates('cal.my'))+
+ box('School events, meetings and workshops','users',(ev.length?table(['Date','Event','For'],ev.map(function(e){return[kxDate(e.d)||tbd(''),kxEsc(e.t)+(e.n?'<br><small>'+kxEsc(e.n)+'</small>':''),e.c&&KXL[e.c]?KXL[e.c]:'DP']})):P('The DP coordinator will list information evenings, workshops and core meetings here. '+tbd(''))))+
+ box('Month-by-month roadmap','layers','<div class="dx-key"><span><i style="background:#8C1D2F"></i>TOK</span><span><i style="background:#2B5866"></i>EE</span><span><i style="background:#2E7D4F"></i>CAS</span></div><ol class="dx-road">'+ROAD.map(function(r,i){return'<li class="'+(i<6?'y1':'y2')+'"><button data-a="road" data-i="'+i+'" aria-expanded="'+(_road===i)+'"><b>'+r[0]+'</b><span class="dots">'+r[2].map(function(k){return'<i style="background:'+cols[k]+'"></i>'}).join('')+'</span></button><div class="pn"'+(_road===i?'':' hidden')+'><p>'+r[1]+'</p></div></li>'}).join('')+'</ol><p class="mu">Months follow the usual IB year for a May exam session. TSRA’s own dates take priority.</p>')+
+ pager('timeline')};
+
+/* ---------- the core in your subjects ---------- */
+var SUBX=[
+ {g:'Studies in language and literature',s:'Language A',aok:'The arts; knowledge and language',kq:['How far can a reader know what an author intended?','To what extent does translation change what a text means?','Can literature give us knowledge that facts cannot?','Who decides which texts become “classics”, and what does that say about knowledge and power?'],
+  ex:['Reading a novel in translation','Two translations of the same poem lead readers to different readings.','To what extent does the language we use shape what we can know?','Knowledge and language'],
+  ee:'How does Arundhati Roy use a non-linear narrative to present memory and loss in <i>The God of Small Things</i>?',cas:'Run a reading club or a story-writing workshop for younger students.'},
+ {g:'Language acquisition',s:'Language B',aok:'The human sciences; knowledge and language',kq:['Are some things only knowable in a particular language?','How does learning a new language change the way we see the world?','Can we understand another culture without speaking its language?','To what extent is meaning lost or gained in translation?'],
+  ex:['French has two words for “you”: tu and vous','Choosing tu or vous carries knowledge about relationships and respect.','How does the language we speak shape what we notice about other people?','Knowledge and language'],
+  ee:'How do French magazine advertisements use tu and vous to build relationships with young readers?',cas:'Teach basic conversation in a language you know to a community group.'},
+ {g:'Individuals and societies',s:'Economics, geography, history, psychology and more',aok:'History; the human sciences',kq:['How do historians decide between conflicting accounts of the same event?','To what extent can models predict human behaviour?','Can the human sciences be free of values?','How does the choice of what to measure shape what we know about a society?'],
+  ex:['Measuring a country’s development by GDP','GDP tells us how well off a country is.','How does the choice of what we measure shape what we claim to know?','The human sciences'],
+  ee:'To what extent has the Hyderabad Metro changed footfall for small shops near three of its stations?',cas:'Help a local NGO survey residents about a need, and share the findings with them.'},
+ {g:'Sciences',s:'Biology, chemistry, physics, computer science and more',aok:'The natural sciences; knowledge and technology',kq:['To what extent can scientific knowledge be certain?','If every model simplifies, how do models give us knowledge?','How does peer review make scientific knowledge more reliable?','Can an experiment ever prove a hypothesis?'],
+  ex:['The model of the cell membrane has changed over time','Our current model of the membrane is correct.','If scientific models keep changing, in what sense do they give us knowledge?','The natural sciences'],
+  ee:'How does heating time affect the vitamin C content of amla juice, measured by titration?',cas:'Run a water-quality testing project with a residents’ association or a partner school.'},
+ {g:'Mathematics',s:'Mathematics: analysis and approaches, applications and interpretation',aok:'Mathematics',kq:['Is mathematics discovered or invented?','Why is a proof treated as more certain than many confirming examples?','How can statistics be accurate and misleading at the same time?','Does beauty or elegance matter to mathematical knowledge?'],
+  ex:['Ramanujan stated many results without proofs','A result is not mathematical knowledge until it is proved.','What counts as justification in mathematics, compared with other areas of knowledge?','Mathematics'],
+  ee:'How well does a logistic model describe the growth of UPI transactions in India since 2017?',cas:'Tutor younger students in mathematics, or design a maths trail for a primary class.'},
+ {g:'The arts',s:'Visual arts, music, theatre, film, dance',aok:'The arts',kq:['Can art give us knowledge that other areas cannot?','Who decides what counts as art?','How far does knowing an artist’s context change how we judge the work?','Can there be a wrong interpretation of a painting or a piece of music?'],
+  ex:['The same Warli painting shown in a village home and in a city gallery','A gallery setting turns a craft object into art.','To what extent does context decide how we interpret and value a work of art?','The arts'],
+  ee:'How did Raja Ravi Varma combine European realism with Indian subjects in his paintings of mythological figures?',cas:'Plan and paint a mural with a community group, designing it together.'}];
+var DPIDX=[
+ ['Biology and economics','To what extent do the ecological benefits of restoring an urban lake in Hyderabad justify its cost?','How should we weigh evidence when two areas of knowledge point different ways?','Service: a lake clean-up and awareness walk with a residents’ group'],
+ ['Psychology and computer science','How does the design of social media notifications affect how long teenagers stay on an app?','Knowledge and technology: who is responsible for knowledge shaped by algorithms?','Creativity: a digital well-being workshop for younger students'],
+ ['History and visual arts','How far did posters shape public memory of the Indian independence movement?','Knowledge and politics: how do images shape what a society remembers?','Service: an oral-history exhibition with grandparents and neighbours'],
+ ['Physics and business management','Is rooftop solar a financially viable choice for apartment complexes in Hyderabad?','How do numbers persuade us, and when should they?','Activity and service: an energy audit of the school with the facilities team']];
+PAGES.subjects=function(){var i=num(gp('ux.subx'))%SUBX.length,S=SUBX[i];
+ return head('The core in your subjects','TOK, the EE and CAS are not extra subjects. They grow out of what you study. See how each subject group connects to the core, and how to turn subject content into a knowledge question.')+
+ box('Choose a subject group','compass',kxChips('ux.subx',SUBX.map(function(s,j){return[String(j),s.g]}),'0')+
+  '<div class="kx-sub"><div class="cd2"><h3>'+S.g+'</h3><p class="mu">'+S.s+'</p><h4>Closest TOK links</h4><p>'+S.aok+'</p><h4>Knowledge questions from this group</h4>'+U(S.kq)+'</div>'+
+  '<div class="cd2"><h3>From content to a knowledge question</h3><ol class="kx-step"><li><span><b>Subject content:</b> '+S.ex[0]+'</span></li><li><span><b>Knowledge claim inside it:</b> '+S.ex[1]+'</span></li><li><span><b>Knowledge question:</b> '+S.ex[2]+'</span></li><li><span><b>Where it fits in TOK:</b> '+S.ex[3]+'</span></li></ol><h4>An EE question in this group</h4><p>'+S.ee+'</p><h4>A CAS link</h4><p>'+S.cas+'</p><p><a href="#ee-subjects">EE guidance for each subject</a> · <a href="#tok-kq">Knowledge question lab</a></p></div></div>')+
+ box('How to build a knowledge question from your subject','bulb',P('Use the same four steps in any lesson. Your TOK teacher will model them in class.')+'<ol class="kx-step"><li><span><b>Pick something specific</b> from a lesson: an experiment, a source, a proof, a text or a performance.</span></li><li><span><b>Find the knowledge claim</b> it makes or depends on. What does it say we know, and how?</span></li><li><span><b>Lift it to a general question</b> about knowledge, using TOK concepts such as evidence, certainty, interpretation or perspective. Leave out the subject detail.</span></li><li><span><b>Test it:</b> is it open, is it about knowledge, and does it travel to other areas? Check it in the <a href="#tok-kq">knowledge question lab</a>.</span></li></ol>')+
+ box('Knowledge questions by subject group','list',acc(SUBX.map(function(s,j){return[s.g,U(s.kq),j===0]})))+
+ box('Interdisciplinary examples','link',P('Some of the strongest core work sits between subjects. Each row shows an interdisciplinary EE question, a TOK angle and a CAS link on the same theme.')+table(['Subjects','Interdisciplinary EE question','TOK angle','CAS link'],DPIDX))+
+ box('Examples from TSRA TOK sessions','chat',dpTokEx())+
+ box('For subject teachers','users',U(['<b>TOK:</b> each DP subject guide has TOK links for its topics. One or two genuine knowledge questions per unit are enough.','<b>EE:</b> the EE guide includes subject-specific guidance. If you supervise in your subject, share its methods and conventions early.','<b>CAS:</b> point students to experiences that grow from your subject, but remember that work for a DP course does not count as CAS.','See <a href="#staff-guide">roles, records and staff FAQ</a> for more.']))+
+ pager('subjects')};
+function dpTokEx(){var a=TSRA.tokExamples||[];if(!a.length)return kxPlace('Examples from TOK sessions will be added here','The worked examples shared in TSRA TOK sessions'+(TSRA.tokLead?' by '+kxEsc(TSRA.tokLead):'')+', showing how knowledge questions grow from subject content, will appear here once they are ready.');
+ return table(['Subject','From the lesson','Knowledge question'],a.map(function(x){return[kxEsc(x.s),kxEsc(x.content),'<b>'+kxEsc(x.kq)+'</b>'+(x.note?'<br><small>'+kxEsc(x.note)+'</small>':'')]}))}
+
+/* ---------- TOK reading list and resources ---------- */
+var TOKBOOKS=[
+ ['core','Marija Uzunova Dang and Arvin Singh Uzunov Dang','Oxford IB Diploma Programme: IB Theory of Knowledge Course Book','Oxford University Press, 2020','A full course book for the current TOK course, with activities and examples.'],
+ ['core','Sue Bastian, Julian Kitching and Ric Sims','Theory of Knowledge for the IB Diploma, 3rd edition','Pearson, 2020','Covers the core theme, optional themes, areas of knowledge and both assessments.'],
+ ['core','Carolyn P. Henly and John Sprague','Theory of Knowledge for the IB Diploma, 4th edition','Hodder Education, 2020','Course book with discussion activities and assessment guidance.']];
+var TOKREAD=[
+ ['knower','Jennifer Nagel','Knowledge: A Very Short Introduction','2014','What knowledge is and how philosophers have tested it. Short and clear.'],
+ ['knower','Daniel Kahneman','Thinking, Fast and Slow','2011','How fast intuition and slow reasoning shape what we believe.'],
+ ['knower','Julia Galef','The Scout Mindset','2021','Why some people see clearly and others do not, and how to change your mind well.'],
+ ['knower','Jostein Gaarder','Sophie’s World','1991','A novel that walks through the history of philosophy.'],
+ ['themes','Guy Deutscher','Through the Language Glass','2010','Does the language we speak change how we see the world? Knowledge and language.'],
+ ['themes','Cathy O’Neil','Weapons of Math Destruction','2016','How algorithms can encode bias. Knowledge and technology.'],
+ ['themes','Karen Armstrong','A History of God','1993','How ideas about God changed across three faiths. Knowledge and religion.'],
+ ['themes','Linda Tuhiwai Smith','Decolonizing Methodologies','1999','Research and indigenous peoples. Knowledge and indigenous societies.'],
+ ['themes','Edward W. Said','Orientalism','1978','How the West produced knowledge about the East. Knowledge and politics. A challenging read.'],
+ ['ns','Thomas S. Kuhn','The Structure of Scientific Revolutions','1962','How sciences change through paradigm shifts.'],
+ ['ns','Ben Goldacre','Bad Science','2008','How evidence gets misused in health and the media.'],
+ ['hs','Hans Rosling, Ola Rosling and Anna Rosling Rönnlund','Factfulness','2018','How data corrects our instincts about the world.'],
+ ['hs','Darrell Huff','How to Lie with Statistics','1954','A short classic on misleading numbers. Also good for mathematics.'],
+ ['hist','E. H. Carr','What Is History?','1961','Who decides which facts become history.'],
+ ['hist','Romila Thapar','The Past as Present','2014','How history is used to build identities today, with Indian examples.'],
+ ['hist','Yuval Noah Harari','Sapiens','2014','A big-picture history of humankind. Good for debating how history is told.'],
+ ['arts','John Berger','Ways of Seeing','1972','How context and power shape the way we look at images.'],
+ ['maths','Marcus du Sautoy','The Music of the Primes','2003','The search for patterns in prime numbers, and what proof means to mathematicians.']];
+var TOKRL={all:'All',knower:'Knowledge and the knower',themes:'Optional themes',ns:'Natural sciences',hs:'Human sciences',hist:'History',arts:'The arts',maths:'Mathematics'};
+var TOKDISC=[
+ ['Socratic seminar','Students read a short text or example beforehand. An inner circle discusses a knowledge question while an outer circle tracks claims, evidence and questions, then they swap.','Any unit · 40 min'],
+ ['Philosophical chairs','Read a statement aloud. Students move to “agree”, “disagree” or “unsure” and must summarise the last speaker before adding their own point. They may change sides.','Essay titles · 30 min'],
+ ['Four corners','Post four positions on a knowledge question in the corners of the room. Groups build the best case for their corner, then find the strongest point from another corner.','Optional themes · 25 min'],
+ ['Claim and counterclaim pairs','Pairs get a claim. One builds the strongest support, the other the strongest counterclaim, each with a real example. Together they write an evaluation.','Essay practice · 25 min'],
+ ['Object gallery walk','Students bring one specific object. Classmates tag each object with the IA prompts it could fit, then each student picks the strongest link.','Exhibition · 35 min'],
+ ['Knowledge question ladder','Start from a news item or a lesson moment. Climb as a class from the event, to the claim, to a general knowledge question.','Any subject · 20 min']];
+PAGES['tok-read']=function(){var f=gp('ux.tokr')||'all',rows=TOKREAD.filter(function(b){return f==='all'||b[0]===f});
+ function bk(b){return'<div class="kx-bk"><span class="tag a">'+TOKRL[b[0]]+'</span><b>'+b[2]+'</b><p>'+b[1]+', '+b[3]+'</p><p>'+b[4]+'</p></div>'}
+ return head('Reading list and resources','Course books, wider reading for each part of the course, official IB references and discussion formats for the TOK classroom.','<a href="#tok">Theory of knowledge</a>')+
+ box('TOK course books','book',P('All three are written for the current course, first assessed in 2022. Check the library catalogue for copies, or ask the library to order one.')+'<div class="kx-book">'+TOKBOOKS.map(function(b){return'<div class="kx-bk"><span class="tag g">Course book</span><b>'+b[2]+'</b><p>'+b[1]+'. '+b[3]+'.</p><p>'+b[4]+'</p></div>'}).join('')+'</div>')+
+ box('Wider reading','bulb',P('Readable books that raise real knowledge questions. Pick one that connects to your exhibition or essay, and note examples as you read.')+kxChips('ux.tokr',Object.keys(TOKRL).map(function(k){return[k,TOKRL[k]]}),'all')+'<div class="kx-book">'+rows.map(bk).join('')+'</div>')+
+ box('Official IB references','link',U([
+  '<a href="https://www.ibo.org/programmes/diploma-programme/curriculum/dp-core/theory-of-knowledge/" target="_blank" rel="noopener">IB theory of knowledge page</a>: the course at a glance.',
+  '<a href="https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/tok-sb-english.pdf" target="_blank" rel="noopener">TOK subject brief (PDF)</a>: aims, framework and assessment.',
+  '<a href="https://ibo.org/programmes/diploma-programme/curriculum/dp-core/theory-of-knowledge/example-essays/" target="_blank" rel="noopener">Example TOK essay titles</a>: past titles that show how titles are set.',
+  '<a href="https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides-documents/sample-assessed-student-work--theory-of-knowledge.pdf" target="_blank" rel="noopener">TOK assessed student work (PDF)</a>: the IB’s index of sample exhibitions and essays with examiner comments.',
+  'The <b>TOK guide</b> and teacher support material are in the IB’s <a href="https://resources.ibo.org/" target="_blank" rel="noopener">Programme Resource Centre</a>. Staff get a log-in from the DP coordinator.']))+
+ box('Classroom discussion formats','chat',P('Ready-to-run formats for TOK lessons. Each works with the knowledge questions in this hub and with the <a href="#tok-teach">TOK teacher toolkit</a>.')+table(['Format','How it works','Best for'],TOKDISC.map(function(d){return['<b>'+d[0]+'</b>',d[1],d[2]]})))+
+ box('Examples from TSRA TOK sessions','edit',dpTokEx()+'<p>See how knowledge questions grow from each subject on <a href="#subjects">The core in your subjects</a>.</p>')+
+ pager('tok-read')};
+
+/* ---------- assessment, exemplars and common mistakes ---------- */
+var DPMIS={
+ tokx:['TOK exhibition',[
+  ['Generic objects, such as “a book” or “a phone”.','Choose specific objects with a real context: whose, where and when. A particular book with a story is far stronger.'],
+  ['Changing or paraphrasing the IA prompt.','Choose one of the 35 prompts and use it word for word for all three objects.'],
+  ['Describing the object instead of linking it to the prompt.','In each commentary, explain how the object shows the prompt at work in the world, and refer back to the prompt.'],
+  ['Three objects that all make the same point.','Justify what each object adds that the other two do not.'],
+  ['Running over 950 words.','Edit early, so you do not cut key links at the last minute.'],
+  ['Images and sources without citations.','Cite every image and source in MLA 9.']]],
+ toke:['TOK essay',[
+  ['Changing the wording of the title.','Answer the prescribed title exactly as the IB sets it.'],
+  ['Leaving key terms undefined.','Define the key terms in the context of the title before you argue.'],
+  ['Listing counterclaims without weighing them.','Evaluate each counterclaim: how strong is it, and what does it change?'],
+  ['Hypothetical examples such as “imagine a scientist”.','Use specific real-world examples, with names, places and dates.'],
+  ['Writing about subject content rather than about knowledge.','Keep asking how we know, not only what we know.'],
+  ['Leaving the planning and progress form interactions to the end.','Use the three interactions to shape the essay as it develops.']]],
+ ee:['Extended essay',[
+  ['A topic that is too broad, or a double-barrelled question.','Narrow to one focused question you can answer well in 4,000 words.'],
+  ['Description or narrative instead of analysis.','Interpret each piece of evidence: what does it show, and how does it move the argument on?'],
+  ['Long quotations from sources.','Paraphrase, cite and comment. Quote only when the exact words matter.'],
+  ['No researcher’s reflection space until the end.','Write short, dated entries from the start. Your reflection for criterion E draws on them.'],
+  ['A reflection that only lists tasks.','Explain decisions, setbacks and how your thinking changed.'],
+  ['A half-finished draft sent to the supervisor.','Your supervisor comments on one complete draft only. Finish it, then submit it by the school date.'],
+  ['Going over 4,000 words.','Examiners do not read beyond the limit. Edit before you submit.'],
+  ['Missing citations, or AI use that is not acknowledged.','Cite as you go in MLA 9 and acknowledge any AI use, following the <a href="#ee-ai">AI integrity guide</a>.']]],
+ cas:['CAS',[
+  ['Logging experiences in a rush near the end.','Add experiences and reflections as they happen. Your interviews check progress.'],
+  ['Every experience in one strand.','Balance creativity, activity and service across the 18 months.'],
+  ['Reflections that only describe events.','Reflect on what you learned, how you felt and what you would change.'],
+  ['Service planned without asking the community.','Find out what the people you serve actually need, and plan with them.'],
+  ['No evidence for some learning outcomes by the second interview.','Check your outcome coverage in the CAS log and plan experiences to fill the gaps.'],
+  ['Counting hours instead of showing outcomes.','The IB sets no hours. Show the seven learning outcomes with evidence.'],
+  ['Photos of people shared without consent.','Ask before you take or share any photo, especially of children or vulnerable people.']]]};
+PAGES['assess-guide']=function(){var k=gp('ux.mis')||'tokx';if(!DPMIS[k])k='tokx';var M=DPMIS[k];
+ return head('Assessment and exemplars','How each part of the core is assessed, where to see official IB examples of real student work, and the mistakes students make most often, with how to avoid them.')+
+ box('How the core is assessed','star',table(['Component','What you submit','Marks','Who marks it'],[
+  ['TOK exhibition','Three objects and commentaries on one IA prompt, up to 950 words','Out of 10, one third of the TOK grade','Your TOK teacher, moderated by the IB'],
+  ['TOK essay','An essay on one of six prescribed titles, up to 1,600 words','Out of 10, two thirds of the TOK grade','IB examiners'],
+  ['Extended essay','An essay of up to 4,000 words, plus a reflection of up to 500 words on the RPF','Out of 30: A 6, B 6, C 6, D 8, E 4','IB examiners'],
+  ['CAS','A portfolio of experiences, a CAS project and reflections','Not marked','The school confirms completion']])+P('TOK and the EE are each graded A to E. Together they give up to 3 diploma points; see the <a href="#points">core points calculator</a>.')+'<div class="bld"><a class="btn sm o" href="#tok-assess">'+ic('star')+'TOK self-check</a><a class="btn sm o" href="#ee-assess">'+ic('star')+'EE criteria self-check</a></div>')+
+ box('Where to find official exemplars','book',P('The IB publishes real student work with examiner comments. This hub links to it rather than copying it, because the IB owns the copyright.')+table(['Resource','What it shows','Access'],[
+  ['<a href="https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides-documents/sample-assessed-student-work--theory-of-knowledge.pdf" target="_blank" rel="noopener">TOK assessed student work</a>','Sample exhibitions and essays with examiner comments, from the May 2022 session','Free PDF on the IB website'],
+  ['<a href="https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides-documents/sample-assessed-student-work--extended-essay.pdf" target="_blank" rel="noopener">Extended essay assessed student work</a>','Example essays with the RPF and comments, published in March 2025 for the 2027 criteria','Free PDF on the IB website'],
+  ['<a href="https://resources.ibo.org/" target="_blank" rel="noopener">Programme Resource Centre</a>','The TOK and EE guides, teacher support material and more examples','Staff log-in from the DP coordinator'],
+  ['<a href="https://ibo.org/programmes/diploma-programme/curriculum/dp-core/extended-essay/example-essays/" target="_blank" rel="noopener">Example EE titles</a>','Titles that show the range of EE topics','Free on the IB website']])+note('a','Read examples with care','The EE examples published in 2025 are interim: the IB says they were written under the previous guide and will be replaced after the first 2027 assessment. Use them to see how criteria are applied, not as models to copy.'))+
+ box('Common mistakes and how to avoid them','alert',kxChips('ux.mis',Object.keys(DPMIS).map(function(x){return[x,DPMIS[x][0]]}),'tokx')+'<div class="kx-mis">'+M[1].map(function(m){return'<div class="kx-mi"><div><small>Mistake</small>'+m[0]+'</div><div><small>How to avoid it</small>'+m[1]+'</div></div>'}).join('')+'</div>')+
+ box('Ask about your work','users',P('Your teachers explain the assessment instruments and criteria in class. Bring questions about your own work to your contact: see <a href="#contacts">key contacts</a>.'))+
+ pager('assess-guide')};
+
+/* ---------- roles, records and staff FAQ ---------- */
+var DPROLES=function(){return[
+ ['DP coordinator',tbd(kxEsc(TSRA.dpCoord)),'Runs the programme, registers students with the IB, sets the internal calendar, manages access arrangements and submits work to the IB.'],
+ ['TOK teacher',tbd(kxEsc(TSRA.tokLead)),'Teaches the course, gives feedback on the exhibition, records three essay interactions on the planning and progress form, marks exhibitions and standardises with colleagues.'],
+ ['EE coordinator',tbd(kxEsc(TSRA.eeCoord)),'Allocates supervisors, sets the EE timeline, trains supervisors and monitors progress across the cohort.'],
+ ['EE supervisor','Assigned to each student','Holds the three reflection sessions, reads and comments on one complete draft, checks integrity, conducts the viva voce and completes the supervisor sections of the RPF.'],
+ ['CAS coordinator',tbd(kxEsc(TSRA.casCoord)),'Plans the CAS programme, approves projects, oversees the three interviews and confirms completion.'],
+ ['CAS adviser','Assigned to each student','Holds the interviews, helps students find experiences and checks reflections and evidence.'],
+ ['Subject teachers','All DP teachers','Make TOK links in lessons, advise on EEs in their subject, and point students to CAS experiences that grow from it.'],
+ ['Research support and library',kxEsc(TSRA.research||'')||tbd(''),'Teaches research skills, databases, source evaluation, citing in MLA 9 and AI acknowledgement.'],
+ ['Students','','Own their work, keep their records (RRS, CAS reflections, TOK notes) and meet internal deadlines.'],
+ ['Parents and families','','Encourage, ask questions and help with planning, without writing or editing any assessed work.']]};
+var DPTPL={
+ eemeet:['EE supervision meeting record','Use one record per meeting. Formal reflection sessions are also recorded on the IB reflection and progress form (RPF).',[['Meeting details','',''],['Student','mid'],['Supervisor','mid'],['Date and length of meeting','mid'],['Type: reflection session 1, interim session 2, viva voce, or check-in','mid']],[['Discussion','',''],['Student’s update and questions','big'],['Points discussed (questions asked, not answers given)','big'],['Integrity check: sources, citations and any AI use','mid']],[['Agreed actions','',''],['Student actions and deadline','big'],['Supervisor actions','mid'],['Next meeting','mid']]],
+ eedraft:['EE draft feedback record','Record feedback on the one complete draft. Ask questions and point to criteria; do not edit or correct the text.',[['Draft details','',''],['Student','mid'],['Date draft received','mid'],['Date feedback returned','mid'],['Word count','mid']],[['Feedback by criterion','',''],['A: Framework for the essay','big'],['B: Knowledge and understanding','big'],['C: Analysis and line of argument','big'],['D: Discussion and evaluation','big'],['E: Reflection (notes for the final reflection)','mid']],[['Integrity','',''],['Sources and citations checked','mid'],['AI use acknowledged where relevant','mid']]],
+ eeviva:['EE viva voce notes','The viva voce is the final reflection session, about 10 to 15 minutes. Use these notes to support the supervisor comments on the RPF.',[['Details','',''],['Student','mid'],['Date','mid']],[['Discussion','',''],['Authenticity: questions about sources, decisions and ideas','big'],['Process: what went well, what was hard, what changed','big'],['Learning: skills developed and growth as a learner','big']],[['After the viva','',''],['Points the student may develop in the reflection statement','mid'],['Concerns to raise with the DP coordinator (if any)','mid']]],
+ tokppf:['TOK essay interaction log','A working log for the three essay interactions. The official record is the IB planning and progress form.',[['Details','',''],['Student','mid'],['Prescribed title','mid']],[['Interaction 1: exploring the title','',''],['Date','mid'],['Student’s initial ideas and key terms','big'],['Teacher’s questions and next steps','big']],[['Interaction 2: developing the essay','',''],['Date','mid'],['Draft or plan discussed','big'],['Teacher’s feedback','big']],[['Interaction 3: after the draft','',''],['Date','mid'],['Student’s reflection on progress','big']]],
+ casint:['CAS interview record','One record per interview. Keep it with the student’s portfolio.',[['Details','',''],['Student','mid'],['Adviser','mid'],['Interview: first, second or third','mid'],['Date','mid']],[['Discussion','',''],['Experiences so far and strand balance','big'],['Learning outcomes evidenced and gaps','big'],['CAS project progress','mid']],[['Next steps','',''],['Agreed actions','big'],['Concerns to follow up','mid']]]};
+var DPTRK=['Student code','Supervisor','Subject or pathway','Proposal (date)','Session 1 (date)','Session 2 (date)','Draft received','Feedback returned','Final essay','Viva voce (date)','RPF complete','TOK exhibition','TOK essay','CAS interviews (of 3)','CAS outcomes (of 7)','Status (G/A/R)','Notes'];
+KXACT.dptpl=function(b){var k=b.getAttribute('data-k'),T=DPTPL[k];if(!T)return;var secs=T.slice(2).map(function(s){return[s[0][0],s.slice(1),s[0][2]]});
+ kxMsg('kxtplmsg',kxSave(k+'-template.doc',kxDoc(T[0],T[1],secs),'application/msword')?T[0]+' downloaded. It opens in Word or Google Docs.':'Your browser blocked the download.')};
+KXACT.dptrk=function(){kxMsg('kxtplmsg',kxSave('dp-core-progress-tracker.csv','﻿'+kxCsv(DPTRK,[]),'text/csv')?'Progress tracker downloaded. Open it in Excel or Google Sheets.':'Your browser blocked the download.')};
+var DPSFAQ=[
+ ['How much time should an EE supervisor spend with each student?','The EE guide recommends a supervision process of three to five hours per student, including the three reflection sessions. Students spend about 40 hours on the essay.'],
+ ['How many drafts can an EE supervisor read?','One complete draft. Give written comments that ask questions and point to the criteria. Do not edit, correct or rewrite the text.'],
+ ['What must be recorded on the reflection and progress form (RPF)?','The three reflection sessions, with the student’s reflections, and the student’s reflection statement of up to 500 words, which is assessed under criterion E. Check the current EE guide for the exact sections and supervisor comments.'],
+ ['What should I do if I suspect academic misconduct?','Raise it early with the DP coordinator, before the work is submitted. Note what you saw, and use the viva voce and the student’s RRS to discuss the process. Follow the school’s academic integrity policy.'],
+ ['Can a student use AI in the EE or TOK?','Only as the school’s AI policy and the IB’s guidance allow, and any use must be acknowledged. AI may not write the work. See the <a href="#ee-ai">AI integrity guide</a> and its supervisor mode.'],
+ ['I am not an expert in the student’s topic. Can I still supervise?','Yes, as long as you know the subject’s methods and conventions. Your role is to ask good questions and keep the process on track. The library can support the student’s research.'],
+ ['How does a TOK teacher give feedback on the exhibition and the essay?','For the essay, record three interactions on the planning and progress form and give feedback on one draft. For the exhibition, give feedback in line with the school’s policy. Mark exhibitions with the global impression levels and standardise with colleagues.'],
+ ['Do CAS experiences need a set number of hours?','No. The IB sets no hours. Students show the seven learning outcomes through reflections and evidence, reviewed in three interviews.'],
+ ['Can a subject lesson count as CAS?','No. Work that is part of a DP course does not count. An experience can grow out of a subject interest, as long as it goes beyond the course requirements.'],
+ ['Where are the official guides and exemplars?','In the IB Programme Resource Centre. Ask the DP coordinator for a log-in. Free IB examples are linked on <a href="#assess-guide">Assessment and exemplars</a>.'],
+ ['How can I track my students’ progress?','Use the cohort tracker on <a href="#staff">Teachers and supervisors</a>, or download the progress tracker spreadsheet below. Use student codes rather than names on shared devices.']];
+PAGES['staff-guide']=function(){
+ return head('Roles, records and staff FAQ','Who does what in the DP core, how to keep supervision records and document feedback, templates to download, and answers to common staff questions.','<a href="#staff">Teachers and supervisors</a>')+
+ box('Roles and responsibilities','users',table(['Role','At TSRA','Responsibilities'],DPROLES()))+
+ box('Supporting the core in your subject','layers',table(['Core element','What subject teachers do','Where the guidance is'],[
+  ['TOK','Raise one or two knowledge questions per unit from your content, and share real examples students can use.','The “TOK links” in each DP subject guide; <a href="#subjects">The core in your subjects</a>'],
+  ['EE','Advise students choosing your subject, explain its methods and conventions, and supervise if asked.','Subject-specific guidance in the EE guide; <a href="#ee-subjects">Subjects and pathways</a>'],
+  ['CAS','Point students to experiences that grow from your subject, beyond course requirements.','The CAS guide; <a href="#cas-teach">CAS coordinator toolkit</a>']]))+
+ box('EE supervision records','list',P('Keep a record of every meeting, not only the formal sessions. Good records protect the student and the supervisor, support the RPF and help confirm authenticity.')+U([
+  '<b>Three required reflection sessions:</b> the first reflection session, the interim session and the final session, the viva voce. Record each on the RPF.',
+  '<b>Check-ins:</b> shorter meetings between sessions. Log the date, the focus and the agreed actions.',
+  '<b>Time:</b> the EE guide recommends three to five hours of supervision per student in total.',
+  '<b>The RRS:</b> ask the student to bring their researcher’s reflection space to each session. It is the evidence behind their reflection.',
+  '<b>Deadlines:</b> agree dates for each stage at the first session and record them.'])+'<div class="cols"><div><h3>Documenting feedback: do</h3>'+U(['Ask questions that help the student think.','Link comments to the criteria, A to E.','Date every comment, and keep a copy.','Comment on one complete draft only.','Note integrity checks: sources, citations, AI acknowledgement.'])+'</div><div><h3>Documenting feedback: avoid</h3>'+U(['Editing, rewriting or correcting the text.','Supplying the question, the argument or sources.','Giving a predicted mark as if it were final.','Feedback only in conversation, with no record.','Comments on more than one draft.'])+'</div></div>'+P('Question stems by criterion are in the <a href="#ee-teach">EE supervisor toolkit</a>.'))+
+ box('Templates to download','dl',P('Each record opens in Word or Google Docs. Use student codes or names as the school’s data policy allows, and keep official records in the school’s system.')+'<div class="kx-dl">'+Object.keys(DPTPL).map(function(k){return'<div class="cd2"><h3>'+DPTPL[k][0]+'</h3><p>'+DPTPL[k][1]+'</p><button type="button" class="btn sm" data-x="dptpl" data-k="'+k+'">'+ic('dl')+'Download (.doc)</button></div>'}).join('')+'<div class="cd2"><h3>Core progress tracker</h3><p>A spreadsheet with one row per student: EE stages, TOK submissions, CAS interviews and outcomes, and a status column.</p><button type="button" class="btn sm" data-x="dptrk">'+ic('dl')+'Download (.csv)</button></div></div><p class="mu" id="kxtplmsg" role="status"></p>')+
+ box('Monitoring progress','chart',table(['Status','What it looks like','What to do'],[
+  ['<span class="tag g">On track</span>','Milestones met on time; RRS and CAS reflections kept up to date.','Keep to the plan and recognise progress.'],
+  ['<span class="tag a">Watch</span>','One milestone late, thin records, or the same problem raised twice.','Agree a short catch-up plan with a date, and record it.'],
+  ['<span class="tag r">Act now</span>','Two or more milestones missed, no draft near the deadline, or integrity concerns.','Inform the DP coordinator, meet the student, and involve parents as school policy sets out.']]))+
+ box('Teacher and supervisor FAQ','help',acc(DPSFAQ.map(function(q,i){return[q[0],P(q[1]),i===0]})))+
+ pager('staff-guide')};
+
+/* ---------- FAQ, challenges and reflections ---------- */
+var DPFAQ2={
+ gen:['General',[
+  ['Who do I go to for help?','See <a href="#contacts">key contacts</a>. It lists who to ask about TOK, the EE, CAS and research, and has a quick “who do I ask?” finder.'],
+  ['Where do I find the school deadlines?','On <a href="#timeline">Calendar and milestones</a>. School dates appear there as the DP coordinator confirms them, and you can download them to your own calendar.'],
+  ['What happens if I miss an internal deadline?','Tell your teacher or supervisor and the DP coordinator as early as you can. The school’s assessment policy explains what happens next. Internal deadlines sit before the IB’s, so there is some room, but not much.'],
+  ['How many points can the core give me?','Up to 3. The TOK grade and the EE grade (A to E) combine in a matrix. An E in either means the diploma cannot be awarded.'],
+  ['Does CAS give points?','No. CAS is not graded, but you must complete it to receive the diploma.']]],
+ tok:['TOK',[
+  ['Do I have to use the IA prompt word for word?','Yes. Choose one of the 35 prompts and use it exactly as written for all three objects.'],
+  ['Can my exhibition objects come from my subjects?','Yes, if each is a specific object with a real-world context. A particular lab instrument with a story works; “a microscope” in general does not.'],
+  ['Can my TOK exhibition objects be photos from the internet?','Yes, if they show a specific object with a real-world context, and you cite where the image came from.'],
+  ['How many times will my teacher see my TOK essay?','Your teacher records three interactions with you on the planning and progress form and gives feedback on one draft.'],
+  ['When do I get the essay titles?','The IB releases six prescribed titles for each exam session. Your TOK teacher shares them when they are published.']]],
+ ee:['EE',[
+  ['How long should the EE take?','About 40 hours of your own time, spread over roughly a year, with three reflection sessions with your supervisor.'],
+  ['How many times will my supervisor read my essay?','Once, as a complete draft. Plan your questions for the reflection sessions so you get help before then.'],
+  ['What is the researcher’s reflection space (RRS)?','Your own record of notes, ideas, decisions and progress, in any format. It is not assessed, but your reflection for criterion E and your sessions draw on it.'],
+  ['What goes in the reflection statement?','Up to 500 words on the reflection and progress form (RPF) about how the EE affected you as a learner. It is assessed under criterion E.'],
+  ['Can I change my research question?','Yes, many students refine it. Discuss it with your supervisor and note why it changed in your RRS.'],
+  ['Can I use AI?','It depends on the task and the school’s rules. If you use it, you must acknowledge it. See the <a href="#ee-ai">EE AI integrity guide</a>.']]],
+ cas:['CAS',[
+  ['Does CAS need a set number of hours?','No. You show the seven learning outcomes through reflections and evidence, which your CAS adviser reviews.'],
+  ['Can something I do in a subject count for CAS?','Not if it is part of the course. It can grow from a subject interest if it goes beyond what the course requires.'],
+  ['What makes a good CAS project?','A real need, a team with clear roles, at least a month of work and all five CAS stages. See <a href="#cas-project">CAS project</a>.'],
+  ['How many interviews are there?','Three: at the start, at the end of DP1 and at the end of CAS.']]],
+ hub:['Using the hub',[
+  ['Where is my work saved?','Only in this browser on this device. Download a backup from <a href="#tracker">My DP core dashboard</a> before you clear your browser or change devices.'],
+  ['Can my teacher see my work in the hub?','No. Download your dashboard as a spreadsheet and share it if your teacher asks.']]]};
+var DPCHAL=[
+ ['Starting the EE late','Break it into small weekly tasks in the <a href="#ee-studio">EE studio</a>, and book the first session with your supervisor now.'],
+ ['A research question that will not narrow','Use the funnel in the <a href="#ee-question">research question lab</a>, then book a library session.'],
+ ['Sources are hard to find','Try the school databases and new search terms. The library can help you search; see <a href="#ee-sources">Sources and search</a>.'],
+ ['TOK feels abstract','Start from a real example and climb the ladder in the <a href="#tok-kq">knowledge question lab</a>.'],
+ ['Workload peaks in DP2','Put every core date in <a href="#timeline">Calendar and milestones</a> and spread the work across DP1.'],
+ ['Losing momentum in CAS','Pick one experience you genuinely enjoy, and plan the next step with your CAS adviser.'],
+ ['Feedback that feels discouraging','Read it twice, note one action for each comment, and ask your teacher about anything unclear.'],
+ ['The temptation to let AI write','Use the traffic light in the <a href="#ee-ai">AI integrity guide</a>. Ask before you use a tool, and acknowledge any use.']];
+function dpRefl(){var a=TSRA.reflections||[];if(!a.length)return kxPlace('Student reflections will be added here','TSRA’s first DP students have not yet started. Their reflections on the core will be shared here, with their permission, as the cohort moves through the two years.');
+ return'<div class="kx-book">'+a.map(function(r){return'<div class="kx-bk">'+(r.c&&KXL[r.c]?kxTag(r.c):'')+'<p>“'+kxEsc(r.q)+'”</p><p class="mu">'+kxEsc(r.who||'')+'</p></div>'}).join('')+'</div>'}
+PAGES.help=function(){var k=gp('ux.faq')||'gen';if(!DPFAQ2[k])k='gen';
+ return head('FAQ, glossary and challenges','Answers to common questions, the terms you will meet in the DP core, common challenges with ways through them, and reflections from students.')+
+ box('Frequently asked questions','help',kxChips('ux.faq',Object.keys(DPFAQ2).map(function(x){return[x,DPFAQ2[x][0]]}),'gen')+acc(DPFAQ2[k][1].map(function(q,i){return[q[0],P(q[1]),i===0]}))+'<p>Teachers and supervisors: see the <a href="#staff-guide">staff FAQ</a>.</p>')+
+ box('Common challenges and how to get through them','bulb',table(['Challenge','What helps'],DPCHAL.map(function(c){return['<b>'+c[0]+'</b>',c[1]]})))+
+ box('Student reflections','chat',dpRefl())+
+ box('Glossary','book',acc(GLOSS.map(function(g){return[g[0],P(g[1])]})))+
+ pager('help')};
+
+/* contacts note on the three core landing pages */
+['tok','ee','cas'].forEach(function(k){var f=PAGES[k];PAGES[k]=function(a){var h=f(a),i=h.lastIndexOf('<div class="pager">');return i<0?h:h.slice(0,i)+dpContactNote(k)+h.slice(i)}});
 
 /* ================= EXCEL EXPORT ================= */
 function saveXlsx(){var m=document.getElementById('xmsg');if(typeof ExcelJS==='undefined'){m.textContent='The spreadsheet library did not load. Check your connection and try again.';return}
@@ -2805,6 +3358,24 @@ var FACT={myx:()=>({t:'',w:'',a:'Knowledge and the knower',q:''}),src:()=>({c:''
 var view=document.getElementById('view'),navEl=document.getElementById('nav');
 function buildNav(cur){navEl.innerHTML='<h2>DP Core Hub</h2><ul>'+NAV.map(n=>'<li><a href="#'+n[0]+'" class="'+(n[3]?'sub ':'')+(n[0]===cur?'on':'')+'"'+(n[0]===cur?' aria-current="page"':'')+'>'+(n[3]?'':ic(n[2]))+n[1]+'</a></li>').join('')+'</ul>'}
 function scToApp(){var el=document.getElementById('sc-app');if(!el){window.scrollTo(0,0);return}var y=el.getBoundingClientRect().top+window.pageYOffset;if(location.hash||window.pageYOffset>y)window.scrollTo(0,y)}
+var A11Y_MAP=[[/^ee\.jr\.\d+\.k$/,'Entry type'],[/^ee\.src\.\d+\.t$/,'Source type'],[/^ee\.src\.\d+\.r$/,'Reliability']];
+/* ---------- accessible names for every form field ---------- */
+function a11yGuess(el){
+ var b0=el.getAttribute('data-b')||'';for(var k=0;k<A11Y_MAP.length;k++){if(A11Y_MAP[k][0].test(b0))return A11Y_MAP[k][1]}
+ var f=el.closest('.fld');if(f){var l=f.querySelector('label');if(l&&l.textContent.trim())return l.textContent.trim()}
+ var td=el.closest('td');if(td){var tr=td.parentNode,tb=tr.closest('table'),i=Array.prototype.indexOf.call(tr.children,td),th=tb&&tb.querySelector('thead tr')?tb.querySelector('thead tr').children[i]:null,rh=(tr.children[0]&&tr.children[0]!==td)?tr.children[0].textContent.trim():'',ht=th?th.textContent.trim():'';if(ht||rh)return(rh?rh+(ht?': ':''):'')+ht}
+ var p=el.previousElementSibling;if(p&&/^(LABEL|SPAN|B|STRONG|SMALL|H3|H4|P)$/.test(p.tagName)){var pt=p.textContent.trim();if(pt&&pt.length<90&&!/^\d+$/.test(pt))return pt}
+ var ph=el.getAttribute('placeholder');if(ph&&ph.trim())return ph.trim().replace(/^e\.g\.\s*/i,'Example: ').slice(0,90);
+ if(el.type==='date')return'Date';
+ if(el.tagName==='SELECT'&&el.options.length)return'Choose: '+el.options[0].textContent.trim();
+ var b=el.getAttribute('data-b')||el.name||el.id||'';b=b.split('.').filter(function(x){return!/^\d+$/.test(x)}).slice(-1)[0]||'';
+ return b?b.replace(/[_-]+/g,' '):'Field'}
+function a11yName(root){(root||document).querySelectorAll('input,select,textarea').forEach(function(el){
+ if(el.type==='hidden'||el.getAttribute('aria-label')||el.getAttribute('aria-labelledby')||el.closest('label')||el.getAttribute('title'))return;
+ if(el.id&&document.querySelector('label[for="'+el.id+'"]'))return;
+ var t=a11yGuess(el);if(t)el.setAttribute('aria-label',t)})}
+if(window.MutationObserver){new MutationObserver(function(){a11yName(document.body)}).observe(document.body,{childList:true,subtree:true})}
+
 function render(keep){var raw=(location.hash||'').replace('#',''),parts=raw.split('/'),id=parts[0];if(!PAGES[id])id='home';var y=window.scrollY;defaults();view.innerHTML=PAGES[id](parts[1]);if(id==='ee-ai')aiMount();buildNav(id);document.title=(id==='home'?'DP Core Hub':TITLES[id]+' | DP Core Hub')+' · Senior Cove';navEl.classList.remove('on');document.getElementById('menu').setAttribute('aria-expanded','false');
  view.querySelectorAll('.acc button').forEach(b=>{b.onclick=function(){var o=b.parentNode.classList.toggle('open');b.setAttribute('aria-expanded',o)}});upd();try{if(keep)window.scrollTo(0,y);else scToApp()}catch(e){}}
 function swap(id,html){var el=document.getElementById(id);if(el){el.innerHTML=html;upd()}}
