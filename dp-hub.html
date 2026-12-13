@@ -1319,6 +1319,10 @@ html:has(.sc-home){scroll-behavior:smooth}
 @media(max-width:1000px){.ec-sess,.ec-svc,.ec-four{grid-template-columns:1fr 1fr}.ec-los{grid-template-columns:repeat(4,minmax(0,1fr))}.ec-da{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.ec-pw,.ec-rqx,.ec-chain,.ec-insts,.ec-sess,.ec-svc,.ec-four{grid-template-columns:1fr}.ec-chain>div+div::before{display:none}.ec-sh{grid-template-columns:28px 1fr 70px auto auto}.ec-los{grid-template-columns:repeat(2,minmax(0,1fr))}.ec-da{grid-template-columns:repeat(2,minmax(0,1fr))}.ec-mix>div,.ec-rq>div{grid-template-columns:100px 1fr 40px}}
 
+/* layout fix: wheels inside two-column rows stack */
+.dx-two>*,.dx-three>*{min-width:0}
+.dx-two .px-ex-wrap,.dx-three .px-ex-wrap{grid-template-columns:1fr !important}
+.dx-two .px-wheel,.dx-three .px-wheel{position:static;max-width:300px;width:100%;margin:0 auto}
 </style>
 </head>
 <body class="sc-page sc-page--dp">
@@ -2855,12 +2859,12 @@ PAGES.library=function(){function L(h,t,d){return'<a class="sc-nx dx-ln" href="'
 /* ---------- TSRA details: fill these in as the school confirms them ---------- */
 /* Leave a value as '' and the page shows a "To be added" mark in its place. */
 var TSRA={
- dpCoord:'Mr Sylvester Wellington',     /* DP coordinator: dpcpcoordinator@tsrahyderabad.com */
- tokLead:'Ms Chandrani C', /* TOK teacher or coordinator */
- eeCoord:'Ms Neetu',  /* EE coordinator */
+ dpCoord:'Mr Sylvester Wellington',     /* DP coordinator: name and school email */
+ tokLead:'Ms Chandrani Chatterjee', /* TOK teacher or coordinator */
+ eeCoord:'Ms Neetu Singh Thakur',  /* EE coordinator */
  casCoord:'Mr Amit Chakraborty',  /* CAS coordinator */
- research:'Mr Akshay W', /* research support and library */
- email:{dp:'',tok:'',ee:'',cas:''}, /* school email for each contact; leave '' until confirmed */
+ research:'Mr Akshay Wankhade', /* research support and library */
+ email:{dp:'dpcpcoordinator@tsrahyderabad.com',tok:'chandrani.chatterjee@tsrahyderabad.com',ee:'neetusingh.thakur@tsrahyderabad.com',cas:'amit.chakraborty@tsrahyderabad.com'}, /* school email for each contact; leave '' until confirmed */
  libEmail:'library@tsrahyderabad.com',
  firstCohort:'', /* e.g. the month and year the first DP cohort starts */
  calendar:'',    /* link to the DP internal calendar, when published */
@@ -3042,7 +3046,7 @@ var DPQ=[
  ['My CAS project needs approval','cas','Share your project plan with your CAS contact before you start: the need, the team, the roles and how it will last at least a month.'],
  ['I am going to miss a deadline','dp','Tell your teacher or supervisor and the DP coordinator as early as you can. The school’s assessment policy explains what happens next.'],
  ['Access arrangements or extra time','dp','The DP coordinator handles inclusive access arrangements with the IB. Ask early, because the IB needs evidence and time to approve them.']];
-function dpContactBox(compact){var L=dpContacts();return box('Key contacts for the DP core','users',(compact?'':P('Not sure who to ask? Start here. Names marked “to be added” will appear when the school confirms them.'))+kxCards(L)+(compact?'<p><a class="btn sm o" href="#contacts">'+ic('help')+'Who do I ask about…?</a></p>':''))}
+function dpContactBox(compact){var L=dpContacts();return box('Key contacts for the DP core','users',(compact?'':P('Not sure who to ask? Start here, or email the person who leads that part.'))+kxCards(L)+(compact?'<p><a class="btn sm o" href="#contacts">'+ic('help')+'Who do I ask about…?</a></p>':''))}
 function dpContactNote(k){var c=dpContacts().filter(function(x){return x.id===k})[0];if(!c)return'';return note('i','Your contact for '+(k==='res'?'research':c.role.replace(/ \(.*\)/,'')),(c.name?'<b>'+kxEsc(c.name)+'</b>. ':'')+c.about+' Email: '+kxMail(c.email)+'. See all <a href="#contacts">key contacts</a>.')}
 PAGES.contacts=function(){var L=dpContacts();
  return head('Key contacts','Who to ask about each part of the DP core, and how to get the most from their help.','<a href="#core">The DP core</a>')+

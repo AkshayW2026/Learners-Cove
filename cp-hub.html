@@ -1008,6 +1008,10 @@ html:has(.sc-home){scroll-behavior:smooth}
 .rc-body figcaption{text-align:center;font:italic 500 16px/1.5 Fraunces,Georgia,serif;color:#1d2a24;max-width:640px;margin:10px auto 0}
 .rc-cb{display:flex;gap:14px;align-items:center;margin-top:12px;border-radius:12px;padding:10px 14px 10px 10px;background:#F2EFE8}.rc-cb img{width:96px;height:72px;object-fit:cover;object-position:50% 40%;border-radius:8px;flex:none;background:#fff}.rc-cb.j img{object-position:15% 35%}.rc-cb p{margin:0;font-size:14.5px}
 @media(prefers-reduced-motion:reduce){.rc-hs.s i{animation:none}}
+/* layout fix: wheels inside two-column rows stack */
+.dx-two>*,.dx-three>*{min-width:0}
+.dx-two .px-ex-wrap,.dx-three .px-ex-wrap{grid-template-columns:1fr !important}
+.dx-two .px-wheel,.dx-three .px-wheel{position:static;max-width:300px;width:100%;margin:0 auto}
 </style>
 </head>
 <body class="sc-page sc-page--cp">
@@ -1590,7 +1594,7 @@ PAGES['rp-tsra']=function(){
 /* ---------- TSRA details: fill these in as the school confirms them ---------- */
 /* Leave a value as '' and the page shows a "To be added" mark in its place. */
 var TSRA={
- cpCoord:'Mr Sylvester Wellington',      /* CP coordinator: */
+ cpCoord:'Mr Sylvester Wellington',      /* CP coordinator: name and school email */
  rpCoord:'Mr Akshay Wankhade', /* RP coordinator, if different from the CP coordinator */
  research:'Mr Akshay Wankhade', /* research support and library */
  ppsLead:'Ms Mythily Iyengar',      /* PPS teacher */
@@ -1600,7 +1604,7 @@ var TSRA={
  libEmail:'library@tsrahyderabad.com',
  calendar:'',     /* Link to the CP internal calendar, when published */
  policies:{integrity:'',assessment:'',language:'',inclusion:'',admissions:''}, /* links to TSRA policy pages or PDFs */
- email:{cp:'dpcpcoordinator@tsrahyderabad.com',rp:'akshayprakash.wankhade@tsrahyderabad.com',crs:'kankana.biswas@tsrahyderabad.com',ce:'amit.chakraborty@tsrahyderabad.com',pps:' mythily.iyengar@tsrahyderabad.com',lcs:'pallavi.kumari@tsrahyderabad.com'}, /* school email for each contact; leave '' until confirmed */
+ email:{cp:'dpcpcoordinator@tsrahyderabad.com',rp:'',crs:'kankana.biswas@tsrahyderabad.com',ce:'amit.chakraborty@tsrahyderabad.com',pps:'mythily.iyengar@tsrahyderabad.com',lcs:'pallavi.kumari@tsrahyderabad.com'}, /* school email for each contact; leave '' until confirmed */
  /* School events shown on Calendar and milestones. One per line, e.g.
     {d:'2027-08-20',t:'CP information evening',c:'cp',n:'For students and parents'}
     c can be 'rp', 'pps', 'ce', 'lcs', 'crs' or 'cp'. Dates are YYYY-MM-DD. */
@@ -1643,6 +1647,8 @@ PAGES.parents=function(){
   ['Research support and library',tbd(TSRA.research)],
   ['Career-related study and providers',tbd(TSRA.crsLead)],
   ['Community engagement',tbd(TSRA.ceLead)],
+  ['Personal and professional skills',tbd(TSRA.ppsLead)],
+  ['Language and cultural studies',tbd(TSRA.lcsLead)],
   ['Research, sources and citing','The library: <a href="mailto:'+TSRA.libEmail+'">'+TSRA.libEmail+'</a>']]))+
  box('School policies','book',U([tlink(TSRA.policies.integrity,'Academic integrity policy'),tlink(TSRA.policies.assessment,'Assessment policy'),tlink(TSRA.policies.language,'Language policy'),tlink(TSRA.policies.inclusion,'Inclusion policy'),tlink(TSRA.policies.admissions,'Admissions policy')]))+
  box('Questions parents often ask','help',acc([
@@ -2733,7 +2739,7 @@ var CPQ=[
  ['What counts for LCS?','lcs','Your LCS lead explains the three areas (career, community, personal) and what counts towards guided and independent hours.'],
  ['My CRS course or provider','crs','Your CRS lead handles the course, the provider and any placements.'],
  ['I am going to miss a deadline','cp','Tell your supervisor and the CP coordinator as early as you can. The school’s assessment policy explains what happens next.']];
-function cpContactBox(compact){return box('Key contacts for the CP','users',(compact?'':P('Not sure who to ask? Start here. Names marked “to be added” will appear when the school confirms them.'))+kxCards(cpContacts())+(compact?'<p><a class="btn sm o" href="#contacts">'+ic('help')+'Who do I ask about…?</a></p>':''))}
+function cpContactBox(compact){return box('Key contacts for the CP','users',(compact?'':P('Not sure who to ask? Start here, or email the person who leads that part.'))+kxCards(cpContacts())+(compact?'<p><a class="btn sm o" href="#contacts">'+ic('help')+'Who do I ask about…?</a></p>':''))}
 function cpContactNote(k){var c=cpContacts().filter(function(x){return x.id===k})[0];if(!c)return'';return note('i','Your contact',(c.name?'<b>'+kxEsc(c.name)+'</b>, ':'')+c.role+'. '+c.about+' Email: '+kxMail(c.email)+'. See all <a href="#contacts">key contacts</a>.')}
 PAGES.contacts=function(){
  return head('contacts','Key contacts','Who to ask about each part of the CP, and how to get the most from their help.','<a href="#framework">The CP framework</a>')+
