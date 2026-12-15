@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free &amp; open-access databases · Learners Cove · The Shri Ram Academy</title>
+<meta name="description" content="Search and filter free, open-access databases for research: journals, books, data, archives and images for PYP, MYP, DP and CP students and teachers at The Shri Ram Academy.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#17231D;
+  --forest:#1E3A31;
+  --forest-deep:#132720;
+  --maroon:#8C1D2F;
+  --maroon-dark:#6B1523;
+  --gold:#C6A15B;
+  --paper:#FBFAF7;
+  --paper-2:#F2EFE8;
+  --line:#DCD6C9;
+  --muted:#5C6660;
+  --white:#fff;
+
+  --display:'Fraunces',Georgia,serif;
+  --body:'Karla',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+
+  --wrap:1180px;
+  --r:3px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:1.15;margin:0}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--maroon);margin:0 0 10px}
+.eyebrow.on-dark{color:var(--gold)}
+
+/* ---------- utility bar ---------- */
+.util{background:var(--forest-deep);color:#D8E0DA;font-size:12.5px}
+.util .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;min-height:38px;padding-top:6px;padding-bottom:6px}
+.util-links{display:flex;flex-wrap:wrap;gap:16px;font-family:var(--mono);letter-spacing:.04em}
+.util-links a:hover{color:var(--gold)}
+.util .socials{display:flex;gap:12px}
+.util .socials a{width:22px;height:22px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.22);border-radius:50%}
+.util .socials a:hover{background:var(--gold);border-color:var(--gold);color:var(--forest-deep)}
+.util .socials svg{width:11px;height:11px;fill:currentColor}
+
+/* ---------- masthead ---------- */
+.masthead{background:var(--white);border-bottom:1px solid var(--line)}
+.masthead .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:26px;padding-bottom:26px}
+.brand{display:flex;align-items:center;gap:20px}
+.logo{height:86px;width:auto;flex:none}
+.brand .rule{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
+@media(max-width:520px){.logo{height:48px}}
+.brand h1{font-size:clamp(26px,3vw,34px);letter-spacing:-.015em}
+.brand .sub{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.badges{display:flex;gap:10px;align-items:center}
+.badge{border:1px solid var(--line);padding:7px 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.badge strong{color:var(--maroon);font-weight:600}
+
+/* ---------- nav ---------- */
+.nav{background:var(--maroon);position:sticky;top:0;z-index:60}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.menu{display:flex;list-style:none;margin:0;padding:0}
+.menu>li{position:relative}
+.menu>li>a,.menu>li>button{display:block;padding:14px 16px;color:#fff;font-weight:600;font-size:14px;letter-spacing:.02em;background:none;border:0;font-family:var(--body);cursor:pointer}
+.menu>li:hover>a,.menu>li:hover>button,.menu>li.open>a,.menu>li.open>button{background:var(--maroon-dark)}
+.drop{position:absolute;left:0;top:100%;min-width:250px;background:var(--white);border:1px solid var(--line);border-top:3px solid var(--gold);box-shadow:0 18px 40px rgba(19,39,32,.16);padding:8px 0;display:none;z-index:5}
+.menu>li:hover .drop,.menu>li.open .drop{display:block}
+.drop .grp{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);padding:11px 18px 5px;border-top:1px solid var(--paper-2)}
+.drop .grp:first-child{border-top:0}
+.drop a{display:block;padding:7px 18px;font-size:14px;color:var(--ink)}
+.drop a:hover{background:var(--paper-2);color:var(--maroon)}
+.navcta{color:#fff;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,.45);padding:8px 14px}
+.navcta:hover{background:var(--gold);border-color:var(--gold);color:var(--forest-deep)}
+.burger{display:none;background:none;border:0;color:#fff;padding:14px 16px;font-size:20px;cursor:pointer}
+
+/* ---------- hero ---------- */
+
+.hero::after{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:0.85fr 1.15fr;gap:48px;padding-top:64px;padding-bottom:64px;align-items:center}
+.hero h2{font-size:clamp(34px,4.6vw,54px);letter-spacing:-.02em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero h2 em{font-style:italic;color:var(--gold)}
+.hero p{color:#C3D0C9;max-width:44ch;margin:18px 0 0;font-size:16.5px}
+.hero-meta{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
+.hero-meta div{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#93A69C}
+.hero-meta b{display:block;font-family:var(--display);font-size:22px;letter-spacing:0;color:#fff;text-transform:none;margin-top:4px}
+
+/* search panel */
+.search{background:var(--white);color:var(--ink);border-top:6px solid var(--gold);box-shadow:0 28px 60px rgba(0,0,0,.28)}
+.tabs{display:flex;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:1;background:var(--paper-2);border:0;border-right:1px solid var(--line);padding:17px 10px;font-family:var(--body);font-weight:700;font-size:14px;letter-spacing:.03em;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tabs button:last-child{border-right:0}
+.tabs button[aria-selected="true"]{background:var(--white);color:var(--maroon);box-shadow:inset 0 -3px 0 var(--maroon)}
+.panel{padding:30px 28px 28px}
+.panel[hidden]{display:none}
+.field{display:flex;gap:0;border:2px solid var(--line)}
+.field select{border:0;border-right:1px solid var(--line);background:var(--paper-2);font-family:var(--mono);font-size:13.5px;padding:0 16px;color:var(--ink)}
+.field input{flex:1;border:0;padding:20px 18px;font-family:var(--body);font-size:18px;min-width:0}
+.field button{border:0;background:var(--maroon);color:#fff;padding:0 34px;font-weight:700;font-size:16px;letter-spacing:.02em;cursor:pointer}
+.field button:hover{background:var(--maroon-dark)}
+.radios{display:flex;gap:22px;margin-top:16px;font-size:14px;color:var(--muted)}
+.radios label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.panel .hint{margin:18px 0 0;font-size:14px;color:var(--muted)}
+.panel .hint a{color:var(--maroon);font-weight:600;border-bottom:1px solid var(--line)}
+.quicklinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.quicklinks a{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:6px 10px;color:var(--muted)}
+.quicklinks a:hover{border-color:var(--maroon);color:var(--maroon)}
+
+/* ---------- shelf (signature) ---------- */
+.shelf-sec{background:var(--paper-2);border-bottom:1px solid var(--line);padding:44px 0 0}
+.shelf-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.shelf-head h2{font-size:26px}
+.shelf-head p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.shelf{display:flex;align-items:flex-end;gap:5px;overflow-x:auto;padding-bottom:0}
+.spine{flex:1;min-width:60px;border-radius:2px 2px 0 0;color:#fff;padding:14px 8px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;align-items:center;text-align:center;transition:transform .18s ease}
+.spine:hover{transform:translateY(-10px)}
+.spine .n{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:.04em}
+.spine .l{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.92;margin-bottom:8px}
+.wings-sec{padding:60px 0;background:var(--white);border-bottom:1px solid var(--line)}
+.wings-head{text-align:center;max-width:60ch;margin:0 auto 34px}
+.wings-head h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.02em}
+.wings-head h2 em{font-style:italic;color:var(--maroon)}
+.wings-head p{color:var(--muted);margin:14px 0 0}
+.wings{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.wing{position:relative;display:block;border-radius:26px;overflow:hidden;aspect-ratio:3/4.2;background:#2A3A33;isolation:isolate}
+.wing .photo{position:absolute;inset:0;background-image:var(--img);background-size:cover;background-position:center;background-color:#2A3A33}
+.wing .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.55) 68%,rgba(0,0,0,.82));z-index:1}
+.wing .hill{position:absolute;left:-6%;right:-6%;bottom:0;height:52%;background:var(--tint);border-radius:50% 50% 0 0/100% 100% 0 0;transform:translateY(34%);transition:transform .38s cubic-bezier(.22,.61,.36,1);z-index:2}
+.wing:hover .hill,.wing:focus-visible .hill{transform:translateY(2%)}
+.wing .cap{position:absolute;left:0;right:0;bottom:86px;z-index:3;text-align:center;color:#fff;padding:0 20px}
+.wing .cap h3{font-family:var(--body);font-weight:700;font-size:clamp(26px,3vw,34px);text-transform:uppercase;letter-spacing:.03em;color:#fff;margin:0 0 12px}
+.wing .cap .gr{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#fff;opacity:.95}
+.wing .cap .tag{font-family:var(--display);font-style:italic;font-size:16px;color:#fff;margin-top:12px;opacity:0;transform:translateY(6px);transition:opacity .3s ease .06s,transform .3s ease .06s}
+.wing:hover .cap .tag,.wing:focus-visible .cap .tag{opacity:1;transform:translateY(0)}
+.wing .arrow{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:4;width:80px;height:42px;border-radius:21px;background:rgba(255,255,255,.88);color:#17231D;display:grid;place-items:center;font-size:19px;transition:background .28s ease,color .28s ease}
+.wing:hover .arrow,.wing:focus-visible .arrow{background:var(--gold);color:var(--forest-deep)}
+.winglinks{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:24px}
+.winglinks ul{list-style:none;margin:0;padding:0 4px}
+.winglinks li{border-top:1px dotted var(--line)}
+.winglinks li:first-child{border-top:0}
+.winglinks a{display:block;padding:8px 0;font-size:14px;color:var(--muted)}
+.winglinks a:hover{color:var(--maroon)}
+@media(max-width:860px){.wings,.winglinks{grid-template-columns:1fr}.wing{aspect-ratio:4/3.4}.winglinks{margin-top:8px}.winglinks ul{margin-bottom:18px}}
+.shelf-board{height:12px;background:linear-gradient(180deg,var(--maroon),var(--maroon-dark));margin-bottom:44px;box-shadow:0 6px 12px rgba(0,0,0,.12)}
+
+/* ---------- generic sections ---------- */
+section.pad{padding:60px 0}
+.sec-head{margin-bottom:26px}
+.sec-head h2{font-size:30px;letter-spacing:-.01em}
+.sec-head p{margin:8px 0 0;color:var(--muted);max-width:62ch}
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+
+.card{background:var(--white);border:1px solid var(--line);padding:22px}
+.card h3{font-size:19px;margin-bottom:12px}
+.card h3 a:hover{color:var(--maroon)}
+.linklist{list-style:none;margin:0;padding:0}
+.linklist li{border-top:1px dotted var(--line)}
+.linklist li:first-child{border-top:0}
+.linklist a{display:flex;justify-content:space-between;gap:10px;padding:8px 0;font-size:14.5px}
+.linklist a:hover{color:var(--maroon)}
+.linklist .tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);align-self:center}
+.viewall{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);border-bottom:1px solid var(--gold);padding-bottom:2px}
+
+.card.dark{background:var(--forest);border-color:var(--forest);color:#E6ECE8}
+.card.dark h3{color:#fff}
+.card.dark .linklist li{border-color:rgba(255,255,255,.14)}
+.card.dark a:hover{color:var(--gold)}
+.card.dark .viewall{color:var(--gold)}
+
+/* facilities */
+.fac{background:var(--white);border:1px solid var(--line);padding:20px;display:flex;gap:14px;align-items:flex-start}
+.fac .num{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em;padding-top:4px}
+.fac h4{font-size:16.5px;margin-bottom:5px}
+.fac p{margin:0;font-size:14px;color:var(--muted)}
+
+/* book of week */
+.botw{background:var(--forest-deep);color:#E6ECE8;padding:60px 0}
+.botw .wrap{display:grid;grid-template-columns:230px 1fr;gap:40px;align-items:center}
+.cover{aspect-ratio:2/3;background:linear-gradient(155deg,var(--maroon),var(--maroon-dark) 60%,#4A101C);border-left:8px solid var(--gold);padding:26px 20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.cover .t{font-family:var(--display);font-size:24px;color:#fff;line-height:1.1}
+.cover .a{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.botw h2{color:#fff;font-size:30px;margin-bottom:14px}
+.botw p{color:#B9C7BF;max-width:60ch}
+.botw .meta{display:flex;gap:24px;margin-top:20px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8FA398}
+.btn{display:inline-block;margin-top:22px;background:var(--gold);color:var(--forest-deep);padding:12px 22px;font-weight:700;font-size:14px}
+.btn:hover{background:#fff}
+
+/* testimonials */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.quote{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--gold);padding:22px;cursor:pointer;text-align:left;font:inherit}
+.quote blockquote{margin:0;font-family:var(--display);font-size:17px;line-height:1.45}
+.quote .who{margin-top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.quote:hover{border-color:var(--maroon)}
+
+dialog{border:0;border-top:5px solid var(--maroon);max-width:600px;width:92%;padding:32px;background:var(--paper)}
+dialog::backdrop{background:rgba(19,39,32,.6)}
+dialog h3{font-size:22px;margin-bottom:6px}
+dialog .who{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--maroon);margin-bottom:16px}
+dialog p{font-size:15.5px}
+dialog button{margin-top:20px;background:var(--maroon);color:#fff;border:0;padding:11px 20px;font-family:var(--body);font-weight:700;cursor:pointer}
+
+/* hours */
+.hours{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hours table{width:100%;border-collapse:collapse;font-size:14.5px}
+.hours th,.hours td{text-align:left;padding:11px 0;border-bottom:1px dotted var(--line)}
+.hours th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.hours td:last-child{text-align:right;font-family:var(--mono);font-size:13px}
+
+/* footer */
+footer{background:var(--forest-deep);color:#B9C7BF;padding:56px 0 0}
+footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1.1fr;gap:40px}
+footer h3{color:#fff;font-size:19px;margin-bottom:14px}
+footer p{font-size:14.5px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{padding:6px 0;font-size:14.5px;border-bottom:1px solid rgba(255,255,255,.08)}
+footer a:hover{color:var(--gold)}
+footer address{font-style:normal;font-size:14.5px;line-height:1.8}
+.legal{margin-top:44px;border-top:1px solid rgba(255,255,255,.12);padding:18px 0;font-family:var(--mono);font-size:11px;letter-spacing:.06em;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#7E9188}
+
+@media(max-width:960px){
+  .hero .wrap{grid-template-columns:1fr;gap:34px}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .quotes{grid-template-columns:1fr 1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .burger{display:block}
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--maroon-dark);max-height:70vh;overflow:auto}
+  .menu.show{display:flex}
+  .drop{position:static;display:none;border:0;border-top:2px solid var(--gold);box-shadow:none;background:rgba(0,0,0,.18)}
+  .drop a,.drop .grp{color:#fff}
+  .drop a:hover{background:rgba(0,0,0,.25)}
+  .menu>li.open .drop{display:block}
+  .menu>li:hover .drop{display:none}
+  .menu>li.open .drop{display:block}
+  .navcta{display:none}
+  .g3,.g2,.g4,.quotes,footer .cols,.botw .wrap{grid-template-columns:1fr}
+  .badges{display:none}
+  .botw .wrap{gap:26px}
+  .cover{max-width:200px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+
+/* ---------- databases page ---------- */
+.pagehero{background:linear-gradient(90deg,rgba(19,39,32,.94) 0%,rgba(19,39,32,.82) 45%,rgba(19,39,32,.58) 100%),url(landing.jpg) center/cover no-repeat,var(--forest);color:#EDF1EE;position:relative;overflow:hidden}
+@media(max-width:960px){.pagehero{background:linear-gradient(rgba(19,39,32,.86),rgba(19,39,32,.86)),url(landing.jpg) center/cover no-repeat,var(--forest)}}
+.pagehero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px);pointer-events:none}
+.pagehero .wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:50px}
+.crumbs{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#93A69C;margin-bottom:20px}
+.crumbs a:hover{color:var(--gold)}
+.crumbs span{margin:0 8px;opacity:.6}
+.pagehero h2{font-size:clamp(32px,4.4vw,50px);letter-spacing:-.02em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.pagehero h2 em{font-style:italic;color:var(--gold)}
+.pagehero .lede{color:#C3D0C9;max-width:62ch;margin:16px 0 0;font-size:16.5px}
+.dbsearch{margin-top:28px;max-width:660px;display:flex;background:var(--white);border-top:5px solid var(--gold);box-shadow:0 22px 48px rgba(0,0,0,.25)}
+.dbsearch input{flex:1;min-width:0;border:0;padding:18px 20px;font-family:var(--body);font-size:17px;color:var(--ink)}
+.dbsearch input:focus{outline:2px solid var(--maroon);outline-offset:-2px}
+.dbsearch button{border:0;background:var(--maroon);color:#fff;padding:0 26px;font-weight:700;font-size:15px;cursor:pointer}
+.dbsearch button:hover{background:var(--maroon-dark)}
+.dbbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);background:var(--white);padding:9px 14px;cursor:pointer;color:var(--muted)}
+.chip:hover{border-color:var(--maroon);color:var(--maroon)}
+.chip[aria-pressed="true"]{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.dbcount{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.dbgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.db{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--maroon);padding:22px 22px 20px;display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease}
+.db:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(23,35,29,.10)}
+.db .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.db .no{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--gold)}
+.db .cat{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:4px 8px;background:var(--paper-2)}
+.db h3{font-size:21px;margin-bottom:4px}
+.db .also{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+.db p{margin:8px 0 18px;font-size:14.5px;color:var(--muted);flex:1}
+.db .open{align-self:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);border-bottom:1px solid var(--gold);padding-bottom:2px}
+.db .open:hover{color:var(--maroon-dark)}
+.db[data-cat="Exam practice"]{border-top-color:var(--gold)}
+.db[data-cat="IB subject resources"]{border-top-color:var(--forest)}
+.db[data-cat="Arts"]{border-top-color:#A8452F}
+.db[data-cat="Academic Integrity"]{border-top-color:#556B5E}
+.dbempty{display:none;text-align:center;padding:46px 20px;border:1px dashed var(--line);background:var(--white);color:var(--muted)}
+.dbempty.show{display:block}
+.dbhelp{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:50px 0}
+.dbhelp .g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:960px){.dbgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.dbgrid,.dbhelp .g2{grid-template-columns:1fr}.dbsearch button{padding:0 18px}}
+
+/* ---------- content pages ---------- */
+.pagehero{border-bottom:6px solid var(--tint,var(--gold))}
+.pagehero .wrap{padding-bottom:54px}
+.wingnav{background:var(--white);border-bottom:1px solid var(--line)}
+.wingnav .wrap{display:flex;align-items:center;overflow-x:auto}
+.wingnav .lbl{padding:15px 18px 15px 0;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.wingnav a{padding:15px 18px;font-weight:700;font-size:14px;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
+.wingnav a:hover{color:var(--maroon)}
+.wingnav a[aria-current="page"]{color:var(--maroon);border-bottom-color:var(--maroon)}
+.sec-alt{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-white{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.card>p{font-size:14.5px;color:var(--muted);margin:0}
+.card.dark>p{color:#C9D6CE}
+.prose p{max-width:68ch;margin:0 0 14px}
+.prose h3{font-size:21px;margin:26px 0 10px}
+.prose ul{margin:0 0 14px;padding-left:20px;max-width:68ch}
+.prose li{margin-bottom:6px}
+.stat{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--maroon);padding:20px}
+.stat b{display:block;font-family:var(--display);font-size:34px;color:var(--maroon);line-height:1.1;font-weight:600}
+.stat span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.stat p{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:14px}
+.steps li{counter-increment:s;display:flex;gap:18px;background:var(--white);border:1px solid var(--line);padding:18px 20px}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:13px;color:var(--gold);letter-spacing:.1em;padding-top:3px}
+.steps h4{font-size:17.5px;margin-bottom:4px}
+.steps p{margin:0;font-size:14.5px;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+.dt{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line);font-size:14.5px}
+.dt th,.dt td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.dt th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--paper-2);font-weight:500}
+.dt td:first-child{font-weight:700;color:var(--ink)}
+.dt td{color:var(--muted)}
+.faq details{background:var(--white);border:1px solid var(--line);margin-bottom:10px}
+.faq summary{cursor:pointer;padding:16px 20px;font-family:var(--display);font-weight:600;font-size:17px}
+.faq details[open] summary{color:var(--maroon)}
+.faq details p{margin:0;padding:0 20px 18px;color:var(--muted);font-size:14.5px}
+.callout{border-left:4px solid var(--gold);background:var(--white);padding:18px 22px;margin:22px 0}
+.callout h4{font-size:17px;margin-bottom:6px}
+.callout p{margin:0;color:var(--muted);font-size:14.5px}
+.ctaband{background:var(--forest-deep);color:#E6ECE8;padding:46px 0}
+.ctaband .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.ctaband h2{color:#fff;font-size:26px}
+.ctaband p{margin:6px 0 0;color:#B9C7BF;max-width:60ch}
+.ctaband .btn{margin-top:0}
+.cols2{display:grid;grid-template-columns:1.15fr 1fr;gap:34px;align-items:start}
+.cite{background:var(--white);border-left:3px solid var(--gold);padding:12px 16px;margin:10px 0;font-size:15px}
+.cite small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.mono{font-family:var(--mono);font-size:13px;background:var(--white);border:1px solid var(--line);padding:14px 16px;word-break:break-word;color:var(--ink)}
+.tool{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--gold);padding:24px}
+.tool label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.tool input[type=text]{width:100%;border:2px solid var(--line);padding:12px 14px;font-family:var(--body);font-size:16px}
+.tool input[type=text]:focus{outline:2px solid var(--maroon);outline-offset:-2px}
+.checks label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:var(--paper);padding:13px 15px;margin:0 0 10px;cursor:pointer;font-family:var(--body);font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink)}
+.checks input{margin-top:4px;accent-color:var(--maroon)}
+.verdict{margin-top:16px;padding:16px 18px;border-left:4px solid var(--gold);background:var(--paper-2);font-size:15px}
+.verdict b{font-family:var(--display);font-size:19px;display:block;margin-bottom:4px}
+
+.wingnav.subbar{background:var(--paper-2)}
+.wingnav.subbar a{padding:11px 16px;font-size:13px;font-weight:600}
+.need{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--maroon);margin:0}
+.need summary{cursor:pointer;list-style:none;padding:18px 20px}
+.need summary::-webkit-details-marker{display:none}
+.need summary h3{font-size:18px;margin:0 0 6px}
+.need summary p{margin:0;font-size:14px;color:var(--muted)}
+.need summary .more{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);border-bottom:1px solid var(--gold)}
+.need[open] summary .more{color:var(--gold)}
+.need .inner{padding:0 20px 20px;border-top:1px dotted var(--line);font-size:14px;color:var(--muted)}
+.need .inner h4{font-size:15px;margin:14px 0 6px;color:var(--ink)}
+.need .inner .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.need .inner .tags span{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;background:var(--paper-2);color:var(--forest);padding:4px 8px}
+.need .inner p{margin:0 0 8px}
+.need .inner .warn{border-left:3px solid var(--gold);padding-left:12px;color:var(--ink)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);background:var(--white)}
+.four div{padding:18px;border-right:1px solid var(--line)}
+.four div:last-child{border-right:0}
+.four b{display:block;font-family:var(--display);font-size:18px;margin-bottom:4px}
+.four span{display:block;font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.four em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--maroon)}
+.tool textarea{width:100%;border:2px solid var(--line);padding:11px 13px;font-family:var(--body);font-size:15px;min-height:64px;resize:vertical}
+.tool textarea:focus{outline:2px solid var(--maroon);outline-offset:-2px}
+.pw{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--gold);padding:22px}
+.pw h3{font-size:20px;margin-bottom:6px}
+.pw h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:16px 0 6px;font-weight:500}
+.pw p{margin:0;font-size:14.5px;color:var(--muted)}
+.pw ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--muted)}
+.pw li{margin-bottom:4px}
+@media(max-width:960px){.four{grid-template-columns:repeat(2,1fr)}.four div:nth-child(2){border-right:0}.four div{border-bottom:1px solid var(--line)}}
+@media(max-width:560px){.four{grid-template-columns:1fr}.four div{border-right:0}}
+@media(max-width:960px){.cols2{grid-template-columns:1fr}}
+@media(max-width:760px){.steps li{flex-direction:column;gap:6px}}
+
+/* ---------- wing site shells ---------- */
+.pagehero{background-position:0 0,var(--hpos,center),0 0}
+.wingutil .wrap{justify-content:space-between}
+.wingutil .util-links a.cur{color:var(--gold);font-weight:700}
+.wingmast .badge{white-space:nowrap}
+.wingmast .badge:first-child strong{color:#fff}
+body.w-primary .nav{background:#8C1D2F}
+body.w-middle .nav{background:#1E3A31}
+body.w-senior .nav{background:#7A5A1E}
+body[class^="w-"] .nav .menu>li>a:hover,body[class^="w-"] .nav .menu>li>button:hover,body[class^="w-"] .nav .menu>li.open>button{background:rgba(0,0,0,.22)}
+body[class^="w-"] .nav .menu>li.cur>a,body[class^="w-"] .nav .menu>li.cur>button{box-shadow:inset 0 -3px 0 var(--gold)}
+body.w-middle .wingnav a:hover,body.w-middle .wingnav a[aria-current="page"]{color:#1E3A31;border-bottom-color:#1E3A31}
+body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{color:#7A5A1E;border-bottom-color:#7A5A1E}
+.otherwings{background:var(--paper-2);border-top:1px solid var(--line);padding:26px 0}
+.otherwings .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch}
+.otherwings .lbl{flex:1 0 100%;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.otherwings a{flex:1 1 200px;background:var(--white);border:1px solid var(--line);border-left:5px solid var(--c,var(--maroon));padding:14px 18px;display:block;transition:transform .18s ease,box-shadow .18s ease}
+.otherwings a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(23,35,29,.10)}
+.otherwings b{display:block;font-family:var(--display);font-size:18px;color:var(--ink)}
+.otherwings span{font-size:13px;color:var(--muted)}
+</style>
+<style>
+/* ---------- open-access databases page ---------- */
+.oa-hero .wrap{padding-bottom:46px}
+.oa-search{margin-top:26px;max-width:720px;display:flex;background:var(--white);border-top:5px solid var(--gold);box-shadow:0 22px 48px rgba(0,0,0,.25)}
+.oa-search label{position:absolute;left:-9999px}
+.oa-search input{flex:1;min-width:0;border:0;padding:18px 20px;font-family:var(--body);font-size:17px;color:var(--ink)}
+.oa-search input:focus{outline:2px solid var(--maroon);outline-offset:-2px}
+.oa-search button{border:0;background:var(--maroon);color:#fff;padding:0 24px;font-weight:700;font-size:15px;cursor:pointer;font-family:var(--body)}
+.oa-search button:hover{background:var(--maroon-dark)}
+.oa-stats{display:flex;gap:30px;margin-top:24px;flex-wrap:wrap}
+.oa-stats div{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#93A69C}
+.oa-stats b{display:block;font-family:var(--display);font-size:26px;letter-spacing:0;color:#fff;text-transform:none;margin-bottom:2px;font-weight:600}
+
+/* pathways */
+.paths{background:var(--white);border-bottom:1px solid var(--line);padding:34px 0 30px}
+.paths-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.paths-head h2{font-size:24px}
+.paths-head p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.pathbtns{display:flex;flex-wrap:wrap;gap:10px}
+.pathbtn{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--gold);padding:11px 16px;font-family:var(--body);font-weight:700;font-size:14.5px;color:var(--ink);cursor:pointer;text-align:left;transition:transform .15s ease,box-shadow .15s ease}
+.pathbtn small{display:block;font-family:var(--mono);font-weight:500;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.pathbtn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(23,35,29,.10)}
+.pathbtn[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);border-left-color:var(--gold);color:#fff}
+.pathbtn[aria-pressed="true"] small{color:var(--gold)}
+.pathpanel{margin-top:18px;background:var(--forest-deep);color:#DCE5DF;padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start}
+.pathpanel[hidden]{display:none}
+.pathpanel h3{color:#fff;font-size:19px;margin-bottom:8px}
+.pathpanel ol{margin:0;padding-left:20px;font-size:14.5px}
+.pathpanel li{margin-bottom:4px}
+.pathpanel .x{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;cursor:pointer}
+.pathpanel .x:hover{background:var(--gold);border-color:var(--gold);color:var(--forest-deep)}
+
+/* browse layout */
+.browse{padding:40px 0 60px}
+.browse .wrap{display:grid;grid-template-columns:270px 1fr;gap:30px;align-items:start}
+.filters{position:sticky;top:64px;background:var(--white);border:1px solid var(--line);border-top:4px solid var(--maroon);padding:18px 18px 20px;max-height:calc(100vh - 80px);overflow:auto}
+.filters h2{font-size:19px;margin-bottom:4px}
+.fgroup{border-top:1px dotted var(--line);padding-top:14px;margin-top:14px}
+.fgroup:first-of-type{border-top:0;margin-top:6px;padding-top:6px}
+.flabel{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);margin-bottom:8px}
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.fchip{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);background:var(--paper);padding:7px 10px;cursor:pointer;color:var(--muted)}
+.fchip:hover{border-color:var(--maroon);color:var(--maroon)}
+.fchip[aria-pressed="true"]{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.filters select{width:100%;border:2px solid var(--line);background:var(--paper);padding:10px 12px;font-family:var(--body);font-size:15px;color:var(--ink)}
+.toggle{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin:0 0 8px;cursor:pointer}
+.toggle input{margin-top:4px;accent-color:var(--maroon);width:16px;height:16px;flex:none}
+.freset{margin-top:16px;width:100%;background:none;border:1px solid var(--line);padding:10px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);cursor:pointer}
+.freset:hover{border-color:var(--maroon)}
+.ftoggle{display:none;width:100%;background:var(--maroon);color:#fff;border:0;padding:13px 16px;font-weight:700;font-family:var(--body);font-size:15px;cursor:pointer;margin-bottom:14px;text-align:left}
+
+.rbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.rcount{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.rcount b{color:var(--maroon);font-size:14px}
+.ractions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ractions select{border:1px solid var(--line);background:var(--white);padding:8px 10px;font-family:var(--body);font-size:14px}
+.ghost{background:var(--white);border:1px solid var(--line);padding:8px 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--maroon);cursor:pointer}
+.ghost:hover{border-color:var(--maroon)}
+.activef{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 16px}
+.activef button{background:var(--paper-2);border:0;padding:6px 10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--forest);cursor:pointer}
+.activef button:hover{background:var(--line)}
+.activef button::after{content:" \00d7";color:var(--maroon);font-weight:700}
+
+.oagrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.oadivider{grid-column:1/-1;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+.oa{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--maroon);padding:20px 20px 16px;display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease;position:relative}
+.oa:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(23,35,29,.10)}
+.oa[data-t="Books & e-texts"]{border-top-color:var(--forest)}
+.oa[data-t="Data & statistics"]{border-top-color:var(--gold)}
+.oa[data-t="Primary sources & archives"]{border-top-color:#A8452F}
+.oa[data-t="Images, art & media"]{border-top-color:#556B5E}
+.oa[data-t="Open textbooks & courses"]{border-top-color:#2F6B7A}
+.oa[data-t="Reference"]{border-top-color:#7A5A1E}
+.oa[data-t="Reports & policy"]{border-top-color:#5B4A7A}
+.oa .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.oa .cat{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:4px 8px;background:var(--paper-2)}
+.oa .flags{display:flex;gap:5px;flex-wrap:wrap}
+.flag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:4px 7px;font-weight:700}
+.flag.pick{background:var(--gold);color:var(--forest-deep)}
+.flag.in{background:#FFF4E5;color:#8A4B08;border:1px solid #F0D3A8}
+.flag.acc{background:var(--paper-2);color:var(--forest)}
+.oa h3{font-size:21px;margin:0 36px 2px 0}
+.oa .full{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted);margin-bottom:6px}
+.oa .lv{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}
+.oa .lv span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;padding:3px 6px;border:1px solid var(--line);color:var(--muted)}
+.oa .lv span.on{background:var(--forest);border-color:var(--forest);color:#fff}
+.oa p.d{margin:10px 0 12px;font-size:14.5px;color:var(--muted)}
+.oa .good{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 12px}
+.oa .good span{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--maroon);background:#F7ECEE;padding:3px 7px}
+.oa .good span.sub{color:var(--forest);background:var(--paper-2)}
+.oa details{border-top:1px dotted var(--line);padding-top:8px;margin:0 0 12px}
+.oa summary{cursor:pointer;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--forest);list-style:none}
+.oa summary::-webkit-details-marker{display:none}
+.oa summary::before{content:"+ ";color:var(--gold);font-weight:700}
+.oa details[open] summary::before{content:"\2212  "}
+.oa details p{margin:8px 0 0;font-size:13.5px;color:var(--ink);background:var(--paper);border-left:3px solid var(--gold);padding:10px 12px}
+.oa .foot{margin-top:auto;display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding-top:4px}
+.oa .open{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);border-bottom:1px solid var(--gold);padding-bottom:2px}
+.oa .open:hover{color:var(--maroon-dark)}
+.oa .inside{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--forest);border-bottom:1px dotted var(--forest);padding-bottom:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oa .inside:hover{color:var(--maroon)}
+.star{position:absolute;top:44px;right:16px;width:34px;height:34px;border:1px solid var(--line);background:var(--white);cursor:pointer;display:grid;place-items:center;color:var(--muted);font-size:17px;line-height:1}
+.star:hover{border-color:var(--gold);color:var(--gold)}
+.star[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--forest-deep)}
+.oaempty{display:none;text-align:center;padding:46px 20px;border:1px dashed var(--line);background:var(--white);color:var(--muted)}
+.oaempty.show{display:block}
+.oaempty button{margin-top:12px}
+
+/* topic launcher */
+.launch{background:var(--forest);color:#E6ECE8;padding:50px 0}
+.launch .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.launch h2{color:#fff;font-size:28px}
+.launch p{color:#B9C7BF;max-width:52ch}
+.launch .row{display:flex;margin-top:18px;background:var(--white);border-top:4px solid var(--gold)}
+.launch .row input{flex:1;min-width:0;border:0;padding:15px 16px;font-family:var(--body);font-size:16px;color:var(--ink)}
+.launch .row label{position:absolute;left:-9999px}
+.launch .note{font-size:13.5px;margin-top:10px;color:#93A69C}
+.launchlist{background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.12);padding:16px 18px;min-height:120px}
+.launchlist h3{color:var(--gold);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-bottom:10px}
+.launchlist ul{list-style:none;margin:0;padding:0;columns:2;column-gap:20px}
+.launchlist li{break-inside:avoid;border-bottom:1px solid rgba(255,255,255,.08)}
+.launchlist a{display:flex;justify-content:space-between;gap:8px;padding:8px 0;font-size:14.5px;color:#fff}
+.launchlist a span{color:var(--gold)}
+.launchlist a:hover{color:var(--gold)}
+.launchlist .empty{color:#93A69C;font-size:14px;margin:0}
+
+/* explainers */
+.oacards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.oacards .card h3{font-size:18px}
+.oacards .card p{font-size:14px;color:var(--muted);margin:0}
+.paywall{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.paywall li{counter-increment:p;background:var(--white);border:1px solid var(--line);padding:16px 18px 16px 58px;position:relative;font-size:14.5px;color:var(--muted)}
+.paywall li::before{content:counter(p,decimal-leading-zero);position:absolute;left:18px;top:16px;font-family:var(--mono);color:var(--gold);font-size:13px;letter-spacing:.1em}
+.paywall b{display:block;color:var(--ink);font-family:var(--display);font-size:17px;margin-bottom:3px}
+.paywall a{color:var(--maroon);border-bottom:1px solid var(--gold)}
+.dod{background:var(--white);border:1px solid var(--line);border-left:5px solid var(--gold);padding:18px 20px;margin-top:22px}
+.dod .eyebrow{margin-bottom:4px}
+.dod h3{font-size:20px;margin-bottom:4px}
+.dod p{margin:0 0 10px;color:var(--muted);font-size:14.5px}
+
+/* shortlist */
+.listfab{position:fixed;right:20px;bottom:20px;z-index:70;background:var(--maroon);color:#fff;border:0;padding:13px 18px;font-weight:700;font-family:var(--body);font-size:14.5px;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center}
+.listfab b{background:var(--gold);color:var(--forest-deep);min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+.listfab:hover{background:var(--maroon-dark)}
+.drawer{position:fixed;inset:0;z-index:80;display:none}
+.drawer.show{display:block}
+.drawer .scrim{position:absolute;inset:0;background:rgba(19,39,32,.55)}
+.drawer .panel2{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--paper);border-left:5px solid var(--gold);padding:24px 22px;overflow:auto;display:flex;flex-direction:column}
+.drawer h2{font-size:24px}
+.drawer .sub{color:var(--muted);font-size:14px;margin:6px 0 16px}
+.drawer ul{list-style:none;margin:0 0 16px;padding:0}
+.drawer li{background:var(--white);border:1px solid var(--line);padding:12px 14px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.drawer li a{font-weight:700}
+.drawer li a:hover{color:var(--maroon)}
+.drawer li small{display:block;color:var(--muted);font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;margin-top:2px}
+.drawer li button{background:none;border:0;color:var(--maroon);cursor:pointer;font-size:18px;line-height:1}
+.drawer .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.drawer .acts button{flex:1}
+.drawer .close{position:absolute;top:16px;right:16px;background:none;border:0;font-size:24px;cursor:pointer;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--forest-deep);color:#fff;padding:12px 18px;font-size:14px;z-index:90;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;border-left:4px solid var(--gold)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:1060px){.oagrid{grid-template-columns:1fr}.oacards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){
+  .browse .wrap{grid-template-columns:1fr}
+  .filters{position:static;max-height:none;display:none}
+  .filters.show{display:block}
+  .ftoggle{display:block}
+  .launch .wrap{grid-template-columns:1fr}
+  .pathpanel{grid-template-columns:1fr}
+  .paywall{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .oacards{grid-template-columns:1fr}
+  .launchlist ul{columns:1}
+  .oa-search button{padding:0 16px}
+  .oa-stats{gap:20px}
+  .listfab{right:12px;bottom:12px}
+}
+@media print{.util,.nav,.filters,.ftoggle,.listfab,.launch,.paths,.star,footer{display:none!important}.browse .wrap{grid-template-columns:1fr}.oa{break-inside:avoid}}
+
+.qhint{margin:0 0 14px;padding:10px 14px;border-left:4px solid var(--gold,#c9a227);background:#fffaf0;font-size:.95rem}
+.qhint a{font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- UTILITY BAR -->
+<div class="util">
+  <div class="wrap">
+    <nav class="util-links" aria-label="Quick links">
+      <a href="index.html#catalogue">Catalogue (OPAC)</a>
+      <a href="databases.html">Databases</a>
+      <a href="index.html#catalogue">eBooks &amp; Audiobooks</a>
+      <a href="index.html#downloads">Downloads</a>
+      <a href="index.html#remote">Remote access</a>
+      <a href="https://tsrahyderabad.com/">TSRA main site</a>
+    </nav>
+    <div class="socials" aria-label="Library social media">
+      <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 22v-9h3l1-4h-4V7c0-1 .3-1.6 1.8-1.6H17V2.1C16.7 2 15.6 2 14.4 2 11.9 2 10 3.5 10 6.6V9H7v4h3v9h3z"/></svg></a>
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2c2.7 0 3 0 4.1.1 1 0 1.7.2 2.3.5.6.2 1.1.5 1.6 1s.8 1 1 1.6c.3.6.4 1.3.5 2.3.1 1.1.1 1.4.1 4.1s0 3-.1 4.1c0 1-.2 1.7-.5 2.3-.2.6-.5 1.1-1 1.6s-1 .8-1.6 1c-.6.3-1.3.4-2.3.5-1.1.1-1.4.1-4.1.1s-3 0-4.1-.1c-1 0-1.7-.2-2.3-.5-.6-.2-1.1-.5-1.6-1s-.8-1-1-1.6c-.3-.6-.4-1.3-.5-2.3C2 15 2 14.7 2 12s0-3 .1-4.1c0-1 .2-1.7.5-2.3.2-.6.5-1.1 1-1.6s1-.8 1.6-1c.6-.3 1.3-.4 2.3-.5C8.6 2 8.9 2 12 2zm0 5a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM18.4 6.8a1.2 1.2 0 11-2.4 0 1.2 1.2 0 012.4 0z"/></svg></a>
+      <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 12s0-3.3-.4-4.9c-.2-.9-.9-1.6-1.8-1.8C19.2 5 12 5 12 5s-7.2 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 8.7 1 12 1 12s0 3.3.4 4.9c.2.9.9 1.6 1.8 1.8 1.6.3 8.8.3 8.8.3s7.2 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.5.4-4.8.4-4.8zM9.8 15.3V8.7l6 3.3-6 3.3z"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand">
+      <a href="index.html" aria-label="Learners Cove home">
+        <img class="logo" src="https://tsrahyderabad.com/wp-content/uploads/2025/11/Logo-768x391-2.png" width="768" height="391" alt="The Shri Ram Academy, Hyderabad">
+      </a>
+      <span class="rule" aria-hidden="true"></span>
+      <div>
+        <h1>Learners Cove <span style="font-weight:400;font-size:.72em;color:var(--muted)">(Library)</span></h1>
+        <div class="sub">The Shri Ram Academy &middot; Hyderabad</div>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge">An <strong>IB</strong> World School Library</span>
+      <span class="badge">Open <strong>8.00&ndash;15.00</strong> Mon&ndash;Fri</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">&#9776; Menu</button>
+    <ul class="menu" id="menu">
+      <li><a href="index.html#top">Home</a></li>
+      <li><button aria-expanded="false">Your Wing &#9662;</button>
+        <div class="drop">
+          <div class="grp">Primary Cove &middot; Nursery&ndash;Grade 5</div>
+          <a href="primary.html">Primary Cove home</a>
+          <a href="primary-borrowing.html">Borrowing &amp; library periods</a>
+          <a href="primary-digital.html">Digital picks</a>
+          <a href="primary-exhibition.html">PYP exhibition</a>
+          <a href="primary-parents.html">For parents</a>
+          <div class="grp">Middle Cove &middot; Grades 6&ndash;8</div>
+          <a href="middle.html">Middle Cove home</a>
+          <a href="middle-borrowing.html">Borrowing &amp; library periods</a>
+          <a href="middle-digital.html">Databases for MYP 1&ndash;3</a>
+          <a href="middle-sources.html">Judging a source</a>
+          <a href="middle-citing.html">Citing &amp; referencing</a>
+          <a href="middle-clubs.html">Readers&rsquo; club &amp; Book Week</a>
+          <div class="grp">Senior Cove &middot; Grade 9 and above</div>
+          <a href="senior.html">Senior Cove home</a>
+          <a href="senior-borrowing.html">Borrowing &amp; study spaces</a>
+          <a href="senior-databases.html">Databases</a>
+          <a href="senior-research.html">Research skills</a>
+          <a href="senior-projects.html">Projects &amp; Academic Integrity</a>
+          <div class="grp">CP Library &middot; Career-related Programme</div>
+          <a href="cp.html">CP Library home</a>
+          <a href="cp-reflective-project.html">Reflective project</a>
+          <a href="cp-databases.html">Databases for CP</a>
+          <a href="cp-pathways.html">Research by career area</a>
+        </div>
+      </li>
+      <li>
+        <button aria-expanded="false">Collections &#9662;</button>
+        <div class="drop">
+          <div class="grp">Print</div>
+          <a href="index.html#catalogue">Search the catalogue (OPAC)</a>
+          <a href="index.html#new">New arrivals</a>
+          <a href="#collections">Fiction &amp; picture books</a>
+          <a href="#collections">Non-fiction &amp; reference</a>
+          <a href="#collections">Magazines &amp; newspapers</a>
+          <a href="#collections">Home-Language collection</a>
+          <div class="grp">Digital</div>
+          <a href="index.html#catalogue">eBooks &amp; audiobooks</a>
+          <a href="databases.html">Subscribed databases</a>
+          <a href="open-access.html">Free &amp; open resources</a>
+          <a href="index.html#remote">Remote access from home</a>
+        </div>
+      </li>
+      <li>
+        <button aria-expanded="false">Inquiry Support &#9662;</button>
+        <div class="drop">
+          <div class="grp">By programme</div>
+          <a href="primary-exhibition.html">PYP units of inquiry</a>
+          <a href="senior-projects.html#pp">MYP personal project</a>
+          <a href="cp-reflective-project.html">Reflective project (CP)</a>
+          <a href="senior-projects.html#ee">Extended essay (DP)</a>
+          <div class="grp">Skills</div>
+          <a href="middle-citing.html">Citing &amp; referencing (Middle)</a>
+          <a href="senior-integrity.html">Academic Integrity &amp; citing (Senior)</a>
+          <a href="middle-sources.html">Judging a source (Middle)</a>
+          <a href="senior-research.html">Research skills (Senior)</a>
+          <div class="grp">Request</div>
+          <a href="index.html#inquiry">Book a librarian</a>
+          <a href="index.html#inquiry">Suggest a purchase</a>
+        </div>
+      </li>
+      <li>
+        <button aria-expanded="false">Services &#9662;</button>
+        <div class="drop">
+          <a href="index.html#services">For students</a>
+          <a href="index.html#services">For teachers</a>
+          <a href="index.html#services">For parents</a>
+          <a href="index.html#services">Borrowing &amp; renewals</a>
+          <a href="index.html#services">Class library periods</a>
+          <a href="index.html#services">Reading programmes</a>
+        </div>
+      </li>
+      <li>
+        <button aria-expanded="false">Spaces &#9662;</button>
+        <div class="drop">
+          <a href="index.html#facilities">Story corner</a>
+          <a href="index.html#facilities">Quiet reading room</a>
+          <a href="index.html#facilities">Inquiry pods</a>
+          <a href="index.html#facilities">Makerspace shelf</a>
+          <a href="index.html#facilities">Floor plan</a>
+          <a href="index.html#facilities">Shelf arrangement guide</a>
+        </div>
+      </li>
+      <li>
+        <button aria-expanded="false">About &#9662;</button>
+        <div class="drop">
+          <a href="#about">Introduction</a>
+          <a href="#about">Library team</a>
+          <a href="#rules">Rules &amp; copyright</a>
+          <a href="index.html#hours">Opening hours</a>
+          <a href="index.html#voices">What readers say</a>
+          <a href="#contact">Contact us</a>
+        </div>
+      </li>
+    </ul>
+    <a class="navcta" href="index.html#account">My account</a>
+  </div>
+</nav>
+
+
+<!-- PAGE HEADER -->
+<div class="pagehero oa-hero" id="top">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a><span>/</span><a href="databases.html">Databases</a><span>/</span>Free &amp; open access</div>
+    <p class="eyebrow on-dark">Library &middot; Free &amp; open resources</p>
+    <h2>Free &amp; <em>open-access</em> databases</h2>
+    <p class="lede">Research journals, books, data, archives and images that anyone can open, at school or at home, with no school login. Search, filter by programme and subject, and keep a list of the ones you need.</p>
+    <form class="oa-search" id="heroForm" role="search">
+      <label for="q">Search the databases</label>
+      <input id="q" type="search" placeholder="Try: climate data, poetry, history of India, chemistry&hellip;" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+    <div class="oa-stats" aria-label="At a glance">
+      <div><b id="stTotal">0</b>Free databases</div>
+      <div><b id="stIndia">0</b>Indian sources</div>
+      <div><b id="stDirect">0</b>Search straight in</div>
+      <div><b>8</b>IB subject groups</div>
+    </div>
+  </div>
+</div>
+
+<main>
+<!-- PATHWAYS -->
+<section class="paths" aria-labelledby="pathsTitle">
+  <div class="wrap">
+    <div class="paths-head">
+      <div><p class="eyebrow">Start here</p><h2 id="pathsTitle">What are you working on?</h2><p>Pick a task and the list narrows to the best ten places to start, with a short plan.</p></div>
+    </div>
+    <div class="pathbtns" id="pathBtns"></div>
+    <div class="pathpanel" id="pathPanel" hidden aria-live="polite">
+      <div><h3 id="pathTitle"></h3><ol id="pathSteps"></ol></div>
+      <button class="x" type="button" id="pathClose">Show all databases</button>
+    </div>
+  </div>
+</section>
+
+<!-- BROWSE -->
+<section class="browse" id="browse" aria-label="Browse databases">
+  <div class="wrap">
+    <div>
+      <button class="ftoggle" type="button" id="fToggle" aria-expanded="false" aria-controls="filters">&#9776; Filters</button>
+      <aside class="filters" id="filters" aria-label="Filters">
+        <h2>Filter</h2>
+        <div class="fgroup">
+          <span class="flabel" id="lvLbl">Programme</span>
+          <div class="fchips" id="fLevel" role="group" aria-labelledby="lvLbl"></div>
+        </div>
+        <div class="fgroup">
+          <label class="flabel" for="fSubject">IB subject group</label>
+          <select id="fSubject"></select>
+        </div>
+        <div class="fgroup">
+          <span class="flabel" id="tyLbl">Type of resource</span>
+          <div class="fchips" id="fType" role="group" aria-labelledby="tyLbl"></div>
+        </div>
+        <div class="fgroup">
+          <label class="flabel" for="fGood">Good for</label>
+          <select id="fGood"></select>
+        </div>
+        <div class="fgroup">
+          <span class="flabel">Show only</span>
+          <label class="toggle"><input type="checkbox" id="fIndia"> Indian sources</label>
+          <label class="toggle"><input type="checkbox" id="fOpen"> No account needed at all</label>
+          <label class="toggle"><input type="checkbox" id="fDirect"> Can search straight from this page</label>
+          <label class="toggle"><input type="checkbox" id="fSaved"> My list</label>
+        </div>
+        <button class="freset" type="button" id="fReset">Clear all filters</button>
+      </aside>
+    </div>
+
+    <div>
+      <div class="rbar">
+        <div class="rcount" id="rCount" aria-live="polite"></div>
+        <div class="ractions">
+          <label for="fSort" class="rcount">Sort</label>
+          <select id="fSort">
+            <option value="pick">Library picks first</option>
+            <option value="az">A to Z</option>
+            <option value="india">Indian sources first</option>
+          </select>
+          <button class="ghost" type="button" id="copyView">Copy link to this view</button>
+          <button class="ghost" type="button" id="surprise">Surprise me</button>
+        </div>
+      </div>
+      <p class="qhint" id="qHint" hidden></p>
+      <div class="activef" id="activeF"></div>
+      <div class="oagrid" id="grid"></div>
+      <div class="oaempty" id="empty">
+        <p><strong>Nothing matches yet.</strong> Try fewer words, or clear a filter.</p>
+        <button class="ghost" type="button" id="emptyReset">Clear all filters</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOPIC LAUNCHER -->
+<section class="launch" id="launch" aria-labelledby="launchTitle">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow on-dark">One topic, many databases</p>
+      <h2 id="launchTitle">Search your topic everywhere</h2>
+      <p>Type your topic once. Each link opens that database's own results for it, in a new tab. The list follows the filters you chose above, so a DP science student sees science databases first.</p>
+      <form class="row" id="launchForm">
+        <label for="lq">Your topic</label>
+        <input id="lq" type="search" placeholder="e.g. microplastics in rivers" autocomplete="off">
+      </form>
+      <p class="note">Tip: use two or three key words rather than a whole question. Put an exact phrase in quotation marks.</p>
+    </div>
+    <div class="launchlist" aria-live="polite">
+      <h3 id="launchHead">Results will appear here</h3>
+      <ul id="launchList"></ul>
+      <p class="empty" id="launchEmpty">Type a topic to get a direct search link for each database.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OPEN ACCESS EXPLAINED -->
+<section class="pad sec-alt" id="explained">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Know what you are reading</p><h2>Open access, explained</h2><p>Free to read does not always mean free to reuse, and free does not always mean checked by experts. These four ideas help you use open sources well.</p></div>
+    <div class="oacards">
+      <div class="card"><h3>Open access</h3><p>Research that the author or publisher has made free for anyone to read online. Many open journals are peer reviewed, just like paid ones: DOAJ lists only journals that meet quality checks.</p></div>
+      <div class="card"><h3>Public domain</h3><p>Work whose copyright has ended or never applied, such as older classics, many government records and museum images marked CC0. You can copy and reuse it, but you still cite it.</p></div>
+      <div class="card"><h3>Creative Commons</h3><p>Licences that say how you may reuse a work. CC BY: reuse with credit. NC: not for commercial use. ND: no changes. SA: share your version on the same terms.</p></div>
+      <div class="card"><h3>Preprints</h3><p>Papers shared before peer review (arXiv, OSF, bioRxiv). They are useful and current, but not yet checked by other experts. Say clearly when a source is a preprint.</p></div>
+    </div>
+    <div class="dod" id="dod"></div>
+  </div>
+</section>
+
+<!-- PAYWALL -->
+<section class="pad" id="paywall">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Found the perfect article, but it costs money?</p><h2>Four legal ways past a paywall</h2></div>
+    <ol class="paywall">
+      <li><b>Search the exact title in CORE or Google Scholar</b>Authors often share a free copy in their university repository. Look for a [PDF] link next to the result.</li>
+      <li><b>Check the school's own databases</b>The article may already be in our subscribed collections. Open the <a href="databases.html">databases for your wing</a> with your school login.</li>
+      <li><b>Look for the author's own page</b>Many researchers post their papers on their university profile. You can also email the author: most are happy to share.</li>
+      <li><b>Ask the librarian</b>We can often find another copy or a source that is just as good. Email <a href="mailto:library@tsrahyderabad.com">library@tsrahyderabad.com</a> with the title.</li>
+    </ol>
+    <div class="callout"><h4>Stay on the right side of Academic Integrity</h4><p>Avoid websites that share paywalled papers or books without the publisher's permission. Using them breaks copyright, and their files can be altered or unsafe. Every source on this page is free and legal.</p></div>
+  </div>
+</section>
+
+<!-- CHECK & CITE -->
+<section class="pad sec-alt">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Before you use a source</p><h2>Check it, then cite it</h2></div>
+    <div class="grid g3">
+      <div class="card"><h3>Judge the source</h3><p>Who wrote it, when, and why? Is it peer reviewed, a preprint, a report or an opinion piece?</p><a class="viewall" href="senior-evaluate.html">Evaluating sources (Senior)</a><br><a class="viewall" href="middle-sources.html">Judging a source (Middle)</a></div>
+      <div class="card"><h3>Cite it with Citation Compass</h3><p>Build each reference as you find it, in the style your teacher asks for, and keep your bibliography in one place.</p><a class="viewall" href="citation-compass/">Open Citation Compass</a></div>
+      <div class="card dark"><h3>Want more help?</h3><p>Fifteen minutes with a librarian: bring your topic, leave with a search plan and three sources worth reading.</p><a class="viewall" href="mailto:library@tsrahyderabad.com?subject=Research%20help">Book a librarian</a><br><a class="viewall" href="mailto:library@tsrahyderabad.com?subject=Open-access%20database%20suggestion">Suggest a database</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- SHORTLIST -->
+<button class="listfab" type="button" id="listFab" aria-haspopup="dialog" aria-controls="drawer">&#9733; My list <b id="listCount">0</b></button>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <div class="scrim" data-close></div>
+  <div class="panel2">
+    <button class="close" type="button" data-close aria-label="Close">&times;</button>
+    <h2 id="drawerTitle">My list</h2>
+    <p class="sub">Star a database to add it here. Copy the list into your research notes or share it with your class.</p>
+    <ul id="drawerList"></ul>
+    <p class="sub" id="drawerEmpty">Your list is empty. Use the &#9734; on any card to add one.</p>
+    <div class="acts">
+      <button class="ghost" type="button" id="copyList">Copy list</button>
+      <button class="ghost" type="button" id="showList">Show on page</button>
+      <button class="ghost" type="button" id="clearList">Clear</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="cols">
+      <div id="about">
+        <h3>About Learners Cove</h3>
+        <p>Learners Cove, the Academy library, sits at the centre of the Academy's nine-acre campus in the Financial District, overlooking the lake. Opened with the school in 2022, it serves readers from Early Years to Grade 10 across an IB continuum.</p>
+        <p>Our work is simple to state and harder to do: put the right resource in a young reader's hands at the moment they are curious, and teach them how to find the next one themselves.</p>
+        <p id="rules" style="font-size:13.5px;color:#8FA398">Borrowing rules, copyright guidance and the acceptable-use policy are in the library handbook.</p>
+      </div>
+      <div id="collections">
+        <h3>Useful links</h3>
+        <ul>
+          <li><a href="https://tsrahyderabad.com/">The Shri Ram Academy</a></li>
+          <li><a href="https://tsushyderabad.com/">TSUS, Hyderabad</a></li>
+          <li><a href="https://www.ibo.org/">IB Worldwide</a></li>
+          <li><a href="https://shrieducare.com/">Shri Educare</a></li>
+          <li><a href="https://tsrah.shriconnect.net/SCGen/Login.aspx?Status=E">Shri Connect (parent portal)</a></li>
+          <li><a href="#">School calendar</a></li>
+          <li><a href="#">Collection development policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact us</h3>
+        <address>
+          The Librarian<br>
+          Learners Cove (Library)<br>
+          The Shri Ram Academy<br>
+          Beside Srija Hospital, Padmasree Gardens<br>
+          Gowlidoddy, Hyderabad, Telangana 500032<br><br>
+          Phone: <a href="tel:+917569891111">+91 75698 91111</a><br>
+          Email: <a href="mailto:library@tsrahyderabad.com">library@tsrahyderabad.com</a>
+        </address>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 The Shri Ram Academy, Hyderabad &middot; All rights reserved</span>
+      <span>Site structure modelled on academic library practice</span>
+      <span class="visit-box" id="visitBox" title="Visitors to Learners Cove"><svg class="visit-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.6 1.6 11.2a1.4 1.4 0 0 0 0 1.6C2.7 14.4 6.5 19 12 19s9.3-4.6 10.4-6.2a1.4 1.4 0 0 0 0-1.6C21.3 9.6 17.5 5 12 5Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/></svg><span class="visit-label">Visitors</span><span class="visit-count" id="visitCount" aria-live="polite">&middot;&middot;&middot;</span></span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+/* Open-access databases for Learners Cove.
+   lv: P=PYP, M=MYP, D=DP, C=CP, T=Teachers
+   sg: lang, acq, soc, sci, math, arts, des, core, all
+   g : EE, RP, PP, IA, TOK, EXH, PLAN
+   su: 0 = open, no sign-up; 1 = free account optional (extra features); 2 = free account needed for some content
+   q : direct search link, {q} = the topic */
+const DB=[
+/* ---------- Articles & journals ---------- */
+{id:"doaj",n:"DOAJ",full:"Directory of Open Access Journals",u:"https://doaj.org/",t:"Articles & journals",lv:"MDCT",sg:["all"],g:["EE","RP","PLAN"],su:0,pick:1,
+ d:"A curated index of peer-reviewed journals that are fully open access. Every journal is checked against quality standards before it is listed.",
+ tip:"Search by subject, then switch from Journals to Articles. Use the Full text filter and the Year filter to keep sources recent."},
+{id:"core",n:"CORE",u:"https://core.ac.uk/",t:"Articles & journals",lv:"DCT",sg:["all"],g:["EE","RP"],su:0,q:"https://core.ac.uk/search?q={q}",
+ d:"The largest collection of open-access research papers, gathered from university and subject repositories worldwide. Most results link straight to a free PDF.",
+ tip:"Put a phrase in quotation marks, then add a second idea: \"urban heat\" AND Hyderabad. CORE often finds the free author copy of a paper that is paywalled elsewhere."},
+{id:"base",n:"BASE",full:"Bielefeld Academic Search Engine",u:"https://www.base-search.net/",t:"Articles & journals",lv:"DCT",sg:["all"],g:["EE","RP"],su:0,q:"https://www.base-search.net/Search/Results?lookfor={q}",
+ d:"A huge academic search engine covering hundreds of millions of documents from thousands of repositories, with a filter for open-access items.",
+ tip:"Set Access to Open Access in the left panel. Use the Document type filter to choose articles, books or theses."},
+{id:"scholar",n:"Google Scholar",u:"https://scholar.google.com/",t:"Articles & journals",lv:"MDCT",sg:["all"],g:["EE","RP","TOK"],su:0,q:"https://scholar.google.com/scholar?q={q}",
+ d:"A free search across scholarly writing from many publishers and repositories. Not everything it finds is free, but it shows a [PDF] link when a free copy exists.",
+ tip:"Look for the [PDF] or [HTML] link on the right of a result. Click Cited by to find newer work on the same idea, and use the quotation-mark icon for a starting citation (always check it)."},
+{id:"semantic",n:"Semantic Scholar",u:"https://www.semanticscholar.org/",t:"Articles & journals",lv:"DCT",sg:["sci","soc","math","des"],g:["EE","RP"],su:1,q:"https://www.semanticscholar.org/search?q={q}",
+ d:"A free research search tool that gives a short summary line for many papers and shows which papers influenced which.",
+ tip:"Read the TLDR line to decide quickly whether a paper is worth opening. Tick Has PDF to see only papers you can read in full."},
+{id:"pmc",n:"PubMed Central (PMC)",u:"https://pmc.ncbi.nlm.nih.gov/",t:"Articles & journals",lv:"DCT",sg:["sci"],g:["EE","IA","RP"],su:0,q:"https://pmc.ncbi.nlm.nih.gov/search/?term={q}",
+ d:"A free full-text archive of biomedical and life-science journal articles from the US National Library of Medicine.",
+ tip:"Every PMC article is free to read in full. For a student EE, add review to your search to find overview articles first."},
+{id:"pubmed",n:"PubMed",u:"https://pubmed.ncbi.nlm.nih.gov/",t:"Articles & journals",lv:"DCT",sg:["sci"],g:["EE","IA"],su:0,q:"https://pubmed.ncbi.nlm.nih.gov/?term={q}",
+ d:"Searches millions of citations in medicine, biology and health. Many link to a free full text.",
+ tip:"In the left panel tick Free full text. Use Review under Article type for a reliable overview before reading single studies."},
+{id:"europepmc",n:"Europe PMC",u:"https://europepmc.org/",t:"Articles & journals",lv:"DCT",sg:["sci"],g:["EE","IA"],su:0,q:"https://europepmc.org/search?query={q}",
+ d:"A free life-sciences search engine with millions of full-text articles, preprints and plain-language summaries.",
+ tip:"Use the Free full text filter. Preprints are marked: they have not yet been peer reviewed, so say so if you use one."},
+{id:"eric",n:"ERIC",full:"Education Resources Information Center",u:"https://eric.ed.gov/",t:"Articles & journals",lv:"DCT",sg:["soc","all"],g:["PLAN","EE","RP"],su:0,q:"https://eric.ed.gov/?q={q}&ft=on",
+ d:"The largest free database of education research, from the US Department of Education: journal articles, reports and teaching studies.",
+ tip:"Tick Full text available on ERIC and Peer reviewed only. Teachers: try your strategy plus secondary, e.g. \"retrieval practice\" secondary."},
+{id:"arxiv",n:"arXiv",u:"https://arxiv.org/",t:"Articles & journals",lv:"DCT",sg:["sci","math","des"],g:["EE"],su:0,q:"https://arxiv.org/search/?query={q}&searchtype=all",
+ d:"A free open-access archive of scientific papers in physics, maths, computer science, economics and related fields.",
+ tip:"Papers here are preprints: moderated, but not always peer reviewed. Check whether a later published version exists, and say so in your EE."},
+{id:"scielo",n:"SciELO",u:"https://scielo.org/en/",t:"Articles & journals",lv:"DCT",sg:["all"],g:["EE","RP"],su:0,
+ d:"An open-access library of peer-reviewed journals from Latin America, Spain, Portugal and South Africa, in several languages.",
+ tip:"Useful for Language B and global perspectives: many articles come in Spanish or Portuguese with English abstracts."},
+{id:"plos",n:"PLOS",full:"Public Library of Science",u:"https://plos.org/",t:"Articles & journals",lv:"DCT",sg:["sci"],g:["EE","IA"],su:0,
+ d:"A non-profit open-access publisher of peer-reviewed journals in science and medicine, including PLOS ONE and PLOS Biology.",
+ tip:"Every PLOS article is free to read and reuse. Open the Figures tab to find graphs you can discuss (and cite) in an IA or EE."},
+{id:"jstor-open",n:"JSTOR open and free content",u:"https://about.jstor.org/oa-and-free/",t:"Articles & journals",lv:"DCT",sg:["soc","lang","arts"],g:["EE","RP","TOK"],su:0,
+ d:"JSTOR's open-access journals, open books, research reports, open images and early journal content, free for anyone to read.",
+ tip:"Start from this page, then in a JSTOR search tick Only show content I can access to see the free items."},
+{id:"muse",n:"Project MUSE (open access)",u:"https://muse.jhu.edu/",t:"Articles & journals",lv:"DCT",sg:["soc","lang","arts"],g:["EE","TOK"],su:0,
+ d:"Humanities and social-science books and journals from university presses, with a large open-access section.",
+ tip:"After searching, choose Only open access under Access. Strong for history, literature and philosophy EEs."},
+{id:"conversation",n:"The Conversation",u:"https://theconversation.com/global",t:"Articles & journals",lv:"MDCT",sg:["all"],g:["TOK","EE","RP","PLAN"],su:0,q:"https://theconversation.com/global/search?q={q}",
+ d:"Free news analysis written by university researchers and edited by journalists. A bridge between the news and the research behind it.",
+ tip:"Articles link to the studies they draw on, so follow those links for your sources. Good for TOK real-life situations."},
+{id:"ssrn",n:"SSRN",u:"https://www.ssrn.com/index.cfm/en/",t:"Articles & journals",lv:"DCT",sg:["soc"],g:["EE","RP"],su:1,
+ d:"Early-stage research papers in economics, business, law and the social sciences, most free to download.",
+ tip:"These are working papers, not yet peer reviewed. Check the date and whether the author later published the paper in a journal."},
+{id:"repec",n:"IDEAS / RePEc",u:"https://ideas.repec.org/",t:"Articles & journals",lv:"DCT",sg:["soc"],g:["EE","IA","RP"],su:0,q:"https://ideas.repec.org/cgi-bin/htsearch?q={q}",
+ d:"The largest free bibliographic database for economics, with millions of working papers and articles, most downloadable.",
+ tip:"Economics EE and IA: search your concept plus India or a sector, e.g. inflation food prices India."},
+{id:"osf",n:"OSF Preprints",u:"https://osf.io/preprints",t:"Articles & journals",lv:"DT",sg:["soc","sci"],g:["EE"],su:0,
+ d:"Free preprints in psychology, social sciences and more, including PsyArXiv, hosted by the Center for Open Science.",
+ tip:"Strong for DP Psychology. Preprints are not yet peer reviewed, so weigh them carefully and say so."},
+{id:"dblp",n:"dblp",u:"https://dblp.org/",t:"Articles & journals",lv:"DT",sg:["des"],g:["EE"],su:0,q:"https://dblp.org/search?q={q}",
+ d:"A free bibliography of computer-science research, with links to papers and their open versions where they exist.",
+ tip:"Computer science EE: find a paper here, then search its title in CORE or Google Scholar for a free copy."},
+{id:"resonance",n:"Resonance",full:"Journal of Science Education",u:"https://resonance-ojs.ias.ac.in/",t:"Articles & journals",lv:"MDCT",sg:["sci","math"],g:["EE","IA"],su:0,in:1,
+ d:"The Indian Academy of Sciences' journal of science education: clear, readable articles by Indian scientists for students and teachers.",
+ tip:"Pitched between a textbook and a research paper, so ideal for the first reading of a science or maths EE."},
+{id:"currsci",n:"Current Science",u:"https://www.currentscience.ac.in/",t:"Articles & journals",lv:"DCT",sg:["sci"],g:["EE","IA"],in:1,su:0,
+ d:"A long-running Indian multidisciplinary science journal, free to read online, with research and commentary on science in India.",
+ tip:"Good for Indian case studies in biology, environment and earth science. Check the article type: news, commentary or research."},
+{id:"shodhganga",n:"Shodhganga",u:"https://shodhganga.inflibnet.ac.in/",t:"Articles & journals",lv:"DCT",sg:["all"],g:["EE","RP"],in:1,su:0,
+ d:"INFLIBNET's reservoir of PhD theses from Indian universities, free to read in full.",
+ tip:"Theses have long literature reviews: read the review chapter and follow its references to find key sources on your topic."},
+
+/* ---------- Books & e-texts ---------- */
+{id:"gutenberg",n:"Project Gutenberg",u:"https://www.gutenberg.org/",t:"Books & e-texts",lv:"MDCT",sg:["lang","acq"],g:["EE","TOK"],su:0,q:"https://www.gutenberg.org/ebooks/search/?query={q}",pick:1,
+ d:"Over 75,000 free ebooks, mainly classic literature whose copyright has expired. No sign-up, no fees.",
+ tip:"Download EPUB for reading or read online in HTML. For an English A EE, check which edition it is, and cite that edition."},
+{id:"standard",n:"Standard Ebooks",u:"https://standardebooks.org/",t:"Books & e-texts",lv:"MDCT",sg:["lang"],g:["EE"],su:0,q:"https://standardebooks.org/ebooks?query={q}",
+ d:"Carefully produced, free editions of public-domain classics, with clean typography that is easy to read on any device.",
+ tip:"A more readable version of many Gutenberg classics, with modernised spelling noted in each book's colophon."},
+{id:"archive",n:"Internet Archive",u:"https://archive.org/",t:"Books & e-texts",lv:"PMDCT",sg:["all"],g:["EE","RP","EXH"],su:1,q:"https://archive.org/search?query={q}",
+ d:"A non-profit digital library of millions of books, films, audio, software and archived web pages, including the Wayback Machine.",
+ tip:"Use the Wayback Machine to see how a website looked in the past, which is great for evaluating sources and for history of media."},
+{id:"openlibrary",n:"Open Library",u:"https://openlibrary.org/",t:"Books & e-texts",lv:"PMDCT",sg:["all"],g:["PP","EE","EXH"],su:2,q:"https://openlibrary.org/search?q={q}",
+ d:"Read and borrow millions of books free online, run by the Internet Archive.",
+ tip:"Tick Readable to see books you can open now. Borrowing a modern book needs a free account."},
+{id:"hathi",n:"HathiTrust Digital Library",u:"https://www.hathitrust.org/",t:"Books & e-texts",lv:"DCT",sg:["all"],g:["EE","TOK"],su:0,q:"https://babel.hathitrust.org/cgi/ls?q1={q}&anyall1=phrase&lmt=ft",
+ d:"Millions of digitised books from research libraries. Public-domain volumes are free to read in full.",
+ tip:"Choose Full view only. Full-text search works inside books too: search a phrase to find every book that uses it."},
+{id:"ndli",n:"National Digital Library of India",u:"https://ndl.iitkgp.ac.in/",t:"Books & e-texts",lv:"PMDCT",sg:["all"],g:["EE","RP","PP","PLAN"],in:1,su:2,pick:1,
+ d:"India's national digital library: books, articles, theses, videos and exam material from across India, in many Indian languages.",
+ tip:"Register free for full access. Filter by Education level (school or higher) and Language. Strong for Hindi and regional-language material."},
+{id:"doab",n:"DOAB",full:"Directory of Open Access Books",u:"https://www.doabooks.org/",t:"Books & e-texts",lv:"DCT",sg:["all"],g:["EE","RP"],su:0,q:"https://directory.doabooks.org/discover?query={q}",
+ d:"A directory of tens of thousands of peer-reviewed academic books that are free to read and download.",
+ tip:"Scholarly books are ideal for EE background chapters. Download the PDF and cite the chapter you used, with its own author."},
+{id:"oapen",n:"OAPEN Library",u:"https://library.oapen.org/",t:"Books & e-texts",lv:"DCT",sg:["soc","lang","arts"],g:["EE","RP"],su:0,q:"https://library.oapen.org/discover?query={q}",
+ d:"Free academic books, mostly in the humanities and social sciences, from university and research publishers.",
+ tip:"Search inside full texts, then download only the chapter you need."},
+{id:"dpla",n:"Digital Public Library of America",u:"https://dp.la/",t:"Books & e-texts",lv:"MDCT",sg:["soc","lang","arts"],g:["EE","TOK"],su:0,q:"https://dp.la/search?q={q}",
+ d:"Millions of books, photographs, maps and documents from US libraries, archives and museums, with free primary-source sets for teachers.",
+ tip:"Open Primary Source Sets: ready-made bundles of sources with teaching guides on themes from history and literature."},
+{id:"librivox",n:"LibriVox",u:"https://librivox.org/",t:"Books & e-texts",lv:"PMDCT",sg:["lang","acq"],g:[],su:0,
+ d:"Free audiobooks of public-domain books, read by volunteers, in many languages.",
+ tip:"Great for language learners: listen while you read the same book on Project Gutenberg."},
+{id:"storyweaver",n:"StoryWeaver",u:"https://storyweaver.org.in/",t:"Books & e-texts",lv:"PMT",sg:["lang","acq"],g:["EXH"],in:1,su:1,pick:1,
+ d:"Pratham Books' free digital library of illustrated children's stories in hundreds of languages, including Hindi, Telugu, Marathi and Tamil.",
+ tip:"Filter by reading level and language. Teachers can translate or adapt stories, so it works well for mother-tongue and Language B."},
+{id:"letsread",n:"Let's Read",u:"https://www.letsreadasia.org/",t:"Books & e-texts",lv:"PMT",sg:["lang","acq"],g:[],su:0,
+ d:"The Asia Foundation's free digital library of children's picture books in many Asian languages.",
+ tip:"Pick a story in English and the same story in another language to build bilingual reading."},
+{id:"wikisource",n:"Wikisource",u:"https://en.wikisource.org/",t:"Books & e-texts",lv:"MDCT",sg:["lang","soc"],g:["EE"],su:0,q:"https://en.wikisource.org/w/index.php?search={q}",
+ d:"A free library of source texts: speeches, treaties, poems, novels and historical documents, transcribed by volunteers.",
+ tip:"Each page links to the scanned original, so you can check the transcription before you quote it."},
+{id:"poetry",n:"Poetry Foundation",u:"https://www.poetryfoundation.org/",t:"Books & e-texts",lv:"MDCT",sg:["lang"],g:["EE"],su:0,q:"https://www.poetryfoundation.org/search?query={q}",
+ d:"Thousands of poems with poet biographies, essays and audio readings, free to read online.",
+ tip:"Use the poem's page for the text and the poet's page for context. Cite the original publication where the page gives it."},
+{id:"folger",n:"Folger Shakespeare",u:"https://www.folger.edu/explore/shakespeares-works/",t:"Books & e-texts",lv:"MDCT",sg:["lang","arts"],g:["EE"],su:0,
+ d:"The complete works of Shakespeare, free to read, search and download, from the Folger Shakespeare Library.",
+ tip:"Line numbers are stable, so you can quote by act, scene and line in your essay."},
+{id:"rekhta",n:"Rekhta",u:"https://www.rekhta.org/",t:"Books & e-texts",lv:"MDCT",sg:["lang","acq","arts"],g:["EE"],in:1,su:1,
+ d:"The largest online collection of Urdu poetry and prose, with texts in Urdu, Devanagari and Roman script and a built-in dictionary.",
+ tip:"Switch scripts at the top of a poem. Hover over a word for its meaning, which helps Hindi and Urdu learners."},
+{id:"perseus",n:"Perseus Digital Library",u:"https://www.perseus.tufts.edu/hopper/",t:"Books & e-texts",lv:"DT",sg:["lang","soc","acq"],g:["EE","TOK"],su:0,
+ d:"Classical Greek and Latin texts with English translations and word-by-word tools, from Tufts University.",
+ tip:"Click any Greek or Latin word to see its grammar and dictionary entry. Good for classics, history and TOK."},
+
+/* ---------- Open textbooks & courses ---------- */
+{id:"openstax",n:"OpenStax",u:"https://openstax.org/",t:"Open textbooks & courses",lv:"DCT",sg:["sci","math","soc"],g:["IA","PLAN"],su:1,pick:1,
+ d:"Free, peer-reviewed textbooks from Rice University for biology, chemistry, physics, maths, psychology, economics and more.",
+ tip:"Free to read online or as PDF. Teachers: the instructor resources (slides, test banks) need a free verified account."},
+{id:"ncert",n:"NCERT e-textbooks",u:"https://ncert.nic.in/textbook.php",t:"Open textbooks & courses",lv:"PMDCT",sg:["all"],g:["PLAN"],in:1,su:0,
+ d:"Every NCERT textbook from Class 1 to 12, free to read and download as PDF, in English, Hindi and Urdu.",
+ tip:"Choose class, subject and book, then download chapter by chapter. A quick, reliable primer before deeper IB reading."},
+{id:"diksha",n:"DIKSHA",u:"https://diksha.gov.in/",t:"Open textbooks & courses",lv:"PMT",sg:["all"],g:["PLAN"],in:1,su:0,
+ d:"The Government of India's national platform for school learning: videos, practice and teacher courses linked to textbooks.",
+ tip:"Teachers: look under Courses for free professional development. Students: choose board, medium and class to browse."},
+{id:"khan",n:"Khan Academy",u:"https://www.khanacademy.org/",t:"Open textbooks & courses",lv:"PMDCT",sg:["math","sci","soc","arts","des"],g:["IA","PLAN"],su:1,q:"https://www.khanacademy.org/search?page_search_query={q}",
+ d:"Free lessons, videos and practice in maths, science, computing, economics and art history.",
+ tip:"Use it to fill a gap before a new unit. A free account tracks your practice."},
+{id:"ocw",n:"MIT OpenCourseWare",u:"https://ocw.mit.edu/",t:"Open textbooks & courses",lv:"DCT",sg:["all"],g:["EE","PLAN"],su:0,q:"https://ocw.mit.edu/search/?q={q}",
+ d:"Free lecture notes, readings, videos and problem sets from over 2,500 MIT courses. No registration.",
+ tip:"Course reading lists are a shortcut to the key texts in a field. Look for courses marked Highlights for High School."},
+{id:"nptel",n:"NPTEL",u:"https://nptel.ac.in/",t:"Open textbooks & courses",lv:"DCT",sg:["sci","math","des","soc"],g:["EE","PLAN"],in:1,su:1,
+ d:"Free video courses and lecture notes from the IITs and IISc in engineering, science and the humanities.",
+ tip:"Learning is free; only the optional proctored certificate exam has a fee. Good for going beyond the syllabus."},
+{id:"swayam",n:"SWAYAM",u:"https://swayam.gov.in/",t:"Open textbooks & courses",lv:"DCT",sg:["all"],g:["PLAN","RP"],in:1,su:2,
+ d:"India's national platform of free online courses, from school level to postgraduate, including teacher education courses.",
+ tip:"Courses are free to join with an account. CP students: look for courses linked to your career-related study."},
+{id:"ck12",n:"CK-12",u:"https://www.ck12.org/",t:"Open textbooks & courses",lv:"MDT",sg:["sci","math"],g:["PLAN"],su:1,
+ d:"Free adaptable textbooks, simulations and practice in maths and science.",
+ tip:"Teachers can copy and adapt a FlexBook for a unit. Students can use the simulations without an account."},
+{id:"libretexts",n:"LibreTexts",u:"https://libretexts.org/",t:"Open textbooks & courses",lv:"DCT",sg:["sci","math","soc"],g:["IA","PLAN"],su:0,
+ d:"A large non-profit library of open textbooks, especially strong in chemistry, biology, physics, maths and statistics.",
+ tip:"Pick the subject library (for example Chemistry LibreTexts), then search. Chapters are free to read and reuse."},
+{id:"otl",n:"Open Textbook Library",u:"https://open.umn.edu/opentextbooks",t:"Open textbooks & courses",lv:"DT",sg:["all"],g:["PLAN"],su:0,
+ d:"Hundreds of free, openly licensed textbooks, many with reviews by teachers who have used them.",
+ tip:"Read the reviews before choosing a book for a class. Licences allow you to adapt chapters."},
+{id:"oercommons",n:"OER Commons",u:"https://oercommons.org/",t:"Open textbooks & courses",lv:"PMDCT",sg:["all"],g:["PLAN"],su:1,q:"https://oercommons.org/search?f.search={q}",
+ d:"A searchable library of free, openly licensed teaching materials: lessons, units, textbooks and activities.",
+ tip:"Filter by education level and licence. CC BY materials can be adapted and shared with credit."},
+{id:"phet",n:"PhET Simulations",u:"https://phet.colorado.edu/",t:"Open textbooks & courses",lv:"PMDCT",sg:["sci","math"],g:["IA","PLAN"],su:0,pick:1,
+ d:"Free interactive simulations in physics, chemistry, biology, earth science and maths from the University of Colorado Boulder.",
+ tip:"Run a simulation to test a hypothesis before a real experiment. Teachers: each sim has shared activities from other teachers."},
+{id:"vlab",n:"Virtual Labs",u:"https://www.vlab.co.in/",t:"Open textbooks & courses",lv:"DCT",sg:["sci","des"],g:["IA"],in:1,su:0,
+ d:"Simulation-based laboratory experiments from the IITs, under India's Ministry of Education.",
+ tip:"Useful for practising method and analysis when a real lab is not possible. Some older labs need extra software."},
+{id:"geogebra",n:"GeoGebra resources",u:"https://www.geogebra.org/materials",t:"Open textbooks & courses",lv:"PMDCT",sg:["math"],g:["IA","PLAN"],su:1,
+ d:"Over a million free maths activities, simulations and lessons made by teachers, plus the GeoGebra graphing tools.",
+ tip:"Maths IA: model your data in GeoGebra and screenshot the graph, citing GeoGebra as the tool."},
+
+/* ---------- Data & statistics ---------- */
+{id:"owid",n:"Our World in Data",u:"https://ourworldindata.org/",t:"Data & statistics",lv:"MDCT",sg:["soc","sci","math"],g:["EE","IA","RP","TOK"],su:0,q:"https://ourworldindata.org/search?q={q}",pick:1,
+ d:"Free research-based charts, explanations and data on health, environment, economics, education, population and more.",
+ tip:"Every chart has a Download tab (data as CSV) and a Sources tab. Cite the original source the chart names as well as OWID."},
+{id:"wb",n:"World Bank Open Data",u:"https://data.worldbank.org/",t:"Data & statistics",lv:"MDCT",sg:["soc","math"],g:["EE","IA","RP"],su:0,
+ d:"Free access to global development data: GDP, poverty, education, health, environment and more, for every country.",
+ tip:"Search an indicator, add countries to compare, then download as CSV for your Maths or Economics IA."},
+{id:"undata",n:"UNdata",u:"https://data.un.org/",t:"Data & statistics",lv:"DCT",sg:["soc"],g:["EE","IA"],su:0,
+ d:"Statistics from across the United Nations system in one place: population, trade, energy, gender and more.",
+ tip:"Use Country profiles for a quick overview, then Explore to download a full data series."},
+{id:"gapminder",n:"Gapminder",u:"https://www.gapminder.org/data/",t:"Data & statistics",lv:"MDCT",sg:["soc","math","core"],g:["TOK","IA","PLAN"],su:0,
+ d:"Free data and animated charts on world development, plus teaching material that tests what we think we know.",
+ tip:"Try the Worldview Upgrader quiz with a class: a strong TOK starter on bias and knowledge."},
+{id:"datagovin",n:"Open Government Data Platform India",u:"https://www.data.gov.in/",t:"Data & statistics",lv:"DCT",sg:["soc","math","sci"],g:["IA","EE","RP"],in:1,su:1,pick:1,
+ d:"Datasets published by Indian ministries and departments: agriculture, health, education, transport, environment and more.",
+ tip:"Filter by sector and state. Download as CSV. Check the dataset's date and ministry, and cite both."},
+{id:"mospi",n:"MoSPI",full:"Ministry of Statistics and Programme Implementation",u:"https://www.mospi.gov.in/",t:"Data & statistics",lv:"DCT",sg:["soc","math"],g:["IA","EE"],in:1,su:0,
+ d:"India's official statistics: national accounts, price indices, surveys (NSS) and reports, free to download.",
+ tip:"Look under Publications and Reports for survey reports. Strong for Economics IA commentaries on India."},
+{id:"census",n:"Census of India",u:"https://censusindia.gov.in/",t:"Data & statistics",lv:"MDCT",sg:["soc","math"],g:["IA","EE"],in:1,su:0,
+ d:"Official census tables and reports on India's population, housing, language, literacy and more.",
+ tip:"Use the tables for a district or city such as Hyderabad. Note the census year clearly when you use the data."},
+{id:"rbi",n:"RBI Database on Indian Economy",u:"https://data.rbi.org.in/",t:"Data & statistics",lv:"DCT",sg:["soc","math"],g:["IA","EE"],in:1,su:0,
+ d:"The Reserve Bank of India's free database of economic and financial time series: prices, interest rates, money, trade.",
+ tip:"Economics IA on inflation or interest rates: download the series and graph it yourself."},
+{id:"imf",n:"IMF Data",u:"https://data.imf.org/",t:"Data & statistics",lv:"DCT",sg:["soc","math"],g:["IA","EE"],su:1,
+ d:"International Monetary Fund data on economies worldwide: growth, inflation, debt, exchange rates.",
+ tip:"Use the World Economic Outlook data for comparisons between countries over time."},
+{id:"oecd",n:"OECD Data",u:"https://www.oecd.org/en/data.html",t:"Data & statistics",lv:"DCT",sg:["soc","math"],g:["IA","EE","PLAN"],su:0,
+ d:"Data and free-to-read reports from the OECD on economies, education (including PISA), environment and society.",
+ tip:"Teachers: PISA results and Education at a Glance are here. Students: download indicator data for comparisons."},
+{id:"who",n:"WHO Global Health Observatory",u:"https://www.who.int/data/gho",t:"Data & statistics",lv:"DCT",sg:["sci","soc","math"],g:["IA","EE","RP"],su:0,
+ d:"The World Health Organization's data on health topics for every country: disease, nutrition, mortality, health systems.",
+ tip:"Biology, ESS and Maths IA: choose a theme, then an indicator, and export the data."},
+{id:"faostat",n:"FAOSTAT",u:"https://www.fao.org/faostat/en/",t:"Data & statistics",lv:"DCT",sg:["sci","soc"],g:["IA","EE"],su:0,
+ d:"Free data on food and agriculture for over 245 countries and territories from the UN Food and Agriculture Organization.",
+ tip:"ESS and Geography: crop production, land use, emissions from agriculture. Download as CSV."},
+{id:"hdr",n:"Human Development Reports data",u:"https://hdr.undp.org/data-center",t:"Data & statistics",lv:"MDCT",sg:["soc","math"],g:["IA","EE","TOK"],su:0,
+ d:"UNDP's Human Development Index and related indices (gender, inequality, poverty) for every country.",
+ tip:"Global Politics and Geography: compare HDI with GDP per person to discuss what development means."},
+{id:"uis",n:"UNESCO Institute for Statistics",u:"https://uis.unesco.org/",t:"Data & statistics",lv:"DCT",sg:["soc"],g:["IA","EE","PLAN"],su:0,
+ d:"Global data on education, science, culture and communication, including the SDG 4 education indicators.",
+ tip:"Use the data browser for enrolment, literacy and out-of-school rates by country."},
+{id:"ilostat",n:"ILOSTAT",u:"https://ilostat.ilo.org/",t:"Data & statistics",lv:"DCT",sg:["soc"],g:["IA","EE"],su:0,
+ d:"The International Labour Organization's statistics on jobs, wages, child labour and working conditions.",
+ tip:"CP students in business pathways: useful for labour-market context in your reflective project."},
+{id:"unicefdata",n:"UNICEF Data",u:"https://data.unicef.org/",t:"Data & statistics",lv:"MDCT",sg:["soc","sci"],g:["IA","EE","RP"],su:0,
+ d:"Data and reports on the situation of children and women worldwide: health, education, protection, nutrition.",
+ tip:"Each topic page has a short overview and downloadable data. Good evidence for service-learning and CAS projects."},
+{id:"wid",n:"World Inequality Database",u:"https://wid.world/",t:"Data & statistics",lv:"DCT",sg:["soc"],g:["IA","EE"],su:0,
+ d:"Open-access data on income and wealth inequality across countries and over time.",
+ tip:"Economics and Global Politics: compare the share of income held by the top 10% in India with other countries."},
+{id:"pew",n:"Pew Research Center",u:"https://www.pewresearch.org/",t:"Data & statistics",lv:"MDCT",sg:["soc","core"],g:["EE","TOK","RP"],su:1,
+ d:"Non-partisan public-opinion surveys and reports on society, religion, technology, science and global attitudes.",
+ tip:"Read Methods for each survey (sample size, dates) before you use a figure: a good habit for TOK and Psychology."},
+{id:"gbif",n:"GBIF",full:"Global Biodiversity Information Facility",u:"https://www.gbif.org/",t:"Data & statistics",lv:"DCT",sg:["sci"],g:["IA","EE"],su:1,q:"https://www.gbif.org/search?q={q}",
+ d:"Free and open access to records of where species have been observed around the world.",
+ tip:"Biology and ESS IA: download occurrence records for a species and map them. Cite the dataset DOI GBIF gives you."},
+{id:"iucn",n:"IUCN Red List",u:"https://www.iucnredlist.org/",t:"Data & statistics",lv:"MDCT",sg:["sci"],g:["IA","EE","EXH"],su:0,q:"https://www.iucnredlist.org/search?query={q}&searchType=species",
+ d:"The global source on the extinction risk of animals, fungi and plants, with population trends and threats.",
+ tip:"Each species page lists threats and conservation actions, ideal for ESS case studies."},
+{id:"pubchem",n:"PubChem",u:"https://pubchem.ncbi.nlm.nih.gov/",t:"Data & statistics",lv:"DCT",sg:["sci"],g:["IA","EE"],su:0,q:"https://pubchem.ncbi.nlm.nih.gov/#query={q}",
+ d:"The world's largest free chemistry database: structures, properties, safety and hazard data for millions of compounds.",
+ tip:"Chemistry IA: check the Safety and Hazards section for every chemical in your method."},
+{id:"nist",n:"NIST Chemistry WebBook",u:"https://webbook.nist.gov/chemistry/",t:"Data & statistics",lv:"DT",sg:["sci"],g:["IA","EE"],su:0,q:"https://webbook.nist.gov/cgi/cbook.cgi?Name={q}&Units=SI",
+ d:"Reliable chemical and physical data from the US National Institute of Standards and Technology: thermochemistry, spectra and more.",
+ tip:"Use it to compare your experimental values (for example enthalpy) with accepted literature values."},
+{id:"rcsb",n:"RCSB Protein Data Bank",u:"https://www.rcsb.org/",t:"Data & statistics",lv:"DT",sg:["sci"],g:["IA","EE"],su:0,
+ d:"Free 3D structures of proteins and other biological molecules, with learning resources (PDB-101).",
+ tip:"Try the PDB-101 Molecule of the Month for readable explanations before the technical pages."},
+{id:"usgs",n:"USGS Earthquake Hazards",u:"https://earthquake.usgs.gov/",t:"Data & statistics",lv:"MDCT",sg:["sci","soc","math"],g:["IA"],su:0,
+ d:"Real-time and historical earthquake data from the US Geological Survey, searchable by place, date and magnitude.",
+ tip:"Maths and Geography IA: download earthquakes for a region and test a relationship, such as magnitude and frequency."},
+
+/* ---------- Primary sources & archives ---------- */
+{id:"loc",n:"Library of Congress",u:"https://www.loc.gov/",t:"Primary sources & archives",lv:"MDCT",sg:["soc","lang","arts"],g:["EE","PP","TOK"],su:0,q:"https://www.loc.gov/search/?q={q}",pick:1,
+ d:"Millions of free digitised items: photographs, maps, newspapers, manuscripts, recordings and films, plus teacher resources.",
+ tip:"Filter Available Online. Teachers: the Teachers page has primary-source sets and analysis tools."},
+{id:"europeana",n:"Europeana",u:"https://www.europeana.eu/en",t:"Primary sources & archives",lv:"MDCT",sg:["soc","arts","lang"],g:["EE","PP"],su:1,q:"https://www.europeana.eu/en/search?query={q}",
+ d:"Europe's digital cultural heritage: tens of millions of artworks, books, music, films and documents from European institutions.",
+ tip:"Filter Can I use this? to find items you can reuse freely in a presentation or project."},
+{id:"abhilekh",n:"Abhilekh Patal",full:"National Archives of India",u:"https://www.abhilekh-patal.in/",t:"Primary sources & archives",lv:"DCT",sg:["soc"],g:["EE","RP"],in:1,su:1,
+ d:"The National Archives of India's portal to digitised records, from colonial-era files to the freedom movement.",
+ tip:"History EE on modern India: search a person, place or event, then read the original file. A free account is needed to view some files."},
+{id:"gandhi",n:"Gandhi Heritage Portal",u:"https://www.gandhiheritageportal.org/",t:"Primary sources & archives",lv:"MDCT",sg:["soc","lang"],g:["EE","PP"],in:1,su:0,
+ d:"A repository of Mahatma Gandhi's writings, photographs, letters and journals, including the Collected Works.",
+ tip:"Quote from the Collected Works with volume and page number, so a reader can find the original."},
+{id:"wilson",n:"Wilson Center Digital Archive",u:"https://digitalarchive.wilsoncenter.org/",t:"Primary sources & archives",lv:"DT",sg:["soc"],g:["EE"],su:0,
+ d:"Declassified documents from governments around the world on the Cold War, nuclear history and international relations.",
+ tip:"DP History: build an argument from two documents from opposing sides on the same event."},
+{id:"avalon",n:"Avalon Project",u:"https://avalon.law.yale.edu/",t:"Primary sources & archives",lv:"DCT",sg:["soc"],g:["EE","TOK"],su:0,
+ d:"Yale Law School's collection of documents in law, history and diplomacy, from ancient codes to modern treaties.",
+ tip:"Global Politics and History: read the treaty itself rather than a summary of it."},
+{id:"fordham",n:"Internet History Sourcebooks",u:"https://sourcebooks.fordham.edu/",t:"Primary sources & archives",lv:"MDCT",sg:["soc"],g:["EE","TOK"],su:0,
+ d:"Fordham University's collections of short primary sources for ancient, medieval, modern, Indian and world history.",
+ tip:"Each text notes its original source and translation, so cite those details."},
+{id:"tna",n:"The National Archives (UK): Education",u:"https://www.nationalarchives.gov.uk/education/",t:"Primary sources & archives",lv:"MDT",sg:["soc"],g:["PLAN","EE"],su:0,
+ d:"Free lesson resources built around original documents from the UK National Archives, including the British Empire and India.",
+ tip:"Teachers: each resource has questions and transcripts. Students: practise source analysis with the guiding questions."},
+{id:"iwm",n:"Imperial War Museums collections",u:"https://www.iwm.org.uk/collections",t:"Primary sources & archives",lv:"MDCT",sg:["soc","arts"],g:["EE","PP"],su:0,
+ d:"Photographs, posters, oral histories and objects from conflicts since 1914, including Indian soldiers in both World Wars.",
+ tip:"Listen to oral histories for personal voices. Search Indian Army for South Asian perspectives."},
+{id:"undl",n:"UN Digital Library",u:"https://digitallibrary.un.org/",t:"Primary sources & archives",lv:"DCT",sg:["soc"],g:["EE","RP"],su:0,q:"https://digitallibrary.un.org/search?p={q}",
+ d:"United Nations documents, resolutions, voting records, speeches and maps.",
+ tip:"Global Politics: search a resolution and open Voting data to see how each country voted."},
+{id:"wellcome",n:"Wellcome Collection",u:"https://wellcomecollection.org/collections",t:"Primary sources & archives",lv:"MDCT",sg:["sci","soc","arts"],g:["EE","TOK"],su:0,q:"https://wellcomecollection.org/search/works?query={q}",
+ d:"Free digitised books, manuscripts and images on the history of medicine and health, many free to download.",
+ tip:"History of medicine EEs and TOK (how knowledge in medicine changed). Check each image's licence."},
+
+/* ---------- Images, art & media ---------- */
+{id:"commons",n:"Wikimedia Commons",u:"https://commons.wikimedia.org/",t:"Images, art & media",lv:"PMDCT",sg:["all"],g:["PP","EXH"],su:0,q:"https://commons.wikimedia.org/w/index.php?search={q}",
+ d:"Over 100 million freely licensed images, sounds and videos that anyone can reuse with credit.",
+ tip:"Click an image, then Use this file to copy the correct credit line. Check the licence on every file."},
+{id:"openverse",n:"Openverse",u:"https://openverse.org/",t:"Images, art & media",lv:"PMDCT",sg:["all"],g:["PP","EXH"],su:0,q:"https://openverse.org/search/?q={q}",
+ d:"A search engine for openly licensed images and audio from across the web, run by WordPress.",
+ tip:"Each result gives a ready-made attribution. Choose Use commercially or Modify if your project needs that."},
+{id:"met",n:"The Met Open Access",u:"https://www.metmuseum.org/art/collection",t:"Images, art & media",lv:"MDCT",sg:["arts","soc"],g:["EE","PP"],su:0,q:"https://www.metmuseum.org/art/collection/search?q={q}&showOnly=openAccess",
+ d:"Hundreds of thousands of public-domain artworks from the Metropolitan Museum of Art, free to download and use.",
+ tip:"Visual Arts: tick Open Access, then download high-resolution images for your comparative study."},
+{id:"rijks",n:"Rijksmuseum collection",u:"https://www.rijksmuseum.nl/en/collection",t:"Images, art & media",lv:"MDCT",sg:["arts"],g:["EE"],su:0,
+ d:"The Dutch national museum's collection online, with high-resolution images of works by Rembrandt, Vermeer and more.",
+ tip:"Zoom right into a painting to study brushwork before writing about technique."},
+{id:"aic",n:"Art Institute of Chicago",u:"https://www.artic.edu/collection",t:"Images, art & media",lv:"MDCT",sg:["arts"],g:["EE","PP"],su:0,q:"https://www.artic.edu/collection?q={q}&is_public_domain=1",
+ d:"Search the museum's collection; public-domain works can be downloaded and reused freely.",
+ tip:"Use the Public domain filter for images you can put in your process portfolio."},
+{id:"smithsonian",n:"Smithsonian Open Access",u:"https://www.si.edu/openaccess",t:"Images, art & media",lv:"PMDCT",sg:["arts","sci","soc"],g:["PP","EXH","EE"],su:0,
+ d:"Millions of images and 3D models from the Smithsonian's museums, free to download and reuse without asking.",
+ tip:"Items marked CC0 can be used in any project. Search across art, science, history and space."},
+{id:"nga",n:"National Gallery of Art images",u:"https://www.nga.gov/artworks/free-images-and-open-access",t:"Images, art & media",lv:"MDCT",sg:["arts"],g:["EE"],su:0,
+ d:"Free images of public-domain works in the US National Gallery of Art, available for any use.",
+ tip:"Visual Arts comparative study: download a high-resolution image to annotate."},
+{id:"gac",n:"Google Arts & Culture",u:"https://artsandculture.google.com/",t:"Images, art & media",lv:"PMDCT",sg:["arts","soc"],g:["EXH","PP","PLAN"],su:0,q:"https://artsandculture.google.com/search?q={q}",
+ d:"Virtual tours, stories and high-resolution artworks from thousands of museums, including many Indian collections.",
+ tip:"Great for exploring. When citing, name the museum that owns the work, not just Google."},
+{id:"nasaimg",n:"NASA Image and Video Library",u:"https://images.nasa.gov/",t:"Images, art & media",lv:"PMDCT",sg:["sci"],g:["EXH","PP"],su:0,q:"https://images.nasa.gov/search?q={q}",
+ d:"NASA's photographs, videos and audio of space, Earth and missions, generally free to use.",
+ tip:"Each item has a NASA ID and description: copy both into your citation."},
+{id:"nasaeo",n:"NASA Earth Observatory",u:"https://science.nasa.gov/earth/earth-observatory/",t:"Images, art & media",lv:"MDCT",sg:["sci","soc"],g:["IA","EXH","EE"],su:0,
+ d:"Satellite images and stories about Earth's climate, land, oceans and natural events.",
+ tip:"Geography and ESS: before-and-after satellite images make strong evidence for change over time."},
+{id:"imslp",n:"IMSLP",full:"Petrucci Music Library",u:"https://imslp.org/",t:"Images, art & media",lv:"MDCT",sg:["arts"],g:["EE","IA"],su:0,
+ d:"The largest free library of public-domain sheet music, with scores and some recordings.",
+ tip:"Music students: compare two editions of the same score for your analysis."},
+
+/* ---------- Reference ---------- */
+{id:"sep",n:"Stanford Encyclopedia of Philosophy",u:"https://plato.stanford.edu/",t:"Reference",lv:"DCT",sg:["core","soc"],g:["TOK","EE"],su:0,q:"https://plato.stanford.edu/search/searcher.py?query={q}",pick:1,
+ d:"Free, expert-written and regularly revised entries on philosophy, ethics, knowledge and science.",
+ tip:"TOK: read the first section of an entry (for example Testimony or Scientific Objectivity) for clear definitions to quote."},
+{id:"iep",n:"Internet Encyclopedia of Philosophy",u:"https://iep.utm.edu/",t:"Reference",lv:"DCT",sg:["core","soc"],g:["TOK","EE"],su:0,
+ d:"Peer-reviewed philosophy articles written for a general reader. Often easier to start with than the Stanford Encyclopedia.",
+ tip:"Read the Table of Contents first to jump to the section your TOK question needs."},
+{id:"eol",n:"Encyclopedia of Life",u:"https://eol.org/",t:"Reference",lv:"PMDCT",sg:["sci"],g:["EXH","PP","IA"],su:0,q:"https://eol.org/search?q={q}",
+ d:"A free page for every known species, with images, maps and data gathered from scientific sources.",
+ tip:"PYP and MYP: a reliable place to start research on any animal or plant."},
+{id:"mactutor",n:"MacTutor History of Mathematics",u:"https://mathshistory.st-andrews.ac.uk/",t:"Reference",lv:"MDCT",sg:["math","core"],g:["EE","TOK"],su:0,
+ d:"Free biographies of mathematicians and histories of mathematical ideas, from the University of St Andrews.",
+ tip:"Includes many Indian mathematicians such as Aryabhata, Brahmagupta and Ramanujan. Good for Maths EE and TOK."},
+{id:"oeis",n:"OEIS",full:"On-Line Encyclopedia of Integer Sequences",u:"https://oeis.org/",t:"Reference",lv:"MDCT",sg:["math"],g:["IA","EE"],su:0,q:"https://oeis.org/search?q={q}",
+ d:"A searchable database of hundreds of thousands of number sequences, with formulas and references.",
+ tip:"Type the first few terms of a pattern (1,1,2,3,5,8) to find its name, formula and the papers about it."},
+{id:"mathworld",n:"Wolfram MathWorld",u:"https://mathworld.wolfram.com/",t:"Reference",lv:"DCT",sg:["math"],g:["IA","EE"],su:0,
+ d:"A free mathematics encyclopedia with definitions, formulas and references.",
+ tip:"Check a definition here, then follow the references to a textbook or paper for your IA."},
+{id:"etym",n:"Online Etymology Dictionary",u:"https://www.etymonline.com/",t:"Reference",lv:"MDCT",sg:["lang","acq","core"],g:["TOK","EE"],su:0,q:"https://www.etymonline.com/search?q={q}",
+ d:"The history of English words: where they came from and how their meanings changed.",
+ tip:"Language and TOK: trace how a word's meaning shifted, for example nice or meme."},
+{id:"owl",n:"Purdue OWL",u:"https://owl.purdue.edu/",t:"Reference",lv:"MDCT",sg:["all"],g:["EE","RP","PP"],su:0,
+ d:"Free guides to academic writing and citation styles (MLA, APA, Chicago) from Purdue University.",
+ tip:"Use it alongside Citation Compass to check how an unusual source should be cited."},
+
+/* ---------- Reports & policy ---------- */
+{id:"prs",n:"PRS Legislative Research",u:"https://prsindia.org/",t:"Reports & policy",lv:"DCT",sg:["soc"],g:["EE","RP","IA"],in:1,su:0,
+ d:"Clear, independent summaries of Indian bills, budgets and parliamentary debates.",
+ tip:"Global Politics and Economics: read the bill summary before the bill itself."},
+{id:"kanoon",n:"Indian Kanoon",u:"https://indiankanoon.org/",t:"Reports & policy",lv:"DCT",sg:["soc"],g:["EE","RP"],in:1,su:0,q:"https://indiankanoon.org/search/?formInput={q}",
+ d:"A free search engine for Indian laws, court judgments and the Constitution. Basic search and reading are free.",
+ tip:"Search a landmark case by name to read the judgment itself. Some advanced features are paid, and you do not need them."},
+{id:"wbokr",n:"World Bank Open Knowledge Repository",u:"https://openknowledge.worldbank.org/",t:"Reports & policy",lv:"DCT",sg:["soc"],g:["EE","RP","IA"],su:0,q:"https://openknowledge.worldbank.org/search?query={q}",
+ d:"The World Bank's open-access library of reports, working papers and books on development.",
+ tip:"Search a country plus a topic, e.g. India groundwater, for case-study evidence."},
+{id:"unesdoc",n:"UNESCO Digital Library",u:"https://unesdoc.unesco.org/",t:"Reports & policy",lv:"DCT",sg:["soc","all"],g:["PLAN","EE"],su:0,
+ d:"UNESCO's open library of publications on education, culture, science and communication, including the Global Education Monitoring Reports.",
+ tip:"Teachers: search your topic plus policy brief for short, readable research summaries."},
+{id:"ibresearch",n:"IB research",u:"https://www.ibo.org/research/",t:"Reports & policy",lv:"T",sg:["all"],g:["PLAN"],su:0,
+ d:"The IB's own research studies and summaries on the outcomes and impact of IB programmes.",
+ tip:"Useful for authorisation, evaluation and staff development evidence about the PYP, MYP, DP and CP."},
+{id:"eef",n:"EEF Teaching and Learning Toolkit",u:"https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit",t:"Reports & policy",lv:"T",sg:["all"],g:["PLAN"],su:0,
+ d:"An accessible summary of the evidence on teaching approaches: impact, cost and strength of evidence for each.",
+ tip:"Read the How could you implement it? section for each approach before planning a change."},
+{id:"dte",n:"Down To Earth",u:"https://www.downtoearth.org.in/",t:"Reports & policy",lv:"MDCT",sg:["sci","soc"],g:["EE","IA","RP","EXH"],in:1,su:0,
+ d:"An Indian magazine on environment, science, health and development, from the Centre for Science and Environment.",
+ tip:"ESS and Geography: strong Indian case studies. Treat opinion pieces as perspectives, and look for the data they cite."},
+{id:"edgar",n:"SEC EDGAR",u:"https://www.sec.gov/search-filings",t:"Reports & policy",lv:"DC",sg:["soc"],g:["IA","RP"],su:0,
+ d:"Free annual reports and financial filings of companies listed in the United States.",
+ tip:"Business Management IA: find a company's annual report (Form 10-K). For Indian firms, use the company's own investor page."}
+];
+
+/* Pathways: a task and the databases that suit it best */
+const PATHS=[
+ {id:"ee",lbl:"Extended essay",lv:"D",ids:["doaj","core","scholar","jstor-open","doab","hathi","sep","owid","loc","shodhganga"],
+  steps:["Read for background in a textbook or encyclopedia first.","Search two or three of these databases with the key terms of your research question.","Keep every source in Citation Compass as you go, then talk to your supervisor about the best three."]},
+ {id:"rp",lbl:"Reflective project",lv:"C",ids:["conversation","core","base","prs","undl","wbokr","owid","datagovin","pew","kanoon"],
+  steps:["Find a real-world ethical dilemma linked to your career-related study.","Gather evidence from at least two perspectives (look at reports and data, not only opinion).","Record each source and your reflection on it for your RP portfolio."]},
+ {id:"pp",lbl:"Personal project",lv:"M",ids:["ndli","owid","commons","openverse","smithsonian","loc","khan","conversation","eol","openlibrary"],
+  steps:["Look up your topic in a general source first.","Collect a mix of sources: a book, data or a primary source, and an expert view.","Credit every image you use. Openverse and Commons give a ready-made credit line."]},
+ {id:"exh",lbl:"PYP exhibition",lv:"P",ids:["storyweaver","letsread","eol","nasaimg","smithsonian","gac","openlibrary","archive","iucn","ncert"],
+  steps:["Start with stories and pictures to understand your issue.","Find one fact from a reliable website and one image you can credit.","Ask the librarian to help you check your sources."]},
+ {id:"ia",lbl:"Internal assessment data",lv:"DC",ids:["owid","wb","datagovin","who","faostat","gbif","pubchem","nist","usgs","oecd"],
+  steps:["Choose a database that holds raw data, not only charts.","Download the data as CSV and keep a note of the date you accessed it.","Explain the source and its limitations in your IA."]},
+ {id:"tok",lbl:"TOK",lv:"D",ids:["sep","iep","gapminder","conversation","pew","mactutor","etym","avalon","wellcome","hdr"],
+  steps:["Pick a real-life situation from the news or a database.","Use the philosophy encyclopedias for definitions of key concepts.","Ask: who produced this knowledge, how, and what might they have left out?"]},
+ {id:"plan",lbl:"Planning a unit (teachers)",lv:"T",ids:["oercommons","openstax","eric","eef","ibresearch","ocw","phet","ncert","diksha","unesdoc"],
+  steps:["Check the evidence for the approach you want to use (ERIC, EEF).","Find openly licensed material you can adapt (OER Commons, OpenStax).","Share a filtered view of this page with your class using Copy link to this view."]}
+];
+
+/* Topic words that help the page search find the right databases */
+const KW={
+doaj:"research papers journals peer reviewed",core:"research papers theses",base:"research papers theses",scholar:"research papers citations",semantic:"research papers ai summaries citations",
+pmc:"medicine health biology disease nutrition covid vaccine",pubmed:"medicine health biology disease nutrition covid vaccine sports",europepmc:"medicine health biology disease covid",
+eric:"education teaching learning pedagogy school students",arxiv:"physics maths computer science ai astronomy quantum",scielo:"latin america spanish portuguese",plos:"biology medicine ecology science",
+"jstor-open":"history literature humanities social science",muse:"history literature humanities",conversation:"news current affairs climate politics science explained",
+ssrn:"economics business law finance",repec:"economics finance trade inflation gdp",osf:"psychology preprints",dblp:"computer science programming ai",
+resonance:"physics chemistry maths biology science education",currsci:"indian science research",shodhganga:"thesis dissertation phd indian universities",
+gutenberg:"novels classics literature poetry plays english",standard:"novels classics literature",archive:"old books films audio websites wayback history",openlibrary:"borrow books novels",
+hathi:"old books government documents",ndli:"textbooks theses indian books exam",doab:"academic books monographs",oapen:"academic books monographs",dpla:"american history photos",
+librivox:"audiobooks audio listening",storyweaver:"picture books stories reading children hindi telugu",letsread:"picture books stories reading children",
+wikisource:"texts speeches classics",poetry:"poems poets poetry analysis",folger:"shakespeare plays drama hamlet macbeth",rekhta:"urdu hindi poetry ghazal",perseus:"greek latin classics myths",
+openstax:"textbooks biology chemistry physics economics psychology",ncert:"textbooks cbse indian syllabus",diksha:"lessons textbooks indian",khan:"maths videos practice lessons",
+ocw:"lectures courses engineering",nptel:"lectures courses engineering science",swayam:"courses online indian",ck12:"science maths practice",libretexts:"textbooks chemistry biology physics",
+otl:"textbooks university",oercommons:"lesson plans teaching resources",phet:"simulations physics chemistry experiments virtual lab",vlab:"experiments virtual lab engineering",geogebra:"graphs geometry maths activities",
+owid:"climate energy co2 emissions health poverty population covid charts",wb:"gdp poverty population development economy countries",undata:"countries statistics population",
+gapminder:"world trends population income health charts",datagovin:"indian government statistics",mospi:"indian gdp inflation employment statistics",census:"india population census villages literacy",
+rbi:"indian economy inflation banking money",imf:"economy gdp debt inflation",oecd:"economy education pisa countries",who:"health disease life expectancy mortality",
+faostat:"food agriculture farming crops hunger",hdr:"human development hdi inequality gender",uis:"education literacy schools",ilostat:"jobs employment labour wages",
+unicefdata:"children child health education",wid:"inequality income wealth",pew:"survey opinion religion technology media",gbif:"species biodiversity animals plants",
+iucn:"endangered species extinction conservation animals",pubchem:"chemicals molecules compounds",nist:"chemistry spectra thermochemistry",rcsb:"proteins molecules enzymes dna",usgs:"earthquakes plate tectonics geography hazards",
+loc:"american history photos maps newspapers",europeana:"european history art photos",abhilekh:"indian history archives colonial freedom struggle",gandhi:"gandhi independence freedom struggle",
+wilson:"cold war history documents",avalon:"history law diplomacy treaties",fordham:"world history medieval ancient sources",tna:"british history empire war sources",iwm:"world war photos history",
+undl:"united nations resolutions human rights",wellcome:"medicine history health images",commons:"free images photos",openverse:"free images photos audio",met:"art paintings museum images",
+rijks:"art paintings dutch museum",aic:"art paintings museum",smithsonian:"museum images science history art",nga:"art paintings images",gac:"art museums virtual tours culture",
+nasaimg:"space astronomy photos videos",nasaeo:"climate earth satellite images weather",imslp:"music sheet music scores",sep:"philosophy ethics knowledge tok",iep:"philosophy ethics tok",
+eol:"species animals plants biology",mactutor:"mathematicians history of maths",oeis:"number sequences maths patterns",mathworld:"maths definitions formulas",etym:"word origins english language",
+owl:"citation apa mla writing essays grammar",prs:"indian parliament laws bills policy",kanoon:"indian law court judgments legal",wbokr:"development reports policy",unesdoc:"education reports unesco",
+ibresearch:"ib research programme evidence",eef:"teaching strategies evidence feedback",dte:"environment climate india news",edgar:"company reports business finance"};
+
+</script>
+<script>
+(function(){
+"use strict";
+const LV={P:"PYP",M:"MYP",D:"DP",C:"CP",T:"Teachers"};
+const LVLONG={P:"PYP",M:"MYP",D:"DP",C:"CP",T:"Teachers"};
+const SG={lang:"Language & literature",acq:"Language acquisition",soc:"Individuals & societies",sci:"Sciences",math:"Mathematics",arts:"The arts",des:"Design & computing",core:"TOK & the core"};
+const GOOD={EE:"Extended essay",RP:"Reflective project",PP:"Personal project",IA:"Internal assessment",TOK:"TOK",EXH:"PYP exhibition",PLAN:"Lesson planning"};
+const TYPES=["Articles & journals","Books & e-texts","Data & statistics","Primary sources & archives","Images, art & media","Open textbooks & courses","Reference","Reports & policy"];
+const STORE="lc_oa_list";
+const $=s=>document.getElementById(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const byId={};DB.forEach(d=>byId[d.id]=d);
+
+const st={q:"",lv:"",sg:"",t:"",g:"",in:false,open:false,direct:false,saved:false,sort:"pick",path:""};
+let saved=[];
+try{saved=JSON.parse(localStorage.getItem(STORE)||"[]").filter(id=>byId[id]);}catch(e){saved=[];}
+function persist(){try{localStorage.setItem(STORE,JSON.stringify(saved));}catch(e){}}
+
+/* ---------- stats ---------- */
+$("stTotal").textContent=DB.length;
+$("stIndia").textContent=DB.filter(d=>d.in).length;
+$("stDirect").textContent=DB.filter(d=>d.q).length;
+
+/* ---------- build controls ---------- */
+const lvWrap=$("fLevel");
+[["","All"],...Object.entries(LV)].forEach(([k,v])=>{
+  const b=document.createElement("button");b.type="button";b.className="fchip";b.dataset.v=k;b.textContent=v;
+  b.addEventListener("click",()=>{st.lv=k;render();});lvWrap.appendChild(b);
+});
+const tyWrap=$("fType");
+[["","All"],...TYPES.map(t=>[t,t])].forEach(([k,v])=>{
+  const b=document.createElement("button");b.type="button";b.className="fchip";b.dataset.v=k;b.textContent=v;
+  b.addEventListener("click",()=>{st.t=k;render();});tyWrap.appendChild(b);
+});
+const sgSel=$("fSubject");
+sgSel.innerHTML='<option value="">All subject groups</option>'+Object.entries(SG).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("");
+sgSel.addEventListener("change",()=>{st.sg=sgSel.value;render();});
+const gSel=$("fGood");
+gSel.innerHTML='<option value="">Any task</option>'+Object.entries(GOOD).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("");
+gSel.addEventListener("change",()=>{st.g=gSel.value;render();});
+[["fIndia","in"],["fOpen","open"],["fDirect","direct"],["fSaved","saved"]].forEach(([id,k])=>$(id).addEventListener("change",e=>{st[k]=e.target.checked;render();}));
+$("fSort").addEventListener("change",e=>{st.sort=e.target.value;render();});
+
+const pathWrap=$("pathBtns");
+PATHS.forEach(p=>{
+  const b=document.createElement("button");b.type="button";b.className="pathbtn";b.dataset.v=p.id;
+  b.innerHTML=`${esc(p.lbl)}<small>${p.lv.split("").map(x=>LV[x]).join(" · ")}</small>`;
+  b.addEventListener("click",()=>{st.path=(st.path===p.id?"":p.id);render();if(st.path)$("browse").scrollIntoView({behavior:"smooth",block:"start"});});
+  pathWrap.appendChild(b);
+});
+$("pathClose").addEventListener("click",()=>{st.path="";render();});
+
+const qIn=$("q");
+let qT;qIn.addEventListener("input",()=>{clearTimeout(qT);qT=setTimeout(()=>{st.q=qIn.value.trim();render();},120);});
+$("heroForm").addEventListener("submit",e=>{e.preventDefault();st.q=qIn.value.trim();render();$("browse").scrollIntoView({behavior:"smooth",block:"start"});});
+
+function resetAll(){Object.assign(st,{q:"",lv:"",sg:"",t:"",g:"",in:false,open:false,direct:false,saved:false,path:""});qIn.value="";render();}
+$("fReset").addEventListener("click",resetAll);
+$("emptyReset").addEventListener("click",resetAll);
+
+$("fToggle").addEventListener("click",()=>{const f=$("filters"),on=f.classList.toggle("show");$("fToggle").setAttribute("aria-expanded",on);});
+
+/* ---------- filtering ---------- */
+function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\u0900-\u0fff]+/g," ");}
+DB.forEach(d=>{d._hay=" "+norm([d.n,d.full||"",d.d,d.tip,d.t,(d.sg||[]).map(k=>SG[k]||"all subjects").join(" "),(d.g||[]).map(k=>GOOD[k]).join(" "),d.in?"india indian":"",d.lv.split("").map(x=>LV[x]).join(" "),(typeof KW!=="undefined"&&KW[d.id])||""].join(" "));});
+
+function matches(d,skipQ){
+  if(st.path){const p=PATHS.find(x=>x.id===st.path);if(!p||!p.ids.includes(d.id))return false;}
+  if(st.lv&&!d.lv.includes(st.lv))return false;
+  if(st.sg&&!(d.sg.includes(st.sg)||d.sg.includes("all")))return false;
+  if(st.t&&d.t!==st.t)return false;
+  if(st.g&&!(d.g||[]).includes(st.g))return false;
+  if(st.in&&!d.in)return false;
+  if(st.open&&d.su)return false;
+  if(st.direct&&!d.q)return false;
+  if(st.saved&&!saved.includes(d.id))return false;
+  if(st.q&&!skipQ){const words=norm(st.q).split(/\s+/).filter(Boolean);if(!words.every(w=>d._hay.includes(" "+w)))return false;}
+  return true;
+}
+function sortList(list){
+  if(st.path){const p=PATHS.find(x=>x.id===st.path);return list.sort((a,b)=>p.ids.indexOf(a.id)-p.ids.indexOf(b.id));}
+  const spec=d=>st.sg?(d.sg.includes(st.sg)?0:1):0;
+  return list.sort((a,b)=>{
+    if(spec(a)!==spec(b))return spec(a)-spec(b);
+    if(st.sort==="pick"&&(!!b.pick-!!a.pick))return !!b.pick-!!a.pick;
+    if(st.sort==="india"&&(!!b.in-!!a.in))return !!b.in-!!a.in;
+    return a.n.localeCompare(b.n);
+  });
+}
+
+/* ---------- render ---------- */
+const grid=$("grid");
+function access(d){return d.su===0?"No account":d.su===1?"Free account optional":"Free account for some items";}
+function card(d){
+  const lvs=Object.keys(LV).map(k=>`<span class="${d.lv.includes(k)?"on":""}" title="${d.lv.includes(k)?"Suits":"Less suited to"} ${LVLONG[k]}">${LV[k]}</span>`).join("");
+  const subs=d.sg.includes("all")?['<span class="sub">All subjects</span>']:d.sg.map(k=>`<span class="sub">${esc(SG[k])}</span>`);
+  const goods=(d.g||[]).map(k=>`<span>${esc(GOOD[k])}</span>`);
+  const isSaved=saved.includes(d.id);
+  const inside=(d.q&&st.q)?`<a class="inside" href="${esc(d.q.replace("{q}",encodeURIComponent(st.q)))}" target="_blank" rel="noopener">Search &ldquo;${esc(st.q)}&rdquo; here &rarr;</a>`:"";
+  return `<article class="oa" data-t="${esc(d.t)}" id="db-${d.id}">
+    <div class="top"><span class="cat">${esc(d.t)}</span><span class="flags">${d.pick?'<span class="flag pick">Library pick</span>':""}${d.in?'<span class="flag in">India</span>':""}<span class="flag acc">${access(d)}</span></span></div>
+    <button class="star" type="button" data-star="${d.id}" aria-pressed="${isSaved}" aria-label="${isSaved?"Remove":"Add"} ${esc(d.n)} ${isSaved?"from":"to"} my list" title="${isSaved?"Remove from":"Add to"} my list">${isSaved?"★":"☆"}</button>
+    <h3>${esc(d.n)}</h3>${d.full?`<div class="full">${esc(d.full)}</div>`:""}
+    <div class="lv" aria-label="Programmes">${lvs}</div>
+    <p class="d">${esc(d.d)}</p>
+    <div class="good">${subs.concat(goods).join("")}</div>
+    <details><summary>Search tip</summary><p>${esc(d.tip)}</p></details>
+    <div class="foot"><a class="open" href="${esc(d.u)}" target="_blank" rel="noopener">Open ${esc(d.n)} &rarr;</a>${inside}</div>
+  </article>`;
+}
+function syncControls(){
+  lvWrap.querySelectorAll(".fchip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===st.lv));
+  tyWrap.querySelectorAll(".fchip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===st.t));
+  pathWrap.querySelectorAll(".pathbtn").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===st.path));
+  sgSel.value=st.sg;gSel.value=st.g;$("fSort").value=st.sort;
+  $("fIndia").checked=st.in;$("fOpen").checked=st.open;$("fDirect").checked=st.direct;$("fSaved").checked=st.saved;
+  if(qIn.value.trim()!==st.q)qIn.value=st.q;
+  const pp=$("pathPanel");
+  if(st.path){const p=PATHS.find(x=>x.id===st.path);$("pathTitle").textContent=p.lbl+": your ten best places to start";$("pathSteps").innerHTML=p.steps.map(s=>`<li>${esc(s)}</li>`).join("");pp.hidden=false;}
+  else pp.hidden=true;
+}
+function activeChips(){
+  const a=[];
+  if(st.path)a.push(["path","Task: "+PATHS.find(x=>x.id===st.path).lbl]);
+  if(st.q)a.push(["q","Words: "+st.q]);
+  if(st.lv)a.push(["lv",LV[st.lv]]);
+  if(st.sg)a.push(["sg",SG[st.sg]]);
+  if(st.t)a.push(["t",st.t]);
+  if(st.g)a.push(["g","Good for: "+GOOD[st.g]]);
+  if(st.in)a.push(["in","Indian sources"]);
+  if(st.open)a.push(["open","No account needed"]);
+  if(st.direct)a.push(["direct","Search straight from here"]);
+  if(st.saved)a.push(["saved","My list"]);
+  $("activeF").innerHTML=a.map(([k,l])=>`<button type="button" data-clear="${k}" aria-label="Remove filter ${esc(l)}">${esc(l)}</button>`).join("");
+}
+$("activeF").addEventListener("click",e=>{const b=e.target.closest("[data-clear]");if(!b)return;const k=b.dataset.clear;
+  if(["in","open","direct","saved"].includes(k))st[k]=false;else st[k]="";render();});
+
+function render(){
+  syncControls();activeChips();
+  const list=sortList(DB.filter(d=>matches(d)));
+  let html="",dividerDone=false;
+  list.forEach(d=>{
+    if(st.sg&&!st.path&&!dividerDone&&!d.sg.includes(st.sg)){html+=`<div class="oadivider">Also useful for every subject</div>`;dividerDone=true;}
+    html+=card(d);
+  });
+  grid.innerHTML=html;
+  $("rCount").innerHTML=`<b>${list.length}</b> of ${DB.length} databases`;
+  $("empty").classList.toggle("show",list.length===0);
+  const hint=$("qHint");
+  if(hint){if(st.q.trim()){hint.innerHTML=`Looking for articles about “${esc(st.q.trim())}”? <a href="#launch" id="qHintGo">Search inside the databases for it</a>`;hint.hidden=false;}else{hint.hidden=true;hint.innerHTML="";}}
+  renderLaunch();writeHash();
+}
+
+/* ---------- shortlist ---------- */
+function updateFab(){$("listCount").textContent=saved.length;}
+function toggleSave(id){
+  const i=saved.indexOf(id);
+  if(i>-1){saved.splice(i,1);toast(byId[id].n+" removed from your list");}
+  else{saved.push(id);toast(byId[id].n+" added to your list");}
+  persist();updateFab();
+  if(st.saved)render();else{const b=grid.querySelector(`[data-star="${id}"]`);if(b){const on=saved.includes(id);b.setAttribute("aria-pressed",on);b.textContent=on?"★":"☆";b.title=(on?"Remove from":"Add to")+" my list";b.setAttribute("aria-label",(on?"Remove ":"Add ")+byId[id].n+(on?" from":" to")+" my list");}}
+  drawList();
+}
+grid.addEventListener("click",e=>{const b=e.target.closest("[data-star]");if(b)toggleSave(b.dataset.star);});
+const drawer=$("drawer");
+function drawList(){
+  $("drawerList").innerHTML=saved.map(id=>{const d=byId[id];return `<li><div><a href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.n)}</a><small>${esc(d.t)}</small></div><button type="button" data-unsave="${d.id}" aria-label="Remove ${esc(d.n)}">&times;</button></li>`;}).join("");
+  $("drawerEmpty").style.display=saved.length?"none":"block";
+}
+let lastFocus=null;
+function openDrawer(){lastFocus=document.activeElement;drawList();drawer.classList.add("show");drawer.querySelector(".close").focus();}
+function closeDrawer(){drawer.classList.remove("show");if(lastFocus)lastFocus.focus();}
+$("listFab").addEventListener("click",openDrawer);
+drawer.addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeDrawer();const u=e.target.closest("[data-unsave]");if(u)toggleSave(u.dataset.unsave);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&drawer.classList.contains("show"))closeDrawer();});
+$("copyList").addEventListener("click",()=>{
+  if(!saved.length){toast("Your list is empty");return;}
+  copy("My open-access databases (Learners Cove)\n\n"+saved.map(id=>`${byId[id].n}: ${byId[id].u}`).join("\n"),"List copied");
+});
+$("showList").addEventListener("click",()=>{st.saved=true;st.path="";closeDrawer();render();$("browse").scrollIntoView({behavior:"smooth"});});
+$("clearList").addEventListener("click",()=>{if(!saved.length)return;if(!confirm("Clear every database from your list?"))return;saved=[];persist();updateFab();drawList();render();});
+
+/* ---------- topic launcher ---------- */
+const lq=$("lq");
+lq.addEventListener("input",renderLaunch);
+$("launchForm").addEventListener("submit",e=>{e.preventDefault();renderLaunch();});
+document.addEventListener("click",e=>{if(e.target.id==="qHintGo"){lq.value=st.q.trim();renderLaunch();}});
+function renderLaunch(){
+  const topic=lq.value.trim();
+  const pool=sortList(DB.filter(d=>d.q&&matches(d,true)));
+  const ul=$("launchList");
+  if(!topic){ul.innerHTML="";$("launchEmpty").style.display="block";$("launchHead").textContent="Results will appear here";return;}
+  const list=pool.length?pool:DB.filter(d=>d.q);
+  $("launchEmpty").style.display="none";
+  $("launchHead").textContent=`Search “${topic}” in ${list.length} databases`;
+  ul.innerHTML=list.map(d=>`<li><a href="${esc(d.q.replace("{q}",encodeURIComponent(topic)))}" target="_blank" rel="noopener">${esc(d.n)} <span>&rarr;</span></a></li>`).join("");
+}
+/* ---------- database of the day & surprise ---------- */
+function dayPick(){
+  const picks=DB.filter(d=>d.pick||d.in);const n=new Date();const k=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5);
+  const d=picks[k%picks.length];
+  $("dod").innerHTML=`<p class="eyebrow">Database of the day</p><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p><a class="viewall" href="${esc(d.u)}" target="_blank" rel="noopener">Open ${esc(d.n)}</a>`;
+}
+$("surprise").addEventListener("click",()=>{
+  const pool=DB.filter(d=>matches(d));const list=pool.length?pool:DB;const d=list[Math.floor(Math.random()*list.length)];
+  st.q="";st.path="";render();
+  const el=$("db-"+d.id);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.animate&&el.animate([{boxShadow:"0 0 0 4px #C6A15B"},{boxShadow:"0 0 0 0 transparent"}],{duration:1600});el.querySelector("details").open=true;}
+});
+
+/* ---------- shareable view ---------- */
+function writeHash(){
+  const p=new URLSearchParams();
+  ["q","lv","sg","t","g","path"].forEach(k=>{if(st[k])p.set(k,st[k]);});
+  ["in","open","direct"].forEach(k=>{if(st[k])p.set(k,"1");});
+  if(st.sort!=="pick")p.set("sort",st.sort);
+  const h=p.toString();
+  history.replaceState(null,"",h?"#"+h:location.pathname+location.search);
+}
+function readHash(){
+  const p=new URLSearchParams(location.hash.slice(1));
+  st.q=p.get("q")||"";st.lv=LV[p.get("lv")]?p.get("lv"):"";st.sg=SG[p.get("sg")]?p.get("sg"):"";
+  st.t=TYPES.includes(p.get("t"))?p.get("t"):"";st.g=GOOD[p.get("g")]?p.get("g"):"";
+  st.path=PATHS.some(x=>x.id===p.get("path"))?p.get("path"):"";
+  ["in","open","direct"].forEach(k=>st[k]=p.get(k)==="1");
+  st.sort=["pick","az","india"].includes(p.get("sort"))?p.get("sort"):"pick";
+}
+$("copyView").addEventListener("click",()=>copy(location.href,"Link copied: anyone who opens it sees this same view"));
+window.addEventListener("hashchange",()=>{readHash();render();});
+
+/* ---------- helpers ---------- */
+let tT;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("show"),2400);}
+function copy(text,msg){
+  const done=()=>toast(msg);
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,()=>fallback());}else fallback();
+  function fallback(){const ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){toast("Copy did not work: select and copy by hand");}ta.remove();}
+}
+
+readHash();updateFab();dayPick();render();
+})();
+
+</script>
+<script>
+
+/* ---- nav dropdowns (click on touch, hover on desktop) ---- */
+document.querySelectorAll('.menu > li > button').forEach(btn=>{
+  btn.addEventListener('click',e=>{
+    e.preventDefault();
+    const li=btn.parentElement, open=li.classList.contains('open');
+    document.querySelectorAll('.menu > li').forEach(x=>{x.classList.remove('open');
+      const b=x.querySelector('button'); if(b) b.setAttribute('aria-expanded','false');});
+    if(!open){li.classList.add('open');btn.setAttribute('aria-expanded','true');}
+  });
+});
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.menu')) document.querySelectorAll('.menu > li').forEach(x=>x.classList.remove('open'));
+});
+const burger=document.getElementById('burger'), menu=document.getElementById('menu');
+burger.addEventListener('click',()=>{
+  const on=menu.classList.toggle('show');
+  burger.setAttribute('aria-expanded',on);
+});
+</script>
+<!-- visitor-box:start -->
+<style>
+.visit-box{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid rgba(198,161,91,.55);border-radius:3px;background:rgba(255,255,255,.04);font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;line-height:1;color:#B9C7BF;white-space:nowrap}
+.visit-ico{width:14px;height:14px;fill:#C6A15B;flex:none}
+.visit-label{text-transform:uppercase;color:#8FA398}
+.visit-count{color:#fff;font-weight:600;font-size:12.5px;letter-spacing:.04em;padding-left:8px;border-left:1px solid rgba(255,255,255,.14)}
+</style>
+<script>
+(async()=>{const box=document.getElementById('visitBox'),out=document.getElementById('visitCount');if(!box||!out)return;
+let first=false;try{first=!sessionStorage.getItem('lc_counted')}catch(e){}
+try{const r=await fetch('/api/visits',{method:first?'POST':'GET',cache:'no-store'});if(!r.ok)throw 0;
+const d=await r.json();out.textContent=Number(d.count).toLocaleString('en-IN');
+if(first){try{sessionStorage.setItem('lc_counted','1')}catch(e){}}}catch(e){box.style.display='none'}})();
+</script>
+<!-- visitor-box:end -->
+</body>
+</html>
