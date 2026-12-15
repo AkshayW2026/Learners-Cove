@@ -76,7 +76,7 @@ html:has(.sc-home){scroll-behavior:smooth}
 
 /* page hero */
 .sc-hero{background:linear-gradient(90deg,rgba(19,39,32,.95) 0%,rgba(19,39,32,.85) 45%,rgba(19,39,32,.62) 100%),url(landing.jpg) center 8%/cover no-repeat,var(--forest);color:#EDF1EE;position:relative;overflow:hidden;border-bottom:6px solid var(--bronze)}
-.sc-hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px);pointer-events:none}
+.sc-hero::after{content:"";position:absolute;inset:0;background:none;pointer-events:none}
 .sc-hero>.sc-wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:44px}
 .sc-crumbs{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#93A69C;margin-bottom:20px}
 .sc-crumbs a:hover{color:var(--gold)}
@@ -1329,7 +1329,7 @@ html:has(.sc-home){scroll-behavior:smooth}
 <a class="sc-skip" href="#sc-main">Skip to content</a>
 <div class="sc-util sc-shell"><div class="sc-wrap">
   <nav class="sc-util-links" aria-label="Wings"><a href="index.html">Learners Cove</a><a href="primary.html">Primary</a><a href="middle.html">Middle</a><a href="senior.html" class="cur">Senior</a></nav>
-  <nav class="sc-util-links" aria-label="Quick links"><a href="index.html#catalogue">Catalogue (OPAC)</a><a href="databases.html">All databases</a><a href="index.html#remote">Remote access</a><a href="https://tsrahyderabad.com/">TSRA main site</a></nav>
+  <nav class="sc-util-links" aria-label="Quick links"><a href="index.html#catalogue">Catalogue (OPAC)</a><a href="databases.html">All databases</a><a href="open-access.html">Open-access databases</a><a href="index.html#remote">Remote access</a><a href="https://tsrahyderabad.com/">TSRA main site</a></nav>
 </div></div>
 <header class="sc-mast sc-shell"><div class="sc-wrap">
   <div class="sc-brand">
@@ -1374,7 +1374,7 @@ html:has(.sc-home){scroll-behavior:smooth}
       <a href="cp-hub.html#rp">Reflective project</a>
       <a href="cp-hub.html#rp-tools">RP workbench</a>
     </div></li>
-    <li><button aria-expanded="false">CP Library &#9662;</button><div class="sc-drop"><a href="cp.html">CP Library home</a><a href="cp-hub.html">IBCP Hub<small>CRS, CP core, RP, tracker and roadmap</small></a><a href="cp-reflective-project.html">Reflective project guide</a><a href="cp-pathways.html">Research by career area</a><a href="cp-databases.html">Databases for CP</a><a href="cp-find-resources.html">Find resources</a><a href="cp-help.html">Help &amp; FAQ</a></div></li>
+    <li><button aria-expanded="false">CP Library &#9662;</button><div class="sc-drop"><a href="cp.html">CP Library home</a><a href="cp-hub.html">IBCP Hub<small>CRS, CP core, RP, tracker and roadmap</small></a><a href="cp-reflective-project.html">Reflective project guide</a><a href="cp-pathways.html">Research by career area</a><a href="cp-databases.html">Databases for CP</a><a href="open-access.html#lv=C">Open-access databases</a><a href="cp-find-resources.html">Find resources</a><a href="cp-help.html">Help &amp; FAQ</a></div></li>
   </ul>
   <a class="sc-navcta" href="login-senior.html">My account</a>
 </div></nav><header class="sc-hero sc-hero--app sc-shell"><div class="sc-wrap">
@@ -2437,7 +2437,7 @@ PAGES.ee=function(){var R=ST.ee,e=eeProg(),j=eeJourney(),nx=j.find(s=>!s[1]);
  '<h2 class="sh">Your EE journey</h2>'+ecTrail(j)+
  '<div class="dx-facts">'+[['4,000','word maximum'],['2','research pathways'],['3','reflection sessions'],['30','marks, criteria A–E'],['500','word reflection statement']].map(f=>'<div><b>'+f[0]+'</b><span>'+f[1]+'</span></div>').join('')+'</div>'+
  box('Two research pathways','compass','<div class="ec-pw"><div style="--pc:#2B5866"><small>Pathway 1</small><h3>Subject-focused</h3><p>Rooted in one approved DP subject, using its concepts, methods and conventions. Usually one of your six subjects.</p><p class="mu"><b>Choose it when</b> you want depth in one subject’s methods and debates.</p></div><div style="--pc:#8C1D2F"><small>Pathway 2</small><h3>Interdisciplinary</h3><p>Combines two DP subjects, drawing on knowledge, concepts, theories, perspectives or methods from each. It replaces the former world studies essay.</p><p class="mu"><b>Choose it when</b> one subject alone would oversimplify your question.</p></div></div><div class="bld2"><a class="btn sm" href="#ee-subjects">'+ic('compass')+'Subject guide and pathway check</a></div>')+
- box('The assessment criteria','check',P('Select a criterion to see what it looks at. The width of each bar shows its weight in the 30 marks.')+'<div class="dx-cbar">'+EECRIT.map(c=>'<button style="flex:'+c.m+';background:'+c.c+'" data-a="csel" data-k="'+c.k+'" aria-pressed="'+(R.csel===c.k)+'"><b>'+c.k+'</b><span>'+c.m+'</span></button>').join('')+'</div><div id="cdet">'+critDetail()+'</div>')+
+ box('The assessment criteria','check',P('Select a criterion to see what it looks at. The width of each bar shows its weight in the 30 marks.')+'<div class="dx-cbar">'+EECRIT.map(c=>'<button style="flex:'+c.m+';background:'+c.c+'" data-a="csel" data-k="'+c.k+'" aria-pressed="'+(R.csel===c.k)+'"><b>'+c.k+'</b><span>'+c.m+'</span></button>').join('')+'</div><div id="cdet">'+critDetail()+'</div><div class="bld2"><a class="btn sm" href="dp-criteria-guide.html#ee">'+ic('check')+'Full EE criteria in the DP Criteria Guide</a></div>')+
  '<div class="dx-two eq">'+box('AI and your extended essay','shield',P('The EE AI Integrity learning path is part of this section. It shows when AI can support your research and when it crosses the line.')+'<div class="dx-tl3"><a href="#ee-ai/traffic-light-guide" style="--c:#2E7D4F"><b>Green</b><span>Supports your learning, and you acknowledge it.</span></a><a href="#ee-ai/traffic-light-guide" style="--c:#C08A1E"><b>Amber</b><span>Judgement needed: check with your supervisor.</span></a><a href="#ee-ai/traffic-light-guide" style="--c:#B3261E"><b>Red</b><span>Replaces your thinking or writing.</span></a></div>'+calc('aiprog')+'<div class="dx-ailinks">'+EEAI.slice(1).map(x=>'<a class="px-chip" href="#ee-ai/'+x[0]+'">'+ic(x[2])+x[1]+'</a>').join('')+'</div>')+
  box('The EE across two years','cal',ecTL(EETL,R.yr,'eeyr')+P('<span class="mu">Your school sets the exact dates. Add your deadlines in the EE studio and they count down on the hub’s home page.</span>'))+'</div>'+
  '<h2 class="sh">EE studio</h2><div class="tiles">'+
@@ -2892,7 +2892,7 @@ var IBDOCS=[
  ['Extended essay subject brief (PDF)','https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/ee_subjectbrief_en.pdf','Two-page summary of the 2027 EE'],
  ['Creativity, activity, service','https://www.ibo.org/programmes/diploma-programme/curriculum/dp-core/creativity-activity-and-service/','IB page for CAS'],
  ['CAS project guidance','https://www.ibo.org/programmes/diploma-programme/curriculum/dp-core/creativity-activity-and-service/cas-projects/','What counts as a CAS project'],
- ['DP passing criteria','https://www.ibo.org/about-the-ib/what-it-means-to-be-an-ib-student/recognizing-student-achievement/about-assessment/dp-passing-criteria/','How the diploma is awarded, including the core points'],
+ ['DP Criteria Guide','dp-criteria-guide.html','The school’s guide to EE, TOK and CAS criteria, core points and command terms'], ['DP passing criteria','https://www.ibo.org/about-the-ib/what-it-means-to-be-an-ib-student/recognizing-student-achievement/about-assessment/dp-passing-criteria/','How the diploma is awarded, including the core points'],
  ['DP assessment procedures 2026, with the general regulations (PDF)','https://ibo.org/globalassets/new-structure/become-an-ib-school/pdfs/dp-2026-general-regulations.pdf','The IB rules for students and schools in the DP'],
  ['Academic integrity policy (PDF)','https://www.ibo.org/globalassets/new-structure/programmes/shared-resources/pdfs/academic-integrity-policy-en.pdf','The IB policy on academic integrity and misconduct'],
  ['AI in learning, teaching and assessment','https://www.ibo.org/programmes/artificial-intelligence-ai-in-learning-teaching-and-assessment/','The IB position on using AI tools']];

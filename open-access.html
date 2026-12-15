@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free &amp; open-access databases · Learners Cove · The Shri Ram Academy</title>
+<title>Open-access databases · Learners Cove · The Shri Ram Academy</title>
 <meta name="description" content="Search and filter free, open-access databases for research: journals, books, data, archives and images for PYP, MYP, DP and CP students and teachers at The Shri Ram Academy.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -87,7 +87,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:1.15;margin:0
 /* ---------- hero ---------- */
 
 .hero::after{content:"";position:absolute;inset:0;background:
-  repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px);pointer-events:none}
+  none;pointer-events:none}
 .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:0.85fr 1.15fr;gap:48px;padding-top:64px;padding-bottom:64px;align-items:center}
 .hero h2{font-size:clamp(34px,4.6vw,54px);letter-spacing:-.02em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
 .hero h2 em{font-style:italic;color:var(--gold)}
@@ -258,7 +258,7 @@ footer address{font-style:normal;font-size:14.5px;line-height:1.8}
 /* ---------- databases page ---------- */
 .pagehero{background:linear-gradient(90deg,rgba(19,39,32,.94) 0%,rgba(19,39,32,.82) 45%,rgba(19,39,32,.58) 100%),url(landing.jpg) center/cover no-repeat,var(--forest);color:#EDF1EE;position:relative;overflow:hidden}
 @media(max-width:960px){.pagehero{background:linear-gradient(rgba(19,39,32,.86),rgba(19,39,32,.86)),url(landing.jpg) center/cover no-repeat,var(--forest)}}
-.pagehero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px);pointer-events:none}
+.pagehero::after{content:"";position:absolute;inset:0;background:none;pointer-events:none}
 .pagehero .wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:50px}
 .crumbs{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#93A69C;margin-bottom:20px}
 .crumbs a:hover{color:var(--gold)}
@@ -414,12 +414,13 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
 <style>
 /* ---------- open-access databases page ---------- */
 .oa-hero .wrap{padding-bottom:46px}
-.oa-search{margin-top:26px;max-width:720px;display:flex;background:var(--white);border-top:5px solid var(--gold);box-shadow:0 22px 48px rgba(0,0,0,.25)}
+.oa-search{margin-top:0;max-width:720px;display:flex;background:var(--white);border-top:5px solid var(--gold);box-shadow:0 22px 48px rgba(0,0,0,.25)}
 .oa-search label{position:absolute;left:-9999px}
 .oa-search input{flex:1;min-width:0;border:0;padding:18px 20px;font-family:var(--body);font-size:17px;color:var(--ink)}
 .oa-search input:focus{outline:2px solid var(--maroon);outline-offset:-2px}
 .oa-search button{border:0;background:var(--maroon);color:#fff;padding:0 24px;font-weight:700;font-size:15px;cursor:pointer;font-family:var(--body)}
 .oa-search button:hover{background:var(--maroon-dark)}
+.oa-ai{margin:12px 0 0;max-width:720px;font-size:14.5px;color:#B9C7BF}
 .oa-stats{display:flex;gap:30px;margin-top:24px;flex-wrap:wrap}
 .oa-stats div{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#93A69C}
 .oa-stats b{display:block;font-family:var(--display);font-size:26px;letter-spacing:0;color:#fff;text-transform:none;margin-bottom:2px;font-weight:600}
@@ -594,6 +595,63 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
 
 .qhint{margin:0 0 14px;padding:10px 14px;border-left:4px solid var(--gold,#c9a227);background:#fffaf0;font-size:.95rem}
 .qhint a{font-weight:700}
+
+@media(max-width:560px){.oa-search{flex-wrap:wrap}.oa-search input{flex:1 1 100%}.oa-search button{flex:1 1 50%;padding:14px 10px}}
+.launchlist li.pxrow a{background:var(--forest);color:#fff}
+.oa-modes{margin-top:26px;display:flex;gap:4px;max-width:720px}
+.oa-modes button{border:0;border-top:3px solid transparent;background:rgba(255,255,255,.08);color:#D8E0DA;padding:11px 18px;font-family:var(--body);font-weight:700;font-size:14.5px;cursor:pointer}
+.oa-modes button:hover{background:rgba(255,255,255,.16);color:#fff}
+.oa-modes button[aria-checked="true"]{background:var(--white);color:var(--maroon);border-top-color:var(--gold)}
+.oa-modes button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.oa-search.px button[type=submit]{background:var(--forest)}
+.oa-search.px button[type=submit]:hover{background:var(--forest-deep)}
+@media(max-width:560px){.oa-modes button{flex:1 1 50%;padding:11px 8px}}
+/* one database picker */
+.oa-search select{flex:0 0 auto;max-width:42%;border:0;border-right:1px solid var(--line);background:var(--paper);padding:0 14px;font-family:var(--body);font-weight:700;font-size:15px;color:var(--forest);cursor:pointer}
+.oa-search select:focus{outline:2px solid var(--maroon);outline-offset:-2px}
+.oa-search select[hidden]{display:none}
+.oa-search.one button[type=submit]{background:var(--forest)}
+.oa-search.one button[type=submit]:hover{background:var(--forest-deep)}
+@media(max-width:560px){.oa-search select{flex:1 1 100%;max-width:none;border-right:0;border-bottom:1px solid var(--line);padding:13px 14px}}
+@media(max-width:560px){.oa-modes{flex-wrap:wrap}.oa-modes button{flex:1 1 30%;padding:10px 6px;font-size:13.5px}}
+
+/* best-database match line */
+.om{max-width:720px;background:rgba(255,255,255,.07);border-left:3px solid var(--gold);padding:12px 16px;margin-top:12px;color:#E4EBE6;font-size:14.5px}
+.om p{margin:0}
+.om p+p{margin-top:8px}
+.om-k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-right:6px}
+.om-best b{color:#fff;font-size:16px;margin-right:6px}
+.om-d{color:#B9C7BF}
+.om-empty{color:#B9C7BF}
+.om-alts{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.om-alt{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;padding:6px 12px;font-family:var(--body);font-weight:700;font-size:13.5px;cursor:pointer}
+.om-alt:hover{background:var(--white);color:var(--maroon)}
+.om-alt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.oa-search select{max-width:34%}
+
+/* smart search results */
+.sm{background:var(--paper);border-bottom:1px solid var(--line);padding:30px 0 36px}
+.sm-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.sm-head h2{font-size:26px}
+.sm-close{border:1px solid var(--line);background:var(--white);padding:9px 14px;font-family:var(--body);font-weight:700;font-size:14px;color:var(--ink);cursor:pointer}
+.sm-close:hover{border-color:var(--maroon);color:var(--maroon)}
+.sm-k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);margin:18px 0 8px}
+.sm-wait{color:var(--muted);font-size:15px}
+.sm-item{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--forest);padding:14px 16px}
+.sm-item.big{border-top-color:var(--gold);padding:18px 20px}
+.sm-item h4{font-family:var(--display);font-size:17px;line-height:1.25;margin:2px 0 4px}
+.sm-item.big h4{font-size:21px}
+.sm-item h4 a{color:var(--ink)}
+.sm-item h4 a:hover{color:var(--maroon)}
+.sm-src{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--forest);margin:0}
+.sm-meta{font-size:13.5px;color:var(--muted);margin:0}
+.sm-abs{font-size:14.5px;margin:6px 0 0}
+.sm-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sm-links{margin:16px 0 0}
+.sm-all{font-weight:700;color:var(--maroon)}
+.sm-note{margin:10px 0 0;font-size:14px;color:var(--muted)}
+@media(max-width:860px){.sm-list{grid-template-columns:minmax(0,1fr)}}
+@media print{.sm-close{display:none}}
 </style>
 </head>
 <body>
@@ -684,7 +742,7 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
           <div class="grp">Digital</div>
           <a href="index.html#catalogue">eBooks &amp; audiobooks</a>
           <a href="databases.html">Subscribed databases</a>
-          <a href="open-access.html">Free &amp; open resources</a>
+          <a href="open-access.html">Open-access databases</a>
           <a href="index.html#remote">Remote access from home</a>
         </div>
       </li>
@@ -748,15 +806,23 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
 <!-- PAGE HEADER -->
 <div class="pagehero oa-hero" id="top">
   <div class="wrap">
-    <div class="crumbs"><a href="index.html">Home</a><span>/</span><a href="databases.html">Databases</a><span>/</span>Free &amp; open access</div>
-    <p class="eyebrow on-dark">Library &middot; Free &amp; open resources</p>
-    <h2>Free &amp; <em>open-access</em> databases</h2>
+    <div class="crumbs"><a href="index.html">Home</a><span>/</span><a href="databases.html">Databases</a><span>/</span>Open-access databases</div>
+    <p class="eyebrow on-dark">Library &middot; Open access</p>
+    <h2><em>Open-access</em> databases</h2>
     <p class="lede">Research journals, books, data, archives and images that anyone can open, at school or at home, with no school login. Search, filter by programme and subject, and keep a list of the ones you need.</p>
+    <div class="oa-modes" role="radiogroup" aria-label="Where to search">
+      <button type="button" role="radio" aria-checked="true" data-mode="db" id="modeDb">Search databases</button>
+      <button type="button" role="radio" aria-checked="false" data-mode="one" id="modeOne">Smart search</button>
+      <button type="button" role="radio" aria-checked="false" data-mode="px" id="modePx">Ask Perplexity</button>
+    </div>
     <form class="oa-search" id="heroForm" role="search">
-      <label for="q">Search the databases</label>
+      <label for="q" id="qLabel">Search the databases</label>
+      <select id="qDb" aria-label="Where to search: smart search or one database" hidden></select>
       <input id="q" type="search" placeholder="Try: climate data, poetry, history of India, chemistry&hellip;" autocomplete="off">
-      <button type="submit">Search</button>
+      <button type="submit" id="qGo">Search</button>
     </form>
+    <div class="om" id="oneMatch" aria-live="polite" hidden></div>
+    <p class="oa-ai" id="modeNote">Finds the right free databases for your topic in the list below.</p>
     <div class="oa-stats" aria-label="At a glance">
       <div><b id="stTotal">0</b>Free databases</div>
       <div><b id="stIndia">0</b>Indian sources</div>
@@ -767,6 +833,16 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
 </div>
 
 <main>
+<!-- SMART SEARCH RESULTS -->
+<section class="sm" id="smart" aria-labelledby="smTitle" hidden>
+  <div class="wrap">
+    <div class="sm-head">
+      <div><p class="eyebrow">Free articles, books &amp; background</p><h2 id="smTitle">Smart search</h2></div>
+      <button type="button" class="sm-close" id="smClose">Close</button>
+    </div>
+    <div id="smBody" aria-live="polite"></div>
+  </div>
+</section>
 <!-- PATHWAYS -->
 <section class="paths" aria-labelledby="pathsTitle">
   <div class="wrap">
@@ -1023,7 +1099,7 @@ const DB=[
 {id:"ssrn",n:"SSRN",u:"https://www.ssrn.com/index.cfm/en/",t:"Articles & journals",lv:"DCT",sg:["soc"],g:["EE","RP"],su:1,
  d:"Early-stage research papers in economics, business, law and the social sciences, most free to download.",
  tip:"These are working papers, not yet peer reviewed. Check the date and whether the author later published the paper in a journal."},
-{id:"repec",n:"IDEAS / RePEc",u:"https://ideas.repec.org/",t:"Articles & journals",lv:"DCT",sg:["soc"],g:["EE","IA","RP"],su:0,q:"https://ideas.repec.org/cgi-bin/htsearch?q={q}",
+{id:"repec",n:"IDEAS / RePEc",u:"https://ideas.repec.org/",t:"Articles & journals",lv:"DCT",sg:["soc"],g:["EE","IA","RP"],su:0,
  d:"The largest free bibliographic database for economics, with millions of working papers and articles, most downloadable.",
  tip:"Economics EE and IA: search your concept plus India or a sector, e.g. inflation food prices India."},
 {id:"osf",n:"OSF Preprints",u:"https://osf.io/preprints",t:"Articles & journals",lv:"DT",sg:["soc","sci"],g:["EE"],su:0,
@@ -1437,9 +1513,208 @@ PATHS.forEach(p=>{
 });
 $("pathClose").addEventListener("click",()=>{st.path="";render();});
 
-const qIn=$("q");
-let qT;qIn.addEventListener("input",()=>{clearTimeout(qT);qT=setTimeout(()=>{st.q=qIn.value.trim();render();},120);});
-$("heroForm").addEventListener("submit",e=>{e.preventDefault();st.q=qIn.value.trim();render();$("browse").scrollIntoView({behavior:"smooth",block:"start"});});
+const qIn=$("q");let oneReady=false;
+let qT;qIn.addEventListener("input",()=>{clearTimeout(qT);qT=setTimeout(()=>{if(mode!=="db")return;st.q=qIn.value.trim();render();},120);});
+const PX="https://www.perplexity.ai/search?q=";
+const MODES={db:{label:"Search the databases",ph:"Try: climate data, poetry, history of India, chemistry\u2026",go:"Search",note:"Finds the right free databases for your topic in the list below."},
+ one:{label:"Smart search: find the best free resource for your topic",ph:"Type your topic, e.g. photosynthesis, partition of India, Keats",go:"Search",note:"Reads four free research sources, opens the best free article, book or page in a new tab, and lists the next best below."},
+ px:{label:"Ask Perplexity",ph:"Ask a question, e.g. How do monsoons affect farming in India?",go:"Ask",note:"Opens Perplexity\u2019s AI search in a new tab with your question. Open the sources it lists and cite those, not the AI answer."}};
+const MODE_ORDER=["db","one","px"];
+let mode="db";try{const m=localStorage.getItem("lc_oa_mode");if(MODES[m])mode=m;}catch(e){}
+function setMode(m){mode=m;const o=MODES[m];
+  document.querySelectorAll(".oa-modes button").forEach(b=>{const on=b.dataset.mode===m;b.setAttribute("aria-checked",String(on));b.tabIndex=on?0:-1;});
+  $("qLabel").textContent=o.label;qIn.placeholder=o.ph;$("qGo").textContent=o.go;$("modeNote").textContent=o.note;
+  $("heroForm").classList.toggle("px",m==="px");$("heroForm").classList.toggle("one",m==="one");$("qDb").hidden=m!=="one";if(oneReady)drawMatch();try{localStorage.setItem("lc_oa_mode",m);}catch(e){}}
+document.querySelectorAll(".oa-modes button").forEach(b=>{
+  b.addEventListener("click",()=>{switchMode(b.dataset.mode);qIn.focus();});
+  b.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();const i=MODE_ORDER.indexOf(mode);const n=MODE_ORDER[(i+(e.key==="ArrowRight"?1:2))%3];switchMode(n);document.querySelector(`.oa-modes [data-mode="${n}"]`).focus();}});
+});
+function switchMode(m){if(m===mode)return;setMode(m);const v=qIn.value.trim();
+  if(m!=="db"&&st.q){st.q="";render();}else if(m==="db"&&v!==st.q){st.q=v;render();}}
+setMode(mode);
+function openTab(u){const l=document.createElement("a");l.href=u;l.target="_blank";l.rel="noopener";document.body.appendChild(l);l.click();l.remove();}
+function openPx(v){openTab(PX+encodeURIComponent(v));}
+/* best database: the topic decides which free database opens */
+const qDb=$("qDb");const ONE=DB.filter(d=>d.q);const oneById={};ONE.forEach(d=>oneById[d.id]=d);
+(function(){const groups=[];ONE.forEach(d=>{let g=groups.find(x=>x.t===d.t);if(!g){g={t:d.t,l:[]};groups.push(g);}g.l.push(d);});
+  qDb.innerHTML=`<option value="">Best free resource (smart)</option>`+groups.map(g=>`<optgroup label="${esc(g.t)}">${g.l.map(d=>`<option value="${esc(d.id)}">${esc(d.n)}</option>`).join("")}</optgroup>`).join("");
+  qDb.value="";})();
+/* subject areas: words that point to a subject, and the databases that suit it, best first */
+const AREAS=[
+ {n:"health and medicine",ids:["europepmc","pmc","pubmed","wellcome"],w:"health medicine medical disease diseases illness cancer diabetes vaccine vaccines vaccination virus viruses bacteria infection covid pandemic epidemic malaria tuberculosis hiv nutrition diet obesity mental depression anxiety stress sleep heart brain neuron nervous blood hormone hormones immune immunity antibiotic antibiotics drug drugs medication surgery hospital nursing doctor patient therapy symptom sport sports exercise fitness athlete injury muscle ageing aging dementia alzheimer smoking alcohol addiction"},
+ {n:"biology",ids:["europepmc","pmc","eol","gbif"],w:"biology cell cells gene genes genetics genetic dna rna enzyme enzymes protein proteins photosynthesis respiration evolution mitosis meiosis microbe microorganism organism osmosis cloning crispr stem chromosome inheritance"},
+ {n:"animals, plants and ecology",ids:["gbif","iucn","eol","core"],w:"species animal animals plant plants bird birds insect insects bee bees butterfly mammal mammals fish reptile frog tiger tigers elephant elephants lion whale shark coral reef ecology ecosystem ecosystems biodiversity habitat wildlife endangered extinct extinction conservation forest forests deforestation mangrove invasive pollinator"},
+ {n:"chemistry",ids:["pubchem","nist","core","arxiv"],w:"chemistry chemical chemicals compound compounds molecule molecules element elements atom atoms acid acids alkali base reaction reactions polymer polymers plastic oxidation reduction catalyst electrolysis titration isotope periodic organic inorganic ethanol methane benzene caffeine glucose sodium chloride carbon nitrogen oxygen hydrogen metal metals alloy"},
+ {n:"physics and space",ids:["arxiv","nasaimg","core"],w:"physics quantum gravity relativity force forces motion momentum velocity acceleration electricity magnetism magnetic electron electrons photon wave waves light optics laser nuclear radiation radioactive thermodynamics friction circuit semiconductor astronomy astrophysics star stars planet planets galaxy galaxies universe cosmos cosmology black hole moon mars jupiter saturn solar sun comet asteroid rocket satellite space nasa telescope"},
+ {n:"space images",ids:["nasaimg","arxiv"],w:"nasa apollo hubble webb spacecraft astronaut"},
+ {n:"maths",ids:["oeis","arxiv","core"],w:"maths math mathematics mathematical algebra calculus geometry trigonometry probability statistics statistical number numbers prime primes sequence sequences fibonacci fractal fractals equation equations function functions graph graphs matrix matrices vector vectors integral derivative pi theorem proof modelling"},
+ {n:"computer science",ids:["arxiv","dblp","core"],w:"computer computers computing programming code coding software algorithm algorithms artificial intelligence ai machine learning neural network robot robots robotics data science cybersecurity internet blockchain cryptography chatgpt"},
+ {n:"climate and environment",ids:["owid","conversation","core","wbokr"],w:"climate warming greenhouse carbon emissions co2 pollution polluted air water waste recycling plastic renewable solar wind energy fossil coal oil electricity sustainability sustainable environment environmental drought flood floods monsoon rainfall weather heatwave glacier glaciers sea level ocean oceans"},
+ {n:"economics and development",ids:["wbokr","owid","core","conversation"],w:"economics economic economy gdp inflation trade market markets business finance financial bank banking money tax taxes unemployment employment jobs wages poverty inequality income wealth development developing growth globalisation globalization industry agriculture farming farmers food hunger microfinance startup entrepreneurship"},
+ {n:"education",ids:["eric","oercommons","core"],w:"education educational teaching teacher teachers learning learner students student school schools classroom pedagogy curriculum assessment homework literacy reading skills study motivation"},
+ {n:"psychology",ids:["europepmc","core","eric"],w:"psychology psychological behaviour behavior memory cognition cognitive emotion emotions personality motivation social media adolescents teenagers wellbeing happiness"},
+ {n:"literature",ids:["gutenberg","standard","openlibrary","archive"],w:"literature literary novel novels fiction story stories short author authors classic classics drama play plays playwright shakespeare hamlet macbeth othello dickens austen bronte orwell tolstoy tagore premchand gothic romanticism victorian dystopia dystopian character characters narrative theme themes"},
+ {n:"poetry",ids:["poetry","wikisource","gutenberg"],w:"poem poems poetry poet poets sonnet sonnets haiku verse ode ballad rhyme metaphor keats wordsworth frost dickinson"},
+ {n:"books",ids:["openlibrary","archive","gutenberg","doab"],w:"book books ebook ebooks textbook textbooks biography autobiography memoir"},
+ {n:"history",ids:["archive","loc","europeana","wikisource"],w:"history historical ancient medieval empire empires colonial colonialism colonisation colonization independence revolution war wars battle world war ww1 ww2 cold holocaust partition gandhi nehru ambedkar mughal maurya british raj freedom struggle civilisation civilization renaissance industrial slavery dynasty king queen monarchy treaty"},
+ {n:"human rights, law and global politics",ids:["undl","kanoon","wbokr","conversation"],w:"united nations un human rights refugee refugees migration asylum treaty resolution resolutions sdg sdgs peacekeeping genocide law laws legal court courts judgment judgement constitution supreme rights justice crime police democracy election elections government policy politics political"},
+ {n:"Indian law",ids:["kanoon"],w:"ipc article 21 right life liberty high court supreme judgment petition fundamental writ"},
+ {n:"art and images",ids:["met","aic","gac","commons"],w:"art arts artist artists painting paintings painter sculpture sculptures museum gallery portrait renaissance baroque impressionism impressionist cubism modernism abstract drawing ceramics textile textiles"},
+ {n:"photos and media",ids:["openverse","commons","nasaimg"],w:"image images photo photos photograph photographs picture pictures clipart icon icons audio sound sounds video videos"},
+ {n:"design",ids:["gac","met","core"],w:"design architecture architect building buildings fashion typography product"},
+ {n:"philosophy and TOK",ids:["sep","core"],w:"philosophy philosopher ethics ethical moral morality knowledge tok epistemology truth belief consciousness mind free will logic aristotle plato kant utilitarianism existentialism"},
+ {n:"word origins",ids:["etym","wikisource"],w:"etymology origin origins word words meaning meanings language languages vocabulary english"},
+ {n:"news and explainers",ids:["conversation","core"],w:"news current affairs explained opinion today latest"}
+].map(a=>({...a,ws:norm(a.w).trim().split(" "),ids:a.ids.filter(id=>oneById[id])}));
+/* a word counts when it is the subject word, or the same word with a short ending (tiger, tigers) */
+const wordHit=(w,k)=>w===k||(k.length>3&&w.startsWith(k)&&w.length-k.length<=2)||(w.length>4&&k.startsWith(w)&&k.length-w.length<=3);
+function areaHits(a,qw,qs){let hit=0;qw.forEach(w=>{if(a.ws.some(k=>wordHit(w,k)))hit++;});
+  /* two-word phrases such as "black hole" or "world war" */
+  for(let i=0;i<a.ws.length-1;i++){if(qs.includes(" "+a.ws[i]+" "+a.ws[i+1]+" "))hit++;}
+  return hit;}
+function rankFor(v){
+  const qw=norm(v).trim().split(" ").filter(w=>w.length>1);
+  const sc={};const add=(id,n)=>{if(oneById[id])sc[id]=(sc[id]||0)+n;};
+  if(!qw.length)return [];
+  const qs=" "+qw.join(" ")+" ";
+  const areaSc={};
+  AREAS.forEach(a=>{const hit=areaHits(a,qw,qs);
+    if(hit)a.ids.forEach((id,i)=>{const v=hit*10-i*2;if(!areaSc[id]||v>areaSc[id])areaSc[id]=v;});});
+  Object.keys(areaSc).forEach(id=>add(id,areaSc[id]));
+  /* the database's own words: its name, description and topic keywords */
+  ONE.forEach(d=>{const h=" "+norm([d.n,d.full||"",(typeof KW!=="undefined"&&KW[d.id])||""].join(" "))+" ";qw.forEach(w=>{if(w.length>2&&h.includes(" "+w))add(d.id,3);});
+    if(qs.includes(" "+norm(d.n).trim()+" "))add(d.id,50);});
+  /* the programme filter, if a reader set one */
+  if(st.lv)Object.keys(sc).forEach(id=>{if(!oneById[id].lv.includes(st.lv))sc[id]-=8;});
+  const out=Object.keys(sc).filter(id=>sc[id]>0).sort((x,y)=>sc[y]-sc[x]);
+  ["core","semantic","scholar"].forEach(id=>{if(oneById[id]&&!out.includes(id))out.push(id);});
+  return out;
+}
+function areaFor(v,id){const qw=norm(v).trim().split(" ").filter(w=>w.length>1);const qs=" "+qw.join(" ")+" ";let best=null,bh=0;
+  AREAS.forEach(a=>{if(!a.ids.includes(id))return;const h=areaHits(a,qw,qs)*10-a.ids.indexOf(id);if(h>bh){bh=h;best=a;}});return bh>=8?best:null;}
+const blurb=d=>{const t=String(d.d||"").split(/(?<=\.)\s/)[0];return t.length>110?t.slice(0,110).replace(/\s+\S*$/,"")+"…":t;};
+function pickFor(v){if(qDb.value&&oneById[qDb.value])return {d:oneById[qDb.value],alts:[],manual:1};const r=rankFor(v);return {d:oneById[r[0]],alts:r.slice(1,4).map(id=>oneById[id]),manual:0};}
+const oneBox=$("oneMatch");
+function drawMatch(){if(mode!=="one"){oneBox.hidden=true;return;}oneBox.hidden=false;const v=qIn.value.trim();
+  if(!v){oneBox.innerHTML=`<p class="om-empty">Type a topic. Smart search reads free research sources and opens the best item it finds.</p>`;return;}
+  const p=pickFor(v);if(!p.d){oneBox.innerHTML="";return;}const a=p.manual?null:areaFor(v,p.d.id);
+  oneBox.innerHTML=`<p class="om-best"><span class="om-k">${p.manual?"You chose":a?"Best database for "+esc(a.n):"Best database"}</span> <b>${esc(p.d.n)}</b> <span class="om-d">${esc(blurb(p.d))}</span></p>`+
+   (p.alts.length?`<p class="om-alts"><span class="om-k">Also try</span> ${p.alts.map(d=>`<button type="button" class="om-alt" data-one="${esc(d.id)}">${esc(d.n)}</button>`).join("")}</p>`:"")+
+   (p.manual?`<p class="om-alts"><button type="button" class="om-alt" data-auto="1">Use smart search again</button></p>`:"");}
+let omT;qIn.addEventListener("input",()=>{clearTimeout(omT);omT=setTimeout(drawMatch,150);});
+qDb.addEventListener("change",()=>{drawMatch();qIn.focus();});
+oneBox.addEventListener("click",e=>{const b=e.target.closest(".om-alt");if(!b)return;if(b.dataset.auto){qDb.value="";drawMatch();qIn.focus();return;}
+  const v=qIn.value.trim();const d=oneById[b.dataset.one];if(!v||!d)return;openTab(d.q.replace("{q}",encodeURIComponent(v)));toast(`Opening ${d.n} in a new tab`);});
+oneReady=true;drawMatch();
+function openOne(v){
+  if(qDb.value&&oneById[qDb.value]){const d=oneById[qDb.value];openTab(d.q.replace("{q}",encodeURIComponent(v)));toast(`Opening ${d.n} in a new tab`);return;}
+  /* open the tab straight away, inside the click, so browsers don't block it, then send it to the best item */
+  let win=null;try{win=window.open("","_blank");}catch(e){}
+  if(win){try{win.opener=null;win.document.title="Finding the best free resource…";win.document.body.innerHTML='<p style="font:17px/1.5 system-ui,sans-serif;padding:32px;color:#1F3B2D">Finding the best free resource for your topic…</p>';}catch(e){}}
+  smartSearch(v,win);}
+/* ---------- smart search: read free sources and open the best item ---------- */
+const P=new DOMParser();
+const plain=s=>s?(P.parseFromString(String(s),"text/html").body.textContent||"").replace(/\s+/g," ").trim():"";
+const safeUrl=u=>{try{const x=new URL(String(u));return /^https?:$/.test(x.protocol)?x.href:"";}catch(e){return "";}};
+const clip=(s,n)=>s.length>n?s.slice(0,n).replace(/\s+\S*$/,"")+"…":s;
+const seeAll=(id,q)=>byId[id]&&byId[id].q?byId[id].q.replace("{q}",encodeURIComponent(q)):"";
+function invAbs(ix){if(!ix)return "";const w=[];for(const k in ix)ix[k].forEach(p=>w[p]=k);return w.filter(Boolean).join(" ");}
+const SRC=[
+ {id:"openalex",name:"OpenAlex",kind:"Articles",blurb:"open-access research from every field",
+  url:q=>`https://api.openalex.org/works?search=${encodeURIComponent(q)}&filter=is_oa:true&per-page=10&select=id,display_name,publication_year,primary_location,open_access,abstract_inverted_index,authorships,type`,
+  all:q=>`https://openalex.org/works?search=${encodeURIComponent(q)}`,
+  parse:j=>(j.results||[]).map(r=>{const loc=r.primary_location||{};const src=(loc.source||{}).display_name||"";
+    const au=(r.authorships||[]).slice(0,3).map(a=>(a.author||{}).display_name).filter(Boolean);
+    return {t:r.display_name,u:(r.open_access||{}).oa_url||loc.landing_page_url||r.id,m:[au.join(", ")+((r.authorships||[]).length>3?" et al.":""),src,r.publication_year].filter(Boolean).join(" · "),a:invAbs(r.abstract_inverted_index),f:(r.open_access||{}).oa_url?1:.6,y:r.publication_year,tags:[r.type,"Free to read"]};})},
+ {id:"doaj",name:"DOAJ",kind:"Articles",blurb:"articles from peer-reviewed open-access journals",
+  url:q=>`https://doaj.org/api/search/articles/${encodeURIComponent(q.replace(/[^\p{L}\p{N}\s-]/gu," ").replace(/\s+/g," ").trim())}?pageSize=8`,
+  all:q=>seeAll("doaj",q),
+  parse:j=>(j.results||[]).map(r=>{const b=r.bibjson||{};const ft=(b.link||[]).find(l=>l.type==="fulltext");
+    const au=(b.author||[]).slice(0,3).map(a=>a.name).filter(Boolean);
+    return {t:b.title,u:(ft&&ft.url)||`https://doaj.org/article/${encodeURIComponent(r.id||"")}`,m:[au.join(", ")+((b.author||[]).length>3?" et al.":""),(b.journal||{}).title,b.year].filter(Boolean).join(" · "),a:b.abstract,f:ft?1:.7,y:+b.year||0,tags:["Journal article","Peer-reviewed journal"]};})},
+ {id:"europepmc",name:"Europe PMC",kind:"Articles",blurb:"free full-text science and health research",
+  url:q=>`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent("("+q+") AND OPEN_ACCESS:y")}&format=json&pageSize=8&resultType=core`,
+  all:q=>seeAll("europepmc",q),
+  parse:j=>((j.resultList||{}).result||[]).map(r=>({t:r.title,u:r.pmcid?`https://europepmc.org/article/PMC/${encodeURIComponent(r.pmcid)}`:`https://europepmc.org/article/${encodeURIComponent(r.source||"MED")}/${encodeURIComponent(r.id||"")}`,
+    m:[clip(r.authorString||"",80),((r.journalInfo||{}).journal||{}).title||r.journalTitle,r.pubYear].filter(Boolean).join(" · "),a:r.abstractText,f:1,y:+r.pubYear||0,tags:[r.pubType||"Article","Free full text"]}))},
+ {id:"openlibrary",name:"Open Library",kind:"Books",blurb:"books to read or borrow free",
+  url:q=>`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=8&fields=key,title,author_name,first_publish_year,ebook_access,cover_i`,
+  all:q=>seeAll("openlibrary",q),
+  parse:j=>(j.docs||[]).filter(r=>/^\/works\//.test(r.key||"")).map(r=>({t:r.title,u:"https://openlibrary.org"+r.key,book:1,img:r.cover_i?`https://covers.openlibrary.org/b/id/${encodeURIComponent(r.cover_i)}-M.jpg`:"",
+    m:[(r.author_name||[]).slice(0,2).join(", "),r.first_publish_year].filter(Boolean).join(" · "),
+    f:r.ebook_access==="public"?1:r.ebook_access==="borrowable"?.6:.15,y:r.first_publish_year||0,tags:[r.ebook_access==="public"?"Free to read online":r.ebook_access==="borrowable"?"Free to borrow (free account)":"Catalogue record"],ok:r.ebook_access==="public"||r.ebook_access==="borrowable"}))}
+];
+
+/* how much each source counts for a subject area (1 = best) */
+const SW_DEF={openalex:1,doaj:.95,europepmc:.8,openlibrary:.75};
+const SW={
+ health:{europepmc:1,openalex:.9,doaj:.85,openlibrary:.5},
+ sci:{openalex:1,doaj:.9,europepmc:.6,openlibrary:.6},
+ books:{openlibrary:1,openalex:.7,doaj:.65,europepmc:.3},
+ hist:{openlibrary:.9,openalex:.9,doaj:.85,europepmc:.3},
+ ideas:{openalex:.95,doaj:.85,openlibrary:.75,europepmc:.4}};
+const AREA_SW={"health and medicine":"health","biology":"health","psychology":"health","animals, plants and ecology":"sci","chemistry":"sci","physics and space":"sci","space images":"sci","maths":"sci","computer science":"sci","climate and environment":"sci",
+ "literature":"books","poetry":"books","books":"books","history":"hist","art and images":"hist","design":"hist","philosophy and TOK":"ideas","word origins":"ideas","news and explainers":"ideas"};
+const STOP=new Set("the and for with from into about what how why does did are was were this that these those their there of in on at to by an or as is it its be can do vs between impact effect effects role use using".split(" "));
+function topArea(v){const qw=norm(v).trim().split(" ").filter(w=>w.length>1);const qs=" "+qw.join(" ")+" ";let best=null,bh=0;AREAS.forEach(a=>{const h=areaHits(a,qw,qs);if(h>bh){bh=h;best=a;}});return best;}
+function share(qw,text){if(!qw.length)return 0;const tw=norm(text).trim().split(" ");return qw.filter(w=>tw.some(k=>wordHit(k,w)||wordHit(w,k))).length/qw.length;}
+function rankItems(v,res){
+  const qw=norm(v).trim().split(" ").filter(w=>w.length>2&&!STOP.has(w));
+  const a=topArea(v);const sw=(a&&SW[AREA_SW[a.n]])||SW_DEF;
+  const out=[];
+  SRC.forEach(s=>{const r=res[s.id];if(!r||r.st!=="ok")return;
+    r.items.forEach((it,i)=>{const u=safeUrl(it.u),t=plain(it.t);if(!u||!t)return;
+      const rel=.7*share(qw,t)+.3*share(qw,plain(it.a||""));if(qw.length&&rel<.2)return;
+      const yr=+it.y||0;
+      const sc=(rel*.65+(it.f||.5)*.2+(1-i/10)*.15+(yr>=2015?.03:0))*(sw[s.id]||.5);
+      out.push({...it,u,t,src:s,sc});});});
+  /* drop repeats of the same title */
+  const seen=new Set();return out.sort((x,y)=>y.sc-x.sc).filter(x=>{const k=norm(x.t).trim();if(seen.has(k))return false;seen.add(k);return true;});
+}
+const smSec=$("smart"),smBody=$("smBody");
+let smCtl=null;
+function smItem(it,big){const abs=clip(plain(it.a||""),big?320:180);
+  return `<article class="sm-item${big?" big":""}"><p class="sm-src">${esc(it.src.name)}${it.tags&&it.tags[0]?` · ${esc(it.tags[0])}`:""}</p><h4><a href="${esc(it.u)}" target="_blank" rel="noopener">${esc(it.t)}</a></h4>${it.m?`<p class="sm-meta">${esc(plain(it.m))}</p>`:""}${abs?`<p class="sm-abs">${esc(abs)}</p>`:""}</article>`;}
+function dbLink(d,v){return d?`<a class="sm-all" href="${esc(d.q.replace("{q}",encodeURIComponent(v)))}" target="_blank" rel="noopener">See every result on ${esc(d.n)}</a>`:"";}
+function smartSearch(v,win){
+  if(smCtl)smCtl.abort();const ctl=new AbortController();smCtl=ctl;
+  const fb=pickFor(v).d;/* best database, used when the sources don't answer */
+  smSec.hidden=false;$("smTitle").textContent=`Smart search: “${v}”`;
+  smBody.innerHTML=`<p class="sm-wait">Reading ${SRC.map(s=>s.name).join(", ")} for the best free resource…</p>`;
+  const res={};let done=false;
+  const finish=()=>{if(done||smCtl!==ctl)return;done=true;ctl.abort();
+    const list=rankItems(v,res);const best=list[0];
+    const url=best?best.u:(fb?fb.q.replace("{q}",encodeURIComponent(v)):"");
+    let opened=false;
+    if(url&&win&&!win.closed){try{win.location.href=url;opened=true;}catch(e){}}
+    else if(url&&win===undefined){openTab(url);opened=true;}
+    if(!opened&&win&&!win.closed){try{win.close();}catch(e){}}
+    const note=`<p class="sm-note">Check each source before you use it, and cite the article or book itself, not this page.</p>`;
+    if(best){
+      smBody.innerHTML=`<p class="sm-k">${opened?"Opened in a new tab":"Best free resource (your browser blocked the new tab, so open it here)"}</p>${smItem(best,1)}`+
+        (list.length>1?`<p class="sm-k">Next best</p><div class="sm-list">${list.slice(1,6).map(x=>smItem(x,0)).join("")}</div>`:"")+
+        `<p class="sm-links">${dbLink(fb,v)}</p>`+note;
+      toast(opened?`Opening the best match from ${best.src.name}`:"Your browser blocked the new tab");
+    }else{
+      smBody.innerHTML=`<p class="sm-wait">${opened?`The free sources didn’t give a good match this time, so ${esc(fb?fb.n:"the best database")} opened with your topic instead.`:`The free sources didn’t give a good match this time. Try the database below.`}</p><p class="sm-links">${dbLink(fb,v)}</p>`+note;
+      if(opened&&fb)toast(`Opening ${fb.n} in a new tab`);
+    }};
+  const timer=setTimeout(finish,7000);
+  let left=SRC.length;
+  SRC.forEach(s=>{
+    fetch(s.url(v),{signal:ctl.signal,headers:{Accept:"application/json"}})
+      .then(r=>{if(!r.ok)throw 0;return r.json();})
+      .then(j=>{res[s.id]={st:"ok",items:s.parse(j)};})
+      .catch(()=>{res[s.id]={st:"err"};})
+      .finally(()=>{if(--left===0){clearTimeout(timer);finish();}});
+  });
+  smSec.scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("smClose").addEventListener("click",()=>{smSec.hidden=true;if(smCtl)smCtl.abort();qIn.focus();});
+$("heroForm").addEventListener("submit",e=>{e.preventDefault();const v=qIn.value.trim();
+  if(mode==="px"){if(!v){toast("Type a question first");qIn.focus();return;}openPx(v);return;}
+  if(mode==="one"){if(!v){toast("Type a topic first");qIn.focus();return;}openOne(v);return;}
+  st.q=v;render();$("browse").scrollIntoView({behavior:"smooth",block:"start"});});
 
 function resetAll(){Object.assign(st,{q:"",lv:"",sg:"",t:"",g:"",in:false,open:false,direct:false,saved:false,path:""});qIn.value="";render();}
 $("fReset").addEventListener("click",resetAll);
@@ -1581,7 +1856,7 @@ function renderLaunch(){
   const list=pool.length?pool:DB.filter(d=>d.q);
   $("launchEmpty").style.display="none";
   $("launchHead").textContent=`Search “${topic}” in ${list.length} databases`;
-  ul.innerHTML=list.map(d=>`<li><a href="${esc(d.q.replace("{q}",encodeURIComponent(topic)))}" target="_blank" rel="noopener">${esc(d.n)} <span>&rarr;</span></a></li>`).join("");
+  ul.innerHTML=`<li class="pxrow"><a href="${esc(PX+encodeURIComponent(topic))}" target="_blank" rel="noopener">Ask Perplexity (AI search) <span>&rarr;</span></a></li>`+list.map(d=>`<li><a href="${esc(d.q.replace("{q}",encodeURIComponent(topic)))}" target="_blank" rel="noopener">${esc(d.n)} <span>&rarr;</span></a></li>`).join("");
 }
 /* ---------- database of the day & surprise ---------- */
 function dayPick(){

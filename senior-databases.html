@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Senior: databases & digital resources · Learners Cove · The Shri Ram Academy</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -82,7 +86,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:1.15;margin:0
 /* ---------- hero ---------- */
 
 .hero::after{content:"";position:absolute;inset:0;background:
-  repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px);pointer-events:none}
+  none;pointer-events:none}
 .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:0.85fr 1.15fr;gap:48px;padding-top:64px;padding-bottom:64px;align-items:center}
 .hero h2{font-size:clamp(34px,4.6vw,54px);letter-spacing:-.02em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
 .hero h2 em{font-style:italic;color:var(--gold)}
@@ -253,7 +257,7 @@ footer address{font-style:normal;font-size:14.5px;line-height:1.8}
 /* ---------- databases page ---------- */
 .pagehero{background:linear-gradient(90deg,rgba(19,39,32,.94) 0%,rgba(19,39,32,.82) 45%,rgba(19,39,32,.58) 100%),url(landing.jpg) center/cover no-repeat,var(--forest);color:#EDF1EE;position:relative;overflow:hidden}
 @media(max-width:960px){.pagehero{background:linear-gradient(rgba(19,39,32,.86),rgba(19,39,32,.86)),url(landing.jpg) center/cover no-repeat,var(--forest)}}
-.pagehero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px);pointer-events:none}
+.pagehero::after{content:"";position:absolute;inset:0;background:none;pointer-events:none}
 .pagehero .wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:50px}
 .crumbs{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#93A69C;margin-bottom:20px}
 .crumbs a:hover{color:var(--gold)}
@@ -425,6 +429,11 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
 .typecard .card>p{flex:0}
 .typecard .card .viewall{margin-top:auto;align-self:flex-start;background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;padding-top:12px}
 .typecard .card .use{margin:10px 0 14px;font-size:13.5px}
+
+/* open-access banner: text runs the full width of the page content */
+.ctaband.oaband .wrap>div{flex:1 1 520px;min-width:0}
+.ctaband.oaband p{max-width:none}
+@media(max-width:600px){.ctaband.oaband .btn{width:100%;text-align:center}}
 </style>
 </head>
 <body class="w-senior">
@@ -432,7 +441,7 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
 <!-- WING UTILITY BAR -->
 <div class="util wingutil"><div class="wrap">
   <nav class="util-links" aria-label="Wings"><a href="index.html">Learners Cove</a><a href="primary.html">Primary</a><a href="middle.html">Middle</a><a href="senior.html" class="cur">Senior</a></nav>
-  <nav class="util-links" aria-label="Quick links"><a href="index.html#catalogue">Catalogue (OPAC)</a><a href="databases.html">All databases</a><a href="index.html#remote">Remote access</a><a href="https://tsrahyderabad.com/">TSRA main site</a></nav>
+  <nav class="util-links" aria-label="Quick links"><a href="index.html#catalogue">Catalogue (OPAC)</a><a href="databases.html">All databases</a><a href="open-access.html">Open-access databases</a><a href="index.html#remote">Remote access</a><a href="https://tsrahyderabad.com/">TSRA main site</a></nav>
 </div></div>
 
 <!-- WING MASTHEAD -->
@@ -455,7 +464,7 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
     <li class="cur"><a href="senior-databases.html">Databases</a></li>
     <li><button aria-expanded="false">Research skills &#9662;</button><div class="drop"><a href="senior-research.html">Overview</a><a href="senior-where.html">Where to search</a><a href="senior-search.html">How to search</a><a href="senior-evaluate.html">Evaluate evidence</a><a href="senior-cite.html">Cite &amp; keep track</a><a href="senior-methods.html">Research methods</a></div></li>
     <li><button aria-expanded="false">Projects &amp; integrity &#9662;</button><div class="drop"><a href="senior-projects.html">Personal project, extended essay &amp; reflective project</a><a href="dp-hub.html">DP Core Hub (TOK, EE, CAS)</a><a href="senior-integrity.html">Citing, integrity &amp; the RRS</a></div></li>
-    <li><button aria-expanded="false">CP Library &#9662;</button><div class="drop"><a href="cp.html">CP Library home</a><a href="cp-reflective-project.html">Reflective project</a><a href="cp-pathways.html">Research by career area</a><a href="cp-databases.html">Databases for CP</a><a href="cp-find-resources.html">Find resources</a><a href="cp-help.html">Help &amp; FAQ</a></div></li>
+    <li><button aria-expanded="false">CP Library &#9662;</button><div class="drop"><a href="cp.html">CP Library home</a><a href="cp-reflective-project.html">Reflective project</a><a href="cp-pathways.html">Research by career area</a><a href="cp-databases.html">Databases for CP</a><a href="open-access.html#lv=C">Open-access databases</a><a href="cp-find-resources.html">Find resources</a><a href="cp-help.html">Help &amp; FAQ</a></div></li>
   </ul>
   <a class="navcta" href="index.html#account">My account</a>
 </div></nav>
@@ -478,6 +487,12 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
   <div class="wrap">
     <div class="sec-head"><p class="eyebrow">Choose a tool</p><h2>Not sure where to start? Choose by the kind of information you need</h2></div>
 <div class="grid g3 typecard"><div class="card"><h3>Background &amp; key terms</h3><p>Start here when a topic is new. Get an overview, learn the vocabulary, and collect words to search with.</p><div class="start">Start with</div><div class="names">Britannica School &middot; National Digital Library of India</div><p class="use">Use it when you need to understand a topic before you narrow your question.</p><button type="button" class="viewall" data-go="Background & reference">Show these &darr;</button></div><div class="card"><h3>Scholarly articles</h3><p>For research studies, theory and academic debate, once your question is becoming focused.</p><div class="start">Start with</div><div class="names">JSTOR &middot; EBSCO Explora &middot; Google Scholar</div><p class="use">Use it when you need evidence and analysis from experts.</p><button type="button" class="viewall" data-go="Articles & journals">Show these &darr;</button></div><div class="card"><h3>News &amp; current events</h3><p>For a specific event, recent reporting, or analysis you can cite as evidence.</p><div class="start">Start with</div><div class="names">The Economist &middot; PressReader newsstand</div><p class="use">Use it when you need up-to-date coverage. Always note the date.</p><button type="button" class="viewall" data-go="News & current events">Show these &darr;</button></div><div class="card"><h3>Data &amp; statistics</h3><p>Graphs, trends and comparisons for Economics, Business, Geography and Environmental Systems.</p><div class="start">Start with</div><div class="names">Statista &middot; Our World in Data</div><p class="use">Use it when you need numbers to analyse. Trace each figure to its original source.</p><button type="button" class="viewall" data-go="Data & statistics">Show these &darr;</button></div><div class="card"><h3>Subject notes &amp; exam practice</h3><p>IB-aligned notes, past papers and practice questions for revision.</p><div class="start">Start with</div><div class="names">In-Thinking &middot; Revision Village &middot; Save My Exams &middot; Exam Mate</div><p class="use">Use it when you are revising or want worked examples.</p><button type="button" class="viewall" data-go="Subject & exam practice">Show these &darr;</button></div><div class="card"><h3>Arts &amp; performance</h3><p>Filmed productions and learning resources for Drama and the performing arts.</p><div class="start">Start with</div><div class="names">Digital Theatre</div><p class="use">Use it when you want to watch, analyse and write about live performance.</p><button type="button" class="viewall" data-go="Arts & performance">Show these &darr;</button></div></div><div class="callout"><h4>These tools are not &ldquo;better&rdquo; or &ldquo;worse&rdquo; than Google</h4><p>They are built for different kinds of evidence. Decide what you need first, then choose the tool that holds it.</p></div>
+  </div>
+</section>
+<section class="ctaband oaband" aria-label="Open-access databases">
+  <div class="wrap">
+    <div><h2>Open-access databases</h2><p>More than a hundred free databases for every subject: articles, books, data, archives and images, with research pathways and one search that covers dozens of sites. No school login needed.</p></div>
+    <a class="btn" href="open-access.html">Browse open-access databases</a>
   </div>
 </section>
 <section class="pad sec-alt">

@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Middle Cove · Learners Cove · The Shri Ram Academy</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -82,7 +86,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:1.15;margin:0
 /* ---------- hero ---------- */
 
 .hero::after{content:"";position:absolute;inset:0;background:
-  repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px);pointer-events:none}
+  none;pointer-events:none}
 .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:0.85fr 1.15fr;gap:48px;padding-top:64px;padding-bottom:64px;align-items:center}
 .hero h2{font-size:clamp(34px,4.6vw,54px);letter-spacing:-.02em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
 .hero h2 em{font-style:italic;color:var(--gold)}
@@ -253,7 +257,7 @@ footer address{font-style:normal;font-size:14.5px;line-height:1.8}
 /* ---------- databases page ---------- */
 .pagehero{background:linear-gradient(90deg,rgba(19,39,32,.94) 0%,rgba(19,39,32,.82) 45%,rgba(19,39,32,.58) 100%),url(landing.jpg) center/cover no-repeat,var(--forest);color:#EDF1EE;position:relative;overflow:hidden}
 @media(max-width:960px){.pagehero{background:linear-gradient(rgba(19,39,32,.86),rgba(19,39,32,.86)),url(landing.jpg) center/cover no-repeat,var(--forest)}}
-.pagehero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px);pointer-events:none}
+.pagehero::after{content:"";position:absolute;inset:0;background:none;pointer-events:none}
 .pagehero .wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:50px}
 .crumbs{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#93A69C;margin-bottom:20px}
 .crumbs a:hover{color:var(--gold)}
@@ -412,7 +416,7 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
 <!-- WING UTILITY BAR -->
 <div class="util wingutil"><div class="wrap">
   <nav class="util-links" aria-label="Wings"><a href="index.html">Learners Cove</a><a href="primary.html">Primary</a><a href="middle.html" class="cur">Middle</a><a href="senior.html">Senior</a></nav>
-  <nav class="util-links" aria-label="Quick links"><a href="index.html#catalogue">Catalogue (OPAC)</a><a href="databases.html">All databases</a><a href="index.html#remote">Remote access</a><a href="https://tsrahyderabad.com/">TSRA main site</a></nav>
+  <nav class="util-links" aria-label="Quick links"><a href="index.html#catalogue">Catalogue (OPAC)</a><a href="databases.html">All databases</a><a href="open-access.html#lv=M">Open-access databases</a><a href="index.html#remote">Remote access</a><a href="https://tsrahyderabad.com/">TSRA main site</a></nav>
 </div></div>
 
 <!-- WING MASTHEAD -->
@@ -475,7 +479,7 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
     <div class="sec-head"><h2>Explore the Middle wing</h2></div>
 <div class="grid g4">
 <div class="card"><h3>Borrowing &amp; library periods</h3><p>Two items, seven days, holds, renewals and inter-school loans.</p><a class="viewall" href="middle-borrowing.html">Read the rules</a></div>
-<div class="card"><h3>Databases for MYP 1&ndash;3</h3><p>Trusted databases picked for Grades 6&ndash;8, and how to choose between them.</p><a class="viewall" href="middle-digital.html">See the databases</a></div>
+<div class="card"><h3>Databases for MYP 1&ndash;3</h3><p>Trusted databases picked for Grades 6&ndash;8, and how to choose between them.</p><a class="viewall" href="middle-digital.html">See the databases</a><a class="viewall" href="open-access.html#lv=M" style="display:block;margin-top:10px">Open-access databases</a></div>
 <div class="card"><h3>Judging a source</h3><p>A five-minute check that turns any web page, article or video into evidence you can trust.</p><a class="viewall" href="middle-sources.html">Try the checklist</a></div>
 <div class="card"><h3>Readers&rsquo; club &amp; Book Week</h3><p>Talk about books with other readers, and meet the authors who write them.</p><a class="viewall" href="middle-clubs.html">Join in</a></div>
 </div>

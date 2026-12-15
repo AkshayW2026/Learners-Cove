@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Databases & digital resources · Learners Cove · The Shri Ram Academy</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -82,7 +86,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:1.15;margin:0
 /* ---------- hero ---------- */
 
 .hero::after{content:"";position:absolute;inset:0;background:
-  repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px);pointer-events:none}
+  none;pointer-events:none}
 .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:0.85fr 1.15fr;gap:48px;padding-top:64px;padding-bottom:64px;align-items:center}
 .hero h2{font-size:clamp(34px,4.6vw,54px);letter-spacing:-.02em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
 .hero h2 em{font-style:italic;color:var(--gold)}
@@ -253,7 +257,7 @@ footer address{font-style:normal;font-size:14.5px;line-height:1.8}
 /* ---------- databases page ---------- */
 .pagehero{background:linear-gradient(90deg,rgba(19,39,32,.94) 0%,rgba(19,39,32,.82) 45%,rgba(19,39,32,.58) 100%),url(landing.jpg) center/cover no-repeat,var(--forest);color:#EDF1EE;position:relative;overflow:hidden}
 @media(max-width:960px){.pagehero{background:linear-gradient(rgba(19,39,32,.86),rgba(19,39,32,.86)),url(landing.jpg) center/cover no-repeat,var(--forest)}}
-.pagehero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px);pointer-events:none}
+.pagehero::after{content:"";position:absolute;inset:0;background:none;pointer-events:none}
 .pagehero .wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:50px}
 .crumbs{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#93A69C;margin-bottom:20px}
 .crumbs a:hover{color:var(--gold)}
@@ -405,6 +409,11 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
 .otherwings a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(23,35,29,.10)}
 .otherwings b{display:block;font-family:var(--display);font-size:18px;color:var(--ink)}
 .otherwings span{font-size:13px;color:var(--muted)}
+
+/* open-access banner: text runs the full width of the page content */
+.ctaband.oaband .wrap>div{flex:1 1 520px;min-width:0}
+.ctaband.oaband p{max-width:none}
+@media(max-width:600px){.ctaband.oaband .btn{width:100%;text-align:center}}
 </style>
 </head>
 <body>
@@ -415,6 +424,7 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
     <nav class="util-links" aria-label="Quick links">
       <a href="index.html#catalogue">Catalogue (OPAC)</a>
       <a href="databases.html">Databases</a>
+      <a href="open-access.html">Open-access databases</a>
       <a href="index.html#catalogue">eBooks &amp; Audiobooks</a>
       <a href="index.html#downloads">Downloads</a>
       <a href="index.html#remote">Remote access</a>
@@ -465,20 +475,20 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
           <div class="grp">Middle Cove &middot; Grades 6&ndash;8</div>
           <a href="middle.html">Middle Cove home</a>
           <a href="middle-borrowing.html">Borrowing &amp; library periods</a>
-          <a href="middle-digital.html">Databases for MYP 1&ndash;3</a>
+          <a href="middle-digital.html">Databases for MYP 1&ndash;3</a><a href="open-access.html#lv=M">Open-access databases</a>
           <a href="middle-sources.html">Judging a source</a>
           <a href="middle-citing.html">Citing &amp; referencing</a>
           <a href="middle-clubs.html">Readers&rsquo; club &amp; Book Week</a>
           <div class="grp">Senior Cove &middot; Grade 9 and above</div>
           <a href="senior.html">Senior Cove home</a>
           <a href="senior-borrowing.html">Borrowing &amp; study spaces</a>
-          <a href="senior-databases.html">Databases</a>
+          <a href="senior-databases.html">Databases</a><a href="open-access.html">Open-access databases</a>
           <a href="senior-research.html">Research skills</a>
           <a href="senior-projects.html">Projects &amp; Academic Integrity</a>
           <div class="grp">CP Library &middot; Career-related Programme</div>
           <a href="cp.html">CP Library home</a>
           <a href="cp-reflective-project.html">Reflective project</a>
-          <a href="cp-databases.html">Databases for CP</a>
+          <a href="cp-databases.html">Databases for CP</a><a href="open-access.html#lv=C">Open-access databases</a>
           <a href="cp-pathways.html">Research by career area</a>
         </div>
       </li>
@@ -495,7 +505,7 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
           <div class="grp">Digital</div>
           <a href="index.html#catalogue">eBooks &amp; audiobooks</a>
           <a href="databases.html">Subscribed databases</a>
-          <a href="databases.html">Free &amp; open resources</a>
+          <a href="open-access.html">Open-access databases</a>
           <a href="index.html#remote">Remote access from home</a>
         </div>
       </li>
@@ -563,6 +573,7 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
     <p class="eyebrow on-dark">Library &middot; Digital resources</p>
     <h2>Databases &amp; <em>digital resources</em></h2>
     <p class="lede">Every wing of the library has its own databases, chosen for its readers. Choose your wing to find yours.</p>
+    <a class="btn" href="open-access.html">Browse open-access databases</a>
   </div>
 </div>
 <main>
@@ -570,6 +581,12 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
   <div class="wrap">
     <div class="sec-head"><p class="eyebrow">Databases &amp; digital resources</p><h2>Choose your wing</h2><p>Each wing has its own list, matched to the readers it serves. Pick yours, and you will find the tools, tips and guidance that fit.</p></div>
 <div class="grid g4"><div class="card" style="border-top:4px solid #8C1D2F"><p class="eyebrow" style="margin-bottom:6px">Nursery &ndash; Grade 5</p><h3>Primary Cove</h3><p>eBooks, audiobooks and safe, age-appropriate databases for young readers.</p><a class="viewall" href="primary-digital.html" style="display:block;margin-top:12px">Digital picks</a></div><div class="card" style="border-top:4px solid #1E3A31"><p class="eyebrow" style="margin-bottom:6px">Grades 6 &ndash; 8</p><h3>Middle Cove</h3><p>Trusted databases for MYP 1&ndash;3, with a guide to which one to use for which job.</p><a class="viewall" href="middle-digital.html" style="display:block;margin-top:12px">Databases for MYP 1&ndash;3</a></div><div class="card" style="border-top:4px solid #7A5A1E"><p class="eyebrow" style="margin-bottom:6px">Grade 9 &amp; above</p><h3>Senior Cove</h3><p>Scholarly, news, data and exam resources, with a guide to choosing by the kind of information you need.</p><a class="viewall" href="senior-databases.html" style="display:block;margin-top:12px">Databases A&ndash;Z</a></div><div class="card" style="border-top:4px solid #2E5A6B"><p class="eyebrow" style="margin-bottom:6px">Career-related Programme</p><h3>CP Library</h3><p>Start-here databases, and sources for ethical dilemmas such as codes of ethics and regulations.</p><a class="viewall" href="cp-databases.html" style="display:block;margin-top:12px">Databases for CP</a></div></div>
+  </div>
+</section>
+<section class="ctaband oaband" aria-labelledby="oaTitle">
+  <div class="wrap">
+    <div><h2 id="oaTitle">Open-access databases</h2><p>More than a hundred free databases for every subject and programme, from PYP to CP, with Indian sources, research pathways and one search that covers dozens of sites. Open at any time, with no login.</p></div>
+    <a class="btn" href="open-access.html">Browse open-access databases</a>
   </div>
 </section>
 <section class="pad sec-alt">

@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CP: reflective project · Learners Cove · The Shri Ram Academy</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -82,7 +86,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:1.15;margin:0
 /* ---------- hero ---------- */
 
 .hero::after{content:"";position:absolute;inset:0;background:
-  repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px);pointer-events:none}
+  none;pointer-events:none}
 .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:0.85fr 1.15fr;gap:48px;padding-top:64px;padding-bottom:64px;align-items:center}
 .hero h2{font-size:clamp(34px,4.6vw,54px);letter-spacing:-.02em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
 .hero h2 em{font-style:italic;color:var(--gold)}
@@ -253,7 +257,7 @@ footer address{font-style:normal;font-size:14.5px;line-height:1.8}
 /* ---------- databases page ---------- */
 .pagehero{background:linear-gradient(90deg,rgba(19,39,32,.94) 0%,rgba(19,39,32,.82) 45%,rgba(19,39,32,.58) 100%),url(landing.jpg) center/cover no-repeat,var(--forest);color:#EDF1EE;position:relative;overflow:hidden}
 @media(max-width:960px){.pagehero{background:linear-gradient(rgba(19,39,32,.86),rgba(19,39,32,.86)),url(landing.jpg) center/cover no-repeat,var(--forest)}}
-.pagehero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px);pointer-events:none}
+.pagehero::after{content:"";position:absolute;inset:0;background:none;pointer-events:none}
 .pagehero .wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:50px}
 .crumbs{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#93A69C;margin-bottom:20px}
 .crumbs a:hover{color:var(--gold)}
@@ -412,7 +416,7 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
 <!-- WING UTILITY BAR -->
 <div class="util wingutil"><div class="wrap">
   <nav class="util-links" aria-label="Wings"><a href="index.html">Learners Cove</a><a href="primary.html">Primary</a><a href="middle.html">Middle</a><a href="senior.html" class="cur">Senior</a></nav>
-  <nav class="util-links" aria-label="Quick links"><a href="index.html#catalogue">Catalogue (OPAC)</a><a href="databases.html">All databases</a><a href="index.html#remote">Remote access</a><a href="https://tsrahyderabad.com/">TSRA main site</a></nav>
+  <nav class="util-links" aria-label="Quick links"><a href="index.html#catalogue">Catalogue (OPAC)</a><a href="databases.html">All databases</a><a href="open-access.html#lv=C">Open-access databases</a><a href="index.html#remote">Remote access</a><a href="https://tsrahyderabad.com/">TSRA main site</a></nav>
 </div></div>
 
 <!-- WING MASTHEAD -->
@@ -435,7 +439,7 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
     <li><a href="senior-databases.html">Databases</a></li>
     <li><button aria-expanded="false">Research skills &#9662;</button><div class="drop"><a href="senior-research.html">Overview</a><a href="senior-where.html">Where to search</a><a href="senior-search.html">How to search</a><a href="senior-evaluate.html">Evaluate evidence</a><a href="senior-cite.html">Cite &amp; keep track</a><a href="senior-methods.html">Research methods</a></div></li>
     <li><button aria-expanded="false">Projects &amp; integrity &#9662;</button><div class="drop"><a href="senior-projects.html">Personal project, extended essay &amp; reflective project</a><a href="dp-hub.html">DP Core Hub (TOK, EE, CAS)</a><a href="senior-integrity.html">Citing, integrity &amp; the RRS</a></div></li>
-    <li class="cur"><button aria-expanded="false">CP Library &#9662;</button><div class="drop"><a href="cp.html">CP Library home</a><a href="cp-reflective-project.html">Reflective project</a><a href="cp-pathways.html">Research by career area</a><a href="cp-databases.html">Databases for CP</a><a href="cp-find-resources.html">Find resources</a><a href="cp-help.html">Help &amp; FAQ</a></div></li>
+    <li class="cur"><button aria-expanded="false">CP Library &#9662;</button><div class="drop"><a href="cp.html">CP Library home</a><a href="cp-reflective-project.html">Reflective project</a><a href="cp-pathways.html">Research by career area</a><a href="cp-databases.html">Databases for CP</a><a href="open-access.html#lv=C">Open-access databases</a><a href="cp-find-resources.html">Find resources</a><a href="cp-help.html">Help &amp; FAQ</a></div></li>
   </ul>
   <a class="navcta" href="index.html#account">My account</a>
 </div></nav>
@@ -445,7 +449,7 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
     <div class="crumbs"><a href="index.html">Home</a><span>/</span><a href="senior.html">Senior Cove</a><span>/</span><a href="cp.html">CP Library</a><span>/</span>Reflective project</div>
     <p class="eyebrow on-dark">CP Library &middot; Reflective project</p>
     <h2>The reflective <em>project</em></h2>
-    <p class="lede">The CP core piece: an ethical dilemma from your career-related study, argued over roughly 4,000 words. How the library helps, step by step.</p>
+    <p class="lede">The CP core piece: an ethical dilemma from your career-related study, argued in up to 4,000 words or an equivalent format. How the library helps, step by step.</p>
   </div>
 </div>
 <div class="wingnav"><div class="wrap"><span class="lbl">CP Library</span><a href="cp.html">CP home</a><a href="cp-reflective-project.html" aria-current="page">Reflective project</a><a href="cp-pathways.html">Career areas</a><a href="cp-databases.html">Databases for CP</a><a href="cp-find-resources.html">Find resources</a><a href="cp-help.html">Help &amp; FAQ</a></div></div>
@@ -455,10 +459,10 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
     <div class="sec-head"><p class="eyebrow">CP Library &middot; Reflective project</p><h2>What it is</h2><p>The library helps you at every stage: choosing the dilemma, finding sources that argue against you, and keeping a record you can use.</p></div>
 <div class="cols2">
   <div class="prose">
-    <p>The reflective project is the CP core piece that brings your studies together. You choose an <strong>ethical dilemma</strong> that arises from your career-related study and beyond, research it, and argue a reasoned position in roughly <strong>4,000 words</strong>. Your supervisor guides you, and the IB assesses the finished project.</p>
+    <p>The reflective project is the CP core piece that brings your studies together. You choose an <strong>ethical dilemma</strong> that arises from your career-related study and beyond, research it, and argue a reasoned position in up to <strong>4,000 words</strong>, or the equivalent in a visual, audio or audio-visual format. The limit includes a final reflection of up to 1,000 words on the RP/FRF. Your supervisor guides you, and the IB assesses the finished project.</p>
     <p>It is not a report on a topic. It is an argument about a hard decision, built on evidence from more than one side, and it comes with honest reflection on how your thinking developed.</p>
   </div>
-  <div class="grid g2"><div class="stat"><b>~4,000</b><span>Words</span><p>The length of your reasoned argument.</p></div><div class="stat"><b>3</b><span>Checkpoints</span><p>Formal supervision sessions, recorded on the RPPF.</p></div></div>
+  <div class="grid g2"><div class="stat"><b>4,000</b><span>Words at most</span><p>Including a final reflection of up to 1,000 words.</p></div><div class="stat"><b>3&ndash;6</b><span>Supervisor hours</span><p>Meetings, comments on one draft and the viva voce.</p></div></div>
 </div>
   </div>
 </section>
@@ -474,7 +478,7 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
     <label><input type="checkbox"> I can name <b>who is affected</b> and what each person or group stands to gain or lose.</label>
     <label><input type="checkbox"> I can find <b>evidence on more than one side</b>.</label>
     <label><input type="checkbox"> I can state it as a <b>question</b> that I can argue towards an answer.</label>
-    <label><input type="checkbox"> It is <b>narrow enough</b> to argue well in about 4,000 words.</label>
+    <label><input type="checkbox"> It is <b>narrow enough</b> to argue well in up to 4,000 words.</label>
   </div>
   <div class="verdict" id="dverdict"><b>Tick a box to begin.</b>Each tick makes your dilemma stronger.</div>
 </div>
@@ -495,27 +499,27 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
 <section class="pad" id="steps">
   <div class="wrap">
     <div class="sec-head"><p class="eyebrow">Timeline</p><h2>From idea to submission</h2><p>Your supervisor will give you dates. The library helps with the research strand throughout.</p></div>
-<ol class="steps"><li><div><h4>Choose a career area</h4><p>Start from your career-related study and the decisions that are hard in that field.</p></div></li><li><div><h4>Test your dilemma</h4><p>Use the tester above, then say it out loud to a friend. If they ask &ldquo;so what is the problem?&rdquo;, sharpen it.</p></div></li><li><div><h4>First checkpoint</h4><p>Meet your supervisor to agree the dilemma, the question and a plan. Record it on the RPPF.</p></div></li><li><div><h4>Research both sides</h4><p>Find evidence for each stakeholder, including ones you disagree with. Keep a source tracker from the start.</p></div></li><li><div><h4>Second checkpoint</h4><p>Share your findings and your argument so far. Adjust the plan if your thinking has changed.</p></div></li><li><div><h4>Write and reflect</h4><p>Build the argument section by section, cite as you go, and reflect honestly on your process.</p></div></li><li><div><h4>Final checkpoint</h4><p>A last review with your supervisor before you submit. Complete your final RPPF entry.</p></div></li></ol>
+<ol class="steps"><li><div><h4>Choose a career area</h4><p>Start from your career-related study and the decisions that are hard in that field.</p></div></li><li><div><h4>Test your dilemma</h4><p>Use the tester above, then say it out loud to a friend. If they ask &ldquo;so what is the problem?&rdquo;, sharpen it.</p></div></li><li><div><h4>Proposal and first meeting</h4><p>Meet your supervisor to agree the dilemma, the question and a plan. Record it in your learning journal.</p></div></li><li><div><h4>Research both sides</h4><p>Find evidence for each stakeholder, including ones you disagree with. Keep a source tracker from the start.</p></div></li><li><div><h4>Research update</h4><p>Share your findings and your argument so far. Adjust the plan if your thinking has changed.</p></div></li><li><div><h4>Write and reflect</h4><p>Build the argument section by section, cite as you go, and reflect honestly on your process.</p></div></li><li><div><h4>Draft, viva and submission</h4><p>Your supervisor comments on one complete draft, once. Write your final reflection on the RP/FRF, then the viva voce confirms the work is yours.</p></div></li></ol>
   </div>
 </section>
 <section class="pad sec-alt" id="rppf">
   <div class="wrap">
-    <div class="sec-head"><h2>The RPPF and supervision log</h2></div>
+    <div class="sec-head"><h2>Your learning journal and the RP/FRF</h2></div>
 <div class="cols2">
   <div class="prose">
-    <p>The <strong>Reflections on Planning and Progress Form (RPPF)</strong> records the three formal reflection sessions with your supervisor. It shows how your project grew: what you decided, why, what changed, and what you will do next.</p>
+    <p>Under the current guide (first teaching 2025), you keep a <strong>learning journal</strong> from the first week to the viva voce. It is not assessed, but it shows how your project grew: what you decided, why, what changed, and what you will do next. Your <strong>final reflection</strong> of up to 1,000 words on the <strong>RP/FRF</strong> draws on it and is assessed under criterion E. The older Reflections on Planning and Progress Form (RPPF) is no longer used.</p>
     <p>Honest entries make a stronger project. Write each entry soon after the meeting, while it is fresh.</p>
     <h3>Questions to answer in each entry</h3>
-    <ul><li>What have I done since the last checkpoint?</li><li>What decision did I make, and why?</li><li>What surprised me or went wrong, and what did I change?</li><li>What will I do next, and what help do I need?</li></ul>
+    <ul><li>What have I done since my last entry?</li><li>What decision did I make, and why?</li><li>What surprised me or went wrong, and what did I change?</li><li>What will I do next, and what help do I need?</li></ul>
   </div>
-  <div class="card"><h3>Need the form?</h3><p>Ask a librarian for the RPPF and the supervision log, or collect them from your supervisor.</p><a class="viewall" href="mailto:library@tsrahyderabad.com">Request the forms</a></div>
+  <div class="card"><h3>Need the form?</h3><p>The school gives you the RP/FRF. Plan your journal and log your meetings in the RP workbench on the IBCP Hub.</p><a class="viewall" href="cp-hub.html#rp-tools">Open the RP workbench</a></div>
 </div>
   </div>
 </section>
 <section class="pad" id="criteria">
   <div class="wrap">
     <div class="sec-head"><p class="eyebrow">How it is assessed</p><h2>Assessment criteria A&ndash;E</h2></div>
-<div class="tablewrap"><table class="dt"><thead><tr><th>Criterion</th><th>What it looks at</th><th>How the library helps</th></tr></thead><tbody><tr><td>A: Focus and method</td><td>A clear question and a method that fits it</td><td>Narrowing your dilemma; choosing methods and sources that suit it.</td></tr><tr><td>B: Knowledge and understanding</td><td>How well you understand the context and the ethical issues</td><td>Background sources, professional codes and scholarly ethics research.</td></tr><tr><td>C: Critical thinking</td><td>Research, analysis, discussion and evaluation</td><td>Finding opposing views; judging sources and evidence.</td></tr><tr><td>D: Communication</td><td>Structure, clarity and presentation</td><td>Citing, captioning figures and organising a Works Cited list.</td></tr><tr><td>E: Engagement and reflection</td><td>Your process and how you reflected on it</td><td>Keeping notes and RPPF entries you can draw on later.</td></tr></tbody></table></div><div class="callout"><h4>Check the current guide</h4><p>The criteria headings above follow the IB&rsquo;s published reflective project criteria. Always check the current IB guide and your supervisor for the exact descriptors and marks.</p></div>
+<div class="tablewrap"><table class="dt"><thead><tr><th>Criterion</th><th>What it looks at</th><th>How the library helps</th></tr></thead><tbody><tr><td>A: Focus on the ethical dilemma</td><td>A clearly defined dilemma, explored from balanced perspectives</td><td>Narrowing your dilemma; choosing methods and sources that suit it.</td></tr><tr><td>B: Knowledge and understanding through research</td><td>How well you understand the context and the ethical issues</td><td>Background sources, professional codes and scholarly ethics research.</td></tr><tr><td>C: Critical thinking</td><td>Research, analysis, discussion and evaluation</td><td>Finding opposing views; judging sources and evidence.</td></tr><tr><td>D: Communication of ideas</td><td>Structure, clarity and presentation</td><td>Citing, captioning figures and organising a Works Cited list.</td></tr><tr><td>E: Reflective practice</td><td>Your final reflection on the RP/FRF</td><td>Keeping a dated learning journal you can draw on later.</td></tr></tbody></table></div><div class="callout"><h4>Check the current guide</h4><p>The criteria headings above follow the reflective project guide for first teaching 2025. See the <a href="cp-hub.html#rp">IBCP Hub</a> for the markbands and a self-check, and ask your supervisor about the exact descriptors.</p></div>
   </div>
 </section>
 <section class="pad sec-white">
@@ -589,7 +593,7 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
     ['Not yet a dilemma.','This is closer to a topic. Add a hard decision and more than one defensible answer.'],
     ['Taking shape.','Some things check out. Work on the ones left unticked before you commit.'],
     ['Nearly there.','Good foundations. Test it with your supervisor.'],
-    ['A strong dilemma.','Most checks pass. Take it to your first checkpoint.']];
+    ['A strong dilemma.','Most checks pass. Take it to your first supervisor meeting.']];
   function up(){const n=boxes.filter(b=>b.checked).length,i=n===0?0:n<=2?1:n<=4?2:n===5?3:4;
     v.innerHTML='<b>'+msg[i][0]+'</b>'+msg[i][1]+' <span style="font-family:var(--mono);font-size:11px;color:var(--muted)">('+n+' of '+boxes.length+')</span>';}
   boxes.forEach(b=>b.addEventListener('change',up));
