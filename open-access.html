@@ -86,8 +86,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:1.15;margin:0
 
 /* ---------- hero ---------- */
 
-.hero::after{content:"";position:absolute;inset:0;background:
-  repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:none;pointer-events:none}
 .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:0.85fr 1.15fr;gap:48px;padding-top:64px;padding-bottom:64px;align-items:center}
 .hero h2{font-size:clamp(34px,4.6vw,54px);letter-spacing:-.02em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
 .hero h2 em{font-style:italic;color:var(--gold)}
@@ -258,7 +257,7 @@ footer address{font-style:normal;font-size:14.5px;line-height:1.8}
 /* ---------- databases page ---------- */
 .pagehero{background:linear-gradient(90deg,rgba(19,39,32,.94) 0%,rgba(19,39,32,.82) 45%,rgba(19,39,32,.58) 100%),url(landing.jpg) center/cover no-repeat,var(--forest);color:#EDF1EE;position:relative;overflow:hidden}
 @media(max-width:960px){.pagehero{background:linear-gradient(rgba(19,39,32,.86),rgba(19,39,32,.86)),url(landing.jpg) center/cover no-repeat,var(--forest)}}
-.pagehero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px);pointer-events:none}
+.pagehero::after{content:"";position:absolute;inset:0;background:none;pointer-events:none}
 .pagehero .wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:50px}
 .crumbs{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#93A69C;margin-bottom:20px}
 .crumbs a:hover{color:var(--gold)}
@@ -804,7 +803,7 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
       <div><b id="stTotal">0</b>Free databases</div>
       <div><b id="stIndia">0</b>Indian sources</div>
       <div><b id="stDirect">0</b>Search straight in</div>
-      <div><b>8</b>IB subject groups</div>
+      <div><b>6</b>IB subject groups</div>
     </div>
   </div>
 </div>
@@ -1031,7 +1030,7 @@ const DB=[
 {id:"scholar",n:"Google Scholar",u:"https://scholar.google.com/",t:"Articles & journals",lv:"MDCT",sg:["all"],g:["EE","RP","TOK"],su:0,q:"https://scholar.google.com/scholar?q={q}",
  d:"A free search across scholarly writing from many publishers and repositories. Not everything it finds is free, but it shows a [PDF] link when a free copy exists.",
  tip:"Look for the [PDF] or [HTML] link on the right of a result. Click Cited by to find newer work on the same idea, and use the quotation-mark icon for a starting citation (always check it)."},
-{id:"semantic",n:"Semantic Scholar",u:"https://www.semanticscholar.org/",t:"Articles & journals",lv:"DCT",sg:["sci","soc","math","des"],g:["EE","RP"],su:1,q:"https://www.semanticscholar.org/search?q={q}",
+{id:"semantic",n:"Semantic Scholar",u:"https://www.semanticscholar.org/",t:"Articles & journals",lv:"DCT",sg:["sci","soc","math"],g:["EE","RP"],su:1,q:"https://www.semanticscholar.org/search?q={q}",
  d:"A free research search tool that gives a short summary line for many papers and shows which papers influenced which.",
  tip:"Read the TLDR line to decide quickly whether a paper is worth opening. Tick Has PDF to see only papers you can read in full."},
 {id:"pmc",n:"PubMed Central (PMC)",u:"https://pmc.ncbi.nlm.nih.gov/",t:"Articles & journals",lv:"DCT",sg:["sci"],g:["EE","IA","RP"],su:0,q:"https://pmc.ncbi.nlm.nih.gov/search/?term={q}",
@@ -1046,7 +1045,7 @@ const DB=[
 {id:"eric",n:"ERIC",full:"Education Resources Information Center",u:"https://eric.ed.gov/",t:"Articles & journals",lv:"DCT",sg:["soc","all"],g:["PLAN","EE","RP"],su:0,q:"https://eric.ed.gov/?q={q}&ft=on",
  d:"The largest free database of education research, from the US Department of Education: journal articles, reports and teaching studies.",
  tip:"Tick Full text available on ERIC and Peer reviewed only. Teachers: try your strategy plus secondary, e.g. \"retrieval practice\" secondary."},
-{id:"arxiv",n:"arXiv",u:"https://arxiv.org/",t:"Articles & journals",lv:"DCT",sg:["sci","math","des"],g:["EE"],su:0,q:"https://arxiv.org/search/?query={q}&searchtype=all",
+{id:"arxiv",n:"arXiv",u:"https://arxiv.org/",t:"Articles & journals",lv:"DCT",sg:["sci","math"],g:["EE"],su:0,q:"https://arxiv.org/search/?query={q}&searchtype=all",
  d:"A free open-access archive of scientific papers in physics, maths, computer science, economics and related fields.",
  tip:"Papers here are preprints: moderated, but not always peer reviewed. Check whether a later published version exists, and say so in your EE."},
 {id:"scielo",n:"SciELO",u:"https://scielo.org/en/",t:"Articles & journals",lv:"DCT",sg:["all"],g:["EE","RP"],su:0,
@@ -1073,7 +1072,7 @@ const DB=[
 {id:"osf",n:"OSF Preprints",u:"https://osf.io/preprints",t:"Articles & journals",lv:"DT",sg:["soc","sci"],g:["EE"],su:0,
  d:"Free preprints in psychology, social sciences and more, including PsyArXiv, hosted by the Center for Open Science.",
  tip:"Strong for DP Psychology. Preprints are not yet peer reviewed, so weigh them carefully and say so."},
-{id:"dblp",n:"dblp",u:"https://dblp.org/",t:"Articles & journals",lv:"DT",sg:["des"],g:["EE"],su:0,q:"https://dblp.org/search?q={q}",
+{id:"dblp",n:"dblp",u:"https://dblp.org/",t:"Articles & journals",lv:"DT",sg:["sci"],g:["EE"],su:0,q:"https://dblp.org/search?q={q}",
  d:"A free bibliography of computer-science research, with links to papers and their open versions where they exist.",
  tip:"Computer science EE: find a paper here, then search its title in CORE or Google Scholar for a free copy."},
 {id:"resonance",n:"Resonance",full:"Journal of Science Education",u:"https://resonance-ojs.ias.ac.in/",t:"Articles & journals",lv:"MDCT",sg:["sci","math"],g:["EE","IA"],su:0,in:1,
@@ -1149,13 +1148,13 @@ const DB=[
 {id:"diksha",n:"DIKSHA",u:"https://diksha.gov.in/",t:"Open textbooks & courses",lv:"PMT",sg:["all"],g:["PLAN"],in:1,su:0,
  d:"The Government of India's national platform for school learning: videos, practice and teacher courses linked to textbooks.",
  tip:"Teachers: look under Courses for free professional development. Students: choose board, medium and class to browse."},
-{id:"khan",n:"Khan Academy",u:"https://www.khanacademy.org/",t:"Open textbooks & courses",lv:"PMDCT",sg:["math","sci","soc","arts","des"],g:["IA","PLAN"],su:1,q:"https://www.khanacademy.org/search?page_search_query={q}",
+{id:"khan",n:"Khan Academy",u:"https://www.khanacademy.org/",t:"Open textbooks & courses",lv:"PMDCT",sg:["math","sci","soc","arts"],g:["IA","PLAN"],su:1,q:"https://www.khanacademy.org/search?page_search_query={q}",
  d:"Free lessons, videos and practice in maths, science, computing, economics and art history.",
  tip:"Use it to fill a gap before a new unit. A free account tracks your practice."},
 {id:"ocw",n:"MIT OpenCourseWare",u:"https://ocw.mit.edu/",t:"Open textbooks & courses",lv:"DCT",sg:["all"],g:["EE","PLAN"],su:0,q:"https://ocw.mit.edu/search/?q={q}",
  d:"Free lecture notes, readings, videos and problem sets from over 2,500 MIT courses. No registration.",
  tip:"Course reading lists are a shortcut to the key texts in a field. Look for courses marked Highlights for High School."},
-{id:"nptel",n:"NPTEL",u:"https://nptel.ac.in/",t:"Open textbooks & courses",lv:"DCT",sg:["sci","math","des","soc"],g:["EE","PLAN"],in:1,su:1,
+{id:"nptel",n:"NPTEL",u:"https://nptel.ac.in/",t:"Open textbooks & courses",lv:"DCT",sg:["sci","math","soc"],g:["EE","PLAN"],in:1,su:1,
  d:"Free video courses and lecture notes from the IITs and IISc in engineering, science and the humanities.",
  tip:"Learning is free; only the optional proctored certificate exam has a fee. Good for going beyond the syllabus."},
 {id:"swayam",n:"SWAYAM",u:"https://swayam.gov.in/",t:"Open textbooks & courses",lv:"DCT",sg:["all"],g:["PLAN","RP"],in:1,su:2,
@@ -1176,7 +1175,7 @@ const DB=[
 {id:"phet",n:"PhET Simulations",u:"https://phet.colorado.edu/",t:"Open textbooks & courses",lv:"PMDCT",sg:["sci","math"],g:["IA","PLAN"],su:0,pick:1,
  d:"Free interactive simulations in physics, chemistry, biology, earth science and maths from the University of Colorado Boulder.",
  tip:"Run a simulation to test a hypothesis before a real experiment. Teachers: each sim has shared activities from other teachers."},
-{id:"vlab",n:"Virtual Labs",u:"https://www.vlab.co.in/",t:"Open textbooks & courses",lv:"DCT",sg:["sci","des"],g:["IA"],in:1,su:0,
+{id:"vlab",n:"Virtual Labs",u:"https://www.vlab.co.in/",t:"Open textbooks & courses",lv:"DCT",sg:["sci"],g:["IA"],in:1,su:0,
  d:"Simulation-based laboratory experiments from the IITs, under India's Ministry of Education.",
  tip:"Useful for practising method and analysis when a real lab is not possible. Some older labs need extra software."},
 {id:"geogebra",n:"GeoGebra resources",u:"https://www.geogebra.org/materials",t:"Open textbooks & courses",lv:"PMDCT",sg:["math"],g:["IA","PLAN"],su:1,
@@ -1434,7 +1433,7 @@ ibresearch:"ib research programme evidence",eef:"teaching strategies evidence fe
 "use strict";
 const LV={P:"PYP",M:"MYP",D:"DP",C:"CP",T:"Teachers"};
 const LVLONG={P:"PYP",M:"MYP",D:"DP",C:"CP",T:"Teachers"};
-const SG={lang:"Language & literature",acq:"Language acquisition",soc:"Individuals & societies",sci:"Sciences",math:"Mathematics",arts:"The arts",des:"Design & computing",core:"TOK & the core"};
+const SG={lang:"Studies in language & literature",acq:"Language acquisition",soc:"Individuals & societies",sci:"Sciences",math:"Mathematics",arts:"The arts",core:"The core (TOK, EE, CAS)"};
 const GOOD={EE:"Extended essay",RP:"Reflective project",PP:"Personal project",IA:"Internal assessment",TOK:"TOK",EXH:"PYP exhibition",PLAN:"Lesson planning"};
 const TYPES=["Articles & journals","Books & e-texts","Data & statistics","Primary sources & archives","Images, art & media","Open textbooks & courses","Reference","Reports & policy"];
 const STORE="lc_oa_list";
