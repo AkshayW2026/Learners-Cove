@@ -409,6 +409,306 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
 .otherwings a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(23,35,29,.10)}
 .otherwings b{display:block;font-family:var(--display);font-size:18px;color:var(--ink)}
 .otherwings span{font-size:13px;color:var(--muted)}
+
+/* ---------- Primary Cove: PYP interactive layer (Dec 2026) ---------- */
+.py-sub{background:var(--paper-2);border-bottom:1px solid var(--line);position:sticky;top:48px;z-index:40}
+.py-sub .wrap{display:flex;gap:4px;overflow-x:auto;align-items:center}
+.py-sub .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding:12px 12px 12px 0;white-space:nowrap}
+.py-sub a{padding:12px 14px;font-weight:700;font-size:13.5px;color:var(--muted);white-space:nowrap;border-bottom:3px solid transparent}
+.py-sub a:hover,.py-sub a.on{color:var(--maroon);border-bottom-color:var(--maroon)}
+.py-live{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border:1px solid var(--line);background:var(--white);color:var(--ink)}
+.py-live i{width:9px;height:9px;border-radius:50%;background:#9AA39E;flex:none}
+.py-live.open i{background:#2E8B57;box-shadow:0 0 0 4px rgba(46,139,87,.18);animation:pypulse 2s infinite}
+.py-live small{font-size:10px;color:var(--muted);letter-spacing:.06em;text-transform:none}
+.pagehero .py-live{margin-top:22px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);color:#fff}
+.pagehero .py-live small{color:#C3D0C9}
+@keyframes pypulse{0%,100%{box-shadow:0 0 0 3px rgba(46,139,87,.25)}50%{box-shadow:0 0 0 7px rgba(46,139,87,.05)}}
+@keyframes pyin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* tabs (themes,book talk) */
+.py-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:0}
+.py-tab{border:1px solid var(--line);border-bottom:0;background:var(--paper-2);padding:12px 16px;font-family:var(--body);font-weight:700;font-size:14px;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:8px}
+.py-tab i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--maroon));flex:none}
+.py-tab[aria-selected="true"]{background:var(--white);color:var(--ink);box-shadow:inset 0 3px 0 var(--c,var(--maroon))}
+.py-panel{background:var(--white);border:1px solid var(--line);border-top:5px solid var(--c,var(--maroon));padding:26px 26px 24px;animation:pyin .3s ease both}
+.py-panel h3{font-size:26px;margin-bottom:6px}
+.py-panel .lede2{color:var(--muted);max-width:70ch;margin:0 0 18px;font-size:15.5px}
+.py-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.py-box{background:var(--paper);border:1px solid var(--line);padding:16px 18px}
+.py-box h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--c,var(--maroon));font-weight:600;margin-bottom:8px}
+.py-box ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--ink)}
+.py-box li{margin-bottom:6px}
+.py-box p{margin:0;font-size:14.5px}
+.py-tba{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;background:#F7EDD3;color:#6B5320;padding:3px 8px}
+.py-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.py-btn{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--maroon);color:#fff;padding:11px 18px;font-family:var(--body);font-weight:700;font-size:14px;cursor:pointer}
+.py-btn:hover{background:var(--maroon-dark)}
+.py-btn.ghost{background:var(--white);color:var(--maroon);border:1px solid var(--maroon)}
+.py-btn.ghost:hover{background:var(--paper-2)}
+.py-btn.gold{background:var(--gold);color:var(--forest-deep)}
+.py-btn.gold:hover{filter:brightness(.95)}
+.py-btn.sm{padding:7px 12px;font-size:13px}
+
+/* learner profile */
+.py-lp{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:18px}
+.py-lpb{border:2px solid var(--line);background:var(--white);padding:14px 10px;cursor:pointer;font-family:var(--display);font-weight:600;font-size:16.5px;color:var(--ink);text-align:center;transition:all .16s ease;position:relative}
+.py-lpb small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:3px}
+.py-lpb:hover{border-color:var(--c);transform:translateY(-2px)}
+.py-lpb[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.py-lpb[aria-pressed="true"] small{color:rgba(255,255,255,.8)}
+.py-lpb .tick{position:absolute;top:6px;right:8px;font-family:var(--mono);font-size:11px;color:var(--gold)}
+.py-spot{display:grid;grid-template-columns:1fr 1.25fr;gap:0;background:var(--white);border:1px solid var(--line);border-left:6px solid var(--c,var(--maroon));animation:pyin .3s ease both}
+.py-spot .l{padding:26px;background:var(--paper)}
+.py-spot .l .big{font-family:var(--display);font-size:clamp(30px,4vw,44px);font-weight:700;color:var(--c,var(--maroon));line-height:1.05;letter-spacing:-.01em}
+.py-spot .l p{margin:12px 0 0;font-size:16px}
+.py-spot .l .iam{font-style:italic;color:var(--muted);font-size:15px}
+.py-spot .r{padding:26px}
+.py-spot .r h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 6px}
+.py-spot .r h4+p,.py-spot .r ul{margin:0 0 16px;font-size:15px}
+.py-spot .r ul{padding-left:18px}
+.py-spot .r li{margin-bottom:4px}
+.py-in,.py-sel{width:100%;border:2px solid var(--line);padding:11px 13px;font-family:var(--body);font-size:15px;background:var(--white);color:var(--ink)}
+.py-in:focus,.py-sel:focus{outline:2px solid var(--maroon);outline-offset:-2px}
+.py-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.py-list li{display:flex;gap:12px;align-items:flex-start;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--c,var(--gold));padding:10px 12px;font-size:14.5px}
+.py-list li b{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--c,var(--maroon));white-space:nowrap;padding-top:2px}
+.py-list li span{flex:1}
+.py-x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;padding:0 4px}
+.py-x:hover{color:var(--maroon)}
+
+/* concept question builder */
+.py-kc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.py-kc button{border:1px solid var(--line);background:var(--white);padding:10px 14px;cursor:pointer;font-family:var(--body);font-weight:700;font-size:14px;color:var(--ink);text-align:left}
+.py-kc button small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
+.py-kc button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+.py-kc button[aria-pressed="true"] small{color:#C9D6CE}
+.py-qout{margin-top:18px;display:grid;gap:10px}
+.py-q{display:flex;gap:12px;align-items:center;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--gold);padding:12px 14px;font-size:16px;animation:pyin .3s ease both}
+.py-q .k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--forest);background:var(--paper-2);padding:3px 7px;white-space:nowrap}
+.py-q span{flex:1}
+
+/* checklists & progress */
+.py-prog{height:12px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:8px 0 4px}
+.py-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--maroon),var(--gold));border-radius:12px;transition:width .4s ease}
+.py-progl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.py-ticks{list-style:none;margin:10px 0 0;padding:0}
+.py-ticks li{margin:0 0 8px}
+.py-ticks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14.5px;padding:8px 10px;background:var(--paper);border:1px solid var(--line)}
+.py-ticks input{margin-top:3px;accent-color:var(--maroon);width:17px;height:17px;flex:none}
+.py-ticks input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--gold)}
+.py-atl{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.py-atl .card{border-top:4px solid var(--c);display:flex;flex-direction:column}
+.py-atl h3{font-size:19px;margin-bottom:4px}
+.py-atl .card>p{margin-bottom:6px}
+
+/* research journey stepper */
+.py-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid var(--line);background:var(--white);margin-bottom:0}
+.py-step{border:0;border-right:1px solid var(--line);background:var(--white);padding:16px 10px 14px;cursor:pointer;font-family:var(--body);text-align:center;position:relative}
+.py-step:last-child{border-right:0}
+.py-step .n{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 8px;border-radius:50%;border:2px solid var(--line);font-family:var(--mono);font-size:13px;color:var(--muted);background:var(--paper)}
+.py-step b{display:block;font-family:var(--display);font-size:16px;color:var(--ink)}
+.py-step small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);margin-top:2px}
+.py-step[aria-selected="true"]{background:var(--paper-2);box-shadow:inset 0 -4px 0 var(--maroon)}
+.py-step[aria-selected="true"] .n{border-color:var(--maroon);color:var(--maroon)}
+.py-step.done .n{background:var(--forest);border-color:var(--forest);color:#fff}
+.py-stepp{background:var(--white);border:1px solid var(--line);border-top:0;padding:24px 26px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px}
+.py-stepp h3{font-size:24px;margin-bottom:6px}
+.py-stepp p{margin:0 0 10px;color:var(--muted);font-size:15px}
+.py-stepp .tip{border-left:3px solid var(--gold);padding:10px 14px;background:var(--paper);font-size:14.5px;color:var(--ink);margin-top:12px}
+.py-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* source tracker */
+.py-form{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end}
+.py-form label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.py-form .wide{grid-column:span 3}
+.py-tr td .stars{color:var(--gold);letter-spacing:2px;white-space:nowrap}
+.py-empty{text-align:center;color:var(--muted);font-style:italic}
+
+/* traffic light verdict */
+.py-light{display:flex;gap:14px;align-items:center}
+.py-light .lamp{display:flex;flex-direction:column;gap:6px;background:var(--forest-deep);padding:8px;border-radius:20px;flex:none}
+.py-light .lamp i{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.12);transition:background .25s ease}
+.py-light .lamp i.r.on{background:#D9534F}
+.py-light .lamp i.a.on{background:#F0AD4E}
+.py-light .lamp i.g.on{background:#3DAA6A}
+
+/* note-making practice */
+.py-read{background:var(--white);border:1px solid var(--line);border-left:5px solid var(--gold);padding:20px 22px;font-size:16.5px;line-height:1.7;transition:filter .3s ease,opacity .3s ease}
+.py-read.hide{filter:blur(7px);opacity:.35;user-select:none;pointer-events:none}
+
+/* bingo */
+.py-bingo{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:760px}
+.py-sq{aspect-ratio:1/1;border:2px dashed var(--line);background:var(--white);padding:10px;cursor:pointer;font-family:var(--body);font-size:14px;font-weight:600;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;transition:all .18s ease;position:relative;line-height:1.3}
+.py-sq .ico{font-family:var(--display);font-size:22px;color:var(--gold)}
+.py-sq:hover{border-color:var(--maroon)}
+.py-sq[aria-pressed="true"]{border-style:solid;border-color:var(--forest);background:var(--forest);color:#fff}
+.py-sq[aria-pressed="true"] .ico{color:var(--gold)}
+.py-sq[aria-pressed="true"]::after{content:"\2713";position:absolute;top:6px;right:9px;font-size:16px;color:var(--gold)}
+.py-sq.win{animation:pywin .8s ease 2}
+@keyframes pywin{50%{transform:scale(1.06);box-shadow:0 0 0 4px var(--gold)}}
+.py-bingowrap{display:grid;grid-template-columns:minmax(0,760px) 1fr;gap:30px;align-items:start}
+.py-banner{display:none;background:var(--gold);color:var(--forest-deep);padding:14px 18px;font-weight:700;margin-top:14px;animation:pyin .3s ease both}
+.py-banner.show{display:block}
+
+/* five finger test */
+.py-hand{display:flex;gap:10px;align-items:flex-end;height:120px;margin:16px 0}
+.py-hand i{width:30px;border-radius:15px 15px 6px 6px;background:var(--paper-2);border:2px solid var(--line);transition:background .25s ease,border-color .25s ease}
+.py-hand i:nth-child(1){height:64px}.py-hand i:nth-child(2){height:100px}.py-hand i:nth-child(3){height:112px}.py-hand i:nth-child(4){height:100px}.py-hand i:nth-child(5){height:80px}
+.py-hand i.on{background:var(--maroon);border-color:var(--maroon)}
+.py-hand b{font-family:var(--display);font-size:46px;color:var(--maroon);margin-left:12px;line-height:1}
+.py-scen{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--maroon);padding:24px 26px;max-width:860px}
+.py-scen .ct{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.py-scen h3{font-size:22px;margin:6px 0 16px}
+.py-scen .opts{display:grid;gap:10px}
+.py-scen .opts button{border:2px solid var(--line);background:var(--paper);padding:13px 16px;cursor:pointer;font-family:var(--body);font-size:15.5px;text-align:left;color:var(--ink)}
+.py-scen .opts button:hover{border-color:var(--maroon)}
+.py-scen .opts button.right{border-color:#3DAA6A;background:#E4EFE8}
+.py-scen .opts button.wrong{border-color:#D9534F;background:#F8E5E3}
+.py-scen .fb{margin-top:14px;padding:12px 16px;background:var(--paper-2);border-left:4px solid var(--gold);display:none;font-size:15px}
+.py-scen .fb.show{display:block}
+.py-badge{display:none;align-items:center;gap:16px;background:var(--forest);color:#fff;padding:20px 22px;margin-top:16px;max-width:860px}
+.py-badge.show{display:flex}
+.py-badge .seal{width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--forest-deep);display:grid;place-items:center;font-family:var(--display);font-size:26px;font-weight:700;flex:none}
+.py-badge b{font-family:var(--display);font-size:22px;display:block}
+
+/* filter cards */
+.py-hidden{display:none!important}
+.py-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.py-tags span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;background:var(--paper-2);color:var(--forest);padding:3px 8px}
+.py-talkq{font-family:var(--display);font-size:clamp(22px,2.8vw,30px);line-height:1.3;color:var(--ink);min-height:84px;animation:pyin .3s ease both}
+
+/* print */
+@media print{.util,.masthead,.nav,.py-sub,.otherwings,footer,.ctaband,.py-row,.py-noprint{display:none!important}.pagehero{background:none!important;color:#000}.pagehero h2{color:#000;text-shadow:none}}
+
+@media(max-width:1080px){.py-lp{grid-template-columns:repeat(5,1fr)}.py-atl{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:960px){.py-3{grid-template-columns:1fr}.py-spot{grid-template-columns:1fr}.py-steps{grid-template-columns:repeat(3,1fr)}.py-step:nth-child(3){border-right:0}.py-step:nth-child(-n+3){border-bottom:1px solid var(--line)}.py-stepp{grid-template-columns:1fr}.py-bingowrap{grid-template-columns:1fr}.py-form{grid-template-columns:1fr 1fr}.py-form .wide{grid-column:span 2}.py-sub{top:0;position:relative}}
+@media(max-width:700px){.py-lp{grid-template-columns:repeat(2,1fr)}.py-atl{grid-template-columns:1fr 1fr}.py-grid2{grid-template-columns:1fr}}
+@media(max-width:560px){.py-bingo{grid-template-columns:repeat(2,1fr)}.py-atl{grid-template-columns:1fr}.py-form{grid-template-columns:1fr}.py-form .wide{grid-column:auto}.py-steps{grid-template-columns:repeat(2,1fr)}.py-step{border-bottom:1px solid var(--line)}.py-step:nth-child(even){border-right:0}.py-step:nth-child(3){border-right:1px solid var(--line)}}
+/* unit shelves, home-language corner, reviews (Dec 19) */
+.py-note{margin:18px 0 0;font-size:14.5px;color:var(--muted)}
+.py-note a{color:var(--maroon);font-weight:700}
+.py-shelf li span{line-height:1.6}
+.py-shelf li b{flex:0 0 250px;white-space:normal}
+.py-box a{color:var(--maroon)}
+.py-revform{display:grid;gap:6px}
+.py-revform label,.py-revl{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.py-revform .py-row{margin-top:14px}
+.py-stars{display:flex;gap:6px}
+.py-stars button{width:44px;height:44px;border:2px solid var(--line);background:var(--white);font-size:22px;line-height:1;color:#D9CFB8;cursor:pointer}
+.py-stars button.on{color:var(--gold);border-color:var(--gold)}
+.py-stars button:focus-visible{outline:2px solid var(--maroon);outline-offset:2px}
+.py-revcard{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--gold);padding:24px 26px;align-self:start}
+.py-revcard h3{font-size:26px;margin:2px 0 4px;overflow-wrap:anywhere}
+.py-revcard .by{margin:0 0 6px;color:var(--muted)}
+.py-revcard .st{font-size:24px;color:var(--gold);letter-spacing:3px;margin:0 0 10px}
+.py-revcard .st span{color:#D9CFB8}
+.py-revcard h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);margin:14px 0 4px}
+.py-revcard p{margin:0;overflow-wrap:anywhere}
+@media(max-width:700px){.py-shelf li{flex-direction:column;gap:4px}.py-shelf li b{flex:none}}
+@media print{body.py-print-review .pagehero,body.py-print-review main>section:not(#review),body.py-print-review #review .sec-head,body.py-print-review .py-revform{display:none!important}body.py-print-review #pyReview{display:block}body.py-print-review .py-revcard{max-width:520px}}
+/* interactive sections and smooth motion (Dec 19, later) */
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.py-btn,.py-tab,.py-lpb,.py-choice,.py-chips button,.py-flip,.py-stars button{transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .15s ease}
+.py-btn:active,.py-choice:active,.py-chips button:active,.py-lpb:active{transform:scale(.97)}
+.py-anim .py-rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.py-anim .py-rv.in{opacity:1;transform:none}
+/* shelf finder */
+.py-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.py-chips button{border:2px solid var(--line);background:var(--white);padding:9px 14px;font-family:var(--body);font-weight:700;font-size:14px;color:var(--ink);cursor:pointer}
+.py-chips button:hover{border-color:var(--gold)}
+.py-chips button[aria-pressed="true"]{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.py-findtip{min-height:1.6em;margin:0 0 16px;font-size:15px;color:var(--ink)}
+#pyShelfCards .card{transition:opacity .3s ease,transform .3s ease,box-shadow .3s ease}
+#pyShelfCards .card.py-dim{opacity:.45}
+#pyShelfCards .card.py-hit{transform:translateY(-4px);box-shadow:0 10px 24px rgba(30,58,49,.14);border-top-color:var(--maroon)}
+/* step-through */
+.py-stepper li{cursor:pointer;transition:opacity .3s ease,border-color .3s ease,box-shadow .3s ease,transform .3s ease}
+.py-stepper li:not(.py-cur){opacity:.55}
+.py-stepper li.py-done{opacity:.75}
+.py-stepper li.py-cur{border-color:var(--gold);box-shadow:inset 4px 0 0 var(--gold),0 6px 18px rgba(30,58,49,.08);transform:translateX(4px)}
+.py-stepper li:focus-visible{outline:2px solid var(--maroon);outline-offset:2px}
+.py-stepnav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.py-stepnav .py-progl{margin:0;flex:1;min-width:160px}
+.py-stepnav button:disabled{opacity:.4;cursor:default}
+/* tap to reveal */
+.py-flip{font:inherit;text-align:left;cursor:pointer;width:100%;color:inherit}
+.py-flip:hover{border-color:var(--gold)}
+.py-flip:focus-visible{outline:2px solid var(--maroon);outline-offset:2px}
+.py-flip .py-flipq{display:none;margin-top:8px!important;color:var(--ink)!important;font-size:14.5px!important;animation:pyin .3s ease both}
+.py-flip[aria-expanded="true"]{border-color:var(--gold);box-shadow:inset 0 3px 0 var(--gold)}
+.py-flip[aria-expanded="true"] .py-flipq{display:block}
+.py-flip h4::after{content:" +";color:var(--gold)}
+.py-flip[aria-expanded="true"] h4::after{content:" \2212"}
+/* quizzes */
+.py-quiz{margin-top:22px;background:var(--white);border:1px solid var(--line);border-top:4px solid var(--gold);padding:22px 24px}
+.py-quizq{font-family:var(--display);font-size:22px;line-height:1.3;margin:4px 0 14px;color:var(--ink);animation:pyin .3s ease both}
+.py-choice{border:2px solid var(--line);background:var(--paper);padding:11px 18px;font-family:var(--body);font-weight:700;font-size:15px;color:var(--ink);cursor:pointer}
+.py-choice:hover:not(:disabled){border-color:var(--maroon)}
+.py-choice:disabled{cursor:default}
+.py-choice.ok{background:#E6F0EA;border-color:#2E6B4F;color:#1E3A31}
+.py-choice.no{background:#F6E3E5;border-color:var(--maroon);color:var(--maroon)}
+.py-quizfb{min-height:1.5em;margin:14px 0 6px;font-size:15px}
+.py-quizfb.ok{color:#1E3A31}
+.py-quizfb.no{color:var(--maroon)}
+.py-quiz .py-row .py-progl{margin:0 0 0 auto}
+@media print{.py-anim .py-rv{opacity:1!important;transform:none!important}.py-stepper li{opacity:1!important}.py-stepnav,.py-chips,.py-quiz{display:none!important}}
+@media (prefers-reduced-motion:reduce){.py-btn,.py-tab,.py-lpb,.py-choice,.py-chips button,.py-flip,#pyShelfCards .card,.py-stepper li{transition:none!important}.py-panel,.py-quizq,.py-flip .py-flipq,.py-talkq{animation:none!important}.py-stepper li.py-cur,#pyShelfCards .card.py-hit{transform:none}}
+main section[id]{scroll-margin-top:110px}
+/* ===== child-friendly layer (Dec 19: simpler, bigger, clearer) ===== */
+/* darker gold for text on light sections (5.3:1 on white); gold buttons keep the bright gold */
+main > section:not(.ctaband),.py-bandbar{--gold:#86621C}
+main .py-btn.gold{background:#C6A15B;color:var(--forest-deep)}
+/* bigger, easier text */
+main .sec-head p{font-size:18px;line-height:1.6}
+main .card p,main .py-box p,main .py-box li,main .steps p,main .fac p,main .py-list li,main .py-spot p,main .py-panel p,main .py-panel li,main .prose p,main .stat p,main .py-q span,main .py-scen p,main label span{font-size:16.5px;line-height:1.6}
+main .card h3{font-size:21px}
+main .steps h4,main .fac h4{font-size:19px}
+main .eyebrow{font-size:12.5px;letter-spacing:.12em}
+main .py-box h4,main .py-revcard h4,main .py-revform label,main .py-revl{font-size:12px}
+main .py-progl{font-size:12.5px}
+.py-sq{font-size:15px}
+.py-sq .ico{font-size:30px;line-height:1}
+/* icons */
+.py-ic{display:inline-block;margin-right:.4em;font-style:normal}
+.py-tic{font-size:20px;line-height:1}
+.py-lpb{display:flex;flex-direction:column;align-items:center;gap:4px}
+.py-lpi{font-size:26px;line-height:1}
+.py-spot .big .py-ic{font-size:.8em}
+/* bigger targets for small fingers */
+main .py-btn{min-height:48px;padding:12px 20px;font-size:15.5px}
+main .py-btn.sm{min-height:44px;padding:10px 16px;font-size:14.5px}
+main .py-tab{min-height:52px;font-size:15px}
+main .py-choice,main .py-chips button,main .chip,main .py-stars button{min-height:48px}
+main .chip{font-size:12.5px}
+main .py-lpb{min-height:64px}
+main .viewall{display:inline-flex;align-items:center;min-height:44px;font-size:12.5px;padding-bottom:0}
+main .py-sub a{min-height:44px;display:inline-flex;align-items:center}
+main input[type=checkbox]{width:22px;height:22px}
+/* who is reading? */
+.py-bandbar{background:var(--white);border-bottom:1px solid var(--line);padding:18px 0 14px}
+.py-bandbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.py-bandbar .lbl{font-family:var(--display);font-size:20px;font-weight:600;color:var(--ink)}
+.py-bands{display:flex;flex-wrap:wrap;gap:8px}
+.py-bands button{min-height:52px;display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--paper);padding:8px 16px;font-family:var(--body);font-weight:700;font-size:15.5px;color:var(--ink);cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.py-bands button:hover{border-color:var(--gold)}
+.py-bands button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+.py-bi{font-size:22px;line-height:1}
+.py-bandmsg{flex:1 0 100%;margin:2px 0 0;font-size:15px;color:var(--muted)}
+.py-linkbtn{border:0;background:none;padding:0 0 0 4px;font:inherit;font-weight:700;color:var(--maroon);text-decoration:underline;cursor:pointer;min-height:32px}
+.py-band-off{display:none!important}
+/* read to me */
+.py-say{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:10px;border:2px solid var(--forest);background:var(--white);color:var(--forest);padding:8px 16px;font-family:var(--body);font-weight:700;font-size:15px;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.py-say:hover{background:#E6F0EA}
+.py-say.on{background:var(--forest);color:#fff}
+.py-say:focus-visible,.py-bands button:focus-visible,.py-linkbtn:focus-visible{outline:2px solid var(--maroon);outline-offset:2px}
+@media(max-width:700px){.py-bandbar .lbl{flex:1 0 100%}.py-bands button{flex:1 1 45%;justify-content:center}main .sec-head p{font-size:17px}}
+@media print{.py-bandbar,.py-say{display:none!important}.py-band-off{display:block!important}}
+main .py-tba{font-size:13px}
+main small{font-size:13.5px}
+main .py-list li b{font-size:12.5px}
+main .py-note a,main .py-box p>a[href^="#"]{display:inline-block;padding:10px 0}
+main .sec-head p.eyebrow,main p.eyebrow,main .eyebrow{font-size:12.5px;line-height:1.4}
+main .py-panel .lede2{font-size:17px}
 </style>
 </head>
 <body class="w-primary">
@@ -435,9 +735,9 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
   <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">&#9776; Menu</button>
   <ul class="menu" id="menu">
     <li><a href="primary.html">Home</a></li>
-    <li><button aria-expanded="false">Read &amp; borrow &#9662;</button><div class="drop"><a href="primary-borrowing.html">Borrowing &amp; library periods</a><a href="index.html#catalogue">Search the catalogue</a><a href="index.html#new">New arrivals</a><a href="index.html#account">My library account</a></div></li>
+    <li><button aria-expanded="false">Read &amp; borrow &#9662;</button><div class="drop"><a href="primary-borrowing.html">Borrowing &amp; library periods</a><a href="primary-borrowing.html#just-right">Find a just-right book</a><a href="index.html#catalogue">Search the catalogue</a><a href="index.html#new">New arrivals</a><a href="index.html#account">My library account</a></div></li>
     <li class="cur"><a href="primary-digital.html">Digital picks</a></li>
-    <li><a href="primary-exhibition.html">PYP exhibition</a></li>
+    <li><button aria-expanded="false">PYP inquiry &#9662;</button><div class="drop"><div class="grp">Inquiry hub</div><a href="primary-inquiry.html">PYP inquiry hub</a><a href="primary-inquiry.html#themes">Transdisciplinary themes</a><a href="primary-inquiry.html#profile">Learner profile</a><a href="primary-inquiry.html#concepts">Question builder</a><a href="primary-inquiry.html#atl">Approaches to learning</a><div class="grp">Grade 5</div><a href="primary-exhibition.html">PYP exhibition</a><a href="primary-exhibition.html#tracker">Source tracker</a></div></li>
     <li><a href="primary-parents.html">For parents</a></li>
   </ul>
   <a class="navcta" href="index.html#account">My account</a>
@@ -451,27 +751,37 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
     <p class="lede">eBooks, audiobooks and trusted databases that are safe, age-appropriate and free to borrow with your school login.</p>
   </div>
 </div>
+<nav class="py-sub" aria-label="On this page"><div class="wrap"><span class="lbl">On this page</span><a href="#picks">The picks</a><a href="#start">Getting started</a><a href="#families">For families</a><a href="#kind-online">Kind and careful online</a></div></nav>
 <main>
-<section class="pad">
+<section class="pad" id="picks">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">The picks</p><h2>Digital picks for young readers</h2><p>Everything below opens with your school email and password, at school or at home.</p></div>
-<div class="grid g3">
-<div class="card"><h3>Sora</h3><p>Borrow eBooks and audiobooks on any device with your school login. Two digital titles at a time.</p></div>
-<div class="card"><h3>Epic!</h3><p>A digital library of picture books and read-alongs, perfect for a first chapter before bedtime.</p></div>
-<div class="card"><h3>Audiobooks A&ndash;Z</h3><p>Listen along to stories while looking at the pictures. Wonderful for new readers and for families who read in more than one language.</p></div>
-<div class="card"><h3>Graphic novels</h3><p>A digital shelf of graphic novels and comics for reluctant readers and keen ones alike.</p></div>
-<div class="card"><h3>National Geographic Kids</h3><p>Animals, science and the world around us, with photographs and facts written for children.</p><a class="viewall" href="databases.html">All databases</a></div>
-<div class="card"><h3>Britannica School &amp; World Book Online</h3><p>Reliable, age-appropriate articles for school projects. Start here instead of a general web search.</p><a class="viewall" href="databases.html">All databases</a></div>
+    <div class="sec-head"><p class="eyebrow">The picks</p><h2>Digital picks for young readers</h2><p>Everything below opens with your school email and password, at school or at home. What would you like to do today?</p></div>
+    <div class="dbbar" id="pyFilter" data-target="pyPicks">
+      <div class="chips" role="group" aria-label="Filter digital picks">
+        <button type="button" class="chip" data-f="all" aria-pressed="true">Everything</button>
+        <button type="button" class="chip" data-f="read" aria-pressed="false"><span aria-hidden="true">📖</span> I want to read</button>
+        <button type="button" class="chip" data-f="listen" aria-pressed="false"><span aria-hidden="true">🎧</span> I want to listen</button>
+        <button type="button" class="chip" data-f="find" aria-pressed="false"><span aria-hidden="true">🔎</span> I want to find out</button>
+      </div>
+      <span class="dbcount" id="pyFilterCount" aria-live="polite">6 picks</span>
+    </div>
+<div class="grid g3" id="pyPicks">
+<div class="card" data-do="read listen"><h3>Sora</h3><p>Borrow eBooks and audiobooks on any device with your school login. Two digital titles at a time.</p><div class="py-tags"><span>Read</span><span>Listen</span></div></div>
+<div class="card" data-do="read listen"><h3>Epic!</h3><p>A digital library of picture books and read-alongs, perfect for a first chapter before bedtime.</p><div class="py-tags"><span>Read</span><span>Listen</span></div></div>
+<div class="card" data-do="listen"><h3>Audiobooks A&ndash;Z</h3><p>Listen along to stories while looking at the pictures. Wonderful for new readers and for families who read in more than one language.</p><div class="py-tags"><span>Listen</span></div></div>
+<div class="card" data-do="read"><h3>Graphic novels</h3><p>A digital shelf of graphic novels and comics for reluctant readers and keen ones alike.</p><div class="py-tags"><span>Read</span></div></div>
+<div class="card" data-do="find"><h3>National Geographic Kids</h3><p>Animals, science and the world around us, with photographs and facts written for children.</p><div class="py-tags"><span>Find out</span><span>Units of inquiry</span></div><a class="viewall" href="databases.html">All databases</a></div>
+<div class="card" data-do="find"><h3>Britannica School &amp; World Book Online</h3><p>Reliable, age-appropriate articles for school projects. Start here instead of a general web search.</p><div class="py-tags"><span>Find out</span><span>Exhibition</span></div><a class="viewall" href="databases.html">All databases</a></div>
 </div>
   </div>
 </section>
-<section class="pad sec-alt">
+<section class="pad sec-alt" id="start">
   <div class="wrap">
     <div class="sec-head"><h2>Getting started</h2><p>If a resource ever asks you to pay, you have landed outside our subscription: come back through the library page.</p></div>
-<ol class="steps"><li><div><h4>Sign in</h4><p>Use your school email and password. There is no separate login and no VPN.</p></div></li><li><div><h4>Borrow</h4><p>Pick up to two digital titles at a time. They return themselves when the loan ends.</p></div></li><li><div><h4>Listen or read</h4><p>On a tablet, phone or computer. Our listening station has six headphone points for audiobooks in the library.</p></div></li></ol>
+<ol class="steps"><li><div><h4>Sign in</h4><p>Use your school email and password. You don&rsquo;t need anything else.</p></div></li><li><div><h4>Borrow</h4><p>Pick up to two eBooks or audiobooks. They go back by themselves when time is up.</p></div></li><li><div><h4>Listen or read</h4><p>Use a tablet, phone or computer. In the library, try the listening station with headphones.</p></div></li></ol>
   </div>
 </section>
-<section class="pad">
+<section class="pad" id="families">
   <div class="wrap">
     <div class="sec-head"><p class="eyebrow">For families</p><h2>Reading together online</h2></div>
 <div class="cols2">
@@ -483,14 +793,20 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
 </div>
   </div>
 </section>
-<section class="pad sec-white">
+<section class="pad sec-white" id="kind-online">
   <div class="wrap">
     <div class="sec-head"><p class="eyebrow">Digital citizenship</p><h2>Kind and careful online</h2><p>Reading online is wonderful, and it is safer with good habits.</p></div>
-<div class="grid g3">
-<div class="card"><h3>Ask first</h3><p>Check with a grown-up before opening something new, and before sharing a name, photo or school.</p></div>
+<div class="grid g3" style="margin-bottom:30px">
+<div class="card"><h3><span class="py-ic" aria-hidden="true">🙋</span>Ask first</h3><p>Check with a grown-up before you open something new. Ask before you share a name, photo or school.</p></div>
 <div class="card"><h3>Be kind</h3><p>Use the same kind words online that you would use in the story corner.</p></div>
 <div class="card"><h3>Tell someone</h3><p>If something looks wrong or makes you feel strange, close it and tell a teacher, a librarian or a parent.</p></div>
 </div>
+    <h3 style="font-size:24px;margin-bottom:6px">What would you do?</h3>
+    <p style="margin:0 0 16px;color:var(--muted)">Five things that can happen online. Choose what you would do, and earn your digital citizen badge.</p>
+    <div id="pyScen">
+      <div class="py-scen" aria-live="polite"></div>
+      <div class="py-badge" role="status"><span class="seal" aria-hidden="true">&#9733;</span><div><b>Digital citizen badge</b><span id="pyScenScore"></span><div class="py-row" style="margin-top:10px"><button class="py-btn gold sm" type="button" id="pyScenAgain">Play again</button></div></div></div>
+    </div>
   </div>
 </section>
 <section class="ctaband"><div class="wrap"><div><h2>Looking for more?</h2><p>Every subscribed database and free resource is listed on one page.</p></div><a class="btn" href="databases.html">Browse all databases</a></div></section>
@@ -561,6 +877,556 @@ burger.addEventListener('click',()=>{
   const on=menu.classList.toggle('show');
   burger.setAttribute('aria-expanded',on);
 });
+</script>
+<script>
+/* ---------- Primary Cove: PYP interactive layer (Dec 2026) ---------- */
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var KEY='lc.primary.pyp.';
+function load(k,d){try{var v=localStorage.getItem(KEY+k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function el(html){var d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild}
+
+/* ===== data ===== */
+/* Unit of inquiry shelves. For each grade, add the unit and the books under its theme id
+   (who, where, express, works, organize, planet). Example:
+   g3:{who:{unit:'Families around the world',books:['Title (Author)','Title (Author)']}}
+   A theme left out shows "To be added". */
+var GRADES=[
+ {id:'ey',n:'Early Years',note:'Early Years classes explore at least four units across the year, so some themes may stay empty.'},
+ {id:'g1',n:'Grade 1'},{id:'g2',n:'Grade 2'},{id:'g3',n:'Grade 3'},{id:'g4',n:'Grade 4'},{id:'g5',n:'Grade 5',note:'Grade 5 also completes the PYP exhibition.'}];
+var UOI={ey:{},g1:{},g2:{},g3:{},g4:{},g5:{}};
+var LP=[
+ {id:'inq',i:'❓',n:'Inquirers',c:'#8C1D2F',m:'We are curious. We ask questions and love finding out.',iam:'I am an inquirer when I ask "why?" and go looking for the answer.',books:['Ada Twist, Scientist (Andrea Beaty)','The Boy Who Harnessed the Wind, picture book edition (William Kamkwamba and Bryan Mealer)'],ch:'Look at a book cover and write three questions before you open it. Did the book answer them?'},
+ {id:'kno',i:'📚',n:'Knowledgeable',c:'#1E3A31',m:'We explore ideas and learn about the world, and we use what we know.',iam:'I am knowledgeable when I learn something new and share it.',books:['The Story of Ruby Bridges (Robert Coles)','Any information book from the 500s (science) or 590s (animals)'],ch:'Find three new facts in an information book and teach them to someone at home.'},
+ {id:'thi',i:'💡',n:'Thinkers',c:'#2F5D7C',m:'We think carefully, solve problems and make good choices.',iam:'I am a thinker when I work out a problem in my own way.',books:['What Do You Do With an Idea? (Kobi Yamada)','Iggy Peck, Architect (Andrea Beaty)'],ch:'Read half a story, stop, and imagine two different endings. Which one did the author choose?'},
+ {id:'com',i:'💬',n:'Communicators',c:'#A8452F',m:'We share ideas in many ways and we listen to others.',iam:'I am a communicator when I explain my ideas and listen to yours.',books:['The Day the Crayons Quit (Drew Daywalt)','Say Something! (Peter H. Reynolds)'],ch:'Tell a friend about a book in three sentences without giving away the ending.'},
+ {id:'pri',i:'⚖️',n:'Principled',c:'#7A5A1E',m:'We are honest and fair, and we take responsibility for what we do.',iam:'I am principled when I tell the truth, even when it is hard.',books:['The Empty Pot (Demi)','Malala\'s Magic Pencil (Malala Yousafzai)'],ch:'Look after every book you borrow. If something goes wrong, tell a librarian.'},
+ {id:'opm',i:'👐',n:'Open-minded',c:'#556B5E',m:'We listen to other ideas and learn about other cultures and ways of life.',iam:'I am open-minded when I try to see things the way someone else does.',books:['The Name Jar (Yangsook Choi)','Same, Same But Different (Jenny Sue Kostecki-Shaw)'],ch:'Borrow a book set in a country you have never visited.'},
+ {id:'car',i:'💗',n:'Caring',c:'#B0485B',m:'We are kind, and we help other people and the world around us.',iam:'I am caring when I notice someone needs help and I help.',books:['Last Stop on Market Street (Matt de la Pe\u00f1a)','Each Kindness (Jacqueline Woodson)'],ch:'Choose a book to read aloud to a younger child or someone in your family.'},
+ {id:'ris',i:'🧗',n:'Risk-takers',c:'#C6A15B',m:'We try new things, we are brave, and we keep going when it is hard.',iam:'I am a risk-taker when I try something new, even if I might make a mistake.',books:['The Dot (Peter H. Reynolds)','Rosie Revere, Engineer (Andrea Beaty)'],ch:'Try a kind of book you have never read: poems, a comic, or a true story.'},
+ {id:'bal',i:'🧘',n:'Balanced',c:'#3E7D6A',m:'We look after our bodies and minds, and we make time for learning, play and rest.',iam:'I am balanced when I make time to read, play, move and rest.',books:['Breathe Like a Bear (Kira Willey)','Peaceful Piggy Meditation (Kerry Lee MacLean)'],ch:'Read for fun at a calm time every day this week, not only for school.'},
+ {id:'ref',i:'🪞',n:'Reflective',c:'#6B4C8A',m:'We think about our learning and how we can grow.',iam:'I am reflective when I think about what went well and what I could do better.',books:['The Most Magnificent Thing (Ashley Spires)','Beautiful Oops! (Barney Saltzberg)'],ch:'When you finish a book, finish this sentence: "This book made me think about..."'}
+];
+var TH=[
+ {id:'who',i:'🧒',n:'Who we are',c:'#8C1D2F',d:'This theme is about us: our bodies, minds and feelings, our families and friends, and what makes us who we are.',q:['What makes me, me?','How do I keep my body and mind healthy?','How are families alike and different around the world?'],s:['150s: feelings and the mind','200s: beliefs, stories and celebrations','306: families and how we live together','610s: the human body and health','920: true stories about people'],t:'Find two books about families from two different countries. What is the same, and what is different?'},
+ {id:'where',i:'🗺️',n:'Where we are in place and time',c:'#1E3A31',d:'This theme is about places and the past: homes, journeys, maps and how things change over time.',q:['How has our city changed since our grandparents were young?','Why do people move from one place to another?','What can old objects and photographs tell us?'],s:['900s: history and geography','910s: maps, places and travel','930s: the ancient world','954: the history of India','920: biographies of people from the past'],t:'Ask a grandparent about a game they played as a child. Then find a book about how children played long ago.'},
+ {id:'express',i:'🎨',n:'How we express ourselves',c:'#A8452F',d:'This theme is about sharing ideas and feelings through stories, art, music, dance and play.',q:['How do stories help us share our feelings?','Why do people make art and music?','How do festivals bring people together?'],s:['394: festivals and customs','398.2: folk tales and fairy tales','700s: art, music, games and performance','800s: poems, plays and stories','Picture books, for the way artists tell a story'],t:'Choose a picture book. Look only at the pictures first. What does the artist want you to feel?'},
+ {id:'works',i:'🔬',n:'How the world works',c:'#2F5D7C',d:'This theme is about how nature works: science, the earth, space and the inventions people make.',q:['Why does the moon seem to change shape?','How do machines make work easier?','Where does rain come from?'],s:['500s: science','520s: space and the stars','530s: forces and energy','550s: the earth and weather','600s: technology and inventions (620: engineering)'],t:'Pick an information book. Use its contents page and index to answer one question in under two minutes.'},
+ {id:'organize',i:'🏘️',n:'How we organize ourselves',c:'#7A5A1E',d:'This theme is about how people work together: jobs, rules, money, transport and how things are made.',q:['Who helps our community, and how?','Why do we have rules?','How does food get from a farm to our plate?'],s:['330s: money and work','340s: laws and rules','350s and 360s: government and community services','380s: transport and trade','630s: farming and food'],t:'Map how the library works: who does what, from a new book arriving to a book on your shelf at home.'},
+ {id:'planet',i:'🌍',n:'Sharing the planet',c:'#3E7D6A',d:'This theme is about sharing the earth with people, animals and plants, and caring for it.',q:['How can we use less water?','Why do some animals become endangered?','How can we share fairly with others?'],s:['333.7: natural resources and conservation','363.7: pollution and the environment','577: habitats and ecosystems','580s: plants','590s: animals'],t:'Choose an animal. Find one book and one database article about it. Do they agree?'}
+];
+var KC=[
+ {id:'form',n:'Form',q:'What is it like?',t:['What is {t} like?','What are the parts of {t}?','How is {t} different from other things like it?']},
+ {id:'function',n:'Function',q:'How does it work?',t:['How does {t} work?','What is the job of {t}?','What would happen if {t} stopped working?']},
+ {id:'causation',n:'Causation',q:'Why is it like this?',t:['Why is {t} the way it is?','What causes {t} to change?','What happens because of {t}?']},
+ {id:'change',n:'Change',q:'How is it changing?',t:['How has {t} changed over time?','What might {t} be like in the future?','What makes {t} change?']},
+ {id:'connection',n:'Connection',q:'How is it connected to other things?',t:['How is {t} connected to people?','How does {t} affect other living things or places?','What bigger system is {t} part of?']},
+ {id:'perspective',n:'Perspective',q:'What are the points of view?',t:['How do different people think about {t}?','Who might see {t} differently, and why?','What do I think about {t}, and why?']},
+ {id:'responsibility',n:'Responsibility',q:'What is our responsibility?',t:['What is our responsibility towards {t}?','How could we take action about {t}?','Who looks after {t}, and how can we help?']}
+];
+window.PYP_DATA={LP:LP,TH:TH,KC:KC};
+
+/* ===== live opening status (IST) ===== */
+function istNow(){
+  try{
+    var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+    var o={};p.forEach(function(x){o[x.type]=x.value});
+    var days={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+    return {d:days[o.weekday],m:parseInt(o.hour,10)*60+parseInt(o.minute,10)};
+  }catch(e){var n=new Date();return {d:n.getDay(),m:n.getHours()*60+n.getMinutes()}}
+}
+var DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function nextOpen(days,start,end,now){
+  for(var i=0;i<8;i++){
+    var d=(now.d+i)%7;
+    if(days.indexOf(d)<0)continue;
+    if(i===0){if(now.m<start)return 'today at '+fmt(start);continue}
+    return (i===1?'tomorrow':DN[d])+' at '+fmt(start);
+  }return '';
+}
+function fmt(m){var h=Math.floor(m/60),mm=m%60;return (h<10?'0':'')+h+':'+(mm<10?'0':'')+mm}
+function liveStatus(){
+  $$('[data-live]').forEach(function(box){
+    var kind=box.getAttribute('data-live'),now=istNow(),days,start,end,label;
+    if(kind==='parents'){days=[3,5];start=14*60;end=15*60;label='Parent borrowing'}
+    else{days=[1,2,3,4,5];start=8*60;end=15*60;label='Library'}
+    var open=days.indexOf(now.d)>=0&&now.m>=start&&now.m<end;
+    box.classList.toggle('open',open);
+    box.innerHTML='<i aria-hidden="true"></i><span>'+label+(open?' open now, until '+fmt(end):' closed now, opens '+nextOpen(days,start,end,now))+'</span><small>term time, India time</small>';
+  });
+}
+
+/* ===== generic tabs ===== */
+function tabs(root){
+  var btns=$$('[role="tab"]',root);
+  btns.forEach(function(b,i){
+    b.addEventListener('click',function(){select(i,true)});
+    b.addEventListener('keydown',function(e){
+      var k=e.key,j=null;
+      if(k==='ArrowRight')j=(i+1)%btns.length;else if(k==='ArrowLeft')j=(i-1+btns.length)%btns.length;
+      if(j!==null){e.preventDefault();select(j,true);btns[j].focus()}
+    });
+  });
+  function select(i){var on=btns[i]&&btns[i].getAttribute('aria-controls');btns.forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false');b.tabIndex=j===i?0:-1;var id=b.getAttribute('aria-controls'),p=document.getElementById(id);if(p)p.hidden=id!==on})}
+  return select;
+}
+
+/* ===== reading bingo (home) ===== */
+function bingo(){
+  var g=$('#pyBingo');if(!g)return;
+  var items=[['🦁','Read a book with an animal hero'],['✍️','Read a book of poems'],['✈️','Read a book set in another country'],['🏠','Read a book in your home language'],
+   ['🚀','Read an information book about space'],['🤝','Read a book a friend chose for you'],['🎧','Listen to an audiobook'],['✌️','Read two books by the same author'],
+   ['🖼️','Read a wordless picture book'],['🧸','Read aloud to a younger child or a toy'],['🐉','Read a folk tale or fairy tale'],['🧗','Read about someone who was a risk-taker'],
+   ['🌳','Read in a new spot, indoors or out'],['💥','Read a graphic novel or comic'],['🔍','Read a book linked to your unit of inquiry'],['🖍️','Draw your favourite scene from a book']];
+  var st=load('bingo',[]);
+  g.innerHTML=items.map(function(it,i){return '<button type="button" class="py-sq" data-i="'+i+'" aria-pressed="'+(st.indexOf(i)>=0)+'"><span class="ico" aria-hidden="true">'+it[0]+'</span>'+esc(it[1])+'</button>'}).join('');
+  var lines=[];for(var r=0;r<4;r++){lines.push([r*4,r*4+1,r*4+2,r*4+3]);lines.push([r,r+4,r+8,r+12])}lines.push([0,5,10,15]);lines.push([3,6,9,12]);
+  var cnt=$('#pyBingoCount'),ban=$('#pyBingoBanner'),prog=$('#pyBingoProg');
+  function check(anim){
+    var won=lines.filter(function(l){return l.every(function(x){return st.indexOf(x)>=0})});
+    cnt.textContent=st.length+' of 16 squares';prog.style.width=(st.length/16*100)+'%';
+    ban.classList.toggle('show',won.length>0);
+    if(won.length){ban.textContent=st.length===16?'Full card! You read across every square. Tell a librarian which book you liked best.':'Bingo! You have '+won.length+' line'+(won.length>1?'s':'')+'. Tell a librarian which book you liked best, then keep going for a full card.'}
+    if(anim&&won.length){won.forEach(function(l){l.forEach(function(x){var b=g.children[x];b.classList.remove('win');void b.offsetWidth;b.classList.add('win')})})}
+  }
+  g.addEventListener('click',function(e){var b=e.target.closest('.py-sq');if(!b)return;var i=+b.getAttribute('data-i'),k=st.indexOf(i);
+    var before=lines.filter(function(l){return l.every(function(x){return st.indexOf(x)>=0})}).length;
+    if(k>=0)st.splice(k,1);else st.push(i);b.setAttribute('aria-pressed',k<0);save('bingo',st);
+    var after=lines.filter(function(l){return l.every(function(x){return st.indexOf(x)>=0})}).length;check(after>before)});
+  $('#pyBingoReset').addEventListener('click',function(){if(!confirm('Start a new bingo card?'))return;st=[];save('bingo',st);$$('.py-sq',g).forEach(function(b){b.setAttribute('aria-pressed','false')});check()});
+  $('#pyBingoPrint').addEventListener('click',function(){window.print()});
+  check();
+}
+
+/* ===== themes explorer (inquiry) ===== */
+function themes(){
+  var root=$('#pyThemes');if(!root)return;
+  var tl=$('.py-tabs',root),pw=$('#pyThemePanels');
+  tl.innerHTML=TH.map(function(t,i){return '<button type="button" class="py-tab" role="tab" id="tt-'+t.id+'" aria-controls="tp-'+t.id+'" style="--c:'+t.c+'"><span class="py-tic" aria-hidden="true">'+t.i+'</span>'+esc(t.n)+'</button>'}).join('');
+  pw.innerHTML=TH.map(function(t){return '<div class="py-panel" role="tabpanel" id="tp-'+t.id+'" aria-labelledby="tt-'+t.id+'" style="--c:'+t.c+'" hidden>'+
+   '<p class="eyebrow" style="color:'+t.c+'">Transdisciplinary theme</p><h3><span class="py-ic" aria-hidden="true">'+t.i+'</span>'+esc(t.n)+'</h3><p class="lede2">'+esc(t.d)+'</p>'+
+   '<div class="py-3"><div class="py-box"><h4>Big questions to wonder about</h4><ul>'+t.q.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
+   '<div class="py-box"><h4>Where to look on our shelves</h4><ul>'+t.s.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
+   '<div class="py-box"><h4>Try this in the library</h4><p>'+esc(t.t)+'</p><h4 style="margin-top:14px">Our units</h4><p><a href="#shelves">See the unit shelf for your grade</a></p></div></div>'+
+   '<div class="py-row"><a class="py-btn" href="index.html#catalogue">Search the catalogue</a><a class="py-btn ghost" href="mailto:library@tsrahyderabad.com?subject='+encodeURIComponent('Resource list request: '+t.n)+'">Request a resource list</a><a class="py-btn ghost" href="#concepts" data-theme-q="'+esc(t.n)+'">Build an inquiry question</a></div></div>'}).join('');
+  var sel=tabs(root);var h=(location.hash||'').replace('#','');var idx=0;TH.forEach(function(t,i){if(h==='theme-'+t.id)idx=i});sel(idx);
+}
+
+/* ===== learner profile explorer (inquiry) ===== */
+function profile(){
+  var root=$('#pyLP');if(!root)return;
+  var grid=$('.py-lp',root),out=$('#pyLPOut');
+  grid.innerHTML=LP.map(function(a,i){return '<button type="button" class="py-lpb" data-i="'+i+'" style="--c:'+a.c+'" aria-pressed="false"><span class="py-lpi" aria-hidden="true">'+a.i+'</span>'+esc(a.n)+'</button>'}).join('');
+  function show(i){var a=LP[i];
+    $$('.py-lpb',grid).forEach(function(b,j){b.setAttribute('aria-pressed',j===i)});
+    out.style.setProperty('--c',a.c);
+    out.innerHTML='<div class="l"><div class="big"><span class="py-ic" aria-hidden="true">'+a.i+'</span>'+esc(a.n)+'</div><p>'+esc(a.m)+'</p><p class="iam">'+esc(a.iam)+'</p></div><div class="r"><h4>Library challenge</h4><p>'+esc(a.ch)+'</p><h4>Books to look for</h4><ul>'+a.books.map(function(b){return '<li>'+esc(b)+'</li>'}).join('')+'</ul><a class="viewall" href="index.html#catalogue">Check our catalogue</a></div>';
+  }
+  grid.addEventListener('click',function(e){var b=e.target.closest('.py-lpb');if(b)show(+b.getAttribute('data-i'))});
+  show(0);
+}
+
+/* ===== key concept question builder ===== */
+function builder(){
+  var root=$('#pyBuilder');if(!root)return;
+  var kc=$('.py-kc',root),out=$('#pyQOut'),topic=$('#pyTopic'),chosen=load('kc',['function','change','responsibility']),mine=load('qs',[]);
+  kc.innerHTML=KC.map(function(k){return '<button type="button" data-k="'+k.id+'" aria-pressed="'+(chosen.indexOf(k.id)>=0)+'">'+esc(k.n)+'<small>'+esc(k.q)+'</small></button>'}).join('');
+  kc.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var id=b.getAttribute('data-k'),i=chosen.indexOf(id);if(i>=0)chosen.splice(i,1);else chosen.push(id);b.setAttribute('aria-pressed',i<0);save('kc',chosen);gen()});
+  function gen(){var t=topic.value.trim();
+    if(!t){out.innerHTML='<p class="py-empty" style="margin:0">Type a topic above, for example "rainforests", "our school garden" or "festivals".</p>';return}
+    var ks=KC.filter(function(k){return chosen.indexOf(k.id)>=0});
+    if(!ks.length){out.innerHTML='<p class="py-empty" style="margin:0">Choose at least one key concept.</p>';return}
+    out.innerHTML=ks.map(function(k){return k.t.map(function(x){var q=x.replace(/\{t\}/g,t);return '<div class="py-q"><span class="k">'+esc(k.n)+'</span><span>'+esc(q)+'</span><button class="py-btn sm ghost" type="button" data-save="'+esc(q)+'" data-k="'+esc(k.n)+'">Keep</button></div>'}).join('')}).join('');
+  }
+  topic.addEventListener('input',gen);
+  out.addEventListener('click',function(e){var b=e.target.closest('[data-save]');if(!b)return;var q=b.getAttribute('data-save');if(!mine.some(function(m){return m.q===q})){mine.unshift({q:q,k:b.getAttribute('data-k')});save('qs',mine);renderMine()}b.textContent='Kept';b.disabled=true});
+  function renderMine(){var ul=$('#pyMyQs');ul.innerHTML=mine.length?mine.map(function(m,i){return '<li><b>'+esc(m.k)+'</b><span>'+esc(m.q)+'</span><button class="py-x" type="button" data-i="'+i+'" aria-label="Remove">&times;</button></li>'}).join(''):'<li style="--c:var(--line)"><span class="py-empty">Questions you keep will appear here.</span></li>'}
+  $('#pyMyQs').addEventListener('click',function(e){var b=e.target.closest('.py-x');if(!b)return;mine.splice(+b.getAttribute('data-i'),1);save('qs',mine);renderMine()});
+  $('#pyQCopy').addEventListener('click',function(){var txt=mine.map(function(m){return '- '+m.q+' ('+m.k+')'}).join('\n');if(!txt)return;var b=this;
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy my questions'},1600)},function(){prompt('Copy your questions:',txt)})});
+  $('#pyQPrint').addEventListener('click',function(){window.print()});
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-theme-q]');if(a){topic.value=a.getAttribute('data-theme-q').toLowerCase();setTimeout(function(){gen();topic.focus()},50)}});
+  var qs=new URLSearchParams(location.search).get('topic');if(qs)topic.value=qs;
+  gen();renderMine();
+}
+
+/* ===== checklist with progress (ATL) ===== */
+function atl(){
+  var root=$('#pyATL');if(!root)return;
+  var st=load('atl',{}),boxes=$$('input[type=checkbox]',root);
+  boxes.forEach(function(b){b.checked=!!st[b.id];b.addEventListener('change',function(){st[b.id]=b.checked;save('atl',st);upd()})});
+  function upd(){var n=boxes.filter(function(b){return b.checked}).length;$('#pyATLProg').style.width=(n/boxes.length*100)+'%';$('#pyATLLbl').textContent=n+' of '+boxes.length+' "I can" skills ticked'}
+  upd();
+}
+
+/* ===== research journey (exhibition) ===== */
+function journey(){
+  var root=$('#pyJourney');if(!root)return;
+  var S=[
+   {n:'Wonder',s:'Explore',p:'Start with what your group cares about. Browse the shelves, look at pictures and talk to people. Write down every question, even the small ones.',i:['We browsed at least two shelves or databases','We wrote down ten or more questions','We talked about which issue matters most to us','We chose a transdisciplinary theme that fits'],tip:'Use the question builder on the PYP inquiry page to turn your wonders into strong questions.'},
+   {n:'Ask',s:'Plan',p:'Turn your best question into a central idea and a few lines of inquiry. Decide what you need to find out and who could help.',i:['We have one main inquiry question','Our question cannot be answered with yes or no','We wrote three lines of inquiry','We listed people who could help, including our mentor'],tip:'Try the key concept question builder to turn a topic into strong questions.'},
+   {n:'Find',s:'Search',p:'Use books, databases and people. Try the Primary shelves, Britannica School and World Book Online, and ask the librarian for help with keywords.',i:['We found at least two books','We found at least one database article','We planned questions for an expert or community member','We wrote down our search words'],tip:'Different kinds of sources (books, articles, people) help you check facts.'},
+   {n:'Make notes',s:'Record',p:'Read a short part, close the book, then write or draw what you remember in your own words. Record the source every time.',i:['Our notes are in our own words','Every note says where it came from','We used the source tracker below','We drew or mapped some of our ideas'],tip:'Practise with the "read, close, write" activity further down this page.'},
+   {n:'Check',s:'Evaluate',p:'Does this source agree with another one? Who made it, and why? Is it up to date? Can we understand it?',i:['We checked each source with the trust checker','We compared at least two sources on one fact','We removed anything we could not trust','We noticed different points of view'],tip:'If two sources disagree, ask a librarian to help you find a third.'},
+   {n:'Share and act',s:'Present',p:'Share what your group learned with the school community, say which sources helped, and plan an action that could make a difference.',i:['We planned how we will share our learning','We listed our sources','We chose an action we can take','We reflected on what we learned and how we worked together'],tip:'Your action can be small and real: telling others, changing a habit or helping a group.'}
+  ];
+  var st=load('journey',{g:'',t:'',c:{}}),cur=0;
+  var bar=$('.py-steps',root),pan=$('#pyStepPanel');
+  bar.innerHTML=S.map(function(s,i){return '<button type="button" class="py-step" role="tab" aria-controls="pyStepPanel" data-i="'+i+'"><span class="n">'+(i+1)+'</span><b>'+esc(s.n)+'</b><small>'+esc(s.s)+'</small></button>'}).join('');
+  $('#pyGroup').value=st.g;$('#pyGTopic').value=st.t;
+  $('#pyGroup').addEventListener('input',function(){st.g=this.value;save('journey',st)});
+  $('#pyGTopic').addEventListener('input',function(){st.t=this.value;save('journey',st)});
+  function doneCount(i){return S[i].i.filter(function(_,j){return st.c[i+'.'+j]}).length}
+  function show(i){cur=i;var s=S[i];
+    $$('.py-step',bar).forEach(function(b,j){b.setAttribute('aria-selected',j===i);b.classList.toggle('done',doneCount(j)===S[j].i.length)});
+    pan.innerHTML='<div><p class="eyebrow">Step '+(i+1)+' of 6</p><h3>'+esc(s.n)+'</h3><p>'+esc(s.p)+'</p><div class="tip">'+esc(s.tip)+'</div><div class="py-row"><button class="py-btn ghost sm" type="button" data-go="-1"'+(i===0?' disabled':'')+'>Previous step</button><button class="py-btn sm" type="button" data-go="1"'+(i===5?' disabled':'')+'>Next step</button></div></div>'+
+      '<div><h4 class="py-progl">Our checklist</h4><ul class="py-ticks">'+s.i.map(function(x,j){var id='js'+i+'_'+j;return '<li><label for="'+id+'"><input type="checkbox" id="'+id+'" data-k="'+i+'.'+j+'"'+(st.c[i+'.'+j]?' checked':'')+'><span>'+esc(x)+'</span></label></li>'}).join('')+'</ul></div>';
+    upd();
+  }
+  function upd(){var tot=0,dn=0;S.forEach(function(s,i){tot+=s.i.length;dn+=doneCount(i)});$('#pyJProg').style.width=(dn/tot*100)+'%';$('#pyJLbl').textContent=dn+' of '+tot+' checklist items done';
+    $$('.py-step',bar).forEach(function(b,j){b.classList.toggle('done',doneCount(j)===S[j].i.length)})}
+  bar.addEventListener('click',function(e){var b=e.target.closest('.py-step');if(b)show(+b.getAttribute('data-i'))});
+  pan.addEventListener('change',function(e){var c=e.target;if(!c.getAttribute('data-k'))return;st.c[c.getAttribute('data-k')]=c.checked;save('journey',st);upd()});
+  pan.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){show(cur+(+b.getAttribute('data-go')));bar.children[cur].focus()}});
+  $('#pyJReset').addEventListener('click',function(){if(!confirm('Clear the group name, topic and all ticks?'))return;st={g:'',t:'',c:{}};save('journey',st);$('#pyGroup').value='';$('#pyGTopic').value='';show(0)});
+  $('#pyJPrint').addEventListener('click',function(){window.print()});
+  show(0);
+}
+
+/* ===== source tracker ===== */
+function tracker(){
+  var root=$('#pyTracker');if(!root)return;
+  var rows=load('sources',[]),body=$('tbody',root);
+  function render(){body.innerHTML=rows.length?rows.map(function(r,i){return '<tr><td>'+esc(r.type)+'</td><td>'+esc(r.title)+(r.who?'<br><small>'+esc(r.who)+(r.date?', '+esc(r.date):'')+'</small>':'')+'</td><td>'+esc(r.notes)+'</td><td><span class="stars" aria-label="'+r.trust+' out of 3">'+'\u2605\u2605\u2605'.slice(0,r.trust)+'<span style="opacity:.25">'+'\u2605\u2605\u2605'.slice(0,3-r.trust)+'</span></span></td><td class="py-noprint"><button class="py-x" type="button" data-i="'+i+'" aria-label="Remove source">&times;</button></td></tr>'}).join(''):'<tr><td colspan="5" class="py-empty">No sources yet. Add your first one above.</td></tr>';
+    $('#pySrcCount').textContent=rows.length+' source'+(rows.length===1?'':'s')}
+  $('#pySrcAdd').addEventListener('click',function(){var t=$('#pySrcTitle').value.trim();if(!t){$('#pySrcTitle').focus();return}
+    rows.push({type:$('#pySrcType').value,title:t,who:$('#pySrcWho').value.trim(),date:$('#pySrcDate').value.trim(),notes:$('#pySrcNotes').value.trim(),trust:+$('#pySrcTrust').value});save('sources',rows);
+    ['#pySrcTitle','#pySrcWho','#pySrcDate','#pySrcNotes'].forEach(function(s){$(s).value=''});render();$('#pySrcTitle').focus()});
+  body.addEventListener('click',function(e){var b=e.target.closest('.py-x');if(!b)return;rows.splice(+b.getAttribute('data-i'),1);save('sources',rows);render()});
+  $('#pySrcCSV').addEventListener('click',function(){if(!rows.length)return;var q=function(s){return '"'+String(s).replace(/"/g,'""')+'"'};
+    var csv='Type,Title or name,Who made it,Date,What I learned,Trust (out of 3)\n'+rows.map(function(r){return [r.type,r.title,r.who,r.date,r.notes,r.trust].map(q).join(',')}).join('\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='my-sources.csv';document.body.appendChild(a);a.click();a.remove()});
+  $('#pySrcPrint').addEventListener('click',function(){window.print()});
+  render();
+}
+
+/* ===== trust checker ===== */
+function trust(){
+  var root=$('#pyTrust');if(!root)return;
+  var boxes=$$('input[type=checkbox]',root),v=$('#pyTrustV');
+  function upd(){var n=boxes.filter(function(b){return b.checked}).length,l=$$('.lamp i',root);
+    l.forEach(function(x){x.classList.remove('on')});
+    if(n===5){l[2].classList.add('on');v.innerHTML='<b>Green: you can use this source</b>It passed every check. Write it in your source tracker.'}
+    else if(n>=3){l[1].classList.add('on');v.innerHTML='<b>Amber: use it with care</b>'+n+' of 5 checks passed. Find another source that agrees before you use this one.'}
+    else{l[0].classList.add('on');v.innerHTML='<b>Red: look for a better source</b>Only '+n+' of 5 checks passed. Ask a librarian to help you find something clearer.'}}
+  boxes.forEach(function(b){b.addEventListener('change',upd)});
+  $('#pyTrustReset').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});upd()});
+  upd();
+}
+
+/* ===== read, close, write ===== */
+function notes(){
+  var root=$('#pyNotes');if(!root)return;
+  var txt=$('.py-read',root),btn=$('#pyNoteToggle'),ta=$('#pyNoteText'),stage=0;
+  ta.value=load('notepractice','');ta.addEventListener('input',function(){save('notepractice',ta.value)});
+  btn.addEventListener('click',function(){stage=(stage+1)%3;
+    if(stage===1){txt.classList.add('hide');btn.textContent='3. Check back';ta.disabled=false;ta.focus();$('#pyNoteStep').textContent='Now write what you remember, in your own words.'}
+    else if(stage===2){txt.classList.remove('hide');btn.textContent='Start again';$('#pyNoteStep').textContent='Did you miss anything? Did you get anything wrong? Add it now, then write where you found it.'}
+    else{btn.textContent='2. Close the book';$('#pyNoteStep').textContent='Read the passage carefully.'}});
+}
+
+/* ===== five finger test (borrowing) ===== */
+function fingers(){
+  var root=$('#pyFingers');if(!root)return;
+  var n=0,f=$$('.py-hand i',root),out=$('#pyFingerOut'),num=$('.py-hand b',root);
+  var msg=['<b>Easy read</b>No tricky words. Great for reading for fun and building speed.','<b>Easy read</b>Only one tricky word. Enjoy it, and try something a little harder next time too.','<b>Just right</b>A few tricky words. This book will help you grow as a reader.','<b>Just right, with some stretch</b>Read it, and ask someone about the tricky words.','<b>Tricky</b>Try reading it with a grown-up, or listen to it as an audiobook.','<b>Too tricky for now</b>Save it for later, or read it together with a grown-up. Ask a librarian for a just-right choice.'];
+  function upd(){f.forEach(function(x,i){x.classList.toggle('on',i<n)});num.textContent=n;out.innerHTML=msg[n]}
+  $('#pyFingerAdd').addEventListener('click',function(){if(n<5)n++;upd()});
+  $('#pyFingerReset').addEventListener('click',function(){n=0;upd()});
+  upd();
+}
+
+/* ===== kind online scenarios (digital) ===== */
+function scenarios(){
+  var root=$('#pyScen');if(!root)return;
+  var S=[
+   {q:'A game asks for your full name and your school before you can play.',o:['Type them in quickly so I can start','Stop and ask a grown-up first','Make up a name and carry on without telling anyone'],a:1,f:'Ask first. A grown-up can help you decide if the site is safe, and you never need to share your name or school to read or play.'},
+   {q:'Someone in a class chat writes something unkind about your friend.',o:['Write something unkind back','Ignore it and say nothing to anyone','Do not reply, and tell a teacher or a grown-up'],a:2,f:'Tell someone. Do not join in. A teacher or grown-up can help make it stop, and your friend will know you cared.'},
+   {q:'You are reading online and a pop-up says you have won a prize. Click here!',o:['Close it and tell a grown-up','Click to see what I won','Share it with my friends'],a:0,f:'Prizes that pop up are usually tricks. Close it and let a grown-up know.'},
+   {q:'Your friend wants to post a funny photo of you, but you do not like it.',o:['Say nothing, it is only a photo','Tell your friend kindly that you do not want it shared','Post an embarrassing photo of them instead'],a:1,f:'Your face, your choice. Ask before you share photos of others, and it is fine to say no.'},
+   {q:'You need facts about tigers for your unit of inquiry.',o:['Use the first website I see','Start with Britannica School or National Geographic Kids from the library page','Copy a whole page and hand it in'],a:1,f:'Trusted databases are written for young readers. Make notes in your own words and say where you found them.'}
+  ];
+  var i=0,score=0,box=$('.py-scen',root),badge=$('.py-badge',root);
+  function show(){var s=S[i];box.innerHTML='<span class="ct">Question '+(i+1)+' of '+S.length+'</span><h3>'+esc(s.q)+'</h3><div class="opts">'+s.o.map(function(o,j){return '<button type="button" data-j="'+j+'">'+esc(o)+'</button>'}).join('')+'</div><div class="fb" role="status"></div><div class="py-row" hidden><button class="py-btn" type="button" id="pyScenNext">'+(i<S.length-1?'Next question':'See my badge')+'</button></div>'}
+  box.addEventListener('click',function(e){var b=e.target.closest('.opts button');
+    if(b&&!box.getAttribute('data-a')){box.setAttribute('data-a','1');var j=+b.getAttribute('data-j'),ok=j===S[i].a;if(ok)score++;b.classList.add(ok?'right':'wrong');if(!ok)box.querySelectorAll('.opts button')[S[i].a].classList.add('right');var fb=$('.fb',box);fb.textContent=(ok?'Great choice. ':'Here is a better choice. ')+S[i].f;fb.classList.add('show');$('.py-row',box).hidden=false;return}
+    if(e.target.id==='pyScenNext'){box.removeAttribute('data-a');i++;if(i<S.length){show();$('.opts button',box).focus()}else{box.hidden=true;badge.classList.add('show');$('#pyScenScore').textContent=score+' of '+S.length+' kind and careful choices';save('kindbadge',score)}}});
+  $('#pyScenAgain').addEventListener('click',function(){i=0;score=0;box.hidden=false;badge.classList.remove('show');show()});
+  show();
+}
+
+/* ===== filter chips (digital) ===== */
+function filters(){
+  var root=$('#pyFilter');if(!root)return;
+  var cards=$$('[data-do]',document.getElementById(root.getAttribute('data-target')));
+  root.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;var f=b.getAttribute('data-f');
+    $$('.chip',root).forEach(function(c){c.setAttribute('aria-pressed',c===b)});
+    var n=0;cards.forEach(function(c){var show=f==='all'||c.getAttribute('data-do').split(' ').indexOf(f)>=0;c.classList.toggle('py-hidden',!show);if(show)n++});
+    $('#pyFilterCount').textContent=n+' pick'+(n===1?'':'s')});
+}
+
+/* ===== parents: book talk ===== */
+function booktalk(){
+  var root=$('#pyTalk');if(!root)return;
+  var Q={before:['What do you think this book is about? Why?','Look at the cover. Where and when might this story happen?','Have you read anything by this author or illustrator before?','What do you already know about this topic?','What do you hope will happen?','What questions do you have before we start?'],
+   during:['What do you think will happen next?','How do you think this character is feeling? How can you tell?','What would you do if you were in this story?','Is there a word you are not sure about? What could it mean?','What do you notice in the pictures that the words do not say?','Does this remind you of anything in your own life?'],
+   after:['What was your favourite part, and why?','Which learner profile attribute did a character show?','If you could ask the author one question, what would it be?','How did the main character change from start to end?','Who would you recommend this book to?','What did this book make you wonder about?']};
+  var cur='before',idx={before:0,during:0,after:0},out=$('#pyTalkQ'),sel=tabs(root);
+  $$('[role="tab"]',root).forEach(function(b){b.addEventListener('click',function(){cur=b.getAttribute('data-k');show()})});
+  function show(){out.textContent=Q[cur][idx[cur]];out.style.animation='none';void out.offsetWidth;out.style.animation=''}
+  $('#pyTalkNext').addEventListener('click',function(){var l=Q[cur].length,n;do{n=Math.floor(Math.random()*l)}while(n===idx[cur]&&l>1);idx[cur]=n;show()});
+  sel(0);show();
+}
+
+/* ===== unit of inquiry shelves (inquiry) ===== */
+function shelves(){
+  var root=$('#pyShelves');if(!root)return;
+  var tl=$('.py-tabs',root),pn=$('#sh-panel');
+  tl.innerHTML=GRADES.map(function(g){return '<button type="button" class="py-tab" role="tab" id="sh-'+g.id+'" aria-controls="sh-panel" data-g="'+g.id+'"><i aria-hidden="true"></i>'+esc(g.n)+'</button>'}).join('');
+  var TBA='<span class="py-tba">To be added</span>';
+  function show(id){var g=GRADES.filter(function(x){return x.id===id})[0]||GRADES[0],u=UOI[g.id]||{};
+    pn.setAttribute('aria-labelledby','sh-'+g.id);
+    pn.innerHTML='<p class="eyebrow">Unit shelf</p><h3>'+esc(g.n)+'</h3>'+(g.note?'<p class="lede2">'+esc(g.note)+'</p>':'')+
+     '<ul class="py-list py-shelf">'+TH.map(function(t){var x=u[t.id]||{};return '<li style="--c:'+t.c+'"><b><span aria-hidden="true">'+t.i+'</span> '+esc(t.n)+'</b><span><strong>Unit:</strong> '+(x.unit?esc(x.unit):TBA)+'<br><strong>Books on the shelf:</strong> '+(x.books&&x.books.length?esc(x.books.join('; ')):TBA)+'</span></li>'}).join('')+'</ul>'+
+     '<div class="py-row"><a class="py-btn" href="index.html#catalogue">Search the catalogue</a><a class="py-btn ghost" href="#concepts">Build an inquiry question</a></div>';
+    save('grade',g.id)}
+  var sel=tabs(root),btns=$$('[role="tab"]',root);
+  btns.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-g'))})});
+  var start=load('grade','ey'),i=0;GRADES.forEach(function(g,j){if(g.id===start)i=j});
+  sel(i);show(GRADES[i].id);
+}
+
+/* ===== children's book review (home) ===== */
+function review(){
+  var root=$('#pyReview');if(!root)return;
+  var f={title:$('#rvTitle'),author:$('#rvAuthor'),part:$('#rvPart'),lp:$('#rvLP'),who:$('#rvWho')},st=$('#rvStars'),card=$('#rvCard');
+  var blank={title:'',author:'',stars:0,part:'',lp:'',who:''};
+  var r=load('review',blank);
+  f.lp.innerHTML='<option value="">Choose an attribute</option>'+LP.map(function(a){return '<option>'+esc(a.n)+'</option>'}).join('');
+  st.innerHTML=[1,2,3,4,5].map(function(n){return '<button type="button" role="radio" data-n="'+n+'" aria-label="'+n+' out of 5">\u2605</button>'}).join('');
+  Object.keys(f).forEach(function(k){f[k].value=r[k]||'';var up=function(){r[k]=f[k].value;save('review',r);draw()};f[k].addEventListener('input',up);f[k].addEventListener('change',up)});
+  st.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;r.stars=+b.getAttribute('data-n');save('review',r);draw()});
+  function draw(){
+    $$('button',st).forEach(function(b){var n=+b.getAttribute('data-n');b.setAttribute('aria-checked',n===r.stars?'true':'false');b.classList.toggle('on',n<=r.stars)});
+    var any=r.title||r.author||r.part||r.who||r.lp||r.stars;
+    var full='\u2605\u2605\u2605\u2605\u2605';
+    card.innerHTML='<p class="eyebrow">Book review</p><h3>'+(r.title?esc(r.title):'Your book title')+'</h3>'+(r.author?'<p class="by">by '+esc(r.author)+'</p>':'')+
+     '<p class="st" aria-label="'+r.stars+' out of 5 stars">'+full.slice(0,r.stars)+'<span>'+full.slice(0,5-r.stars)+'</span></p>'+
+     (r.part?'<h4>My favourite part</h4><p>'+esc(r.part)+'</p>':'')+(r.lp?'<h4>A character who showed the learner profile</h4><p>'+esc(r.lp)+'</p>':'')+(r.who?'<h4>Read it if you like</h4><p>'+esc(r.who)+'</p>':'')+
+     (any?'':'<p class="py-empty" style="margin:0">Your review will appear here as you write.</p>');
+  }
+  $('#rvPrint').addEventListener('click',function(){var b=document.body.classList;b.add('py-print-review');window.print();setTimeout(function(){b.toggle('py-print-review',false)},500)});
+  $('#rvClear').addEventListener('click',function(){r={title:'',author:'',stars:0,part:'',lp:'',who:''};Object.keys(f).forEach(function(k){f[k].value=''});save('review',r);draw()});
+  draw();
+}
+
+/* ===== reading at home by age (parents) ===== */
+function homeread(){
+  var root=$('#pyHome');if(!root)return;
+  var sel=tabs(root);sel(0);
+}
+
+/* ===== motion helpers ===== */
+var REDUCED=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/* ===== shelf finder (home) ===== */
+function finder(){
+  var root=$('#pyFinder');if(!root)return;
+  var cards=$$('#pyShelfCards .card[data-k]'),tip=$('#pyFinderTip');
+  var TIPS={pic:'Picture books are on the low shelves. Look at the cover and the first page: do the pictures make you want to read on?',
+   early:'Try the five finger test on the first page. If you miss two or three words, it is just right.',
+   info:'Information books are grouped by topic. Use the contents page and the index to jump to what you want to know.',
+   lang:'Books in Telugu and Hindi count for reading bingo too. Ask a librarian for the home-language shelf.',
+   aloud:'Read it to someone at home, then swap: they read a page, you read a page.',
+   new:'New books go on the display first. Ask the librarian what has just arrived.'};
+  var cur='';
+  root.addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(!b)return;var k=b.getAttribute('data-k');cur=cur===k?'':k;
+    $$('button',root).forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-k')===cur?'true':'false')});
+    cards.forEach(function(c){var on=c.getAttribute('data-k')===cur;c.classList.toggle('py-hit',on);c.classList.toggle('py-dim',!!cur&&!on)});
+    tip.textContent=cur?TIPS[cur]:'';
+    var hit=cur&&$('#pyShelfCards .card[data-k="'+cur+'"]');
+    if(hit&&hit.scrollIntoView&&window.innerWidth<700)hit.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'center'});
+  });
+}
+
+/* ===== step-through walkthroughs (home, borrowing, digital) ===== */
+function steppers(){
+  $$('main ol.steps').forEach(function(ol,n){
+    var lis=$$('li',ol);if(lis.length<2)return;
+    ol.classList.add('py-stepper');
+    var nav=el('<div class="py-stepnav"><button type="button" class="py-btn sm ghost" data-d="-1">Back</button><span class="py-progl" aria-live="polite"></span><button type="button" class="py-btn sm" data-d="1">Next step</button></div>');
+    ol.parentNode.insertBefore(nav,ol.nextSibling);
+    var i=0,lab=$('.py-progl',nav),bk=$('[data-d="-1"]',nav),nx=$('[data-d="1"]',nav);
+    lis.forEach(function(li,j){li.tabIndex=0;li.setAttribute('role','button');li.addEventListener('click',function(){go(j)});li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(j)}})});
+    function go(j){i=Math.max(0,Math.min(lis.length-1,j));
+      lis.forEach(function(li,k){li.classList.toggle('py-cur',k===i);li.classList.toggle('py-done',k<i);li.setAttribute('aria-current',k===i?'step':'false')});
+      lab.textContent='Step '+(i+1)+' of '+lis.length+': '+$('h4',lis[i]).textContent;
+      bk.disabled=i===0;nx.textContent=i===lis.length-1?'Start again':'Next step'}
+    nav.addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;var d=+b.getAttribute('data-d');go(d>0&&i===lis.length-1?0:i+d)});
+    go(0);
+  });
+}
+
+/* ===== tap-to-reveal group questions (exhibition) ===== */
+function flips(){
+  $$('.py-flip').forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',o?'false':'true')})});
+}
+
+/* ===== short choice quizzes (exhibition, borrowing) ===== */
+function quiz(id,items,done){
+  var root=$('#'+id);if(!root)return;
+  var q=$('.py-quizq',root),a=$('[role="group"]',root),fb=$('.py-quizfb',root),sc=$('.py-row .py-progl',root);
+  var nx=$$('button.py-btn',root).filter(function(b){return !a.contains(b)})[0];
+  var i=0,score=0,answered=false;
+  function show(){var it=items[i];answered=false;q.textContent=it.q;fb.textContent='';fb.className='py-quizfb';nx.hidden=true;
+    a.innerHTML=it.c.map(function(c){return '<button type="button" class="py-choice">'+esc(c)+'</button>'}).join('');
+    sc.textContent='Question '+(i+1)+' of '+items.length}
+  a.addEventListener('click',function(e){var b=e.target.closest('.py-choice');if(!b||answered)return;answered=true;var it=items[i],pick=b.textContent,good=it.a.indexOf(pick)>=0;if(good)score++;
+    $$('.py-choice',a).forEach(function(x){x.disabled=true;if(it.a.indexOf(x.textContent)>=0)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+    fb.className='py-quizfb '+(good?'ok':'no');fb.textContent=(good?'Good choice. ':'Not quite. ')+it.f;
+    nx.hidden=false;nx.textContent=i===items.length-1?'See my score':'Next question';nx.focus()});
+  nx.addEventListener('click',function(){if(i<items.length-1){i++;show();return}
+    if(nx.textContent==='Try again'){i=0;score=0;show();return}
+    q.textContent='You made '+score+' good choices out of '+items.length+'.';a.innerHTML='';fb.className='py-quizfb';fb.textContent=done;sc.textContent='';nx.textContent='Try again'});
+  show();
+}
+function whereQuiz(){quiz('pyWhere',[
+  {q:'What was our school like when it first opened?',c:['Books','Databases','People'],a:['People'],f:'People who were there, like a teacher or an older family member, remember things no book has written down.'},
+  {q:'What do frogs eat?',c:['Books','Databases','People'],a:['Books','Databases'],f:'An information book about animals is a great start, and a database article for young readers works too.'},
+  {q:'How does our school sort its rubbish?',c:['Books','Databases','People'],a:['People'],f:'Ask the people who do the job. They know how it works at our school.'},
+  {q:'What have scientists found out about Mars recently?',c:['Books','Databases','People'],a:['Databases'],f:'Databases are updated often, so they can have newer facts than a book printed years ago.'},
+  {q:'How did children play when your grandparents were young?',c:['Books','Databases','People'],a:['People','Books'],f:'Asking a grandparent gives you a real story, and a book about games long ago can add more.'},
+  {q:'Which animals live in the Arctic?',c:['Books','Databases','People'],a:['Books','Databases'],f:'Both work. Check the same fact in two places to be sure it is right.'}],
+  'Good researchers use more than one kind of source. Write down where each fact came from in your source tracker.')}
+function ruleQuiz(){quiz('pyRuleCheck',[
+  {q:'How many books can you borrow at a time?',c:['1','2','5'],a:['2'],f:'You can borrow up to two items on your library card.'},
+  {q:'How long can you keep a library book?',c:['3 days','7 days','A month'],a:['7 days'],f:'The standard loan is seven days. Then return it and choose again.'},
+  {q:'How many eBooks or audiobooks can you borrow at a time?',c:['1','2','10'],a:['2'],f:'Up to two digital titles, borrowed with your school login.'},
+  {q:'When can you use the digital collection?',c:['Only in school','Only on weekdays','Any time, at school and at home'],a:['Any time, at school and at home'],f:'The digital collection is always open.'}],
+  'You know the rules. Now find a just-right book with the five finger test below.')}
+
+/* ===== smooth reveal as sections scroll into view ===== */
+function reveal(){
+  if(REDUCED||!('IntersectionObserver' in window))return;
+  var secs=$$('main > section');if(!secs.length)return;
+  document.documentElement.classList.add('py-anim');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:0.05});
+  secs.forEach(function(s){s.classList.add('py-rv');io.observe(s)});
+  window.addEventListener('beforeprint',function(){secs.forEach(function(s){s.classList.add('in')})});
+}
+
+/* ===== who is reading? grade picker (all Primary pages but parents) ===== */
+var BANDS=[{id:'ey',n:'Early Years',i:'🧸'},{id:'g12',n:'Grades 1 to 2',i:'📖'},{id:'g35',n:'Grades 3 to 5',i:'🎒'},{id:'adult',n:'Grown-ups',i:'👪'}];
+var ALL='ey g12 g35 adult';
+var SEC_BAND={
+ 'explore':ALL,'What sits on our Primary shelves':ALL,'languages':ALL,'bingo':'ey g12 g35','review':'g12 g35','What a library period can look like':ALL,'The story corner':'ey g12 adult','hours':'adult','Not sure where to start?':'adult',
+ 'themes':'g12 g35 adult','shelves':ALL,'profile':ALL,'concepts':'g12 g35','atl':'g12 g35 adult','Planning a unit of inquiry?':'adult',
+ 'exhibition-about':'g35 adult','journey':'g35 adult','Look in different places':'g12 g35 adult','notes':'g35','tracker':'g35','trust':'g35 adult','Planning an exhibition group?':'adult',
+ 'simple-rules':ALL,'How borrowing works':ALL,'just-right':'g12 g35 adult','periods':'adult','faq':'adult','Manage your loans':'adult',
+ 'picks':ALL,'start':'g12 g35 adult','families':'adult','kind-online':ALL,'Looking for more?':'adult'};
+function secBand(sec){var h=$('h2',sec);return SEC_BAND[sec.id]||(h&&SEC_BAND[h.textContent.trim()])||ALL}
+function bands(){
+  var main=$('main');if(!main||$('#home-reading'))return;
+  var bar=el('<div class="py-bandbar"><div class="wrap"><span class="lbl" id="pyBandL">Who is reading?</span><div class="py-bands" role="group" aria-labelledby="pyBandL">'+
+    BANDS.map(function(b){return '<button type="button" data-b="'+b.id+'" aria-pressed="false"><span class="py-bi" aria-hidden="true">'+b.i+'</span>'+esc(b.n)+'</button>'}).join('')+
+    '</div><p class="py-bandmsg" id="pyBandMsg" aria-live="polite"></p></div></div>');
+  main.insertBefore(bar,main.firstChild);
+  var secs=$$('main > section'),cur=load('band','');
+  function apply(){
+    $$('button',bar).forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-b')===cur?'true':'false')});
+    var shown=0;
+    secs.forEach(function(sec){var on=!cur||cur==='adult'||secBand(sec).split(' ').indexOf(cur)>=0;sec.classList.toggle('py-band-off',!on);if(on)shown++;
+      if(sec.id)$$('.py-sub a[href="#'+sec.id+'"]').forEach(function(a){a.classList.toggle('py-band-off',!on)})});
+    var b=BANDS.filter(function(x){return x.id===cur})[0],msg=$('#pyBandMsg');
+    if(!cur||cur==='adult'){msg.innerHTML=cur?'Showing everything on this page.':'Tap who is reading to see the activities for you.'}
+    else if(!shown){msg.innerHTML='This page is for older children. <button type="button" class="py-linkbtn" data-clear="1">Show everything</button>'}
+    else msg.innerHTML='Showing activities for '+esc(b.n)+'. <button type="button" class="py-linkbtn" data-clear="1">Show everything</button>';
+  }
+  bar.addEventListener('click',function(e){var c=e.target.closest('[data-clear]');if(c){cur='';save('band',cur);apply();return}
+    var b=e.target.closest('button[data-b]');if(!b)return;var v=b.getAttribute('data-b');cur=cur===v?'':v;save('band',cur);apply()});
+  apply();
+}
+
+/* ===== read to me: teacher recordings, with the device voice as a backup ===== */
+/* Recordings live in the audio/ folder, one per section: audio/<page>-<section>.mp3 (or .m4a).
+   The file names are listed on each page in window.PYP_SAY.list() and in the recording script. */
+var SEC_KEY={'What sits on our Primary shelves':'collection','What a library period can look like':'library-period','The story corner':'story-corner','How borrowing works':'how-borrowing-works','Look in different places':'where-to-look'};
+function pageKey(){var m=(location.pathname.split('/').pop()||'').match(/^primary-([a-z]+)\.html$/);return m?m[1]:'primary'}
+function sayKey(sec){var h=$('h2',sec),t=h&&h.textContent.trim();return pageKey()+'-'+(SEC_KEY[t]||sec.id||'section')}
+function readAloud(){
+  if($('#home-reading'))return;
+  var hasSpeech=('speechSynthesis' in window)&&typeof window.SpeechSynthesisUtterance==='function';
+  var synth=hasSpeech?window.speechSynthesis:null,active=null,player=null,found={};
+  /* Device voice backup: prefer a woman's voice, an Indian English one first. */
+  var FEMALE=/(female|heera|neerja|veena|kalpana|swara|aditi|raveena|zira|hazel|susan|aria|jenny|sonia|libby|natasha|clara|emma|michelle|samantha|karen|moira|tessa|fiona|victoria|serena|kate|allison|ava|catherine|isha|ananya)/i;
+  var MALE=/(\bmale\b|ravi|rishi|prabhat|david|mark|george|daniel|alex|fred|ryan|guy|thomas|oliver|arthur)/i;
+  function voice(){if(!synth)return null;var v=synth.getVoices?synth.getVoices():[],en=v.filter(function(x){return /^en/i.test(x.lang)});
+    function fem(x){return FEMALE.test(x.name)&&!MALE.test(x.name.replace(/female/ig,''))}
+    return en.filter(function(x){return /en[-_]IN/i.test(x.lang)&&fem(x)})[0]||en.filter(fem)[0]||
+      en.filter(function(x){return /en[-_]IN/i.test(x.lang)&&!MALE.test(x.name)})[0]||en.filter(function(x){return !MALE.test(x.name)})[0]||en[0]||null}
+  if(synth&&synth.addEventListener)synth.addEventListener('voiceschanged',function(){voice()});
+  function textOf(sec){var out=[],skip='button.py-say,.py-stepnav,input,select,textarea,script,style,[aria-hidden="true"],.py-band-off,[hidden],.py-hidden';
+    var w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,null),n,lp=null;
+    while((n=w.nextNode())){var p=n.parentElement;if(!p||p.closest(skip))continue;var t=n.textContent.replace(/\s+/g,' ').trim();if(!t)continue;
+      var bl=p.closest('p,li,h2,h3,h4,button,label,td,th,div,dt,dd')||p;var last=out[out.length-1];if(last&&!/[.!?:,]$/.test(last)&&bl!==lp)out[out.length-1]=last+'.';out.push(t);lp=bl}
+    return out.join(' ')}
+  function chunks(t){var parts=t.match(/[^.!?]+[.!?]*/g)||[t],res=[],cur='';parts.forEach(function(x){if((cur+x).length>220){if(cur)res.push(cur);cur=x}else cur+=x});if(cur.trim())res.push(cur);return res}
+  function idle(b){b.classList.remove('on');b.innerHTML='<span aria-hidden="true">🔊</span> Read to me';b.setAttribute('aria-pressed','false')}
+  function stop(){if(synth)synth.cancel();if(player){player.pause();player=null}if(active)idle(active);active=null}
+  /* look for each recording once, quietly; a missing file just means the device voice is used */
+  function probe(key){if(!window.fetch||location.protocol==='file:')return;
+    ['mp3','m4a'].forEach(function(ext){var url='audio/'+key+'.'+ext;
+      fetch(url,{method:'HEAD',cache:'no-store'}).then(function(r){var ct=(r.headers&&r.headers.get&&r.headers.get('content-type'))||'';if(r.ok&&!/text\/html/i.test(ct)&&!found[key]){found[key]=url;var bb=$('[data-audio="'+key+'"]');if(bb)bb.hidden=false}}).catch(function(){})})}
+  var list=[];
+  $$('main > section').forEach(function(sec){
+    var b=secBand(sec);if(b.indexOf('ey')<0&&b.indexOf('g12')<0)return;
+    var head=$('.sec-head',sec)||$('.prose',sec);if(!head)return;
+    var key=sayKey(sec);list.push({file:'audio/'+key+'.mp3',title:($('h2',sec)||{}).textContent||key,text:textOf(sec)});
+    var btn=el('<button type="button" class="py-say" aria-pressed="false" data-audio="'+key+'"><span aria-hidden="true">🔊</span> Read to me</button>');
+    if(!synth)btn.hidden=true;head.appendChild(btn);probe(key);
+    btn.addEventListener('click',function(){var was=active===btn;stop();if(was)return;
+      if(!found[key]&&!synth)return;
+      active=btn;btn.classList.add('on');btn.innerHTML='<span aria-hidden="true">■</span> Stop reading';btn.setAttribute('aria-pressed','true');
+      if(found[key]&&typeof window.Audio==='function'){
+        player=new Audio(found[key]);player.onended=function(){if(active===btn)stop()};
+        var pr=player.play();if(pr&&pr.catch)pr.catch(function(){if(active===btn){player=null;speak()}});return}
+      speak();
+      function speak(){if(!synth){stop();return}var parts=chunks(textOf(sec)),v=voice();
+        parts.forEach(function(c,i){var u=new SpeechSynthesisUtterance(c);u.rate=0.9;u.lang=v?v.lang:'en-IN';if(v)u.voice=v;if(i===parts.length-1)u.onend=function(){if(active===btn)stop()};synth.speak(u)})}
+    });
+  });
+  window.PYP_SAY={list:function(){return list},found:found};
+  window.addEventListener('pagehide',stop);
+}
+
+/* ===== sub-nav highlight ===== */
+function subnav(){
+  var links=$$('.py-sub a[href^="#"]');if(!links.length||!('IntersectionObserver' in window))return;
+  var map={};links.forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s)map[s.id]=a});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on')});if(map[e.target.id])map[e.target.id].classList.add('on')}})},{rootMargin:'-40% 0px -55% 0px'});
+  Object.keys(map).forEach(function(id){io.observe(document.getElementById(id))});
+}
+
+function init(){
+  [liveStatus,bingo,themes,shelves,profile,builder,atl,journey,tracker,trust,notes,fingers,scenarios,filters,booktalk,review,homeread,finder,steppers,flips,whereQuiz,ruleQuiz,bands,readAloud,reveal,subnav].forEach(function(f){try{f()}catch(e){if(window.console)console.error(f.name,e)}});
+  setInterval(liveStatus,60000);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
 </script>
 <!-- visitor-box:start -->
 <style>
