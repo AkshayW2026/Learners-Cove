@@ -409,6 +409,279 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
 .otherwings a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(23,35,29,.10)}
 .otherwings b{display:block;font-family:var(--display);font-size:18px;color:var(--ink)}
 .otherwings span{font-size:13px;color:var(--muted)}
+
+/* ---------- Middle Cove: MYP interactive layer (Dec 2026) ---------- */
+.my-sub{background:var(--paper-2);border-bottom:1px solid var(--line);position:sticky;top:50px;z-index:40}
+.my-sub .wrap{display:flex;gap:2px;overflow-x:auto;align-items:center}
+.my-sub .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#86621C;padding:14px 12px 14px 0;white-space:nowrap}
+.my-sub a{padding:14px 14px;min-height:48px;font-weight:700;font-size:14.5px;color:var(--muted);white-space:nowrap;border-bottom:3px solid transparent}
+.my-sub a:hover,.my-sub a.on{color:var(--forest);border-bottom-color:var(--forest)}
+main section,main [id]{scroll-margin-top:112px}
+.my-live{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border:1px solid var(--line);background:var(--white);color:var(--ink)}
+.my-live i{width:9px;height:9px;border-radius:50%;background:#9AA39E;flex:none}
+.my-live.open i{background:#2E8B57;box-shadow:0 0 0 4px rgba(46,139,87,.18)}
+.my-live small{font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:none}
+.pagehero .my-live{margin-top:22px;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);color:#fff}
+.pagehero .my-live small{color:#C3D0C9}
+@keyframes myin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* readable text inside new tools */
+.my-lede{font-size:16.5px;color:var(--muted);max-width:66ch;margin:0 0 18px}
+.my-tba{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.04em;background:#F7EDD3;color:#6B5320;padding:3px 8px}
+
+/* buttons */
+.my-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:0;background:var(--forest);color:#fff;padding:11px 18px;font-family:var(--body);font-weight:700;font-size:15px;cursor:pointer;transition:background .15s ease,transform .12s ease}
+.my-btn:hover{background:var(--forest-deep)}
+.my-btn:active{transform:scale(.97)}
+.my-btn.ghost{background:var(--white);color:var(--forest);border:2px solid var(--forest)}
+.my-btn.ghost:hover{background:var(--paper-2)}
+.my-btn.sm{min-height:44px;padding:8px 14px;font-size:14px}
+.my-btn[disabled]{opacity:.45;cursor:default}
+.my-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.my-progl{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted)}
+
+/* panels and fields */
+.my-panel{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--c,var(--forest));padding:24px}
+.my-panel h3{font-size:22px;margin:0 0 8px}
+.my-field{display:block;margin:0 0 14px}
+.my-field>span{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.my-in,.my-sel,.my-ta{width:100%;min-height:46px;border:2px solid var(--line);padding:10px 13px;font-family:var(--body);font-size:16px;background:var(--white);color:var(--ink);border-radius:0}
+.my-ta{min-height:70px;resize:vertical}
+.my-in:focus,.my-sel:focus,.my-ta:focus{outline:2px solid var(--forest);outline-offset:-2px}
+.my-2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.my-3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 16px}
+.my-hint{font-size:14px;color:var(--muted);margin:-6px 0 14px}
+
+/* chips (finder, matcher, global contexts, key concepts) */
+.my-chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.my-chips button{min-height:46px;border:2px solid var(--line);background:var(--white);padding:9px 15px;font-family:var(--body);font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .12s ease;text-align:left}
+.my-chips button:hover{border-color:var(--forest)}
+.my-chips button:active{transform:scale(.97)}
+.my-chips button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+.my-chips.small button{min-height:44px;font-size:14px;padding:8px 12px}
+.my-tip{min-height:1.6em;font-size:16px;margin:0 0 16px;color:var(--ink)}
+.my-tip:not(:empty){border-left:4px solid var(--gold);background:var(--white);padding:12px 16px;animation:myin .3s ease both}
+.my-hit{border-color:var(--forest)!important;box-shadow:0 0 0 3px rgba(30,58,49,.18);transform:translateY(-3px)}
+.my-dim{opacity:.45}
+#myShelfCards .card,.dt tr{transition:opacity .2s ease,transform .2s ease,box-shadow .2s ease,background .2s ease}
+.dt tr.my-hit td{background:#EAF1EC;color:var(--ink)}
+.dt tr.my-hit{transform:none;box-shadow:none}
+.dt td{font-size:15px}
+
+/* question ladder (home) */
+.my-ladder{display:grid;gap:10px;margin:6px 0 0;padding:0;list-style:none}
+.my-ladder li{background:var(--white);border:1px solid var(--line);border-left:5px solid var(--line);padding:14px 16px;display:flex;gap:14px;align-items:flex-start}
+.my-ladder li b{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);min-width:94px;padding-top:3px}
+.my-ladder li span{font-family:var(--display);font-size:18px;font-weight:600;line-height:1.3}
+.my-ladder li.on{border-left-color:var(--c);animation:myin .35s ease both}
+.my-ladder li.off{opacity:.35}
+.my-ladder li.off span{filter:blur(4px)}
+
+/* steppers */
+.my-stepper li{cursor:pointer;opacity:.55;transition:opacity .2s ease,border-color .2s ease}
+.my-stepper li.my-cur{opacity:1;border-color:var(--forest);box-shadow:inset 4px 0 0 var(--forest)}
+.my-stepper li.my-done{opacity:.8}
+.my-stepnav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.my-stepper li h4{font-size:18px}
+.my-stepper li p{font-size:15.5px}
+
+/* quizzes */
+.my-quiz{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--gold);padding:24px}
+.my-quizq{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.3;margin:6px 0 16px;animation:myin .3s ease both}
+.my-quizcase{background:var(--paper);border:1px solid var(--line);padding:16px 18px;margin:0 0 16px;font-size:16.5px}
+.my-quizcase small{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#86621C;margin-bottom:6px}
+.my-choices{display:flex;flex-wrap:wrap;gap:10px}
+.my-choice{min-height:48px;border:2px solid var(--line);background:var(--paper);padding:10px 16px;font-family:var(--body);font-weight:700;font-size:15.5px;color:var(--ink);cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .12s ease}
+.my-choice:hover:not([disabled]){border-color:var(--forest)}
+.my-choice:active:not([disabled]){transform:scale(.97)}
+.my-choice[disabled]{cursor:default}
+.my-choice.ok{background:#E3F1E7;border-color:#2E7D4F;color:#17462B}
+.my-choice.no{background:#F8E4E6;border-color:var(--maroon);color:var(--maroon-dark)}
+.my-quizfb{margin:14px 0 0;font-size:16px;min-height:1px}
+.my-quizfb.ok,.my-quizfb.no{padding:12px 16px;border-left:4px solid;animation:myin .3s ease both}
+.my-quizfb.ok{border-color:#2E7D4F;background:#F0F7F2}
+.my-quizfb.no{border-color:var(--maroon);background:#FBF1F2}
+
+/* progress */
+.my-prog{height:10px;background:var(--paper-2);border:1px solid var(--line);margin:8px 0 6px;overflow:hidden}
+.my-prog i{display:block;height:100%;width:0;background:var(--forest);transition:width .4s ease}
+
+/* RISE journey */
+.my-rise{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:0}
+.my-rise button{min-height:84px;border:2px solid var(--line);border-bottom:0;background:var(--paper-2);padding:12px 14px;text-align:left;font-family:var(--body);cursor:pointer;color:var(--ink);transition:background .15s ease}
+.my-rise button b{display:block;font-family:var(--display);font-size:28px;line-height:1;color:var(--c)}
+.my-rise button span{display:block;font-weight:700;font-size:14.5px;margin-top:4px}
+.my-rise button small{display:block;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:2px}
+.my-rise button[aria-selected="true"]{background:var(--white);border-color:var(--c);box-shadow:inset 0 4px 0 var(--c)}
+.my-risep{background:var(--white);border:2px solid var(--c,var(--forest));padding:24px;animation:myin .3s ease both}
+.my-risep h3{font-size:24px;margin:0 0 6px}
+.my-risep .q{font-style:italic;color:var(--muted);margin:0 0 14px;font-size:16px}
+.my-ticks{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.my-ticks label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:var(--paper);padding:12px 14px;cursor:pointer;font-size:16px;min-height:48px}
+.my-ticks input{width:20px;height:20px;margin-top:2px;accent-color:var(--forest);flex:none}
+.my-ticks input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.3)}
+.my-tool{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--forest);border-bottom:2px solid var(--gold)}
+
+/* question builder */
+.my-gc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+.my-gc button{min-height:64px;border:2px solid var(--line);background:var(--white);padding:10px 14px;text-align:left;font-family:var(--body);font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.my-gc button small{display:block;font-weight:400;font-size:13.5px;color:var(--muted);margin-top:3px}
+.my-gc button:hover{border-color:var(--forest)}
+.my-gc button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+.my-gc button[aria-pressed="true"] small{color:#D6E2DA}
+.my-qout{display:grid;gap:10px;margin-top:6px}
+.my-q{background:var(--white);border:1px solid var(--line);border-left:5px solid var(--c);padding:12px 14px;display:flex;gap:12px;align-items:flex-start;animation:myin .3s ease both}
+.my-q .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--c);min-width:92px;padding-top:3px;font-weight:600}
+.my-q span{flex:1;font-size:16.5px}
+.my-q button{flex:none}
+.my-soi{background:var(--paper);border:1px dashed var(--forest);padding:14px 16px;font-size:16px;margin-top:10px}
+.my-soi small{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.my-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.my-list li{display:flex;gap:12px;align-items:flex-start;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--c,var(--gold));padding:10px 12px;font-size:15.5px}
+.my-list li b{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--forest));white-space:nowrap;padding-top:2px}
+.my-list li span{flex:1}
+.my-x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:22px;line-height:1;min-width:44px;min-height:44px}
+.my-x:hover{color:var(--maroon)}
+.my-empty{color:var(--muted);font-style:italic}
+.my-check{margin-top:14px;padding:12px 16px;border-left:4px solid var(--gold);background:var(--white);font-size:16px}
+.my-check:empty{display:none}
+
+/* command term cards */
+.my-terms{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.my-term{position:relative;min-height:150px;border:1px solid var(--line);background:var(--white);padding:16px;text-align:left;font-family:var(--body);color:var(--ink);cursor:pointer;transition:border-color .15s ease,background .2s ease}
+.my-term:hover{border-color:var(--forest)}
+.my-term .t{font-family:var(--display);font-weight:600;font-size:22px;display:block}
+.my-term .lv{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#86621C;display:block;margin-top:2px}
+.my-term .m,.my-term .s{display:none;font-size:15px;margin-top:8px}
+.my-term .s{color:var(--muted)}
+.my-term .s b{color:var(--ink)}
+.my-term .tap{display:block;font-size:13.5px;color:var(--muted);margin-top:10px}
+.my-term[aria-expanded="true"]{background:#F2F6F3;border-color:var(--forest)}
+.my-term[aria-expanded="true"] .m,.my-term[aria-expanded="true"] .s{display:block;animation:myin .3s ease both}
+.my-term[aria-expanded="true"] .tap{display:none}
+
+/* source detective */
+.my-verdict{margin-top:16px;padding:16px 18px;border-left:4px solid var(--gold);background:var(--paper-2);font-size:16px}
+.my-verdict b{font-family:var(--display);font-size:20px;display:block;margin-bottom:4px}
+.my-next{margin:8px 0 0;padding-left:20px}
+
+/* MLA builder */
+.my-types{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.my-types button{min-height:46px;border:2px solid var(--line);background:var(--paper);padding:8px 14px;font-family:var(--body);font-weight:700;font-size:15px;cursor:pointer;color:var(--ink)}
+.my-types button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+.my-out{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--forest);padding:16px 18px;font-size:17px;line-height:1.6;padding-left:calc(18px + 2em);text-indent:-2em;word-break:break-word;min-height:58px}
+.my-out em{font-style:italic}
+.my-out .pa{background:#E7EEF8;box-shadow:0 2px 0 #3B5B92}
+.my-out .pt{background:#F7EDD3;box-shadow:0 2px 0 #86621C}
+.my-out .pc{background:#E3F1E7;box-shadow:0 2px 0 #2E7D4F}
+.my-out .pd{background:#F3E6F1;box-shadow:0 2px 0 #7A3B72}
+.my-out .pl{background:#ECECEC;box-shadow:0 2px 0 #5C6660}
+.my-key{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+.my-key span{display:inline-flex;align-items:center;gap:6px}
+.my-key i{width:14px;height:14px;display:inline-block}
+.my-intext{margin-top:12px;font-size:16px}
+.my-intext code{font-family:var(--mono);font-size:15px;background:var(--white);border:1px solid var(--line);padding:2px 8px}
+.my-wc{list-style:none;margin:12px 0 0;padding:0}
+.my-wc li{background:var(--white);border:1px solid var(--line);padding:12px 14px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start}
+.my-wc li .c{flex:1;padding-left:2em;text-indent:-2em;font-size:16px;word-break:break-word}
+.my-wc li .n{display:block;text-indent:0;margin-top:6px;font-size:14.5px;color:var(--muted)}
+.my-wc li .n b{color:var(--ink);font-weight:700}
+
+/* genre passport */
+.my-pass{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.my-stamp{min-height:120px;border:2px dashed var(--line);background:var(--white);padding:14px 12px;text-align:center;font-family:var(--body);cursor:pointer;color:var(--ink);transition:border-color .15s ease,background .2s ease,transform .15s ease;position:relative}
+.my-stamp .ic{display:block;font-size:28px;line-height:1.1}
+.my-stamp b{display:block;font-family:var(--display);font-size:16.5px;margin-top:6px}
+.my-stamp small{display:block;font-size:13px;color:var(--muted);margin-top:4px;word-break:break-word}
+.my-stamp:hover{border-color:var(--forest)}
+.my-stamp[aria-pressed="true"]{border-style:solid;border-color:var(--forest);background:#EEF4F0}
+.my-stamp[aria-pressed="true"]::after{content:"Stamped";position:absolute;top:8px;right:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--maroon);padding:2px 6px;transform:rotate(6deg)}
+.my-stamp.pop{animation:mypop .4s ease}
+@keyframes mypop{50%{transform:scale(1.05)}}
+.my-card{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--maroon);padding:22px}
+.my-stars{display:flex;gap:4px}
+.my-stars button{min-width:44px;min-height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:#C9C2B3;line-height:1}
+.my-stars button.on{color:#B8860B}
+.my-talkq{font-family:var(--display);font-size:21px;font-weight:600;line-height:1.35;background:var(--white);border:1px solid var(--line);border-left:5px solid var(--gold);padding:18px 20px;min-height:96px;animation:myin .3s ease both}
+.my-picks{display:grid;gap:10px;margin-top:12px}
+.my-pick{background:var(--white);border:1px solid var(--line);border-left:5px solid var(--maroon);padding:14px 16px;animation:myin .3s ease both}
+.my-pick h4{font-size:19px;margin:0 0 4px}
+.my-pick p{margin:0;font-size:15.5px;color:var(--muted)}
+.my-pick ul{margin:8px 0 0;padding-left:20px;font-size:15.5px}
+
+/* motion */
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.my-anim .my-rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.my-anim .my-rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.my-anim .my-rv{opacity:1;transform:none}.my-hit{transform:none}}
+
+/* readability on Middle pages */
+.card>p,.steps p,.faq details p,.callout p,.fac p,.stat p,.prose li{font-size:15.5px}
+.prose p{font-size:16.5px}
+.viewall{font-size:12px;padding:6px 0 4px}
+.dt th{font-size:11.5px}
+.eyebrow{font-size:12px}
+.faq summary{min-height:52px}
+
+/* print */
+@media print{
+  .util,.nav,.my-sub,.ctaband,.otherwings,footer,.pagehero,.my-noprint,.my-stepnav,.my-chips,.my-quiz{display:none!important}
+  .my-anim .my-rv{opacity:1!important;transform:none!important}
+  .my-stepper li{opacity:1!important}
+  body.my-printone main>section:not(.my-printme){display:none!important}
+}
+
+/* layout */
+@media(max-width:1080px){.my-terms{grid-template-columns:repeat(3,1fr)}.my-pass{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:860px){.my-rise{grid-template-columns:repeat(2,1fr)}.my-rise button{border-bottom:2px solid var(--line)}.my-rise button[aria-selected="true"]{border-bottom-color:var(--c)}.my-risep{margin-top:10px}.my-gc{grid-template-columns:repeat(2,1fr)}.my-terms{grid-template-columns:repeat(2,1fr)}.my-pass{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.my-2,.my-3{grid-template-columns:1fr}.my-gc{grid-template-columns:1fr}.my-pass{grid-template-columns:repeat(2,1fr)}.my-q{flex-wrap:wrap}.my-q .k{min-width:0;width:100%}.my-ladder li{flex-direction:column;gap:4px}.my-panel,.my-quiz,.my-risep{padding:18px}.my-quizq{font-size:19px}.my-sub .lbl{display:none}}
+@media(max-width:860px){.my-sub{position:static}}
+@media(max-width:600px){.my-term{min-height:110px;padding:14px}.my-term .t{font-size:19px}}
+
+/* ---------- MYP framework layer (Dec 2026, v2) ---------- */
+.my-fwb{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.my-fwb button,.my-years button{min-height:72px;border:2px solid var(--line);background:var(--white);padding:12px 14px;text-align:left;font-family:var(--body);cursor:pointer;color:var(--ink);border-top:5px solid var(--c,var(--forest));transition:background .15s ease,border-color .15s ease}
+.my-fwb button b,.my-years button b{display:block;font-family:var(--display);font-size:17px;line-height:1.2}
+.my-fwb button small,.my-years button small{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
+.my-fwb button:hover,.my-years button:hover{border-color:var(--c,var(--forest))}
+.my-fwb button[aria-selected="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.my-fwb button[aria-selected="true"] small{color:rgba(255,255,255,.85)}
+.my-fwp{background:var(--white);border:2px solid var(--c,var(--forest));padding:24px;animation:myin .3s ease both}
+.my-fwp h3{font-size:25px;margin:0 0 8px;color:var(--c,var(--forest))}
+.my-fw2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.my-fw2>div{background:var(--paper);border:1px solid var(--line);padding:14px 16px}
+.my-fw2 h4{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#86621C;font-weight:600;margin:0 0 6px}
+.my-fw2 p{margin:0;font-size:16px}
+.my-years{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.my-years button{--c:var(--forest)}
+.my-years button.past{background:#EEF4F0}
+.my-years button[aria-selected="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+.my-years button[aria-selected="true"] small{color:#D6E2DA}
+.my-yl{margin:8px 0 0;padding-left:20px;font-size:16.5px}
+.my-yl li{margin-bottom:6px}
+.my-lp{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px}
+.my-lp button{position:relative;min-height:56px;border:2px solid var(--line);background:var(--white);padding:10px;font-family:var(--display);font-weight:600;font-size:17px;color:var(--ink);cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.my-lp button:hover{border-color:var(--maroon)}
+.my-lp button[aria-pressed="true"]{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.my-lp .tick{position:absolute;top:4px;right:8px;font-family:var(--body);font-size:14px;color:#2E7D4F}
+.my-lp button[aria-pressed="true"] .tick{color:#fff}
+.my-dec{background:var(--paper);border:1px solid var(--line);padding:14px 16px;font-size:17px;line-height:1.7}
+.my-dec mark{background:#F7EDD3;box-shadow:0 2px 0 #86621C;color:var(--ink);font-weight:700;padding:0 2px}
+.my-gradew{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:center}
+.my-range{display:grid;grid-template-columns:110px 1fr 36px;gap:12px;align-items:center;margin-bottom:10px;font-weight:700}
+.my-range input{width:100%;height:44px;accent-color:var(--forest)}
+.my-range output{font-family:var(--mono);font-size:17px;text-align:right}
+.my-gradeout{text-align:center;background:var(--forest);color:#fff;padding:22px}
+.my-gradeout .big{font-family:var(--display);font-size:72px;line-height:1;font-weight:700;color:var(--gold)}
+.my-gradeout p{margin:6px 0 0;color:#D6E2DA}
+.my-btable{width:100%;border-collapse:collapse;margin-top:14px;font-size:14.5px;background:var(--white)}
+.my-btable th,.my-btable td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+.my-btable th{font-family:var(--mono);font-size:11.5px;color:var(--muted);font-weight:500}
+@media(max-width:960px){.my-fwb{grid-template-columns:repeat(2,1fr)}.my-gradew{grid-template-columns:1fr}}
+@media(max-width:860px){.my-lp{grid-template-columns:repeat(3,1fr)}.my-years{grid-template-columns:repeat(5,minmax(0,1fr))}.my-years button{padding:10px 6px;min-height:64px}.my-years button b{font-size:15px}.my-years button small{font-size:12.5px}}
+@media(max-width:600px){.my-fw2{grid-template-columns:1fr}.my-lp{grid-template-columns:repeat(2,1fr)}.my-fwp{padding:18px}.my-years{grid-template-columns:repeat(3,1fr)}.my-range{grid-template-columns:90px 1fr 32px}}
+.my-printonly{display:none}
+@media print{.my-printonly{display:block}body.my-printone #mySAct>*:not(#mySAPrintOut){display:none!important}}
 </style>
 </head>
 <body class="w-middle">
@@ -434,11 +707,10 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
 <nav class="nav" aria-label="Middle Cove"><div class="wrap">
   <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">&#9776; Menu</button>
   <ul class="menu" id="menu">
-    <li><a href="middle.html">Home</a></li>
-    <li><button aria-expanded="false">Read &amp; borrow &#9662;</button><div class="drop"><a href="middle-borrowing.html">Borrowing &amp; library periods</a><a href="index.html#catalogue">Search the catalogue</a><a href="index.html#new">New arrivals</a><a href="index.html#account">My library account</a></div></li>
-    <li><a href="middle-digital.html">Databases</a></li>
-    <li class="cur"><button aria-expanded="false">Skills &#9662;</button><div class="drop"><a href="middle-sources.html">Judging a source</a><a href="middle-citing.html">Citing &amp; referencing</a></div></li>
-    <li><a href="middle-clubs.html">Readers&rsquo; club &amp; Book Week</a></li>
+    <li><a href="middle.html">MYP home</a></li>
+    <li><button aria-expanded="false">The MYP &#9662;</button><div class="drop"><a href="middle.html#framework">The MYP at a glance</a><a href="middle.html#journey">MYP 1 to 5</a><a href="middle.html#profile">Learner profile</a><a href="middle-assessment.html">Subject groups &amp; criteria</a><a href="middle-assessment.html#commands">Command terms &amp; task decoder</a><a href="middle-service.html">Service as action</a><a href="middle-service.html#projects">The Personal Project</a></div></li>
+    <li class="cur"><button aria-expanded="false">Inquiry &amp; ATL &#9662;</button><div class="drop"><a href="middle-research.html">Inquiry &amp; ATL hub</a><a href="middle-research.html#questions">Ask better questions</a><a href="middle-research.html#atl">ATL skills check</a><a href="middle-sources.html">Judging a source</a><a href="middle-citing.html">Citing &amp; MLA 9</a><a href="middle-digital.html">Databases</a></div></li>
+    <li><button aria-expanded="false">Reading &amp; library &#9662;</button><div class="drop"><a href="middle-clubs.html">Readers&rsquo; club &amp; Book Week</a><a href="middle-clubs.html#next">Find your next read</a><a href="middle-borrowing.html">Borrowing &amp; library periods</a><a href="index.html#catalogue">Search the catalogue</a><a href="index.html#account">My library account</a></div></li>
   </ul>
   <a class="navcta" href="index.html#account">My account</a>
 </div></nav>
@@ -448,13 +720,13 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
     <div class="crumbs"><a href="index.html">Home</a><span>/</span><a href="middle.html">Middle Cove</a><span>/</span>Judging a source</div>
     <p class="eyebrow on-dark">Middle Cove &middot; Skills</p>
     <h2>Judging <em>a source</em></h2>
-    <p class="lede">Anyone can publish anything. A few quick questions tell you whether a source deserves a place in your work.</p>
+    <p class="lede">Anyone can publish anything. A few quick questions tell you whether a source deserves a place in your work. Learn them, practise them on seven cases, then use them on your own sources.</p>
   </div>
 </div>
 <main>
 <section class="pad">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">The questions</p><h2>Five questions for any source</h2><p>A source is anything you use to learn: a web page, a book, a video, a person. These questions work for all of them.</p></div>
+    <div class="sec-head"><p class="eyebrow">ATL: media literacy</p><h2>Five questions for any source</h2><p>A source is anything you use to learn: a web page, a book, a video, a person. These questions work for all of them.</p></div>
 <div class="grid g3">
 <div class="card"><h3>1. Who made it?</h3><p>Is there an author or organisation? What do they know about this topic, and can you find out more about them?</p></div>
 <div class="card"><h3>2. Why was it made?</h3><p>To inform, persuade, sell or entertain? Purpose changes what a source leaves out.</p></div>
@@ -465,42 +737,49 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
 </div>
   </div>
 </section>
-<section class="pad sec-alt">
+<section class="pad sec-alt" id="detective">
   <div class="wrap">
-    <div class="sec-head"><h2>Try it</h2></div>
-<div class="cols2"><div class="tool">
+    <div class="sec-head"><p class="eyebrow">Practise</p><h2>Source detective</h2><p>Seven sources land on your desk. Decide what to do with each one, then see which question gave it away.</p></div>
+    <div class="my-quiz" id="myDetective"></div>
+  </div>
+</section>
+<section class="pad" id="check">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Your turn</p><h2>Check your own source</h2></div>
+<div class="cols2"><div class="tool" id="myCheck">
   <h3 style="margin-bottom:6px">Five-minute source check</h3>
-  <p style="margin:0 0 14px;color:var(--muted);font-size:14.5px">Think of a source you are about to use, then tick everything that is true.</p>
-  <div class="checks" id="checks">
-    <label><input type="checkbox"> I can find out <b>who wrote it</b>, and they know the topic.</label>
+  <p style="margin:0 0 14px;color:var(--muted);font-size:15.5px">Think of a source you are about to use, then tick everything that is true.</p>
+  <div class="checks">
+    <label><input type="checkbox"> I can find out <b>who made it</b>, and they know the topic.</label>
     <label><input type="checkbox"> I know <b>why it was made</b>: to inform, to persuade, to sell, or to entertain.</label>
     <label><input type="checkbox"> It gives <b>evidence</b>: data, quotes, or links to other sources.</label>
     <label><input type="checkbox"> It is <b>recent enough</b> for my topic.</label>
     <label><input type="checkbox"> At least <b>one other trusted source</b> says something similar.</label>
     <label><input type="checkbox"> It is <b>fair</b>: it shows more than one side or admits what it does not know.</label>
   </div>
-  <div class="verdict" id="verdict"><b>Tick a box to begin.</b>Each tick makes your source stronger.</div>
+  <div class="my-verdict" id="myVerdict" aria-live="polite"></div>
+  <div class="my-row"><button type="button" class="my-btn sm ghost" id="myCheckReset">Check another source</button></div>
 </div>
-  <div class="prose">
-    <h3 style="margin-top:0">Read sideways</h3>
-    <p>Do not just read the page in front of you. <strong>Open a new tab</strong> and search for the author or the website. What do other people say about them? This is called <em>lateral reading</em>, and professional fact-checkers do it all the time.</p>
+  <div>
+    <h3 style="font-size:21px;margin:0 0 12px">Read sideways, like a fact-checker</h3>
+<ol class="steps"><li><div><h4>Leave the page</h4><p>Do not just read the page in front of you. Open a new tab.</p></div></li><li><div><h4>Search the name</h4><p>Search for the author or the website. What do other people say about them? Do they know this topic?</p></div></li><li><div><h4>Come back and decide</h4><p>Use what you found to decide whether the source deserves a place in your work.</p></div></li></ol>
+    <div class="prose">
     <h3>Watch out for</h3>
     <ul><li>Headlines that make you angry or afraid.</li><li>No author, no date, no sources.</li><li>Photos with no caption or origin.</li><li>&ldquo;Too good to be true&rdquo; claims.</li></ul>
-    <h3>Where did you find it?</h3>
-    <p>Google, a database or a newsstand is <em>where you found</em> a source. It is not the source itself. Work out what you actually have (an article, a report, a statistic, a post) and judge that.</p>
     <h3>What about AI?</h3>
-    <p>AI tools can help you find search words, names and debates, but they can sound confident and still be wrong. Use them for leads, then leave the tool: find the real article or report, check it says what the AI claimed, and cite the original.</p>
+    <p>AI tools can help you find search words, names and debates, but they can sound confident and still be wrong. Use them for leads, then find the real article or report, check it says what the AI claimed, and cite the original.</p>
+    </div>
   </div>
 </div>
   </div>
 </section>
-<section class="pad">
+<section class="pad sec-white">
   <div class="wrap">
     <div class="sec-head"><p class="eyebrow">Next steps</p><h2>Where to find reliable sources</h2></div>
 <div class="grid g3">
 <div class="card"><h3>Our databases</h3><p>Britannica School, EBSCO Explora and Gale In Context are picked, checked and citation-ready.</p><a class="viewall" href="middle-digital.html">Databases for MYP 1&ndash;3</a></div>
 <div class="card"><h3>A librarian</h3><p>Fifteen minutes with a librarian can save hours of searching. Come with your topic.</p><a class="viewall" href="mailto:library@tsrahyderabad.com">Book a slot</a></div>
-<div class="card"><h3>Citing your source</h3><p>Once you have a good source, give it credit. MLA 9 is our house style.</p><a class="viewall" href="middle-citing.html">Citing guide</a></div>
+<div class="card"><h3>Citing your source</h3><p>Once you have a good source, give it credit. MLA 9 is our house style.</p><a class="viewall" href="middle-citing.html#builder">Citation builder</a></div>
 </div>
   </div>
 </section>
@@ -554,22 +833,6 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
 
 <script>
 
-(function(){
-  const boxes=[...document.querySelectorAll('#checks input')],v=document.getElementById('verdict');
-  const msg=[
-    ['Tick a box to begin.','Each tick makes your source stronger.'],
-    ['Look elsewhere.','This source has very little going for it. Find a stronger one.'],
-    ['Use with care.','Some things check out, but not enough. Look for a second, better source.'],
-    ['Reasonably solid.','Good enough for a first look. Double-check the key facts before you rely on it.'],
-    ['Strong source.','Most checks pass. Cite it and keep going.']
-  ];
-  function up(){
-    const n=boxes.filter(b=>b.checked).length;
-    const i=n===0?0:n<=2?1:n<=4?2:n===5?3:4;
-    v.innerHTML='<b>'+msg[i][0]+'</b>'+msg[i][1]+' <span style="font-family:var(--mono);font-size:11px;color:var(--muted)">('+n+' of '+boxes.length+')</span>';
-  }
-  boxes.forEach(b=>b.addEventListener('change',up));
-})();
 /* ---- nav dropdowns (click on touch, hover on desktop) ---- */
 document.querySelectorAll('.menu > li > button').forEach(btn=>{
   btn.addEventListener('click',e=>{
@@ -588,6 +851,693 @@ burger.addEventListener('click',()=>{
   const on=menu.classList.toggle('show');
   burger.setAttribute('aria-expanded',on);
 });
+</script>
+<script>
+/* ---------- Middle Cove: MYP interactive layer (Dec 2026) ---------- */
+(function(){
+'use strict';
+var KEY='lc.middle.myp.';
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function load(k,d){try{var v=localStorage.getItem(KEY+k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function el(html){var d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild}
+var REDUCED=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function scrollTo(n){if(n&&n.scrollIntoView)n.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'center'})}
+function copyText(text,btn,html){
+  function done(ok){if(!btn)return;var t=btn.textContent;btn.textContent=ok?'Copied':'Select and copy';setTimeout(function(){btn.textContent=t},1600)}
+  try{
+    if(html&&window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){
+      navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]).then(function(){done(true)},function(){fallback()});return}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true)},function(){fallback()});return}
+  }catch(e){}
+  fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);done(ok)}
+}
+function download(name,content,type){var b=new Blob([content],{type:type}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+function printOnly(sec){if(!sec)return;document.body.classList.add('my-printone');sec.classList.add('my-printme');
+  var undo=function(){document.body.classList.remove('my-printone');sec.classList.remove('my-printme');window.removeEventListener('afterprint',undo)};
+  window.addEventListener('afterprint',undo);window.print();setTimeout(undo,1500)}
+
+/* ===== live opening status (India time) ===== */
+function istNow(){
+  try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),o={};
+    p.forEach(function(x){o[x.type]=x.value});
+    return {d:{Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[o.weekday],m:parseInt(o.hour,10)*60+parseInt(o.minute,10)};
+  }catch(e){var n=new Date();return {d:n.getDay(),m:n.getHours()*60+n.getMinutes()}}
+}
+var DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function hm(m){var h=Math.floor(m/60),mm=m%60;return (h<10?'0':'')+h+':'+(mm<10?'0':'')+mm}
+function liveStatus(){
+  $$('[data-live]').forEach(function(box){
+    var now=istNow(),days=[1,2,3,4,5],start=480,end=900,open=days.indexOf(now.d)>=0&&now.m>=start&&now.m<end,next='';
+    if(!open){for(var i=0;i<8;i++){var d=(now.d+i)%7;if(days.indexOf(d)<0)continue;if(i===0){if(now.m<start){next='today at '+hm(start);break}continue}next=(i===1?'tomorrow':DN[d])+' at '+hm(start);break}}
+    box.className='my-live'+(open?' open':'');
+    box.innerHTML='<i aria-hidden="true"></i><span>Library '+(open?'open now, until '+hm(end):'closed now, opens '+next)+'</span><small>term time, India time</small>';
+  });
+}
+
+/* ===== step-through walkthroughs ===== */
+function steppers(){
+  $$('main ol.steps').forEach(function(ol){
+    var lis=$$('li',ol);if(lis.length<2)return;
+    ol.classList.add('my-stepper');
+    var nav=el('<div class="my-stepnav my-noprint"><button type="button" class="my-btn sm ghost" data-d="-1">Back</button><button type="button" class="my-btn sm" data-d="1">Next step</button><span class="my-progl" aria-live="polite"></span></div>');
+    ol.parentNode.insertBefore(nav,ol.nextSibling);
+    var i=0,lab=$('.my-progl',nav),bk=$('[data-d="-1"]',nav),nx=$('[data-d="1"]',nav);
+    lis.forEach(function(li,j){li.tabIndex=0;li.setAttribute('role','button');
+      li.addEventListener('click',function(){go(j)});
+      li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(j)}})});
+    function go(j){i=Math.max(0,Math.min(lis.length-1,j));
+      lis.forEach(function(li,k){li.classList.toggle('my-cur',k===i);li.classList.toggle('my-done',k<i);if(k===i)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});
+      lab.textContent='Step '+(i+1)+' of '+lis.length;bk.disabled=i===0;nx.textContent=i===lis.length-1?'Start again':'Next step'}
+    nav.addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;var d=+b.getAttribute('data-d');go(d>0&&i===lis.length-1?0:i+d)});
+    go(0);
+  });
+}
+
+/* ===== choice quizzes (one engine for every quiz) ===== */
+function quiz(id,items,done){
+  var root=document.getElementById(id);if(!root)return;
+  root.innerHTML='<span class="my-progl" aria-live="polite"></span><div class="my-quizbody"></div><div class="my-choices" role="group" aria-label="Answers"></div><div class="my-quizfb" role="status"></div><div class="my-row"><button type="button" class="my-btn" hidden>Next</button></div>';
+  var cnt=$('.my-progl',root),body=$('.my-quizbody',root),a=$('.my-choices',root),fb=$('.my-quizfb',root),nx=$('.my-row .my-btn',root);
+  var i=0,score=0,answered=false,finished=false;
+  function show(){var it=items[i];answered=false;finished=false;
+    body.innerHTML=(it.k?'<div class="my-quizcase"><small>'+esc(it.k)+'</small>'+esc(it.s)+'</div>':'')+'<p class="my-quizq">'+esc(it.q)+'</p>';
+    a.innerHTML=it.c.map(function(c){return '<button type="button" class="my-choice">'+esc(c)+'</button>'}).join('');
+    fb.textContent='';fb.className='my-quizfb';nx.hidden=true;cnt.textContent='Question '+(i+1)+' of '+items.length+' · '+score+' right so far'}
+  a.addEventListener('click',function(e){var b=e.target.closest('.my-choice');if(!b||answered)return;answered=true;
+    var it=items[i],good=it.a.indexOf(b.textContent)>=0;if(good)score++;
+    $$('.my-choice',a).forEach(function(x){x.disabled=true;if(it.a.indexOf(x.textContent)>=0)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+    fb.className='my-quizfb '+(good?'ok':'no');fb.innerHTML='<b>'+(good?'Yes. ':'Not quite. ')+'</b>'+esc(it.f);
+    cnt.textContent='Question '+(i+1)+' of '+items.length+' · '+score+' right so far';
+    nx.hidden=false;nx.textContent=i===items.length-1?'See my score':'Next question';nx.focus({preventScroll:true})});
+  nx.addEventListener('click',function(){
+    if(finished){i=0;score=0;show();return}
+    if(i<items.length-1){i++;show();return}
+    finished=true;cnt.textContent='';a.innerHTML='';
+    body.innerHTML='<p class="my-quizq">You got '+score+' out of '+items.length+'.</p>';
+    fb.className='my-quizfb ok';fb.textContent=done;nx.textContent='Try again'});
+  show();
+}
+
+/* ===== smooth reveal ===== */
+function reveal(){
+  if(REDUCED||!('IntersectionObserver' in window))return;
+  var secs=$$('main > section');if(!secs.length)return;
+  document.documentElement.classList.add('my-anim');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:0.02});
+  secs.forEach(function(s,i){s.classList.add('my-rv');if(i===0)s.classList.add('in');io.observe(s)});
+  window.addEventListener('beforeprint',function(){secs.forEach(function(s){s.classList.add('in')})});
+  if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t){var s=t.closest('main > section');if(s)s.classList.add('in')}}
+}
+
+/* ===== in-page sub-navigation: highlight where you are ===== */
+function subnav(){
+  var nav=$('.my-sub');if(!nav||!('IntersectionObserver' in window))return;
+  var links=$$('a[href^="#"]',nav),map={};
+  links.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t)map[t.id]=a});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on')});var a=map[e.target.id];if(a){a.classList.add('on');if(a.scrollIntoView&&nav.scrollWidth>nav.clientWidth)nav.querySelector('.wrap').scrollLeft=a.offsetLeft-40}}})},{rootMargin:'-45% 0px -50% 0px'});
+  Object.keys(map).forEach(function(id){io.observe(document.getElementById(id))});
+}
+
+/* ======================= HOME ======================= */
+function finder(){
+  var root=$('#myFinder');if(!root)return;
+  var cards=$$('#myShelfCards .card[data-k]'),tip=$('#myFinderTip'),cur='';
+  var TIPS={fic:'Read the first two pages before you decide. If you want to know what happens next, borrow it. Not hooked? Put it back and try another: that is allowed.',
+    non:'Non-fiction is shelved by subject number, so books on one topic sit together. Use the index at the back to jump straight to the page you need.',
+    news:'Today\u2019s papers and magazines are in the reading room. At home, open the digital newsstand with your school login.',
+    lang:'Ask a librarian which languages are on the shelf this term. Reading in two languages counts on your genre passport too.',
+    make:'Note down the book that gave you the idea. If it becomes a project, that book is your first source.',
+    new:'New titles go on the display first. Ask at the desk to place a hold if someone has borrowed the one you want.'};
+  root.addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(!b)return;var k=b.getAttribute('data-k');cur=cur===k?'':k;
+    $$('button',root).forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-k')===cur?'true':'false')});
+    cards.forEach(function(c){var on=c.getAttribute('data-k')===cur;c.classList.toggle('my-hit',on);c.classList.toggle('my-dim',!!cur&&!on)});
+    tip.textContent=cur?TIPS[cur]:'';
+    if(cur&&window.innerWidth<700)scrollTo($('#myShelfCards .card[data-k="'+cur+'"]'));
+  });
+}
+function ladder(){
+  var root=$('#myLadder');if(!root)return;
+  var SETS={
+    plastic:['What is single-use plastic?','How does plastic from our homes end up in rivers and the sea?','Should India ban all single-use plastic?'],
+    games:['How many hours a week do students in my class play video games?','How do video games keep players coming back?','Do video games do teenagers more good than harm?'],
+    water:['Where does the water in our school come from?','How does the monsoon affect water supply in Hyderabad through the year?','Who should get water first when a city runs short?'],
+    food:['What did people in our region eat 100 years ago?','How have trade and travel changed the food we eat?','Is it better to eat food grown close to home?']};
+  var LV=[['Factual','#3B5B92','Has one right answer you can look up.'],['Conceptual','#2E7D4F','Asks how or why. Needs you to connect ideas.'],['Debatable','#8C1D2F','People disagree. You need evidence on more than one side.']];
+  var topic='plastic',step=0,list=$('ol',root),lab=$('#myLadderLbl'),btn=$('#myLadderUp');
+  function draw(){var q=SETS[topic];
+    list.innerHTML=q.map(function(t,i){return '<li class="'+(i<=step?'on':'off')+'" style="--c:'+LV[i][1]+'"><b style="color:'+LV[i][1]+'">'+LV[i][0]+'</b><span'+(i>step?' aria-hidden="true"':'')+'>'+esc(t)+'</span></li>'}).join('');
+    lab.textContent=LV[step][0]+' question: '+LV[step][2];
+    btn.textContent=step<2?'Climb higher':'Start again'}
+  btn.addEventListener('click',function(){step=step<2?step+1:0;draw()});
+  $$('[data-set]',root).forEach(function(b){b.addEventListener('click',function(){topic=b.getAttribute('data-set');step=0;
+    $$('[data-set]',root).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});draw()})});
+  draw();
+}
+
+/* ======================= RESEARCH HUB ======================= */
+var RISE=[
+  {l:'R',n:'Research planning',c:'#3B5B92',q:'What do I want to find out, and how will I find it?',
+   d:'Turn your topic into a question you can research, then plan where to look and how long each step will take.',
+   i:['I wrote a research question that cannot be answered with one fact.','I listed my keywords and at least two other words for each.','I chose two or three places to search: the catalogue, a database, a person.','I set myself dates for searching, note-making and writing.'],
+   t:['#questions','Build your inquiry question']},
+  {l:'I',n:'Information evaluation',c:'#2E7D4F',q:'Can I trust what I found, and is it useful for my question?',
+   d:'Check every source before you use it: who made it, why, when, and who else agrees.',
+   i:['I checked who made each source and why they made it.','I looked for the evidence behind the facts I plan to use.','I read sideways: I searched the author or website in a new tab.','I compared at least two sources on my main points.'],
+   t:['middle-sources.html#detective','Practise with the source detective']},
+  {l:'S',n:'Source attribution',c:'#86621C',q:'Have I given credit to every idea that is not mine?',
+   d:'Record each source as you go, cite it in MLA 9 inside your work, and list it in your Works Cited.',
+   i:['I recorded author, title, date and where I found it, for every source.','I made notes in my own words, with page numbers.','I added an in-text citation wherever I used someone else\u2019s idea.','My Works Cited list is in alphabetical order.'],
+   t:['middle-citing.html#builder','Open the MLA 9 citation builder']},
+  {l:'E',n:'Ethical use of information and AI',c:'#8C1D2F',q:'Did I use information and AI honestly and fairly?',
+   d:'Follow your teacher\u2019s AI rules, say how you used any AI tool, and respect other people\u2019s work and privacy.',
+   i:['I checked my teacher\u2019s rules about AI for this task.','I wrote down how I used any AI tool, if I used one.','I checked every AI fact in a real source.','Every word I submit is my own, except quotations I cite.'],
+   t:['middle-citing.html#ai','Using AI honestly']}];
+function rise(){
+  var root=$('#myRise');if(!root)return;
+  var tabs=$('.my-rise',root),pan=$('#myRisePanel'),st=load('rise',{}),cur=0;
+  tabs.innerHTML=RISE.map(function(s,i){return '<button type="button" role="tab" id="myRiseT'+i+'" aria-controls="myRisePanel" aria-selected="false" style="--c:'+s.c+'"><b>'+s.l+'</b><span>'+esc(s.n)+'</span><small></small></button>'}).join('');
+  var btns=$$('button',tabs);
+  function cnt(i){return RISE[i].i.filter(function(_,j){return st[i+'.'+j]}).length}
+  function upd(){var tot=0,dn=0;RISE.forEach(function(s,i){tot+=s.i.length;dn+=cnt(i);$('small',btns[i]).textContent=cnt(i)+' of '+s.i.length+' done'});
+    $('#myRiseProg').style.width=(dn/tot*100)+'%';$('#myRiseLbl').textContent=dn+' of '+tot+' steps done'+(dn===tot?'. Your research is ready to share.':'')}
+  function show(i){cur=i;var s=RISE[i];
+    btns.forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false');b.tabIndex=j===i?0:-1});
+    pan.setAttribute('aria-labelledby','myRiseT'+i);pan.style.setProperty('--c',s.c);
+    pan.innerHTML='<h3>'+s.l+' &middot; '+esc(s.n)+'</h3><p class="q">'+esc(s.q)+'</p><p style="margin:0 0 14px;font-size:16.5px">'+esc(s.d)+'</p><ul class="my-ticks">'+s.i.map(function(t,j){return '<li><label><input type="checkbox" data-k="'+i+'.'+j+'"'+(st[i+'.'+j]?' checked':'')+'><span>'+esc(t)+'</span></label></li>'}).join('')+'</ul>'+
+      '<div class="my-row" style="justify-content:space-between"><a class="my-tool" href="'+s.t[0]+'">'+esc(s.t[1])+' &rarr;</a><span>'+(i<RISE.length-1?'<button type="button" class="my-btn sm" data-go="'+(i+1)+'">Next: '+esc(RISE[i+1].n)+'</button>':'')+'</span></div>';
+    pan.style.animation='none';void pan.offsetWidth;pan.style.animation='';
+  }
+  tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(btns.indexOf(b))});
+  tabs.addEventListener('keydown',function(e){var j=null;if(e.key==='ArrowRight')j=(cur+1)%4;if(e.key==='ArrowLeft')j=(cur+3)%4;if(j!==null){e.preventDefault();show(j);btns[j].focus()}});
+  pan.addEventListener('change',function(e){var k=e.target.getAttribute('data-k');if(!k)return;if(e.target.checked)st[k]=1;else delete st[k];save('rise',st);upd()});
+  pan.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){show(+b.getAttribute('data-go'));btns[cur].focus({preventScroll:true});scrollTo(tabs)}});
+  $('#myRiseReset').addEventListener('click',function(){if(!confirm('Clear all your ticks?'))return;st={};save('rise',st);show(cur);upd()});
+  show(0);upd();
+}
+
+var GC=[
+  {id:'ir',n:'Identities and relationships',d:'Who we are, what we believe, and how we get on with family, friends and communities.',x:'how people see themselves and each other'},
+  {id:'ost',n:'Orientation in space and time',d:'Where and when things happen: journeys, homes, history and turning points.',x:'how it has changed across places and over time'},
+  {id:'pce',n:'Personal and cultural expression',d:'How people share ideas, beliefs and culture through art, language and traditions.',x:'how people express ideas and culture'},
+  {id:'sti',n:'Scientific and technical innovation',d:'How science and technology change the way we live, and what that costs.',x:'how science and technology change our lives'},
+  {id:'gs',n:'Globalization and sustainability',d:'How places are connected, and how we share and look after the planet\u2019s resources.',x:'how we share and protect resources'},
+  {id:'fd',n:'Fairness and development',d:'Rights, justice and access: who gets what, and how communities can grow fairly.',x:'whether it is fair for everyone'}];
+var KC={
+  'Aesthetics':'What makes {T} appealing to people, and why do tastes differ?',
+  'Change':'How has {T} changed over time, and what caused the change?',
+  'Communication':'How do people share information about {T}, and how does that shape what we believe?',
+  'Communities':'How does {T} affect different groups of people in a community?',
+  'Connections':'How is {T} connected to other parts of our lives?',
+  'Creativity':'How have people found new and creative ways to respond to {T}?',
+  'Culture':'How does culture shape the way people think about {T}?',
+  'Development':'How has {T} developed, and who has gained or lost along the way?',
+  'Form':'How does the shape or structure of {T} affect what it does?',
+  'Global interactions':'How does {T} link people and places in different parts of the world?',
+  'Identity':'How does {T} shape who people are, or who they want to be?',
+  'Logic':'What reasoning and evidence do people use to explain {T}?',
+  'Perspective':'Why do different people see {T} in different ways?',
+  'Relationships':'How does {T} affect relationships between people, or between people and nature?',
+  'Systems':'How does {T} work as a system, and what happens when one part changes?',
+  'Time, place and space':'How does where and when {T} happens change its effects?'};
+var DEB={ir:'To what extent does {T} shape the person someone becomes?',
+  ost:'Has {T} done more good than harm over time?',
+  pce:'Should {T} be protected as part of a culture, even if it changes?',
+  sti:'Do the benefits of {T} outweigh its costs?',
+  gs:'Should every country share responsibility for {T}?',
+  fd:'Is {T} fair to everyone, and who should make it fairer?'};
+var KCC={'Aesthetics':'#7A3B72','Change':'#2E7D4F','Communication':'#3B5B92','Communities':'#8C1D2F','Connections':'#2E7D4F','Creativity':'#7A3B72','Culture':'#86621C','Development':'#2E7D4F','Form':'#3B5B92','Global interactions':'#3B5B92','Identity':'#8C1D2F','Logic':'#3B5B92','Perspective':'#86621C','Relationships':'#8C1D2F','Systems':'#2E7D4F','Time, place and space':'#86621C'};
+function builder(){
+  var root=$('#myBuilder');if(!root)return;
+  var gcBox=$('#myGC'),kcSel=$('#myKC'),topic=$('#myTopic'),rel=$('#myRel'),out=$('#myQOut'),soi=$('#mySOI'),mine=load('qs',[]),gc='';
+  gcBox.innerHTML=GC.map(function(g){return '<button type="button" aria-pressed="false" data-gc="'+g.id+'">'+esc(g.n)+'<small>'+esc(g.d)+'</small></button>'}).join('');
+  kcSel.innerHTML='<option value="">Choose a key concept</option>'+Object.keys(KC).map(function(k){return '<option>'+esc(k)+'</option>'}).join('');
+  gcBox.addEventListener('click',function(e){var b=e.target.closest('[data-gc]');if(!b)return;gc=gc===b.getAttribute('data-gc')?'':b.getAttribute('data-gc');
+    $$('[data-gc]',gcBox).forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-gc')===gc?'true':'false')});gen()});
+  function T(){return topic.value.trim().replace(/[?.!]+$/,'')}
+  function fill(s,t){return s.replace('{T}',t)}
+  function gen(){var t=T(),k=kcSel.value,g=GC.filter(function(x){return x.id===gc})[0];
+    if(!t){out.innerHTML='<p class="my-empty">Type a topic to see your questions.</p>';soi.innerHTML='';return}
+    var qs=[['Factual','#3B5B92','What is '+t+', and where and when does it happen?'],['Factual','#3B5B92','Who is involved in '+t+', and what do the numbers show?']];
+    if(k)qs.push(['Conceptual',KCC[k],fill(KC[k],t)]);else qs.push(['Conceptual','#2E7D4F','How and why does '+t+' affect people?']);
+    if(g)qs.push(['Debatable','#8C1D2F',fill(DEB[g.id],t)]);else qs.push(['Debatable','#8C1D2F','Should people do more about '+t+'?']);
+    out.innerHTML=qs.map(function(q){return '<div class="my-q" style="--c:'+q[1]+'"><span class="k">'+q[0]+'</span><span>'+esc(q[2])+'</span><button type="button" class="my-btn sm ghost" data-keep="'+esc(q[0])+'">Keep</button></div>'}).join('')+
+      (!k||!g?'<p class="my-hint" style="margin:6px 0 0">'+(!g?'Pick a global context':'')+(!g&&!k?' and ':'')+(!k?'choose a key concept':'')+' to sharpen these questions.</p>':'');
+    if(k&&g){var r=rel.value.trim();
+      soi.innerHTML='<div class="my-soi"><small>Draft statement of inquiry: rewrite it in your own words</small>Understanding <b>'+esc(k.toLowerCase())+'</b>'+(r?' and <b>'+esc(r.toLowerCase())+'</b>':'')+' through '+esc(t)+' helps us see '+esc(g.x)+'.</div>'}
+    else soi.innerHTML='';
+  }
+  [topic,rel].forEach(function(n){n.addEventListener('input',gen)});kcSel.addEventListener('change',gen);
+  out.addEventListener('click',function(e){var b=e.target.closest('[data-keep]');if(!b)return;var q=b.parentNode.children[1].textContent;
+    if(mine.some(function(m){return m.q===q}))return;mine.unshift({k:b.getAttribute('data-keep'),q:q});save('qs',mine);renderMine();b.textContent='Kept';b.disabled=true});
+  function renderMine(){var ul=$('#myMyQs');
+    ul.innerHTML=mine.length?mine.map(function(m,i){var c=m.k==='Factual'?'#3B5B92':m.k==='Debatable'?'#8C1D2F':'#2E7D4F';return '<li style="--c:'+c+'"><b>'+esc(m.k)+'</b><span>'+esc(m.q)+'</span><button class="my-x" type="button" data-i="'+i+'" aria-label="Remove question">&times;</button></li>'}).join(''):'<li style="--c:var(--line)"><span class="my-empty">Questions you keep will appear here.</span></li>';
+    $('#myCopyQs').disabled=!mine.length}
+  $('#myMyQs').addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(!b)return;mine.splice(+b.getAttribute('data-i'),1);save('qs',mine);renderMine()});
+  $('#myCopyQs').addEventListener('click',function(){copyText(mine.map(function(m){return m.k+': '+m.q}).join('\n'),this)});
+  /* check your own question */
+  var own=$('#myOwnQ'),res=$('#myOwnRes');
+  $('#myCheckQ').addEventListener('click',function(){var q=own.value.trim(),l=q.toLowerCase(),tips=[],kind;
+    if(!q){res.textContent='Type a question first.';return}
+    if(/^(should|to what extent|is it (right|fair|better)|would|ought|how far|do the benefits|are .* worth)/.test(l))kind='This looks like a <b>debatable</b> question: people can disagree, so you will need evidence on more than one side.';
+    else if(/^(how|why|in what ways|what (causes|makes|happens|is the (effect|impact|relationship)))/.test(l))kind='This looks like a <b>conceptual</b> question: it asks how or why, so you will need to connect ideas.';
+    else if(/^(what|when|where|who|which|how (many|much|long|old))/.test(l))kind='This looks like a <b>factual</b> question: you can find the answer. It is a good place to start, but add a how or why question too.';
+    else kind='Start your question with a question word, such as what, how, why or should.';
+    if(/^(is|are|does|do|can|did|was|were|has|have)\b/.test(l)&&!/^is it (right|fair|better)/.test(l))tips.push('It can be answered with yes or no. Try starting with how, why or to what extent.');
+    if(q.split(/\s+/).length<5)tips.push('It is quite short. Add who, where or when to make it clearer.');
+    if(q.split(/\s+/).length>30)tips.push('It is long. Could you split it into a main question and smaller ones?');
+    if(!/\?$/.test(q))tips.push('End it with a question mark.');
+    res.innerHTML=kind+(tips.length?'<ul class="my-next">'+tips.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>':'')});
+  gen();renderMine();
+}
+
+var TERMS=[
+  ['State','Recall','Give a short answer, a name or a fact. No explanation needed.','\u201cThe capital of Telangana is \u2026\u201d'],
+  ['Identify','Recall','Pick out and name something from a text, picture or set of data.','\u201cOne cause shown in the graph is \u2026\u201d'],
+  ['Outline','Understand','Give the main points in brief, without detail.','\u201cThe three main stages are \u2026\u201d'],
+  ['Describe','Understand','Say in detail what something is like or what happens.','\u201cAt first \u2026 then \u2026 finally \u2026\u201d'],
+  ['Explain','Understand','Say how or why something happens, with reasons or causes.','\u201cThis happens because \u2026 which means \u2026\u201d'],
+  ['Compare','Analyse','Show what two or more things have in common, referring to each one.','\u201cBoth \u2026 and \u2026 are \u2026\u201d'],
+  ['Contrast','Analyse','Show how two or more things are different, referring to each one.','\u201cWhereas \u2026, on the other hand \u2026\u201d'],
+  ['Analyse','Analyse','Break something into parts to show how they work together or what they mean.','\u201cThe key parts are \u2026 together they show \u2026\u201d'],
+  ['Suggest','Apply','Put forward a possible answer, idea or solution.','\u201cOne possible reason could be \u2026\u201d'],
+  ['Justify','Evaluate','Give reasons or evidence that support your answer or choice.','\u201cI chose this because the evidence shows \u2026\u201d'],
+  ['Evaluate','Evaluate','Weigh up strengths and weaknesses, then make a judgement.','\u201cOn balance, \u2026 because \u2026\u201d'],
+  ['Discuss','Evaluate','Look at different sides of a question, with evidence, and reach a conclusion.','\u201cSome people argue \u2026 others argue \u2026 overall \u2026\u201d']];
+function terms(){
+  var root=$('#myTerms');if(!root)return;
+  root.innerHTML=TERMS.map(function(t){return '<button type="button" class="my-term" aria-expanded="false"><span class="t">'+t[0]+'</span><span class="lv">'+t[1]+'</span><span class="m">'+esc(t[2])+'</span><span class="s"><b>Start with:</b> '+esc(t[3])+'</span><span class="tap">Tap to see what it asks</span></button>'}).join('');
+  root.addEventListener('click',function(e){var b=e.target.closest('.my-term');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true')});
+  $('#myTermsAll').addEventListener('click',function(){var open=this.getAttribute('data-open')!=='1';$$('.my-term',root).forEach(function(b){b.setAttribute('aria-expanded',open?'true':'false')});this.setAttribute('data-open',open?'1':'0');this.textContent=open?'Close all cards':'Open all cards'});
+  quiz('myTermQuiz',[
+    {q:'\u201cGive reasons why the monsoon reaches Kerala before Delhi.\u201d Which command term fits best?',c:['Describe','Explain','State'],a:['Explain'],f:'\u201cGive reasons why\u201d asks for causes, so it is explain.'},
+    {q:'\u201cName two gases found in the air.\u201d Which command term fits best?',c:['State','Evaluate','Discuss'],a:['State'],f:'A short, factual answer with no explanation is state.'},
+    {q:'\u201cWeigh up the strengths and weaknesses of school uniforms, then give your judgement.\u201d Which command term fits best?',c:['Outline','Evaluate','Identify'],a:['Evaluate'],f:'Strengths, weaknesses and a judgement: that is evaluate.'},
+    {q:'\u201cHow are a frog\u2019s and a toad\u2019s life cycles alike?\u201d Which command term fits best?',c:['Compare','Contrast','Suggest'],a:['Compare'],f:'Looking for what they have in common is compare. Looking for differences is contrast.'},
+    {q:'\u201cGive the main stages of making a short film, in brief.\u201d Which command term fits best?',c:['Analyse','Outline','Justify'],a:['Outline'],f:'Main points, in brief, is outline.'},
+    {q:'\u201cWhy did you choose this design? Use your test results.\u201d Which command term fits best?',c:['Justify','Describe','State'],a:['Justify'],f:'Supporting your choice with evidence is justify.'},
+    {q:'A task says \u201cdiscuss\u201d. What must your answer include?',c:['Only my opinion','Different sides with evidence, then a conclusion','A list of facts'],a:['Different sides with evidence, then a conclusion'],f:'Discuss needs more than one view, evidence for each, and your conclusion.'},
+    {q:'Which command term asks for the most thinking?',c:['Identify','Describe','Evaluate'],a:['Evaluate'],f:'Evaluate asks you to judge, which needs everything the others ask for and more.'}],
+    'Before you start any task, underline the command term. It tells you what a full answer looks like.');
+}
+
+function skills(){
+  var root=$('#mySkills');if(!root)return;
+  var boxes=$$('input[type=checkbox]',root),st=load('atl',{});
+  boxes.forEach(function(b,i){b.checked=!!st[i];b.addEventListener('change',function(){if(b.checked)st[i]=1;else delete st[i];save('atl',st);upd()})});
+  function upd(){var n=boxes.filter(function(b){return b.checked}).length;$('#mySkillsProg').style.width=(n/boxes.length*100)+'%';
+    $('#mySkillsLbl').textContent=n+' of '+boxes.length+' skills ticked'+(n===boxes.length?'. Talk to your teacher about your next goal.':'')}
+  $('#mySkillsPrint').addEventListener('click',function(){printOnly(root.closest('section'))});
+  upd();
+}
+
+/* ======================= SOURCES ======================= */
+function detective(){quiz('myDetective',[
+  {k:'Case 1 \u00b7 Encyclopedia article',s:'A database article about volcanoes. It names the experts who wrote it and was updated last year.',q:'Use it, check it first, or leave it?',c:['Use it','Check it first','Leave it'],a:['Use it'],f:'Named experts, a clear purpose (to inform) and a recent update. Still note where each fact came from.'},
+  {k:'Case 2 \u00b7 Advert video',s:'A video made by a drinks company. It says its new energy drink helps students score higher in exams.',q:'Use it, check it first, or leave it?',c:['Use it','Check it first','Leave it'],a:['Leave it'],f:'Ask why it was made: to sell. It gives no evidence you can check, so it is not a source for facts.'},
+  {k:'Case 3 \u00b7 Forwarded message',s:'A forwarded chat message says a new 1,000-rupee coin comes out next month. It has no name and no link.',q:'Use it, check it first, or leave it?',c:['Use it','Check it first','Leave it'],a:['Check it first','Leave it'],f:'No author and no evidence. Look for the same news from the Reserve Bank of India, the government or a trusted newspaper before you believe or share it.'},
+  {k:'Case 4 \u00b7 Travel blog',s:'A blog post by a student about a family trip to Hampi, with her own photos and no list of sources.',q:'You are researching the history of the Vijayanagara Empire. Use it, check it first, or leave it?',c:['Use it','Check it first','Leave it'],a:['Check it first'],f:'It is a good first-hand account of a visit, but not an expert source on history. Check any dates or facts in a book or database.'},
+  {k:'Case 5 \u00b7 Newspaper report',s:'A national newspaper report from last week. It quotes two scientists by name and links to the government report it is based on.',q:'Use it, check it first, or leave it?',c:['Use it','Check it first','Leave it'],a:['Use it'],f:'Recent, with named experts and a link to the evidence. You could also open the original report and cite that.'},
+  {k:'Case 6 \u00b7 Old web page',s:'A page about mobile phones in schools, last updated in 2011. Some of its links no longer work.',q:'Use it, check it first, or leave it?',c:['Use it','Check it first','Leave it'],a:['Check it first','Leave it'],f:'Ask when it was made. Phones and school rules have changed a lot since 2011, so look for something newer.'},
+  {k:'Case 7 \u00b7 AI chatbot',s:'An AI chatbot gives you three book titles about your topic, with authors and years.',q:'Use it, check it first, or leave it?',c:['Use it','Check it first','Leave it'],a:['Check it first'],f:'AI tools sometimes invent books that do not exist. Search the library catalogue for each title before you use it.'}],
+  'Every case came back to the same questions: who made it, why, when, what evidence, and who else says so.')}
+function sourceCheck(){
+  var root=$('#myCheck');if(!root)return;
+  var boxes=$$('input',root),v=$('#myVerdict');
+  var Q=['who made it','why it was made','what evidence it gives','when it was made','who else says so','whether it is fair'];
+  var msg=[['Tick a box to begin.','Each tick makes your source stronger.'],['Look elsewhere.','This source has very little going for it. Find a stronger one.'],['Use with care.','Some things check out, but not enough. Look for a second, better source.'],['Fairly solid.','Good enough for a first look. Double-check the key facts before you rely on it.'],['Strong source.','Most checks pass. Cite it and keep going.']];
+  function up(){var n=boxes.filter(function(b){return b.checked}).length,i=n===0?0:n<=2?1:n<=4?2:n===5?3:4,miss=[];
+    boxes.forEach(function(b,j){if(!b.checked)miss.push(Q[j])});
+    v.innerHTML='<b>'+msg[i][0]+'</b>'+msg[i][1]+' <span class="my-progl">('+n+' of '+boxes.length+')</span>'+(n>0&&miss.length?'<div style="margin-top:8px">Next, find out '+esc(miss.slice(0,2).join(' and '))+'.</div>':'')}
+  boxes.forEach(function(b){b.addEventListener('change',up)});
+  $('#myCheckReset').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false});up()});
+  up();
+}
+
+/* ======================= CITING ======================= */
+var MON=['Jan.','Feb.','Mar.','Apr.','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.'];
+function mlaDate(v){if(!v)return '';var p=v.split('-');if(p.length<3)return v;return (+p[2])+' '+MON[+p[1]-1]+' '+p[0]}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+var TYPES={
+  book:{n:'Book',f:['authors','title:Title of the book','publisher:Publisher','year:Year published'],ex:{a1f:'R. J.',a1l:'Palacio',title:'Wonder',publisher:'Alfred A. Knopf',year:'2012'}},
+  web:{n:'Web page',f:['authors','title:Title of the page','site:Name of the website','date:Date published or updated (leave blank if none)','url:Web address (URL)'],ex:{}},
+  db:{n:'Database article',f:['authors','title:Title of the article','container:Magazine, newspaper or journal','date:Date published','pages:Pages (if shown)','database:Name of the database','url:URL or DOI from the database'],ex:{}},
+  video:{n:'Online video',f:['authors','title:Title of the video','site:Website (for example YouTube)','uploader:Uploaded by (if not the author)','date:Date uploaded','url:Web address (URL)'],ex:{}},
+  image:{n:'Image',f:['authors','title:Title, or a short description','site:Website or collection','date:Date (if shown)','url:Web address (URL)'],ex:{}},
+  ai:{n:'AI tool',f:['prompt:Your prompt (what you typed)','tool:Name of the AI tool','version:Version (if shown)','company:Company that makes it','date:Date you used it','url:Web address of the tool'],ex:{}}};
+function builderMLA(){
+  var root=$('#myMLA');if(!root)return;
+  var typeBox=$('#myTypes'),form=$('#myFields'),out=$('#myCite'),intext=$('#myInText'),list=load('wc',[]),type=load('wctype','book'),vals={};
+  typeBox.innerHTML=Object.keys(TYPES).map(function(k){return '<button type="button" data-t="'+k+'" aria-pressed="false">'+TYPES[k].n+'</button>'}).join('');
+  function field(name,label){var t=name==='date'?'date':name==='year'?'text':'text',im=name==='year'?' inputmode="numeric" maxlength="4"':'';
+    return '<label class="my-field"><span>'+esc(label)+'</span><input class="my-in" type="'+t+'" data-f="'+name+'"'+im+(name==='url'?' inputmode="url"':'')+'></label>'}
+  function drawForm(){var T=TYPES[type],h='';
+    $$('button',typeBox).forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-t')===type?'true':'false')});
+    T.f.forEach(function(f){if(f==='authors'){h+='<div class="my-field"><span>Authors</span><div class="my-chips small" id="myAN" role="group" aria-label="How many authors?">'+['None','1','2','3 or more'].map(function(x,i){return '<button type="button" data-n="'+i+'" aria-pressed="false">'+x+'</button>'}).join('')+'</div></div><div class="my-2" id="myA1">'+field('a1f','First author: first name')+field('a1l','First author: last name')+'</div><div class="my-2" id="myA2">'+field('a2f','Second author: first name')+field('a2l','Second author: last name')+'</div>';return}
+      var p=f.split(':');h+=field(p[0],p[1])});
+    form.innerHTML=h;
+    $$('[data-f]',form).forEach(function(i){var k=i.getAttribute('data-f');if(vals[k]!=null)i.value=vals[k]});
+    setN(vals.n!=null?vals.n:1);render()}
+  function setN(n){vals.n=n;var an=$('#myAN');if(!an)return;$$('button',an).forEach(function(b){b.setAttribute('aria-pressed',+b.getAttribute('data-n')===n?'true':'false')});
+    $('#myA1').hidden=n===0;$('#myA2').hidden=n!==2}
+  function v(k){return (vals[k]||'').trim()}
+  function cleanUrl(u){return u.replace(/^https?:\/\//i,'').replace(/\/$/,'')}
+  function dot(s){return /[.?!]$/.test(s)?s:s+'.'}
+  function build(){
+    var parts=[],n=vals.n==null?1:vals.n,au='',ins='',T=type;
+    if(T!=='ai'&&n>0&&v('a1l')){
+      if(n===1)au=v('a1l')+(v('a1f')?', '+v('a1f'):'');
+      else if(n===2)au=v('a1l')+(v('a1f')?', '+v('a1f'):'')+', and '+(v('a2f')?v('a2f')+' ':'')+v('a2l');
+      else au=v('a1l')+(v('a1f')?', '+v('a1f'):'')+', et al';
+      parts.push(['pa',dot(au)]);
+      ins=n===2&&v('a2l')?v('a1l')+' and '+v('a2l'):n>=3?v('a1l')+' et al.':v('a1l');
+    }
+    var title=v('title'),d=mlaDate(v('date'));
+    function q(t){return '\u201c'+t.replace(/[.]$/,'')+'.\u201d'}
+    if(T==='book'){if(title)parts.push(['pt','<em>'+esc(dot(title))+'</em>',dot(title)]);
+      var pub=[v('publisher'),v('year')].filter(Boolean).join(', ');if(pub)parts.push(['pc',esc(dot(pub)),dot(pub)])}
+    else if(T==='web'||T==='video'||T==='image'){
+      if(title)parts.push(T==='image'?['pt','<em>'+esc(dot(title))+'</em>',dot(title)]:['pt',esc(q(title)),q(title)]);
+      var c=[];if(v('site'))c.push(['pc','<em>'+esc(v('site'))+'</em>',v('site')]);
+      if(T==='video'&&v('uploader'))c.push(['pc','uploaded by '+esc(v('uploader')),'uploaded by '+v('uploader')]);
+      if(d)c.push(['pd',esc(d),d]);if(v('url'))c.push(['pl',esc(cleanUrl(v('url'))),cleanUrl(v('url'))]);
+      c.forEach(function(x,i){x[1]+=i<c.length-1?',':'.';x[2]+=i<c.length-1?',':'.';parts.push(x)});
+      if(T==='web'&&!d&&v('url'))parts.push(['pd','Accessed '+esc(mlaDate(today()))+'.','Accessed '+mlaDate(today())+'.']);
+    }
+    else if(T==='db'){if(title)parts.push(['pt',esc(q(title)),q(title)]);
+      var c2=[];if(v('container'))c2.push(['pc','<em>'+esc(v('container'))+'</em>',v('container')]);if(d)c2.push(['pd',esc(d),d]);if(v('pages'))c2.push(['pc',(/[-\u2013]/.test(v('pages'))?'pp. ':'p. ')+esc(v('pages')),(/[-\u2013]/.test(v('pages'))?'pp. ':'p. ')+v('pages')]);
+      c2.forEach(function(x,i){x[1]+=i<c2.length-1?',':'.';x[2]+=i<c2.length-1?',':'.';parts.push(x)});
+      var c3=[];if(v('database'))c3.push(['pc','<em>'+esc(v('database'))+'</em>',v('database')]);if(v('url'))c3.push(['pl',esc(cleanUrl(v('url'))),cleanUrl(v('url'))]);
+      c3.forEach(function(x,i){x[1]+=i<c3.length-1?',':'.';x[2]+=i<c3.length-1?',':'.';parts.push(x)});
+    }
+    else if(T==='ai'){if(v('prompt'))parts.push(['pt',esc('\u201c'+v('prompt').replace(/[.?!]$/,'')+'\u201d prompt.'),'\u201c'+v('prompt').replace(/[.?!]$/,'')+'\u201d prompt.']);
+      var c4=[];if(v('tool'))c4.push(['pc','<em>'+esc(v('tool'))+'</em>',v('tool')]);if(v('version'))c4.push(['pc',esc(v('version')),v('version')]);if(v('company'))c4.push(['pc',esc(v('company')),v('company')]);if(d)c4.push(['pd',esc(d),d]);if(v('url'))c4.push(['pl',esc(cleanUrl(v('url'))),cleanUrl(v('url'))]);
+      c4.forEach(function(x,i){x[1]+=i<c4.length-1?',':'.';x[2]+=i<c4.length-1?',':'.';parts.push(x)});
+    }
+    parts=parts.map(function(p){return p.length===2?[p[0],esc(p[1]),p[1]]:p});
+    var html=parts.map(function(p){return '<span class="'+p[0]+'">'+p[1]+'</span>'}).join(' ');
+    var plain=parts.map(function(p){return p[2]}).join(' ');
+    var clean=parts.map(function(p){return p[1]}).join(' ');
+    if(!ins){var st=T==='ai'?(v('prompt')?'\u201c'+v('prompt').split(/\s+/).slice(0,4).join(' ')+'\u201d':''):title?(T==='book'||T==='image'?'<em>'+esc(title.split(/\s+/).slice(0,4).join(' '))+'</em>':'\u201c'+esc(title.split(/\s+/).slice(0,4).join(' '))+'\u201d'):'';ins=st}
+    else ins=esc(ins);
+    return {html:html,plain:plain,clean:clean,ins:ins,ok:parts.length>=2};
+  }
+  function render(){var b=build();
+    out.innerHTML=b.html||'<span class="my-empty">Fill in the boxes and your citation appears here.</span>';
+    intext.innerHTML=b.ins?'In your writing: <code>('+b.ins+(type==='book'||type==='db'?' 12':'')+')</code>'+(type==='book'||type==='db'?' <span class="my-progl">with the page number you used</span>':''):'';
+    $('#myCopyCite').disabled=!b.ok;$('#myAddCite').disabled=!b.ok}
+  typeBox.addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(!b)return;type=b.getAttribute('data-t');save('wctype',type);drawForm()});
+  form.addEventListener('input',function(e){var k=e.target.getAttribute('data-f');if(!k)return;vals[k]=e.target.value;render()});
+  form.addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(!b)return;setN(+b.getAttribute('data-n'));render()});
+  $('#myExample').addEventListener('click',function(){var ex=TYPES[type].ex;if(!ex||!Object.keys(ex).length){type='book';save('wctype',type);ex=TYPES.book.ex}vals={};Object.keys(ex).forEach(function(k){vals[k]=ex[k]});vals.n=ex.a1l?1:0;drawForm()});
+  $('#myClearCite').addEventListener('click',function(){vals={n:1};drawForm()});
+  $('#myCopyCite').addEventListener('click',function(){var b=build();copyText(b.plain.replace(/[\u201c\u201d]/g,'"'),this,b.clean)});
+  $('#myAddCite').addEventListener('click',function(){var b=build();list.push({h:b.clean,p:b.plain,t:TYPES[type].n,note:''});save('wc',list);renderList();
+    var btn=this;btn.textContent='Added';setTimeout(function(){btn.textContent='Add to my Works Cited'},1400);vals={n:1};drawForm()});
+  function sortKey(x){return x.p.replace(/^[\u201c"]/,'').toLowerCase()}
+  function renderList(){list.sort(function(a,b){return sortKey(a)<sortKey(b)?-1:1});
+    var ul=$('#myWC');ul.innerHTML=list.length?list.map(function(x,i){return '<li><div class="c">'+x.h+'<label class="n"><b>What I learned (my words):</b><input class="my-in" style="margin-top:6px" data-note="'+i+'" value="'+esc(x.note||'')+'" placeholder="One or two lines in your own words"></label></div><button class="my-x" type="button" data-del="'+i+'" aria-label="Remove this source">&times;</button></li>'}).join(''):'<li><span class="my-empty">Sources you add will appear here, in alphabetical order.</span></li>';
+    $('#myWCCount').textContent=list.length+(list.length===1?' source':' sources');
+    $$('#myWCTools button').forEach(function(b){b.disabled=!list.length})}
+  $('#myWC').addEventListener('click',function(e){var b=e.target.closest('[data-del]');if(!b)return;list.splice(+b.getAttribute('data-del'),1);save('wc',list);renderList()});
+  $('#myWC').addEventListener('input',function(e){var i=e.target.getAttribute('data-note');if(i==null)return;list[+i].note=e.target.value;save('wc',list)});
+  $('#myWCCopy').addEventListener('click',function(){copyText('Works Cited\n\n'+list.map(function(x){return x.p}).join('\n'),this,'<p style="text-align:center">Works Cited</p>'+list.map(function(x){return '<p style="padding-left:.5in;text-indent:-.5in">'+x.h+'</p>'}).join(''))});
+  $('#myWCDoc').addEventListener('click',function(){var html='<html><head><meta charset="utf-8"><title>Works Cited</title></head><body style="font-family:\'Times New Roman\',serif;font-size:12pt;line-height:2"><p style="text-align:center">Works Cited</p>'+list.map(function(x){return '<p style="margin:0;padding-left:.5in;text-indent:-.5in">'+x.h+'</p>'}).join('')+(list.some(function(x){return x.note})?'<br><p><b>My notes</b></p>'+list.filter(function(x){return x.note}).map(function(x){return '<p style="margin:0">'+x.h+'<br>'+esc(x.note)+'</p>'}).join(''):'')+'</body></html>';
+    download('Works Cited.doc',html,'application/msword')});
+  $('#myWCCsv').addEventListener('click',function(){var rows=[['Citation (MLA 9)','Type','What I learned']].concat(list.map(function(x){return [x.p,x.t,x.note||'']}));
+    download('my-sources.csv','\ufeff'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\r\n'),'text/csv')});
+  $('#myWCClear').addEventListener('click',function(){if(!confirm('Remove every source from your list?'))return;list=[];save('wc',list);renderList()});
+  if(!TYPES[type])type='book';vals={n:1};drawForm();renderList();
+}
+function citeQuiz(){quiz('myCiteQuiz',[
+  {q:'A sentence you copied word for word from a book.',c:['Cite it','No citation needed'],a:['Cite it'],f:'Put it in quotation marks and cite it, with the page number.'},
+  {q:'An idea from a website that you rewrote in your own words.',c:['Cite it','No citation needed'],a:['Cite it'],f:'New words, same idea. The idea still belongs to someone else.'},
+  {q:'\u201cHyderabad is the capital of Telangana.\u201d',c:['Cite it','No citation needed'],a:['No citation needed'],f:'This is common knowledge: most people know it and you can find it in many places. If you are not sure, cite it.'},
+  {q:'A percentage you found in a report.',c:['Cite it','No citation needed'],a:['Cite it'],f:'Numbers and statistics always need a source, so your reader can check them.'},
+  {q:'A diagram you found through an image search.',c:['Cite it','No citation needed'],a:['Cite it'],f:'Cite the website the diagram comes from, not the search engine.'},
+  {q:'A photo you took yourself on a class trip.',c:['Cite it','No citation needed'],a:['No citation needed'],f:'It is your own work. A caption such as \u201cPhoto by the author\u201d makes that clear.'},
+  {q:'A paragraph an AI tool wrote, which you used in your work (your teacher allowed AI).',c:['Cite it','No citation needed'],a:['Cite it'],f:'Say that you used the AI tool and how, and cite it. Use the AI tool type in the builder above.'},
+  {q:'Your own conclusion at the end of your essay.',c:['Cite it','No citation needed'],a:['No citation needed'],f:'Your own thinking does not need a citation. That is the part that makes your work yours.'}],
+  'When you are not sure, cite it. Giving credit never loses marks; leaving it out can.')}
+
+/* ======================= DATABASES ======================= */
+function matcher(){
+  var root=$('#myMatch');if(!root)return;
+  var rows=$$('#myDbTable tbody tr'),tip=$('#myMatchTip'),cur='';
+  var M={start:{r:['Britannica School','World Book Online'],t:'Start with an encyclopedia. Read one article to learn the key words, then search again with them.'},
+    global:{r:['Gale In Context: Middle School'],t:'Topic pages give an overview, news, images and different viewpoints in one place.'},
+    news:{r:['PressReader newsstand','Gale In Context: Middle School'],t:'For news, check the date first. Compare two newspapers on the same story.'},
+    articles:{r:['EBSCO Explora'],t:'Use the filters for reading level and date, and put exact phrases in quotation marks.'},
+    nature:{r:['National Geographic Kids','Britannica School'],t:'Great for animals, science and places. Check facts and numbers in a second source.'},
+    india:{r:['National Digital Library of India'],t:'Free and open, so it works anywhere. Search in English or in Indian languages.'}};
+  root.addEventListener('click',function(e){var b=e.target.closest('button[data-m]');if(!b)return;var k=b.getAttribute('data-m');cur=cur===k?'':k;
+    $$('button',root).forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-m')===cur?'true':'false')});
+    rows.forEach(function(r){var on=cur&&M[cur].r.indexOf(r.cells[0].textContent.trim())>=0;r.classList.toggle('my-hit',!!on);r.classList.toggle('my-dim',!!cur&&!on)});
+    tip.textContent=cur?'Try '+M[cur].r.join(' or ')+'. '+M[cur].t:'';
+  });
+}
+function toolQuiz(){quiz('myToolQuiz',[
+  {q:'You want to read this week\u2019s whole issue of Young World, page by page.',c:['PressReader newsstand','EBSCO Explora: title in quotation marks','EBSCO Explora: topic and filters'],a:['PressReader newsstand'],f:'The newsstand shows complete issues, just like the printed copy.'},
+  {q:'Your teacher gave you the exact title of one magazine article to read.',c:['PressReader newsstand','EBSCO Explora: title in quotation marks','EBSCO Explora: topic and filters'],a:['EBSCO Explora: title in quotation marks'],f:'Quotation marks tell the database to find those exact words together.'},
+  {q:'You need three magazine articles about plastic in the ocean, from the last two years.',c:['PressReader newsstand','EBSCO Explora: topic and filters','EBSCO Explora: title in quotation marks'],a:['EBSCO Explora: topic and filters'],f:'Search the topic, then use the date and source-type filters to narrow the list.'}],
+  'Same magazine, three jobs: the newsstand for whole issues, quotation marks for one known article, filters for a topic.')}
+function searchBuilder(){
+  var root=$('#mySearch');if(!root)return;
+  var a=$('#mySA'),b=$('#mySB'),syn=$('#mySSyn'),out=$('#mySOut'),why=$('#mySWhy');
+  function q(s){s=s.trim();return /\s/.test(s)?'"'+s+'"':s}
+  function gen(){var A=a.value.trim(),B=b.value.trim(),S=syn.value.split(',').map(function(x){return x.trim()}).filter(Boolean),w=[];
+    if(!A){out.textContent='Type your main idea to build a search.';why.innerHTML='';$('#mySCopy').disabled=true;return}
+    var first=S.length?'('+[q(A)].concat(S.map(q)).join(' OR ')+')':q(A);
+    var s=first+(B?' AND '+q(B):'');out.textContent=s;$('#mySCopy').disabled=false;
+    if(/\s/.test(A)||S.some(function(x){return /\s/.test(x)})||/\s/.test(B))w.push('<b>Quotation marks</b> keep words together as one phrase.');
+    if(S.length)w.push('<b>OR</b> finds any of your words with the same meaning, so you get more results.');
+    if(B)w.push('<b>AND</b> means both ideas must be there, so you get fewer, closer results.');
+    if(!S.length)w.push('Add another word that means the same as your main idea, to catch more results.');
+    why.innerHTML='<ul class="my-next">'+w.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
+  [a,b,syn].forEach(function(n){n.addEventListener('input',gen)});
+  $('#mySCopy').addEventListener('click',function(){copyText(out.textContent,this)});
+  $('#mySEx').addEventListener('click',function(){a.value='plastic waste';syn.value='plastic pollution, litter';b.value='ocean';gen()});
+  gen();
+}
+
+/* ======================= BORROWING ======================= */
+function ruleQuiz(){quiz('myRuleQuiz',[
+  {q:'How many items can you borrow at a time?',c:['1','2','5'],a:['2'],f:'Up to two items on your library card.'},
+  {q:'How long is the standard loan?',c:['3 days','7 days','A month'],a:['7 days'],f:'Seven days. Not finished? Renew it in My library account.'},
+  {q:'Someone else has the book you want. What do you do?',c:['Wait and hope','Place a hold','Borrow another copy from a friend'],a:['Place a hold'],f:'Place a hold and the library tells you when it is ready.'},
+  {q:'You lost a library book. What is the best first step?',c:['Say nothing','Tell a librarian straight away','Buy a different book'],a:['Tell a librarian straight away'],f:'The sooner you tell us, the easier it is to sort out.'},
+  {q:'We do not have the book you need. What can you ask about?',c:['An inter-school loan','Nothing can be done','Only eBooks'],a:['An inter-school loan'],f:'We may be able to borrow it from The Shri Ram Universal School. Ask a librarian.'}],
+  'You know how borrowing works. Head to the readers\u2019 club page to find your next read.')}
+
+/* ======================= READERS' CLUB ======================= */
+var MOODS={
+  laugh:{n:'Make me laugh',g:'Funny fiction and comics',b:['<i>Diary of a Wimpy Kid</i> by Jeff Kinney','<i>Swami and Friends</i> by R. K. Narayan','<i>New Kid</i> by Jerry Craft (graphic novel)']},
+  thrill:{n:'Keep me on the edge of my seat',g:'Mystery and adventure',b:['<i>Holes</i> by Louis Sachar','<i>The London Eye Mystery</i> by Siobhan Dowd','<i>Feluda</i> stories by Satyajit Ray']},
+  magic:{n:'Take me to another world',g:'Fantasy and science fiction',b:['<i>The Lightning Thief</i> by Rick Riordan','<i>The Wild Robot</i> by Peter Brown','<i>Amari and the Night Brothers</i> by B. B. Alston']},
+  feel:{n:'Make me feel something',g:'Realistic fiction',b:['<i>Wonder</i> by R. J. Palacio','<i>The Boy at the Back of the Class</i> by Onjali Q. Ra\u00faf','<i>The Blue Umbrella</i> by Ruskin Bond']},
+  real:{n:'Tell me a true story',g:'Biography, memoir and narrative non-fiction',b:['<i>I Am Malala</i> (Young Readers Edition) by Malala Yousafzai with Patricia McCormick','<i>El Deafo</i> by Cece Bell (graphic memoir)','<i>Wings of Fire</i> by A. P. J. Abdul Kalam with Arun Tiwari']}};
+var FORMAT={any:'',graphic:'Ask for the graphic-novel shelf: many of these stories come as comics too.',audio:'Try the audiobook: borrow it with your school login and listen on the way home.',short:'Short on time? Ask for short stories or a book under 200 pages.'};
+function nextRead(){
+  var root=$('#myNext');if(!root)return;
+  var mood='',fmt='any',out=$('#myNextOut');
+  $('#myMood').innerHTML=Object.keys(MOODS).map(function(k){return '<button type="button" data-mood="'+k+'" aria-pressed="false">'+esc(MOODS[k].n)+'</button>'}).join('');
+  root.addEventListener('click',function(e){var b=e.target.closest('[data-mood],[data-fmt]');if(!b)return;
+    if(b.hasAttribute('data-mood')){mood=b.getAttribute('data-mood');$$('[data-mood]',root).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})}
+    else{fmt=b.getAttribute('data-fmt');$$('[data-fmt]',root).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})}
+    draw()});
+  function draw(){if(!mood){out.innerHTML='';return}var m=MOODS[mood];
+    out.innerHTML='<div class="my-pick"><h4>Try: '+esc(m.g)+'</h4><p>Readers who pick this often enjoy books like these. Search the catalogue to see which are on the shelf, or ask us for something similar.</p><ul>'+m.b.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+(FORMAT[fmt]?'<p style="margin-top:8px">'+esc(FORMAT[fmt])+'</p>':'')+'<div class="my-row"><a class="my-btn sm" href="index.html#catalogue">Search the catalogue</a><a class="my-tool" href="#passport">Stamp it on your passport &rarr;</a></div></div>'}
+}
+var GENRES=[['\ud83d\udc09','Fantasy'],['\ud83d\udd75\ufe0f','Mystery'],['\ud83c\udfe0','Realistic fiction'],['\ud83c\udff0','Historical fiction'],['\ud83d\ude80','Science fiction'],['\ud83d\udcac','Graphic novel'],['\ud83e\uddd1','Biography or memoir'],['\ud83d\udd2c','Non-fiction'],['\u270d\ufe0f','Poetry or verse novel'],['\ud83c\udf0f','Home language or translated']];
+function passport(){
+  var root=$('#myPass');if(!root)return;
+  var st=load('pass',{});
+  function draw(){root.innerHTML=GENRES.map(function(g,i){var s=st[i];return '<button type="button" class="my-stamp" data-i="'+i+'" aria-pressed="'+(s?'true':'false')+'"><span class="ic" aria-hidden="true">'+g[0]+'</span><b>'+esc(g[1])+'</b><small>'+(s?esc(s.t||'Read'):'Tap when you finish one')+'</small></button>'}).join('');
+    var n=Object.keys(st).length;$('#myPassProg').style.width=(n/GENRES.length*100)+'%';
+    $('#myPassLbl').textContent=n+' of '+GENRES.length+' genres stamped'+(n>=GENRES.length?'. Passport complete: show it at the library desk.':n>=5?'. Halfway there.':'')}
+  root.addEventListener('click',function(e){var b=e.target.closest('.my-stamp');if(!b)return;var i=+b.getAttribute('data-i');
+    if(st[i]){if(confirm('Remove the stamp for '+GENRES[i][1]+'?'))delete st[i]}
+    else{var t=prompt('Which '+GENRES[i][1].toLowerCase()+' book did you finish? (You can leave it blank.)','');if(t===null)return;st[i]={t:t.trim().slice(0,80)}}
+    save('pass',st);draw();var nb=$('.my-stamp[data-i="'+i+'"]',root);if(nb&&!REDUCED){nb.classList.add('pop')}nb&&nb.focus({preventScroll:true})});
+  $('#myPassPrint').addEventListener('click',function(){printOnly(root.closest('section'))});
+  draw();
+}
+var TALK=['Which character would you most like to meet, and what would you ask them?','What surprised you most, and why?','If you could change one decision a character made, which would it be?','Who is telling the story? How would it change if someone else told it?','Which line or moment has stayed with you?','Would this book work as a film? What would be lost?','What does this book say about fairness?','Which place in the book could you picture best? What helped you see it?','Who would you give this book to, and why them?','What question would you ask the author?','Did the ending feel right? How would you have ended it?','What did a character learn, and did you learn it too?','Is this book about something bigger than its story? What?','Which part made you want to keep reading late at night?'];
+function talk(){
+  var out=$('#myTalk');if(!out)return;
+  var order=TALK.map(function(_,i){return i}),i=0;
+  function shuffle(){for(var j=order.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1)),t=order[j];order[j]=order[k];order[k]=t}}
+  shuffle();
+  function show(){out.textContent=TALK[order[i]];out.style.animation='none';void out.offsetWidth;out.style.animation='';$('#myTalkN').textContent='Question '+(i+1)+' of '+TALK.length}
+  $('#myTalkNext').addEventListener('click',function(){i=(i+1)%order.length;if(i===0)shuffle();show()});
+  show();
+}
+function reflect(){
+  var root=$('#myReflect');if(!root)return;
+  var st=load('reflect',{}),chips=$('#rfLink');
+  $$('[data-r]',root).forEach(function(n){var k=n.getAttribute('data-r');if(st[k])n.value=st[k];n.addEventListener(n.tagName==='SELECT'?'change':'input',function(){st[k]=n.value;save('reflect',st)})});
+  function drawLink(){$$('button',chips).forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===st.link?'true':'false')})}
+  chips.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.getAttribute('data-v');st.link=st.link===v?'':v;save('reflect',st);drawLink()});
+  $('#myReflectPrint').addEventListener('click',function(){printOnly(root.closest('section'))});
+  $('#myReflectClear').addEventListener('click',function(){if(!confirm('Start a new reflection? This clears the card.'))return;st={};save('reflect',st);$$('[data-r]',root).forEach(function(n){n.value=''});drawLink()});
+  drawLink();
+}
+
+/* ======================= MYP: framework, journey, learner profile ======================= */
+var FW=[
+  {id:'lp',n:'Learner profile',c:'#8C1D2F',s:'Ten qualities',d:'Ten qualities the IB hopes every learner grows into, such as inquirer, caring and reflective. They sit at the centre of everything you do in the MYP.',m:'Your teachers name an attribute in a unit, and you reflect on how you showed it.',l:'Every attribute has a reading or research challenge you can try in the library.',t:['#profile','Explore the ten attributes']},
+  {id:'atl',n:'Approaches to learning',c:'#3B5B92',s:'Five skill families',d:'The skills that help you learn how to learn: thinking, communication, social, self-management and research skills.',m:'Each unit picks a few skills to practise on purpose, and you get feedback on them.',l:'Research skills (finding, checking and citing information) are taught in library periods.',t:['middle-research.html#atl','Check your ATL skills']},
+  {id:'gc',n:'Global contexts',c:'#2E7D4F',s:'Six real-world settings',d:'Six contexts that connect what you learn to real life and to the world, such as fairness and development or scientific and technical innovation.',m:'Every unit is set in one global context, which shapes the questions you ask.',l:'The question builder turns a topic and a global context into questions worth researching.',t:['middle-research.html#questions','Build inquiry questions']},
+  {id:'con',n:'Key and related concepts',c:'#86621C',s:'Big ideas',d:'Sixteen key concepts, like change, identity and systems, link all subjects. Related concepts belong to one subject, like evidence in sciences or audience in arts.',m:'A unit\u2019s statement of inquiry joins a key concept, related concepts and a global context in one sentence.',l:'Concept words make strong search terms when you research a unit.',t:['middle-assessment.html#subjects','See concepts by subject']},
+  {id:'sg',n:'Eight subject groups',c:'#7A3B72',s:'A broad curriculum',d:'Language and literature, language acquisition, individuals and societies, sciences, mathematics, arts, physical and health education, and design.',m:'In MYP 1 to 3 you study all eight, and at least one unit a year joins two subjects together: an interdisciplinary unit.',l:'Ask for a resource list for any unit; teachers can request one too.',t:['middle-assessment.html#subjects','Explore the subject groups']},
+  {id:'as',n:'Criteria and command terms',c:'#1E3A31',s:'How you are assessed',d:'Each subject has four criteria, A to D. Each is marked from 0 to 8, and together they give a final grade from 1 to 7.',m:'Task sheets use command terms, like explain or evaluate, to show what a full answer looks like.',l:'Practise reading tasks with the command term decoder.',t:['middle-assessment.html','How assessment works']},
+  {id:'sa',n:'Service as action',c:'#2E7D4F',s:'Learning in action',d:'Taking action in your community that grows out of what you learn, and reflecting on what it taught you.',m:'You plan service with the five stages: investigate, prepare, act, reflect and demonstrate.',l:'Research the need first. The library helps you find out what is really going on.',t:['middle-service.html','Plan service as action']},
+  {id:'pp',n:'The Personal Project',c:'#8C1D2F',s:'MYP 5',d:'A project of your own choice in MYP 5 that brings together everything the MYP has taught you, especially your ATL skills.',m:'The habits you build now, like questions, notes and a process journal, are what the project needs.',l:'Senior Cove has a full Personal Project guide.',t:['middle-service.html#projects','See what is ahead']}];
+function framework(){
+  var root=$('#myFW');if(!root)return;
+  var btns=$('.my-fwb',root),pan=$('#myFWPanel'),cur=0;
+  btns.innerHTML=FW.map(function(f,i){return '<button type="button" role="tab" id="myFWT'+i+'" aria-controls="myFWPanel" aria-selected="false" style="--c:'+f.c+'"><b>'+esc(f.n)+'</b><small>'+esc(f.s)+'</small></button>'}).join('');
+  var bs=$$('button',btns);
+  function show(i){cur=i;var f=FW[i];bs.forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false');b.tabIndex=j===i?0:-1});
+    pan.setAttribute('aria-labelledby','myFWT'+i);pan.style.setProperty('--c',f.c);
+    pan.innerHTML='<h3>'+esc(f.n)+'</h3><p style="font-size:17px;margin:0 0 14px">'+esc(f.d)+'</p><div class="my-fw2"><div><h4>In your MYP classes</h4><p>'+esc(f.m)+'</p></div><div><h4>How the library helps</h4><p>'+esc(f.l)+'</p></div></div><div class="my-row"><a class="my-tool" href="'+f.t[0]+'">'+esc(f.t[1])+' &rarr;</a></div>';
+    pan.style.animation='none';void pan.offsetWidth;pan.style.animation=''}
+  btns.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(bs.indexOf(b))});
+  btns.addEventListener('keydown',function(e){var j=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')j=(cur+1)%FW.length;if(e.key==='ArrowLeft'||e.key==='ArrowUp')j=(cur+FW.length-1)%FW.length;if(j!==null){e.preventDefault();show(j);bs[j].focus()}});
+  show(0);
+}
+var YEARS=[
+  {y:'MYP 1',g:'Grade 6',w:'Middle Cove',f:'Getting started',p:['Learn how criteria A to D work and how a 1 to 7 grade is made.','Meet the command terms on every task sheet.','Start your first interdisciplinary unit.'],l:'Searching the catalogue, choosing a just-right book, writing your first MLA 9 citations.'},
+  {y:'MYP 2',g:'Grade 7',w:'Middle Cove',f:'Growing independence',p:['Write your own factual, conceptual and debatable questions.','Plan longer tasks and keep track of your own deadlines.','Take on service as action that you plan yourself.'],l:'Databases for your subjects, judging sources, notes in your own words.'},
+  {y:'MYP 3',g:'Grade 8',w:'Middle Cove',f:'Deeper inquiry',p:['Tackle debatable questions with evidence on more than one side.','Lead parts of group work and give useful feedback.','Keep a process journal as you work on longer projects.'],l:'Reading sideways, comparing sources, keeping a full Works Cited list.'},
+  {y:'MYP 4',g:'Grade 9',w:'Senior Cove',f:'Getting ready',p:['Use your ATL skills with less help from teachers.','Explore interests that could become your Personal Project.','Work with more demanding and scholarly sources.'],l:'Scholarly databases, data sources and the Senior Cove research guides.'},
+  {y:'MYP 5',g:'Grade 10',w:'Senior Cove',f:'Bringing it together',p:['Complete the Personal Project on a topic you choose.','Show everything the MYP has taught you in your final assessments.','Reflect on your growth as an IB learner.'],l:'The Personal Project guide and one-to-one research help.'}];
+function journey(){
+  var root=$('#myYears');if(!root)return;
+  var tabs=$('.my-years',root),pan=$('#myYearPanel'),cur=0;
+  tabs.innerHTML=YEARS.map(function(y,i){return '<button type="button" role="tab" id="myYT'+i+'" aria-controls="myYearPanel" aria-selected="false"><b>'+y.y+'</b><small>'+y.g+'</small></button>'}).join('');
+  var bs=$$('button',tabs);
+  function show(i){cur=i;var y=YEARS[i];bs.forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false');b.tabIndex=j===i?0:-1;b.classList.toggle('past',j<i)});
+    pan.setAttribute('aria-labelledby','myYT'+i);
+    pan.innerHTML='<p class="my-progl" style="margin:0 0 4px">'+esc(y.g)+' &middot; '+esc(y.w)+'</p><h3>'+esc(y.y)+': '+esc(y.f)+'</h3><ul class="my-yl">'+y.p.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul><p style="margin:12px 0 0"><b>Library skills this year:</b> '+esc(y.l)+'</p>'+
+      (y.w==='Senior Cove'?'<div class="my-row"><a class="my-tool" href="senior.html">Go to Senior Cove &rarr;</a></div>':'');
+    pan.style.animation='none';void pan.offsetWidth;pan.style.animation=''}
+  tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(bs.indexOf(b))});
+  tabs.addEventListener('keydown',function(e){var j=null;if(e.key==='ArrowRight')j=(cur+1)%5;if(e.key==='ArrowLeft')j=(cur+4)%5;if(j!==null){e.preventDefault();show(j);bs[j].focus()}});
+  var start=load('year',0);show(start>=0&&start<5?start:0);
+  tabs.addEventListener('click',function(){save('year',cur)});
+}
+var LP=[
+  ['Inquirer','You are curious, ask questions and find things out for yourself.','You turn a unit\u2019s big idea into your own questions.','Bring one question from class to the library and find two sources that help answer it.'],
+  ['Knowledgeable','You explore ideas across subjects and care about local and global issues.','You connect what you learn in one subject to another.','Read one non-fiction book or article outside your favourite subject.'],
+  ['Thinker','You think carefully and creatively to solve problems and make fair choices.','You analyse and evaluate, not just describe.','Find two sources that disagree. Decide which is stronger, and why.'],
+  ['Communicator','You share ideas clearly, in more than one language and in more than one way, and you listen well.','You present your learning to a real audience.','Read a book in your home language or a translation, and tell someone about it.'],
+  ['Principled','You act honestly and fairly, and take responsibility for what you do.','You give credit for every idea that is not your own.','Cite every source in your next task in MLA 9.'],
+  ['Open-minded','You value your own culture and listen to other people\u2019s views and traditions.','You look for perspectives different from yours.','Read a story set in a country you have never visited.'],
+  ['Caring','You show kindness and act to make a difference for others.','You take part in service as action.','Find out about a need in your community and plan one helpful action.'],
+  ['Risk-taker','You try new things with courage and think them through.','You try a new approach when the first one does not work.','Read a genre you have never tried, and stamp your genre passport.'],
+  ['Balanced','You look after your mind, body and feelings, and make time for rest.','You plan your time so that work and rest both fit.','Plan your homework and reading time for one week, and stick to it.'],
+  ['Reflective','You think about your learning: what went well and what to do next.','You reflect after every task and set a goal.','Fill in a Reflect on a book card for the last book you finished.']];
+function lprofile(){
+  var root=$('#myLP');if(!root)return;
+  var grid=$('.my-lp',root),pan=$('#myLPPanel'),st=load('lp',{}),cur=-1;
+  function draw(){grid.innerHTML=LP.map(function(a,i){return '<button type="button" aria-pressed="'+(i===cur?'true':'false')+'" data-i="'+i+'">'+esc(a[0])+(st[i]?'<span class="tick" aria-label="challenge done">\u2713</span>':'')+'</button>'}).join('');
+    var n=Object.keys(st).length;$('#myLPLbl').textContent=n+' of 10 challenges done'}
+  function show(i){cur=i;var a=LP[i];draw();
+    pan.innerHTML='<h3>'+esc(a[0])+'</h3><p style="font-size:17px;margin:0 0 12px">'+esc(a[1])+'</p><div class="my-fw2"><div><h4>In the MYP</h4><p>'+esc(a[2])+'</p></div><div><h4>Library challenge</h4><p>'+esc(a[3])+'</p></div></div><label class="my-ticks" style="display:block;margin-top:14px"><span style="display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:var(--paper);padding:12px 14px;cursor:pointer;min-height:48px"><input type="checkbox" id="myLPDone"'+(st[i]?' checked':'')+' style="width:20px;height:20px;margin-top:2px;accent-color:var(--forest)"><span>I did this challenge</span></span></label>';
+    pan.hidden=false;pan.style.animation='none';void pan.offsetWidth;pan.style.animation='';
+    $('#myLPDone').addEventListener('change',function(){if(this.checked)st[i]=1;else delete st[i];save('lp',st);draw()})}
+  grid.addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(b)show(+b.getAttribute('data-i'))});
+  draw();pan.hidden=true;
+}
+
+/* ======================= assessment ======================= */
+var SUBJ=[
+  {n:'Language and literature',w:'Read, write, speak and create texts, and study how writers make meaning.',k:['Communication','Connections','Creativity','Perspective'],r:['character','context','purpose','theme'],l:'Fiction, poetry and drama on the shelves; reviews and author interviews in the databases.'},
+  {n:'Language acquisition',w:'Learn another language by listening, reading, speaking and writing in real situations.',k:['Communication','Connections','Creativity','Culture'],r:['audience','context','message','purpose'],l:'Readers, picture books and magazines in Hindi, Telugu and other languages.'},
+  {n:'Individuals and societies',w:'Study people, places and societies: history, geography, economics and how they connect.',k:['Change','Global interactions','Systems','Time, place and space'],r:['causality','equity','power','sustainability'],l:'Gale In Context: Middle School for viewpoints; Britannica School for background; newspapers for current events.'},
+  {n:'Sciences',w:'Investigate the natural world through questions, experiments and evidence.',k:['Change','Relationships','Systems'],r:['energy','evidence','models','patterns'],l:'National Geographic Kids and Britannica School; EBSCO Explora for science magazines.'},
+  {n:'Mathematics',w:'Find patterns, solve problems and explain your reasoning.',k:['Form','Logic','Relationships'],r:['justification','measurement','pattern','representation'],l:'Puzzle and maths-story books; real data from Our World in Data for investigations.'},
+  {n:'Arts',w:'Create and respond to visual art, music, drama or dance, and develop your own style.',k:['Aesthetics','Change','Communication','Identity'],r:['audience','expression','interpretation','style'],l:'Art and music books, artist biographies and image collections in Britannica School.'},
+  {n:'Physical and health education',w:'Build fitness, skills and healthy choices, and reflect on your performance.',k:['Change','Communication','Relationships'],r:['balance','choice','movement','refinement'],l:'Sports biographies and health books; trusted health sites checked with the source questions.'},
+  {n:'Design',w:'Solve real problems by researching, designing, making and testing solutions.',k:['Communication','Communities','Development','Systems'],r:['ergonomics','function','innovation','sustainability'],l:'The makerspace shelf, how-it-works books and product research in the databases.'}];
+function subjects(){
+  var root=$('#mySubj');if(!root)return;
+  var tabs=$('.my-chips',root),pan=$('#mySubjPanel'),cur=0;
+  tabs.innerHTML=SUBJ.map(function(s,i){return '<button type="button" aria-pressed="false" data-i="'+i+'">'+esc(s.n)+'</button>'}).join('');
+  function show(i){cur=i;var s=SUBJ[i];$$('button',tabs).forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});
+    pan.innerHTML='<h3>'+esc(s.n)+'</h3><p style="font-size:17px;margin:0 0 14px">'+esc(s.w)+'</p><div class="my-fw2"><div><h4>Key concepts you will often meet</h4><p>'+s.k.map(esc).join(', ')+'</p></div><div><h4>Examples of related concepts</h4><p>'+s.r.map(esc).join(', ')+'</p></div></div><p style="margin:14px 0 0"><b>In the library:</b> '+esc(s.l)+'</p><p class="my-hint" style="margin:10px 0 0">Criteria A to D for this subject are in the TSRA MYP Criteria Guide: <span class="my-tba">Link to be added</span></p>';
+    pan.style.animation='none';void pan.offsetWidth;pan.style.animation=''}
+  tabs.addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(b)show(+b.getAttribute('data-i'))});
+  show(0);
+}
+var BOUND=[[1,5,1],[6,9,2],[10,14,3],[15,18,4],[19,23,5],[24,27,6],[28,32,7]];
+function gradeCalc(){
+  var root=$('#myGrade');if(!root)return;
+  var ins=$$('input[type=range]',root);
+  function upd(){var t=0;ins.forEach(function(r){t+=+r.value;$('output[for="'+r.id+'"]',root).textContent=r.value});
+    var g=0;BOUND.forEach(function(b){if(t>=b[0]&&t<=b[1])g=b[2]});
+    $('#myGTotal').textContent=t;$('#myGGrade').textContent=g||'\u2013';
+    var next=BOUND.filter(function(b){return b[0]>t})[0];
+    $('#myGNext').textContent=t===0?'Move the sliders to see how levels add up.':next?'You are '+(next[0]-t)+(next[0]-t===1?' level':' levels')+' away from a '+next[2]+'.':'This is the top grade.'}
+  ins.forEach(function(r){r.addEventListener('input',upd)});upd();
+}
+var DEC={analyse:'Break it into parts and show how they work together or what they mean.',annotate:'Add short notes to a picture, diagram or text.',calculate:'Work out a number, showing your working.',classify:'Sort things into groups and say why.',comment:'Give a judgement based on what you have read or seen.',compare:'Show what two or more things have in common, referring to each one.',construct:'Draw or make something, such as a graph or an argument, in a set way.',contrast:'Show how two or more things are different, referring to each one.',create:'Make something new from your own ideas.',deduce:'Reach a conclusion from the information given.',define:'Give the exact meaning of a word or idea.',demonstrate:'Show clearly, with examples or evidence.',describe:'Say in detail what something is like or what happens.',design:'Plan a solution, with drawings or steps.',develop:'Build an idea up in more detail.',discuss:'Look at different sides, with evidence, and reach a conclusion.',document:'Record your process or sources carefully.',estimate:'Give a sensible approximate value.',evaluate:'Weigh up strengths and weaknesses, then make a judgement.',examine:'Look at it closely to find out what is important.',explain:'Say how or why, with reasons or causes.',explore:'Look into it openly to find out more.',formulate:'Put an idea, question or hypothesis into words clearly.',identify:'Pick out and name something.',interpret:'Explain what something means, using evidence.',investigate:'Find out the facts carefully and in a planned way.',justify:'Give reasons or evidence to support your answer or choice.',list:'Give a set of short answers, with no explanation.',measure:'Find a value using a tool or instrument.',organize:'Put ideas or information in a clear order.',outline:'Give the main points in brief.',plan:'Set out the steps you will take.',predict:'Say what you think will happen, and why.',present:'Show your work to an audience in a clear form.',prove:'Show with logic or evidence that something is true.',reflect:'Think back on what you did and what you learned.',select:'Choose from what is given.',show:'Make the steps or evidence clear.',sketch:'Draw roughly to show the main features.',solve:'Work out an answer to a problem.',state:'Give a short answer or a fact, with no explanation.',suggest:'Put forward a possible answer or idea.',summarize:'Give the main ideas in a short form.',synthesize:'Combine ideas to make something new.'};
+function decoder(){
+  var root=$('#myDecode');if(!root)return;
+  var ta=$('#myDecIn'),out=$('#myDecOut');
+  function run(){var t=ta.value,l=t.toLowerCase(),found=[];
+    Object.keys(DEC).forEach(function(k){var re=new RegExp('\\b'+(k==='analyse'?'analy[sz]e':k==='organize'?'organi[sz]e':k==='summarize'?'summari[sz]e':k==='synthesize'?'syntheti?[sz]e':k)+'\\b','i');var m=re.exec(t);if(m)found.push([m.index,k])});
+    found.sort(function(a,b){return a[0]-b[0]});
+    if(!t.trim()){out.innerHTML='<p class="my-empty">Paste or type a task to see its command terms.</p>';return}
+    if(!found.length){out.innerHTML='<p>No command term found. Look for the verb that tells you what to do, and ask your teacher if it is unclear.</p>';return}
+    var marked=esc(t).replace(new RegExp('\\b('+found.map(function(f){return f[1]==='analyse'?'analy[sz]e':f[1]==='organize'?'organi[sz]e':f[1]==='summarize'?'summari[sz]e':f[1]==='synthesize'?'syntheti?[sz]e':f[1]}).join('|')+')\\b','gi'),'<mark>$1</mark>');
+    out.innerHTML='<div class="my-dec">'+marked+'</div><ul class="my-list">'+found.map(function(f){return '<li style="--c:var(--forest)"><b>'+esc(f[1])+'</b><span>'+esc(DEC[f[1]])+'</span></li>'}).join('')+'</ul>'+(found.length>1?'<p class="my-hint" style="margin:10px 0 0">This task has more than one command term. Make sure your answer does each one, in order.</p>':'')}
+  ta.addEventListener('input',run);
+  $('#myDecEx').addEventListener('click',function(){ta.value='Describe how plastic waste reaches the ocean, then evaluate two solutions and justify which one your school should try.';run()});
+  run();
+}
+
+/* ======================= service as action ======================= */
+var SAO=[['Strengths and growth','I became more aware of what I am good at and what I can improve.'],['New challenges','I took on a challenge that helped me build new skills.'],['Planning','I discussed, evaluated and planned an activity that I started myself.'],['Perseverance','I kept going, even when it was hard.'],['Working together','I worked well with other people.'],['Thinking globally','I connected with people, languages or cultures beyond my own, or with a global issue.'],['Ethics','I thought about whether my actions were right and fair.']];
+var IPARD=[['Investigate','What is the need? Who is affected? What is already being done?','Research the need: talk to the people involved and find two reliable sources.'],['Prepare','What will you do, with whom, and by when? What could go wrong?','Plan your action, roles, resources and timeline.'],['Act','Carry out your plan. What happened?','Take action and record what you do.'],['Reflect','What did you learn about the need, about others and about yourself?','Reflect on your action and choose the learning outcomes you showed.'],['Demonstrate','How will you share what you did and learned?','Show your action and learning to an audience.']];
+function service(){
+  var root=$('#mySAct');if(!root)return;
+  var st=load('sa',{plan:{},o:{}}),tabs=$('.my-years',root),pan=$('#mySAPanel'),cur=0;
+  tabs.innerHTML=IPARD.map(function(s,i){return '<button type="button" role="tab" id="mySAT'+i+'" aria-controls="mySAPanel" aria-selected="false"><b>'+(i+1)+'. '+s[0]+'</b><small></small></button>'}).join('');
+  var bs=$$('button',tabs);
+  function marks(){bs.forEach(function(b,i){$('small',b).textContent=(st.plan[i]||'').trim()?'Notes added':'Not started'})}
+  function show(i){cur=i;var s=IPARD[i];bs.forEach(function(b,j){b.setAttribute('aria-selected',j===i?'true':'false');b.tabIndex=j===i?0:-1});
+    pan.setAttribute('aria-labelledby','mySAT'+i);
+    pan.innerHTML='<h3>'+esc(s[0])+'</h3><p class="my-hint" style="margin:0 0 10px">'+esc(s[2])+'</p><label class="my-field"><span>'+esc(s[1])+'</span><textarea class="my-ta" id="mySANote" style="min-height:110px">'+esc(st.plan[i]||'')+'</textarea></label><div class="my-row" style="margin-top:0">'+(i>0?'<button type="button" class="my-btn sm ghost" data-go="'+(i-1)+'">Back</button>':'')+(i<4?'<button type="button" class="my-btn sm" data-go="'+(i+1)+'">Next: '+esc(IPARD[i+1][0])+'</button>':'')+'</div>';
+    $('#mySANote').addEventListener('input',function(){st.plan[i]=this.value;save('sa',st);marks()});
+    pan.style.animation='none';void pan.offsetWidth;pan.style.animation=''}
+  tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(bs.indexOf(b))});
+  pan.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){show(+b.getAttribute('data-go'));bs[cur].focus({preventScroll:true})}});
+  var nm=$('#mySAName');nm.value=st.name||'';nm.addEventListener('input',function(){st.name=nm.value;save('sa',st)});
+  var ob=$('#mySAOut');ob.innerHTML=SAO.map(function(o,i){return '<li><label><input type="checkbox" data-o="'+i+'"'+(st.o[i]?' checked':'')+'><span><b>'+esc(o[0])+':</b> '+esc(o[1])+'</span></label></li>'}).join('');
+  function oc(){var n=Object.keys(st.o).length;$('#mySAOLbl').textContent=n+' of 7 learning outcomes ticked'}
+  ob.addEventListener('change',function(e){var k=e.target.getAttribute('data-o');if(k==null)return;if(e.target.checked)st.o[k]=1;else delete st.o[k];save('sa',st);oc()});
+  $('#mySAPrint').addEventListener('click',function(){var w=$('#mySAPrintOut');w.innerHTML='<h3>Service as action plan'+(st.name?': '+esc(st.name):'')+'</h3>'+IPARD.map(function(s,i){return '<p><b>'+esc(s[0])+'</b><br>'+esc(st.plan[i]||'')+'</p>'}).join('')+'<p><b>Learning outcomes I showed</b><br>'+SAO.filter(function(_,i){return st.o[i]}).map(function(o){return esc(o[0])}).join(', ')+'</p>';printOnly(root.closest('section'))});
+  $('#mySAClear').addEventListener('click',function(){if(!confirm('Start a new service plan? This clears your notes and ticks.'))return;st={plan:{},o:{}};save('sa',st);nm.value='';$$('input',ob).forEach(function(x){x.checked=false});show(0);marks();oc()});
+  show(0);marks();oc();
+}
+function relSuggest(){
+  var sel=$('#mySubjSel'),box=$('#myRelChips'),rel=$('#myRel');if(!sel||!box||!rel)return;
+  sel.innerHTML='<option value="">Pick a subject for ideas</option>'+SUBJ.map(function(s,i){return '<option value="'+i+'">'+esc(s.n)+'</option>'}).join('');
+  sel.addEventListener('change',function(){var s=SUBJ[+sel.value];box.innerHTML=sel.value===''?'':s.r.map(function(r){return '<button type="button" aria-pressed="false" data-rel="'+esc(r)+'">'+esc(r)+'</button>'}).join('')});
+  box.addEventListener('click',function(e){var b=e.target.closest('[data-rel]');if(!b)return;rel.value=b.getAttribute('data-rel');rel.dispatchEvent(new Event('input',{bubbles:true}));$$('button',box).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})});
+}
+
+/* ===== start ===== */
+function start(){
+  [liveStatus,steppers,framework,journey,lprofile,subjects,gradeCalc,decoder,service,relSuggest,finder,ladder,rise,builder,terms,skills,detective,sourceCheck,builderMLA,citeQuiz,matcher,toolQuiz,searchBuilder,ruleQuiz,nextRead,passport,talk,reflect,subnav,reveal].forEach(function(f){try{f()}catch(e){if(window.console)console.error(e)}});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
 </script>
 <!-- visitor-box:start -->
 <style>
