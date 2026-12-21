@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflective project guide · Research Hub · Learners Cove · The Shri Ram Academy</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="description" content="The CP reflective project at TSRA, level by level: requirements and criteria, a Business Management dilemma bank, question frames, a stakeholder source planner, the TSRA calendar and supervisor guidance.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --ink:#17231D;--forest:#1E3A31;--forest-deep:#132720;--maroon:#8C1D2F;--maroon-dark:#6B1523;
+  --gold:#C6A15B;--paper:#FBFAF7;--paper-2:#F2EFE8;--line:#DCD6C9;--muted:#5C6660;--white:#fff;
+  --bronze:#7A5A1E;--bronze-dark:#5E4515;
+  --c-found:#C6A15B;--c-res:#1E3A31;--c-myp:#7A5A1E;--c-dp:#8C1D2F;--c-cp:#2B5866;
+  --display:'Fraunces',Georgia,serif;--body:'Karla',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;
+  --wrap:1180px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+html:has(.sc-home){scroll-behavior:smooth}
+.sc-wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
+.sc-shell a{color:inherit;text-decoration:none}
+.sc-shell a:focus-visible,.sc-shell button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sc-shell h1,.sc-shell h2,.sc-shell h3,.sc-shell h4{font-family:var(--display);font-weight:600;line-height:1.15;margin:0}
+.sc-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--maroon);margin:0 0 10px}
+.sc-eyebrow.on-dark{color:var(--gold)}
+.sc-skip{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--forest-deep);padding:10px 16px;z-index:100;font-weight:700}
+.sc-skip:focus{left:10px;top:10px}
+
+/* utility bar */
+.sc-util{background:var(--forest-deep);color:#D8E0DA;font-size:12.5px}
+.sc-util .sc-wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;min-height:38px;padding-top:6px;padding-bottom:6px}
+.sc-util-links{display:flex;flex-wrap:wrap;gap:16px;font-family:var(--mono);letter-spacing:.04em}
+.sc-util-links a:hover,.sc-util-links a.cur{color:var(--gold)}
+.sc-util-links a.cur{font-weight:700}
+
+/* masthead */
+.sc-mast{background:var(--white);border-bottom:1px solid var(--line)}
+.sc-mast .sc-wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:26px;padding-bottom:26px}
+.sc-brand{display:flex;align-items:center;gap:20px}
+.sc-logo{height:86px;width:auto;flex:none;display:block}
+.sc-rule{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
+.sc-brand h1{font-size:clamp(26px,3vw,34px);letter-spacing:-.015em}
+.sc-brand h1 span{font-weight:400;font-size:.72em;color:var(--muted)}
+.sc-sub{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.sc-badges{display:flex;gap:10px;align-items:center}
+.sc-badge{border:1px solid var(--line);padding:7px 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.sc-badge strong{color:var(--maroon);font-weight:600}
+.sc-badge.solid{background:var(--bronze);border-color:var(--bronze);color:#fff}.sc-badge.solid strong{color:#fff}
+@media(max-width:520px){.sc-logo{height:48px}}
+
+/* wing nav */
+.sc-nav{background:var(--bronze);position:relative;z-index:60}
+.sc-nav.sticky{position:sticky;top:0}
+.sc-nav .sc-wrap{display:flex;align-items:center;justify-content:space-between}
+.sc-menu{display:flex;list-style:none;margin:0;padding:0}
+.sc-menu>li{position:relative}
+.sc-menu>li>a,.sc-menu>li>button{display:block;padding:14px 16px;color:#fff;font-weight:600;font-size:14px;letter-spacing:.02em;background:none;border:0;font-family:var(--body);cursor:pointer;line-height:1.6}
+.sc-menu>li:hover>a,.sc-menu>li:hover>button,.sc-menu>li.open>a,.sc-menu>li.open>button{background:rgba(0,0,0,.22)}
+.sc-menu>li.cur>a,.sc-menu>li.cur>button{box-shadow:inset 0 -3px 0 var(--gold)}
+.sc-menu .new{font-family:var(--mono);font-size:9px;letter-spacing:.12em;background:var(--gold);color:var(--forest-deep);padding:1px 5px;margin-left:6px;vertical-align:2px}
+.sc-drop{position:absolute;left:0;top:100%;min-width:290px;background:var(--white);border:1px solid var(--line);border-top:3px solid var(--gold);box-shadow:0 18px 40px rgba(19,39,32,.16);padding:8px 0;display:none;z-index:5}
+.sc-menu>li:hover .sc-drop,.sc-menu>li.open .sc-drop{display:block}
+.sc-grp{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);padding:11px 18px 5px;border-top:1px solid var(--paper-2)}
+.sc-grp:first-child{border-top:0}
+.sc-drop a{display:block;padding:7px 18px;font-size:14px;color:var(--ink)}
+.sc-drop a small{display:block;font-size:12px;color:var(--muted);line-height:1.35}
+.sc-drop a:hover{background:var(--paper-2);color:var(--maroon)}
+.sc-navcta{color:#fff;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,.45);padding:8px 14px}
+.sc-navcta:hover{background:var(--gold);border-color:var(--gold);color:var(--forest-deep)}
+.sc-burger{display:none;background:none;border:0;color:#fff;padding:14px 16px;font-size:18px;cursor:pointer;font-family:var(--body);font-weight:600}
+
+/* page hero */
+.sc-hero{background:linear-gradient(90deg,rgba(19,39,32,.95) 0%,rgba(19,39,32,.85) 45%,rgba(19,39,32,.62) 100%),url(landing.jpg) center 8%/cover no-repeat,var(--forest);color:#EDF1EE;position:relative;overflow:hidden;border-bottom:6px solid var(--bronze)}
+.sc-hero::after{content:"";position:absolute;inset:0;background:none;pointer-events:none}
+.sc-hero>.sc-wrap{position:relative;z-index:2;padding-top:40px;padding-bottom:44px}
+.sc-crumbs{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#93A69C;margin-bottom:20px}
+.sc-crumbs a:hover{color:var(--gold)}
+.sc-crumbs span{margin:0 8px;opacity:.6}
+.sc-hero h2{font-size:clamp(32px,4.4vw,50px);letter-spacing:-.02em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.sc-hero h2 em{font-style:italic;color:var(--gold)}
+.sc-lede{color:#C3D0C9;max-width:62ch;margin:16px 0 0;font-size:16.5px}
+.sc-hero--app>.sc-wrap{padding-bottom:30px}
+@media(max-width:960px){.sc-hero{background:linear-gradient(rgba(19,39,32,.88),rgba(19,39,32,.88)),url(landing.jpg) center/cover no-repeat,var(--forest)}}
+
+/* continuum stepper (on every guide page) */
+.sc-cont{margin-top:28px}
+.sc-cont .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#93A69C;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sc-cont .lbl a{color:var(--gold);border-bottom:1px solid rgba(198,161,91,.5)}
+.sc-cont ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr 2.1fr;gap:10px;position:relative}
+.sc-cont li{position:relative}
+.sc-cont .fork{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
+.sc-cont .or{align-self:center;font-family:var(--display);font-style:italic;color:var(--gold);font-size:15px}
+.sc-node{position:relative;display:flex;flex-direction:column;height:100%;padding:12px 14px 12px 16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-left:4px solid var(--c,var(--gold));transition:background .18s,transform .18s}
+.sc-node:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.sc-node .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#AFC0B7}
+.sc-node b{font-family:var(--display);font-weight:600;font-size:17px;color:#fff;line-height:1.2;margin:3px 0 2px}
+.sc-node small{font-size:12.5px;color:#B9C7BF;line-height:1.35}
+.sc-node.on{background:#FBFAF7;border-color:#FBFAF7;border-left-color:var(--c,var(--gold))}
+.sc-node.on .n{color:var(--maroon)}.sc-node.on b{color:var(--ink)}.sc-node.on small{color:var(--muted)}
+.sc-node.on::after{content:"You are here";position:absolute;right:10px;top:-9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;background:var(--gold);color:var(--forest-deep);padding:2px 7px}
+.sc-cont li:not(.fork)::before{content:"";position:absolute;right:-10px;top:50%;width:10px;height:2px;background:rgba(198,161,91,.6)}
+@media(max-width:860px){.sc-cont ol{grid-template-columns:1fr 1fr}.sc-cont .fork{grid-column:1/-1}.sc-cont li:not(.fork)::before{display:none}}
+@media(max-width:520px){.sc-node small{display:none}.sc-node{padding:9px 12px}.sc-cont ol{grid-template-columns:1fr}.sc-cont .fork{grid-template-columns:1fr}.sc-cont .or{text-align:center}}
+
+/* the embedded guide */
+.sc-app{position:relative;isolation:isolate}
+
+/* next step band */
+.sc-next{background:var(--paper-2);border-top:1px solid var(--line);padding:46px 0}
+.sc-next h2{font-size:26px;margin-bottom:6px}
+.sc-next p.s{margin:0 0 22px;color:var(--muted);max-width:66ch}
+.sc-nextgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sc-nx{display:flex;flex-direction:column;gap:6px;background:var(--white);border:1px solid var(--line);border-top:4px solid var(--c,var(--gold));padding:20px 22px;transition:transform .18s,box-shadow .18s}
+.sc-nx:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(23,35,29,.10)}
+.sc-nx .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--maroon))}
+.sc-nx b{font-family:var(--display);font-size:19px;font-weight:600}
+.sc-nx span.d{font-size:14.5px;color:var(--muted)}
+.sc-nx .go{margin-top:auto;padding-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon)}
+@media(max-width:860px){.sc-nextgrid{grid-template-columns:1fr}}
+
+/* other wings + footer */
+.sc-other{background:var(--paper-2);border-top:1px solid var(--line);padding:26px 0}
+.sc-other .sc-wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch}
+.sc-other .lbl{flex:1 0 100%;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.sc-other a{flex:1 1 200px;background:var(--white);border:1px solid var(--line);border-left:5px solid var(--c,var(--maroon));padding:14px 18px;display:block;transition:transform .18s,box-shadow .18s}
+.sc-other a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(23,35,29,.10)}
+.sc-other b{display:block;font-family:var(--display);font-size:18px;color:var(--ink)}
+.sc-other span{font-size:13px;color:var(--muted)}
+.sc-foot{background:var(--forest-deep);color:#B9C7BF;padding:56px 0 0}
+.sc-foot .cols{display:grid;grid-template-columns:1.5fr 1fr 1.1fr;gap:40px}
+.sc-foot h3{color:#fff;font-size:19px;margin-bottom:14px}
+.sc-foot p{font-size:14.5px}
+.sc-foot ul{list-style:none;margin:0;padding:0}
+.sc-foot li{padding:6px 0;font-size:14.5px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sc-foot a:hover{color:var(--gold)}
+.sc-foot address{font-style:normal;font-size:14.5px;line-height:1.8}
+.sc-legal{margin-top:44px;border-top:1px solid rgba(255,255,255,.12);padding:18px 0;font-family:var(--mono);font-size:11px;letter-spacing:.06em;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#7E9188}
+
+/* ---------- home page ---------- */
+.sc-home-hero .sc-wrap{display:grid;grid-template-columns:1fr 470px;gap:44px;align-items:center;padding-top:56px;padding-bottom:60px}
+.sc-hstats{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap}
+.sc-hstats div{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#93A69C}
+.sc-hstats b{display:block;font-family:var(--display);font-size:24px;letter-spacing:0;color:#fff;text-transform:none;margin-top:2px;font-weight:600}
+.sc-start{background:var(--white);color:var(--ink);border-top:6px solid var(--gold);box-shadow:0 28px 60px rgba(0,0,0,.28)}
+.sc-start h3{font-size:20px;padding:20px 24px 4px}
+.sc-start>p{margin:0;padding:0 24px 14px;color:var(--muted);font-size:14px}
+.sc-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sc-tabs button{background:var(--paper-2);border:0;border-right:1px solid var(--line);padding:12px 6px;font-family:var(--body);font-weight:700;font-size:13px;color:var(--muted);cursor:pointer;line-height:1.25}
+.sc-tabs button small{display:block;font-family:var(--mono);font-weight:500;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}
+.sc-tabs button:last-child{border-right:0}
+.sc-tabs button[aria-selected="true"]{background:var(--white);color:var(--maroon);box-shadow:inset 0 -3px 0 var(--maroon)}
+.sc-route{list-style:none;margin:0;padding:16px 24px 22px;counter-reset:r}
+.sc-route[hidden]{display:none}
+.sc-route li{counter-increment:r;border-top:1px dotted var(--line)}
+.sc-route li:first-child{border-top:0}
+.sc-route a{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:10px 0}
+.sc-route a::before{content:counter(r,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--gold)}
+.sc-route b{display:block;font-size:15px}
+.sc-route small{display:block;font-size:13px;color:var(--muted);line-height:1.35}
+.sc-route i{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;color:#fff;background:var(--c,var(--forest))}
+.sc-route a:hover b{color:var(--maroon)}
+
+.sc-sec{padding:64px 0}
+.sc-sec.alt{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sc-sec.white{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sc-sechead{margin-bottom:28px;max-width:70ch}
+.sc-sechead h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.015em}
+.sc-sechead h2 em{font-style:italic;color:var(--maroon)}
+.sc-sechead p{margin:10px 0 0;color:var(--muted)}
+
+/* continuum chart */
+.sc-gantt{position:relative;border:1px solid var(--line);background:var(--white)}
+.sc-grow{display:grid;grid-template-columns:210px repeat(4,1fr);position:relative}
+.sc-grow+.sc-grow{border-top:1px solid var(--paper-2)}
+.sc-ghead{background:var(--forest-deep);color:#fff}
+.sc-ghead>div{padding:14px 14px;border-left:1px solid rgba(255,255,255,.1)}
+.sc-ghead>div:first-child{border-left:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center}
+.sc-ghead b{display:block;font-family:var(--display);font-size:19px;font-weight:600}
+.sc-ghead small{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#93A69C}
+.sc-guides{position:absolute;inset:0;display:grid;grid-template-columns:210px repeat(4,1fr);pointer-events:none}
+.sc-guides i{border-left:1px dashed var(--line)}
+.sc-guides i:first-child{border-left:0;background:var(--paper)}
+.sc-guides i:nth-child(4){border-left:2px solid var(--gold)}
+.sc-lane{padding:16px 14px;position:relative;z-index:1}
+.sc-lane h3{font-size:16.5px}
+.sc-lane small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.sc-bar{position:relative;z-index:1;margin:12px 8px;padding:14px 16px;background:var(--c);color:#fff;display:flex;flex-direction:column;gap:6px;box-shadow:0 8px 18px rgba(23,35,29,.10)}
+.sc-bar.light{color:var(--forest-deep)}
+.sc-bar>a{font-family:var(--display);font-size:18px;font-weight:600;line-height:1.2}
+.sc-bar>a::after{content:" \2192";font-family:var(--body)}
+.sc-bar>a:hover{text-decoration:underline}
+.sc-bar p{margin:0;font-size:13.5px;opacity:.92;line-height:1.45}
+.sc-bar .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.sc-bar .chips a{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(255,255,255,.45);padding:4px 8px}
+.sc-bar.light .chips a{border-color:rgba(19,39,32,.35)}
+.sc-bar .chips a:hover{background:#fff;color:var(--ink)}
+.sc-bar .when{display:none;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.sc-bar .fork-hint{position:absolute;right:-6px;top:50%;transform:translate(100%,-50%);font-family:var(--display);font-style:italic;font-size:14px;color:var(--bronze);white-space:nowrap;display:none}
+.sc-orbadge{position:absolute;z-index:2;left:calc(210px + (100% - 210px)*.5);transform:translate(-50%,-50%);background:var(--gold);color:var(--forest-deep);font-family:var(--display);font-style:italic;font-weight:600;font-size:14px;padding:3px 12px;border-radius:20px;box-shadow:0 0 0 4px var(--white)}
+.sc-gnote{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;font-size:13.5px;color:var(--muted)}
+.sc-gnote span{display:inline-flex;gap:8px;align-items:center}
+.sc-gnote i{width:12px;height:12px;background:var(--c);display:inline-block}
+@media(max-width:860px){
+  .sc-ghead,.sc-guides,.sc-orbadge{display:none}
+  .sc-grow{grid-template-columns:1fr}
+  .sc-bar{grid-column:1/-1!important;margin:0 14px 16px}
+  .sc-bar .when{display:block}
+  .sc-lane{padding-bottom:6px}
+}
+
+/* threads table */
+.sc-threads{overflow-x:auto;border:1px solid var(--line);background:var(--white)}
+.sc-threads table{width:100%;border-collapse:collapse;min-width:820px;font-size:14px}
+.sc-threads th,.sc-threads td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line);border-left:1px solid var(--paper-2)}
+.sc-threads thead th{background:var(--paper-2);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;border-top:4px solid var(--c,var(--line))}
+.sc-threads tbody th{font-family:var(--display);font-size:16px;font-weight:600;color:var(--ink);width:170px;border-left:0}
+.sc-threads tbody th small{display:block;font-family:var(--body);font-weight:400;font-size:12.5px;color:var(--muted);margin-top:3px}
+.sc-threads td{color:var(--muted)}
+.sc-threads td a{color:var(--maroon);font-weight:600;border-bottom:1px solid var(--gold)}
+.sc-threads td a:hover{color:var(--maroon-dark)}
+.sc-threads tr:last-child>*{border-bottom:0}
+
+/* featured tools */
+.sc-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.sc-tool{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.sc-tool:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(23,35,29,.12)}
+.sc-tool .top{background:var(--c);color:#fff;padding:22px 22px 20px;position:relative;overflow:hidden;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end}
+.sc-tool .top.light{color:var(--forest-deep)}
+.sc-tool .top::before{content:attr(data-n);position:absolute;right:14px;top:-14px;font-family:var(--display);font-size:120px;font-weight:700;opacity:.14;line-height:1}
+.sc-tool .top::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 1px,transparent 1px 14px)}
+.sc-tool .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.9;position:relative;z-index:1}
+.sc-tool h3{font-size:23px;margin-top:6px;position:relative;z-index:1}
+.sc-tool .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.sc-tool p{margin:0;color:var(--muted);font-size:14.5px}
+.sc-tool ul{list-style:none;margin:0;padding:0;font-size:14px}
+.sc-tool li{padding:6px 0;border-top:1px dotted var(--line);display:flex;gap:8px}
+.sc-tool li::before{content:"\2192";color:var(--gold)}
+.sc-tool .go{margin-top:auto;align-self:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);border-bottom:1px solid var(--gold);padding-bottom:2px}
+@media(max-width:1100px){.sc-tools{grid-template-columns:1fr 1fr}}@media(max-width:640px){.sc-tools{grid-template-columns:1fr}}
+
+.sc-grid{display:grid;gap:22px}
+.sc-g3{grid-template-columns:repeat(3,1fr)}
+.sc-card{background:var(--white);border:1px solid var(--line);padding:22px}
+.sc-card h3{font-size:19px;margin-bottom:10px}
+.sc-card p{font-size:14.5px;color:var(--muted);margin:0}
+.sc-viewall{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);border-bottom:1px solid var(--gold);padding-bottom:2px}
+.sc-fac{background:var(--white);border:1px solid var(--line);padding:20px;display:flex;gap:14px;align-items:flex-start}
+.sc-fac .num{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em;padding-top:4px}
+.sc-fac h4{font-size:16.5px;margin-bottom:5px}
+.sc-fac p{margin:0;font-size:14px;color:var(--muted)}
+.sc-cols2{display:grid;grid-template-columns:1.15fr 1fr;gap:34px;align-items:start}
+.sc-prose p{max-width:68ch;margin:0 0 14px}
+.sc-callout{border-left:4px solid var(--gold);background:var(--white);padding:18px 22px}
+.sc-callout h4{font-size:17px;margin-bottom:6px}
+.sc-callout p{margin:0;color:var(--muted);font-size:14.5px}
+.sc-hours table{width:100%;border-collapse:collapse;font-size:14.5px}
+.sc-hours th,.sc-hours td{text-align:left;padding:11px 0;border-bottom:1px dotted var(--line)}
+.sc-hours th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.sc-hours td:last-child{text-align:right;font-family:var(--mono);font-size:13px}
+.sc-ctaband{background:var(--forest-deep);color:#E6ECE8;padding:46px 0}
+.sc-ctaband .sc-wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.sc-ctaband h2{color:#fff;font-size:26px}
+.sc-ctaband p{margin:6px 0 0;color:#B9C7BF;max-width:60ch}
+.sc-btn{display:inline-block;background:var(--gold);color:var(--forest-deep)!important;padding:12px 22px;font-weight:700;font-size:14px}
+.sc-btn:hover{background:#fff}
+
+@media(max-width:960px){
+  .sc-home-hero .sc-wrap{grid-template-columns:1fr}
+  .sc-foot .cols{grid-template-columns:1fr 1fr}
+  .sc-cols2{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .sc-burger{display:block}
+  .sc-menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bronze-dark);max-height:75vh;overflow:auto}
+  .sc-menu.show{display:flex}
+  .sc-drop{position:static;display:none;border:0;border-top:2px solid var(--gold);box-shadow:none;background:rgba(0,0,0,.18)}
+  .sc-drop a,.sc-grp,.sc-drop a small{color:#fff}
+  .sc-drop a:hover{background:rgba(0,0,0,.25);color:#fff}
+  .sc-menu>li:hover .sc-drop{display:none}
+  .sc-menu>li.open .sc-drop{display:block}
+  .sc-navcta,.sc-badges{display:none}
+  .sc-g3,.sc-foot .cols{grid-template-columns:1fr}
+  .sc-tabs{grid-template-columns:repeat(2,1fr)}
+  .sc-tabs button:nth-child(2){border-right:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.sc-util,.sc-nav,.sc-next,.sc-other,.sc-foot,.sc-cont{display:none!important}}
+
+
+/* ---------- Research Hub additions ---------- */
+:root{--c-gi:#2E6B4F;--c-bm:#3B4F7A;--c-path:#5E4515}
+.rh-status{display:inline-flex;gap:10px;align-items:flex-start;margin-top:18px;padding:10px 14px;border:1px solid rgba(198,161,91,.55);background:rgba(255,255,255,.06);font-size:13.5px;color:#D8E0DA;max-width:70ch}
+.rh-status b{color:var(--gold);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;padding-top:2px}
+.rh-pill{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;background:var(--c,var(--forest));color:#fff;margin:0 6px 6px 0;line-height:1.3}
+.rh-pill.light{background:var(--paper-2);color:var(--ink);border:1px solid var(--line)}
+
+/* hero search panel */
+.rh-find{background:var(--white);color:var(--ink);border-top:6px solid var(--gold);box-shadow:0 28px 60px rgba(0,0,0,.28);padding:22px 24px 24px}
+.rh-find h3{font-size:20px;margin-bottom:4px}
+.rh-find p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.rh-field{display:flex;gap:8px}
+.rh-field input,.rh-in,.rh-sel,.rh-ta{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:0}
+.rh-ta{min-height:84px;resize:vertical}
+.rh-field input:focus,.rh-in:focus,.rh-sel:focus,.rh-ta:focus{outline:2px solid var(--gold);outline-offset:0;background:#fff}
+.rh-go{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.rh-go a,.rh-btn{display:block;text-align:center;font-family:var(--body);font-weight:700;font-size:13.5px;padding:10px 10px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink);cursor:pointer;line-height:1.3}
+.rh-go a small{display:block;font-weight:400;font-size:11.5px;color:var(--muted)}
+.rh-go a:hover,.rh-btn:hover{border-color:var(--maroon);color:var(--maroon);background:#fff}
+.rh-btn.solid{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.rh-btn.solid:hover{background:var(--maroon-dark);color:#fff}
+.rh-btn.inline{display:inline-block;padding:8px 14px}
+.rh-go.dim a{opacity:.55;pointer-events:none}
+.rh-hint{font-size:12.5px;color:var(--muted);margin-top:8px}
+
+/* doors */
+.rh-doors{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rh-doors.four{grid-template-columns:repeat(4,1fr)}
+.rh-doors.two{grid-template-columns:repeat(2,1fr)}
+@media(max-width:1100px){.rh-doors.four{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.rh-doors,.rh-doors.two{grid-template-columns:1fr}}
+@media(max-width:640px){.rh-doors.four{grid-template-columns:1fr}}
+
+/* chips (filters) */
+.rh-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.rh-chips button{font-family:var(--body);font-weight:600;font-size:13.5px;padding:7px 13px;border:1px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer}
+.rh-chips button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+.rh-chips button:hover{border-color:var(--maroon)}
+.rh-chiplbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);align-self:center;margin-right:4px}
+
+/* source cards */
+.rh-srcs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:1000px){.rh-srcs{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.rh-srcs{grid-template-columns:1fr}}
+.rh-src{display:flex;flex-direction:column;gap:8px;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--c,var(--gold));padding:16px 18px}
+.rh-src[hidden]{display:none}
+.rh-src .t{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon)}
+.rh-src h4{font-size:17px}
+.rh-src h4 a{border-bottom:1px solid var(--gold)}
+.rh-src h4 a:hover{color:var(--maroon)}
+.rh-src h4 a::after{content:" \2197";font-family:var(--body);font-size:13px;color:var(--muted)}
+.rh-src h4 a.in::after{content:" \2192"}
+.rh-src p{margin:0;font-size:14px;color:var(--muted)}
+.rh-src .tip{font-size:13.5px;color:var(--ink);background:var(--paper);border-top:1px dotted var(--line);padding:8px 0 0;margin-top:auto}
+.rh-src .tip b{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze);margin-right:6px}
+.rh-empty{padding:18px;border:1px dashed var(--line);background:var(--white);color:var(--muted)}
+
+/* steps & path */
+.rh-steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:14px}
+.rh-steps>li{counter-increment:s;display:grid;grid-template-columns:54px 1fr;gap:16px;background:var(--white);border:1px solid var(--line);padding:18px 20px}
+.rh-steps>li::before{content:counter(s,decimal-leading-zero);font-family:var(--display);font-size:30px;font-weight:600;color:var(--c,var(--gold));line-height:1}
+.rh-steps h3{font-size:19px;margin-bottom:6px}
+.rh-steps p{margin:0 0 8px;color:var(--muted);font-size:14.5px}
+.rh-links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.rh-links a{color:var(--maroon);font-weight:600;border-bottom:1px solid var(--gold)}
+.rh-links a:hover{color:var(--maroon-dark)}
+
+/* stage tabs */
+.rh-tabs{display:flex;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-bottom:22px}
+.rh-tabs button{font-family:var(--body);font-weight:700;font-size:14px;padding:11px 16px;border:0;background:none;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.rh-tabs button[aria-selected="true"]{color:var(--maroon);border-bottom-color:var(--maroon)}
+.rh-panel[hidden]{display:none}
+
+/* checklist & progress */
+.rh-prog{height:10px;background:var(--paper-2);border:1px solid var(--line);margin:6px 0 14px;position:relative}
+.rh-prog i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);transition:width .3s}
+.rh-proglbl{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rh-check{list-style:none;margin:0;padding:0}
+.rh-check li{border-top:1px dotted var(--line)}
+.rh-check li:first-child{border-top:0}
+.rh-check label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer;font-size:14.5px}
+.rh-check input{margin-top:4px;accent-color:var(--forest);width:17px;height:17px;flex:none}
+.rh-check small{display:block;color:var(--muted);font-size:12.5px}
+
+/* builder output */
+.rh-tool{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--c,var(--gold));padding:22px}
+.rh-tool h3{font-size:21px;margin-bottom:6px}
+.rh-tool>p{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.rh-form{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.rh-form label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.rh-form .full{grid-column:1/-1}
+@media(max-width:700px){.rh-form{grid-template-columns:1fr}}
+.rh-out{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--maroon);padding:16px 18px}
+.rh-out[hidden]{display:none}
+.rh-out h4{font-size:16px;margin-bottom:6px}
+.rh-out p,.rh-out li{font-size:14.5px}
+.rh-out .q{font-family:var(--display);font-size:19px;line-height:1.35;color:var(--ink);margin:4px 0 10px}
+.rh-out ul{margin:6px 0 0;padding-left:18px}
+.rh-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+/* SDG / big tiles */
+.rh-goals{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.rh-goal{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--white);border:1px solid var(--line);border-top:5px solid var(--c);padding:14px 16px;cursor:pointer;font:inherit;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.rh-goal:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(23,35,29,.10)}
+.rh-goal[aria-expanded="true"]{background:var(--forest-deep);color:#fff;border-color:var(--forest-deep);border-top-color:var(--c)}
+.rh-goal .n{font-family:var(--display);font-size:28px;font-weight:700;color:var(--c);line-height:1}
+.rh-goal b{font-family:var(--display);font-size:16.5px;font-weight:600;line-height:1.2}
+.rh-goal small{font-size:12.5px;color:var(--muted);line-height:1.35}
+.rh-goal[aria-expanded="true"] small{color:#B9C7BF}
+.rh-goal[hidden]{display:none}
+.rh-detail{margin-top:18px;background:var(--white);border:1px solid var(--line);border-left:6px solid var(--c,var(--gold));padding:22px 24px}
+.rh-detail[hidden]{display:none}
+.rh-detail h3{font-size:24px;margin-bottom:4px}
+.rh-detail .aim{color:var(--muted);margin:0 0 14px;font-style:italic}
+.rh-dgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:14px}
+@media(max-width:900px){.rh-dgrid{grid-template-columns:1fr}}
+.rh-dgrid h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon);margin-bottom:8px;font-weight:500}
+.rh-dgrid ul{list-style:none;margin:0;padding:0}
+.rh-dgrid li{padding:6px 0;border-top:1px dotted var(--line);font-size:14px}
+.rh-dgrid li:first-child{border-top:0}
+.rh-dgrid li a{color:var(--maroon);font-weight:600;border-bottom:1px solid var(--gold)}
+.rh-dgrid li b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--bronze);font-weight:500}
+
+/* tables */
+.rh-table{overflow-x:auto;border:1px solid var(--line);background:var(--white)}
+.rh-table table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+.rh-table th,.rh-table td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+.rh-table thead th{background:var(--paper-2);font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.rh-table tbody th{font-family:var(--display);font-weight:600;font-size:15.5px;width:30%}
+.rh-table tr:last-child>*{border-bottom:0}
+.rh-table .m{font-family:var(--mono);text-align:right;white-space:nowrap}
+
+/* tip of the week */
+.rh-tipweek{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:var(--forest-deep);color:#E6ECE8;padding:24px 28px;border-left:6px solid var(--gold)}
+.rh-tipweek .wk{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.rh-tipweek h3{color:#fff;font-size:22px;margin:4px 0 6px}
+.rh-tipweek p{margin:0;color:#C3D0C9;font-size:15px}
+.rh-tipweek .ico{font-family:var(--display);font-size:56px;color:var(--gold);line-height:1}
+.rh-tipweek a{color:var(--gold);border-bottom:1px solid rgba(198,161,91,.5)}
+@media(max-width:760px){.rh-tipweek{grid-template-columns:1fr}.rh-tipweek .ico{display:none}}
+
+/* quest */
+.rh-quest{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:8px 0 18px}
+.rh-quest button{font:inherit;text-align:left;background:var(--white);border:1px solid var(--line);border-bottom:4px solid var(--line);padding:10px 10px;cursor:pointer;color:var(--ink)}
+.rh-quest button .n{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.rh-quest button b{display:block;font-size:13.5px;line-height:1.25;margin-top:2px}
+.rh-quest button.done{border-bottom-color:var(--forest);background:#EEF3EF}
+.rh-quest button.done .n::after{content:" \2713";color:var(--forest)}
+.rh-quest button[aria-selected="true"]{outline:2px solid var(--maroon);outline-offset:-2px}
+@media(max-width:900px){.rh-quest{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:520px){.rh-quest{grid-template-columns:repeat(2,1fr)}}
+
+.rh-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,40px);background:var(--forest-deep);color:#fff;padding:10px 18px;font-size:14px;opacity:0;transition:all .25s;z-index:200;pointer-events:none;border-left:4px solid var(--gold)}
+.rh-toast.show{opacity:1;transform:translate(-50%,0)}
+.rh-small{font-size:13px;color:var(--muted)}
+.rh-two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:860px){.rh-two{grid-template-columns:1fr}}
+.sc-menu>li>a,.sc-menu>li>button{padding:14px 13px}
+@media print{.rh-find,.rh-chips,.rh-actions,.rh-tabs{display:none!important}.rh-panel[hidden]{display:block!important}}
+
+</style>
+</head>
+<body class="sc-home">
+<a class="sc-skip" href="#sc-main">Skip to content</a>
+<div class="sc-util sc-shell"><div class="sc-wrap">
+  <nav class="sc-util-links" aria-label="Wings"><a href="index.html">Learners Cove</a><a href="primary.html">Primary</a><a href="middle.html">Middle</a><a href="senior.html">Senior</a><a href="research-hub.html" class="cur">Research Hub</a></nav>
+  <nav class="sc-util-links" aria-label="Quick links"><a href="index.html#catalogue">Catalogue (OPAC)</a><a href="databases.html">All databases</a><a href="open-access.html">Open-access databases</a><a href="citation-compass/">Cite a source</a><a href="https://tsrahyderabad.com/">TSRA main site</a></nav>
+</div></div>
+<header class="sc-mast sc-shell"><div class="sc-wrap">
+  <div class="sc-brand">
+    <a href="index.html" aria-label="Learners Cove home"><img class="sc-logo" src="https://tsrahyderabad.com/wp-content/uploads/2025/11/Logo-768x391-2.png" width="768" height="391" alt="The Shri Ram Academy, Hyderabad"></a>
+    <span class="sc-rule" aria-hidden="true"></span>
+    <div><h1>Research Hub <span>(Learners Cove)</span></h1>
+    <div class="sc-sub">MYP &middot; DP &middot; CP &middot; Learners Cove &middot; The Shri Ram Academy</div></div>
+  </div>
+  <div class="sc-badges"><span class="sc-badge solid"><strong>MYP &middot; DP &middot; CP</strong></span><span class="sc-badge">Open <strong>8.00&ndash;15.00</strong> Mon&ndash;Fri</span></div>
+</div></header><nav class="sc-nav sc-shell sticky" aria-label="Research Hub"><div class="sc-wrap">
+  <button class="sc-burger" id="sc-burger" aria-expanded="false" aria-controls="sc-menu">&#9776; Menu</button>
+  <ul class="sc-menu" id="sc-menu">
+    <li><a href="research-hub.html">Hub home</a></li>
+    <li><a href="research-myp.html">MYP</a></li>
+    <li><a href="research-dp.html">DP</a></li>
+    <li class="cur"><button aria-expanded="false">CP &#9662;</button><div class="sc-drop"><div class="sc-grp">Career-related Programme</div><a href="research-cp.html">CP research home<small>The core, your career-related study and supervisors</small></a><a href="research-reflective-project.html">Reflective project guide<small>Dilemma bank, quest, milestones, supervisors</small></a><a href="research-business.html">Business Management research<small>Data, companies, news and question builder</small></a><div class="sc-grp">Go deeper</div><a href="cp-hub.html">IBCP Hub<small>PPS, LCS, CE, RP and your tracker</small></a><a href="cp-pathways.html">Research by career area</a><a href="cp-databases.html">Databases for CP</a></div></li>
+    <li><a href="research-business.html">Business Management</a></li>
+    <li><a href="research-global-issues.html">Global issues</a></li>
+    <li><button aria-expanded="false">Research path &#9662;</button><div class="sc-drop"><div class="sc-grp">Skills</div><a href="research-path.html">The research path<small>Plan, evaluate, attribute, use AI ethically</small></a><a href="research-path.html#databases">Databases &amp; sources<small>Free and school databases by task</small></a><a href="citation-compass/">Citation Compass<small>Build citations in MLA 9 and other styles</small></a><a href="senior-ai-guide.html">AI Student Guide</a><div class="sc-grp">By wing</div><a href="middle-research.html">Inquiry &amp; ATL hub (MYP 1&ndash;3)</a><a href="senior-research.html">Research skills (Grade 9 and above)</a></div></li>
+  </ul>
+  <a class="sc-navcta" href="login-senior.html">My account</a>
+</div></nav>
+<header class="sc-hero sc-shell"><div class="sc-wrap">
+<div class="sc-crumbs"><a href="index.html">Home</a><span>/</span><a href="research-hub.html">Research Hub</a><span>/</span><a href="research-cp.html">CP</a><span>/</span>Reflective project</div>
+<p class="sc-eyebrow on-dark">Research Hub &middot; CP core &middot; Reflective project</p>
+<h2>The reflective project, <em>level by level</em></h2>
+<p class="sc-lede">The reflective project (RP) is an in-depth piece of work on an ethical dilemma from your career-related study. This guide follows the work in order, from understanding the task to the viva voce, with a dilemma bank for Business Management and tools to plan your research. Mark each level done as you go.</p>
+<p class="rh-status"><b>DP &amp; CP</b><span>The Shri Ram Academy is preparing to offer the IB Diploma Programme and Career-related Programme. These pages help students and teachers get ready.</span></p>
+</div></header>
+<main id="sc-main" class="sc-shell">
+
+<section class="sc-sec" id="levels"><div class="sc-wrap">
+  <span class="rh-proglbl" id="q-lbl"></span><div class="rh-prog"><i id="q-bar"></i></div>
+  <div class="rh-quest" role="tablist" aria-label="RP levels"><button type="button" id="qb-understand" data-q="understand"><span class="n">Level 1</span><b>Understand the RP</b></button><button type="button" id="qb-dilemmas" data-q="dilemmas"><span class="n">Level 2</span><b>Find a dilemma</b></button><button type="button" id="qb-question" data-q="question"><span class="n">Level 3</span><b>Ask a question</b></button><button type="button" id="qb-sides" data-q="sides"><span class="n">Level 4</span><b>Research every side</b></button><button type="button" id="qb-integrity" data-q="integrity"><span class="n">Level 5</span><b>Use AI honestly</b></button><button type="button" id="qb-present" data-q="present"><span class="n">Level 6</span><b>Present & reflect</b></button><button type="button" id="qb-submit" data-q="submit"><span class="n">Level 7</span><b>Submit & viva</b></button></div>
+
+  <div class="rh-panel" id="lv-understand">
+    <div class="sc-sechead"><p class="sc-eyebrow">Level 1</p><h2>Understand <em>the task</em></h2><p>What the IB asks for, in plain words. Your supervisor and the IBCP Hub have the full detail.</p></div>
+    <div class="rh-two">
+      <div class="rh-table"><table><tbody>
+        <tr><th>What it is</th><td>An in-depth project on an ethical dilemma linked to an issue in your career-related study.</td></tr>
+        <tr><th>Length</th><td>Up to 4,000 words, or the equivalent in another format, including a final reflection of up to 1,000 words on the RP/FRF.</td></tr>
+        <tr><th>Formats</th><td>Written, visual, audio or audio-visual. Talk to your supervisor before you choose.</td></tr>
+        <tr><th>Time</th><td>About 50 hours of your work, with 3 to 6 hours of supervision, viva voce included.</td></tr>
+        <tr><th>Presentation</th><td>Required, up to 10 minutes, after your initial draft. Not marked, but you act on the feedback.</td></tr>
+        <tr><th>Viva voce</th><td>A short conversation with your supervisor after you submit. Not marked.</td></tr>
+        <tr><th>Grade</th><td>Externally assessed by the IB. You need a grade D or higher for the CP certificate.</td></tr>
+        <tr><th>Referencing</th><td>The IB sets no one style. TSRA uses MLA 9.</td></tr>
+      </tbody></table></div>
+      <div class="rh-table"><table><thead><tr><th>Criterion</th><th class="m">Marks</th></tr></thead><tbody>
+        <tr><td><b>A</b> Focus on the ethical dilemma</td><td class="m">6</td></tr>
+        <tr><td><b>B</b> Knowledge and understanding through research</td><td class="m">6</td></tr>
+        <tr><td><b>C</b> Critical thinking</td><td class="m">8</td></tr>
+        <tr><td><b>D</b> Communication of ideas</td><td class="m">6</td></tr>
+        <tr><td><b>E</b> Reflective practice</td><td class="m">8</td></tr>
+        <tr><td><b>Total</b></td><td class="m"><b>34</b></td></tr>
+      </tbody></table><p class="rh-small" style="padding:10px 14px;margin:0">A missing RP/FRF, or one in a different language from the project, scores 0 for criterion E.</p></div>
+    </div>
+    <div class="rh-actions"><a class="rh-btn inline" href="cp-hub.html#rp">RP in the IBCP Hub</a><a class="rh-btn inline" href="cp-hub.html#rp-course">RP mini course</a><button class="rh-btn inline solid" type="button" data-done="understand">Mark level 1 done</button></div>
+  </div>
+
+  <div class="rh-panel" id="lv-dilemmas">
+    <div class="sc-sechead"><p class="sc-eyebrow">Level 2</p><h2>Find an ethical <em>dilemma</em></h2><p>Start from Business Management. Filter the bank by unit or PPS concept, pick a dilemma close to your interest, then make it your own and test it.</p></div>
+    <div class="rh-chips" id="d-unit"><span class="rh-chiplbl">Unit</span><button type="button" data-u="" aria-pressed="true">All</button><button type="button" data-u="u1" aria-pressed="false">Introduction to business management</button><button type="button" data-u="u2" aria-pressed="false">Human resource management</button><button type="button" data-u="u3" aria-pressed="false">Finance and accounts</button><button type="button" data-u="u4" aria-pressed="false">Marketing</button><button type="button" data-u="u5" aria-pressed="false">Operations management</button></div>
+    <div class="rh-chips" id="d-con"><span class="rh-chiplbl">PPS concept</span><button type="button" data-cc="" aria-pressed="true">All</button><button type="button" data-cc="change" aria-pressed="false">Change</button><button type="button" data-cc="connections" aria-pressed="false">Connections</button><button type="button" data-cc="identities" aria-pressed="false">Identities</button><button type="button" data-cc="perspectives" aria-pressed="false">Perspectives</button><button type="button" data-cc="systems" aria-pressed="false">Systems</button><button type="button" data-cc="well-being" aria-pressed="false">Well-being</button></div>
+    <div class="rh-srcs" id="d-grid"></div>
+    <div class="rh-tool" style="margin-top:22px;--c:var(--c-cp)">
+      <h3>Test my dilemma</h3><p>Write your dilemma, then answer six questions honestly.</p>
+      <textarea class="rh-ta" id="t-text" placeholder="Should ... ?"></textarea>
+      <ol id="t-qs" style="padding-left:20px;margin:14px 0 0"></ol>
+      <div class="rh-out" id="t-out" hidden></div>
+    </div>
+    <div class="rh-actions"><a class="rh-btn inline" href="cp-pathways.html">Dilemmas in other career areas</a><button class="rh-btn inline solid" type="button" data-done="dilemmas">Mark level 2 done</button></div>
+  </div>
+
+  <div class="rh-panel" id="lv-question">
+    <div class="sc-sechead"><p class="sc-eyebrow">Level 3</p><h2>Turn it into a <em>research question</em></h2><p>A good RP question names who must decide, what the choice is, and the setting. Fill in the parts to see question frames you can adapt.</p></div>
+    <div class="rh-tool" style="--c:var(--c-cp)">
+      <div class="rh-form">
+        <div><label for="rq-who">Who decides?</label><input class="rh-in" id="rq-who" placeholder="e.g. Indian food delivery companies"></div>
+        <div><label for="rq-act">What might they do?</label><input class="rh-in" id="rq-act" placeholder="e.g. provide accident insurance to riders"></div>
+        <div><label for="rq-ctx">Where or when?</label><input class="rh-in" id="rq-ctx" placeholder="e.g. in Hyderabad, after 2025"></div>
+        <div><label for="rq-ten">What pulls the other way?</label><input class="rh-in" id="rq-ten" placeholder="e.g. riders are self-employed, costs would rise"></div>
+      </div>
+      <div class="rh-out" id="rq-out" hidden></div>
+    </div>
+    <div class="rh-actions"><button class="rh-btn inline solid" type="button" data-done="question">Mark level 3 done</button></div>
+  </div>
+
+  <div class="rh-panel" id="lv-sides">
+    <div class="sc-sechead"><p class="sc-eyebrow">Level 4</p><h2>Research <em>every side</em></h2><p>Criterion C rewards you for weighing different perspectives. Choose the stakeholders in your dilemma to get the kinds of source to look for and ready-made searches.</p></div>
+    <div class="rh-tool" style="--c:var(--c-cp)">
+      <div class="rh-form"><div class="full"><label for="sd-topic">My topic in a few words</label><input class="rh-in" id="sd-topic" placeholder="e.g. delivery rider insurance India"></div></div>
+      <p class="rh-small" style="margin:14px 0 8px">Who is affected?</p>
+      <div class="rh-chips" id="sd-chips"><button type="button" data-st="customers" aria-pressed="false">Customers</button><button type="button" data-st="employees" aria-pressed="false">Employees</button><button type="button" data-st="owners" aria-pressed="false">Owners and shareholders</button><button type="button" data-st="suppliers" aria-pressed="false">Suppliers</button><button type="button" data-st="gov" aria-pressed="false">Government and regulators</button><button type="button" data-st="community" aria-pressed="false">Local community</button><button type="button" data-st="planet" aria-pressed="false">The environment</button></div>
+      <div id="sd-out"></div>
+    </div>
+    <div class="rh-actions"><a class="rh-btn inline" href="open-access.html#path=rp">RP starter databases</a><a class="rh-btn inline" href="research-business.html#shelves">Business sources</a><a class="rh-btn inline" href="research-path.html#evaluate">Evaluate sources</a><button class="rh-btn inline solid" type="button" data-done="sides">Mark level 4 done</button></div>
+  </div>
+
+  <div class="rh-panel" id="lv-integrity">
+    <div class="sc-sechead"><p class="sc-eyebrow">Level 5</p><h2>Use sources and AI <em>honestly</em></h2><p>Academic integrity is part of the RP. Cite in MLA 9, interview ethically and be open about any AI use.</p></div>
+    <div class="sc-nextgrid">
+      <a class="sc-nx" href="citation-compass/" style="--c:#C6A15B"><span class="k">MLA 9</span><b>Citation Compass</b><span class="d">Build each citation as you go and keep your works cited list.</span><span class="go">Open &rarr;</span></a>
+      <a class="sc-nx" href="senior-ai-guide.html#responsible" style="--c:#1E3A31"><span class="k">AI</span><b>Acknowledge AI</b><span class="d">Write your AI acknowledgement with the formatter.</span><span class="go">Open &rarr;</span></a>
+      <a class="sc-nx" href="cp-hub.html#rp-tools" style="--c:#2B5866"><span class="k">Workbench</span><b>RP workbench</b><span class="d">Log sources, plan meetings and self-assess.</span><span class="go">Open &rarr;</span></a>
+      <a class="sc-nx" href="senior-integrity.html" style="--c:#1E3A31"><span class="k">Integrity</span><b>Citing and integrity</b><span class="d">What counts as your own work.</span><span class="go">Open &rarr;</span></a>
+      <a class="sc-nx" href="senior-methods.html" style="--c:#1E3A31"><span class="k">Interviews</span><b>Research methods</b><span class="d">Surveys and interviews, with consent.</span><span class="go">Open &rarr;</span></a>
+      <a class="sc-nx" href="senior-evaluate.html" style="--c:#1E3A31"><span class="k">Evidence</span><b>Evaluate evidence</b><span class="d">Reliable, relevant, recent and balanced.</span><span class="go">Open &rarr;</span></a>
+    </div>
+    <div class="rh-actions"><button class="rh-btn inline solid" type="button" data-done="integrity">Mark level 5 done</button></div>
+  </div>
+
+  <div class="rh-panel" id="lv-present">
+    <div class="sc-sechead"><p class="sc-eyebrow">Level 6</p><h2>Present, then <em>reflect</em></h2><p>After your initial draft you present your findings, then you revise. Your final reflection goes on the RP/FRF.</p></div>
+    <div class="rh-two">
+      <div class="sc-callout"><h4>Presentation of findings</h4><p>Up to 10 minutes, to peers and supervisors. Show your dilemma, the main perspectives, your position so far, and the questions you still have. Write down every piece of feedback and what you will change.</p></div>
+      <div class="sc-callout"><h4>Reflection prompts for the RP/FRF</h4><p>How did my thinking about the dilemma change, and why? Which source made me rethink? How did my own values or background shape what I looked for? What would I do differently next time? How does this connect to my career-related study?</p></div>
+    </div>
+    <div class="rh-actions"><button class="rh-btn inline solid" type="button" data-done="present">Mark level 6 done</button></div>
+  </div>
+
+  <div class="rh-panel" id="lv-submit">
+    <div class="sc-sechead"><p class="sc-eyebrow">Level 7</p><h2>Final checks, submission <em>and viva</em></h2><p>Tick each item before the final internal deadline. Your ticks stay on this device.</p></div>
+    <span class="rh-proglbl" data-proglbl="rp-submit"></span><div class="rh-prog"><i data-prog="rp-submit"></i></div>
+    <ul class="rh-check" data-check="rp-submit"><li><label><input type="checkbox" value="s0"><span>My final project is within 4,000 words, or the equivalent for my format, including the RP/FRF.</span></label></li><li><label><input type="checkbox" value="s1"><span>My RP/FRF reflection is written in the same language as my project.</span></label></li><li><label><input type="checkbox" value="s2"><span>Every source is cited in MLA 9, with a works cited list.</span></label></li><li><label><input type="checkbox" value="s3"><span>I have acknowledged any AI use, and nothing AI wrote is presented as mine.</span></label></li><li><label><input type="checkbox" value="s4"><span>I gave my presentation of findings and acted on the feedback.</span></label></li><li><label><input type="checkbox" value="s5"><span>My supervisor has given written comments on one completed draft.</span></label></li><li><label><input type="checkbox" value="s6"><span>I have read my project against criteria A to E.</span></label></li><li><label><input type="checkbox" value="s7"><span>I have checked the final version for similarity and fixed any gaps in citation.</span></label></li><li><label><input type="checkbox" value="s8"><span>I know my viva voce date and have re-read my project and reflection.</span></label></li></ul>
+    <div class="rh-actions"><button class="rh-btn inline" type="button" onclick="window.print()">Print checklist</button><button class="rh-btn inline solid" type="button" data-done="submit">Mark level 7 done</button></div>
+  </div>
+</div></section>
+
+<section class="sc-sec white" id="milestones"><div class="sc-wrap">
+  <div class="sc-sechead"><p class="sc-eyebrow">TSRA milestones</p><h2>The RP calendar for <em>the 2027&ndash;2029 cohort</em></h2><p>From the TSRA DP/CP internal calendar. Your supervisor will confirm exact dates.</p></div>
+  <div class="rh-table"><table><thead><tr><th>When</th><th>What happens</th></tr></thead><tbody><tr><th>2nd week of Jan 2028</th><td>RP launch workshop; learning journal set up</td></tr><tr><th>2nd week of Feb 2028</th><td>Supervisors allocated; issues shortlisted</td></tr><tr><th>3rd&ndash;4th week of Feb 2028</th><td>Check-in sessions 1 and 2 with your supervisor</td></tr><tr><th>3rd week of Mar 2028</th><td>Proposal: ethical dilemma, career-related context and format</td></tr><tr><th>1st week of Apr 2028</th><td>Final research question due</td></tr><tr><th>2nd week of Apr 2028</th><td>Summer research plan with annotated bibliography; primary research approved</td></tr><tr><th>1st week of Aug 2028</th><td>Check-in 3: research substantially complete; outline agreed</td></tr><tr><th>1st week of Sep 2028</th><td>Initial draft submitted</td></tr><tr><th>4th week of Oct 2028</th><td>Presentation of findings (up to 10 minutes)</td></tr><tr><th>15 Nov 2028</th><td>One completed draft for written comments</td></tr><tr><th>8 Dec 2028</th><td>Final project and RP/FRF submitted</td></tr><tr><th>11&ndash;15 Dec 2028</th><td>Viva voce</td></tr><tr><th>15 Mar 2029</th><td>Uploaded to the IB (indicative IB date)</td></tr></tbody></table></div>
+</div></section>
+
+<section class="sc-sec" id="supervisors"><div class="sc-wrap sc-cols2">
+  <div>
+    <div class="sc-sechead"><p class="sc-eyebrow">For supervisors</p><h2>Guiding the RP <em>well</em></h2><p>Supervisors are TSRA teachers. You guide the process; the work stays the student's own.</p></div>
+    <ul class="rh-check" style="list-style:none">
+      <li><label><span>&#10148;</span><span>Plan 3 to 6 hours of supervision across the project, viva voce included.</span></label></li>
+      <li><label><span>&#10148;</span><span>Help the student test the dilemma and the research question early.</span></label></li>
+      <li><label><span>&#10148;</span><span>Give oral guidance on the initial draft, then written comments on one completed draft only. Do not edit the work.</span></label></li>
+      <li><label><span>&#10148;</span><span>Approve any primary research (interviews, surveys) before data is collected.</span></label></li>
+      <li><label><span>&#10148;</span><span>Hold the viva voce after the final submission, and initial and date the RP/FRF.</span></label></li>
+      <li><label><span>&#10148;</span><span>Raise any concern about authenticity with the RP coordinator.</span></label></li>
+    </ul>
+  </div>
+  <div class="sc-callout"><h4>The library and your students</h4><p>We run RP research workshops, build source sets for each student's dilemma and teach MLA 9 and AI acknowledgement. Book us for a session in your RP or PPS lessons.</p>
+    <div class="rh-actions"><a class="rh-btn inline solid" href="mailto:library@tsrahyderabad.com?subject=RP%20research%20workshop">Book a workshop</a><a class="rh-btn inline" href="cp-hub.html#staff">Staff pages</a></div></div>
+</div></section>
+
+</main>
+<section class="sc-other sc-shell" aria-label="Other parts of Learners Cove"><div class="sc-wrap"><span class="lbl">Elsewhere in Learners Cove</span><a href="middle.html" style="--c:#1E3A31"><b>Middle Cove</b><span>Grades 6 &ndash; 8 &middot; MYP 1&ndash;3</span></a><a href="senior.html" style="--c:#7A5A1E"><b>Senior Cove</b><span>Grade 9 and above</span></a><a href="index.html" style="--c:#2A3A33"><b>Library home</b><span>Everything in one place</span></a></div></section>
+<footer class="sc-foot sc-shell" id="contact">
+  <div class="sc-wrap">
+    <div class="cols">
+      <div>
+        <h3>About Learners Cove</h3>
+        <p>Learners Cove, the Academy library, sits at the centre of the Academy's nine-acre campus in the Financial District, overlooking the lake. Opened with the school in 2022, it serves readers from Early Years to Grade 12 across the IB continuum.</p>
+        <p>Our work is simple to state and harder to do: put the right resource in a young reader's hands at the moment they are curious, and teach them how to find the next one themselves.</p>
+        <p style="font-size:13.5px;color:#8FA398">Borrowing rules, copyright guidance and the acceptable-use policy are in the library handbook.</p>
+      </div>
+      <div>
+        <h3>Useful links</h3>
+        <ul>
+          <li><a href="https://tsrahyderabad.com/">The Shri Ram Academy</a></li>
+          <li><a href="https://tsushyderabad.com/">TSUS, Hyderabad</a></li>
+          <li><a href="https://www.ibo.org/">IB Worldwide</a></li>
+          <li><a href="https://shrieducare.com/">Shri Educare</a></li>
+          <li><a href="https://tsrah.shriconnect.net/SCGen/Login.aspx?Status=E">Shri Connect (parent portal)</a></li>
+          <li><a href="#">School calendar</a></li>
+          <li><a href="#">Collection development policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact us</h3>
+        <address>
+          The Librarian<br>Learners Cove (Library)<br>The Shri Ram Academy<br>Beside Srija Hospital, Padmasree Gardens<br>Gowlidoddy, Hyderabad, Telangana 500032<br><br>
+          Phone: <a href="tel:+917569891111">+91 75698 91111</a><br>
+          Email: <a href="mailto:library@tsrahyderabad.com">library@tsrahyderabad.com</a>
+        </address>
+      </div>
+    </div>
+    <div class="sc-legal">
+      <span>&copy; 2026 The Shri Ram Academy, Hyderabad &middot; All rights reserved</span>
+      <span class="visit-box" id="visitBox" title="Visitors to Learners Cove"><svg class="visit-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.6 1.6 11.2a1.4 1.4 0 0 0 0 1.6C2.7 14.4 6.5 19 12 19s9.3-4.6 10.4-6.2a1.4 1.4 0 0 0 0-1.6C21.3 9.6 17.5 5 12 5Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/></svg><span class="visit-label">Visitors</span><span class="visit-count" id="visitCount" aria-live="polite">&middot;&middot;&middot;</span></span>
+    </div>
+  </div>
+</footer>
+<div class="rh-toast" id="rh-toast" role="status" aria-live="polite"></div>
+<script>
+
+(function(){
+  var menu=document.getElementById('sc-menu'),burger=document.getElementById('sc-burger');
+  function closeAll(){menu.querySelectorAll(':scope > li').forEach(function(x){x.classList.remove('open');var b=x.querySelector(':scope > button');if(b)b.setAttribute('aria-expanded','false')})}
+  menu.querySelectorAll(':scope > li > button').forEach(function(btn){
+    btn.addEventListener('click',function(e){e.preventDefault();var li=btn.parentElement,open=li.classList.contains('open');closeAll();if(!open){li.classList.add('open');btn.setAttribute('aria-expanded','true')}});
+  });
+  document.addEventListener('click',function(e){if(!e.target.closest('.sc-menu'))closeAll()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
+  menu.querySelectorAll('.sc-drop a').forEach(function(a){a.addEventListener('click',function(){closeAll();menu.classList.remove('show');burger.setAttribute('aria-expanded','false')})});
+  burger.addEventListener('click',function(){var on=menu.classList.toggle('show');burger.setAttribute('aria-expanded',on)});
+})();
+var RH={
+  get:function(k,d){try{var v=localStorage.getItem('lc.rh.'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  set:function(k,v){try{localStorage.setItem('lc.rh.'+k,JSON.stringify(v))}catch(e){}},
+  toast:function(m){var t=document.getElementById('rh-toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(RH._t);RH._t=setTimeout(function(){t.classList.remove('show')},2400)},
+  copy:function(text,msg){function ok(){RH.toast(msg||'Copied')}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(ok,fb)}else fb();
+    function fb(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){RH.toast('Select the text and copy it')}document.body.removeChild(ta)}},
+  esc:function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})},
+  enc:encodeURIComponent
+};
+/* tabs: <div class="rh-tabs" data-tabs="key"> buttons aria-controls */
+document.querySelectorAll('[data-tabs]').forEach(function(bar){
+  var key=bar.getAttribute('data-tabs'),btns=bar.querySelectorAll('button');
+  function show(b){btns.forEach(function(x){x.setAttribute('aria-selected','false');var p=document.getElementById(x.getAttribute('aria-controls'));if(p)p.hidden=true});
+    b.setAttribute('aria-selected','true');var p=document.getElementById(b.getAttribute('aria-controls'));if(p)p.hidden=false;RH.set('tab.'+key,b.id)}
+  btns.forEach(function(b){b.setAttribute('role','tab');b.addEventListener('click',function(){show(b)})});
+  bar.setAttribute('role','tablist');
+  var want=null,h=location.hash.slice(1);
+  btns.forEach(function(b){if(b.getAttribute('data-hash')===h)want=b});
+  if(!want){var id=RH.get('tab.'+key,null);if(id&&document.getElementById(id))want=document.getElementById(id)}
+  show(want||btns[0]);
+});
+/* chip filters: <div class="rh-chips" data-filter="gridId"> buttons data-tag ("" = all) ; optional input data-search="gridId" */
+function rhFilter(gridId){
+  var grid=document.getElementById(gridId);if(!grid)return;
+  var chips=document.querySelector('[data-filter="'+gridId+'"]'),inp=document.querySelector('[data-search="'+gridId+'"]');
+  var on=chips?chips.querySelector('[aria-pressed="true"]'):null,tag=on?on.getAttribute('data-tag'):'';
+  var q=inp?inp.value.trim().toLowerCase():'',n=0;
+  grid.querySelectorAll('[data-tags]').forEach(function(el){
+    var okT=!tag||(' '+el.getAttribute('data-tags')+' ').indexOf(' '+tag+' ')>-1;
+    var okQ=!q||(el.getAttribute('data-text')||el.textContent.toLowerCase()).indexOf(q)>-1;
+    el.hidden=!(okT&&okQ);if(!el.hidden)n++;
+  });
+  var empty=document.getElementById(gridId+'-empty');if(empty)empty.hidden=n>0;
+  var cnt=document.getElementById(gridId+'-count');if(cnt)cnt.textContent=n;
+}
+document.querySelectorAll('[data-filter]').forEach(function(bar){
+  var gid=bar.getAttribute('data-filter');
+  bar.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+    bar.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');rhFilter(gid)})});
+  rhFilter(gid);
+});
+document.querySelectorAll('[data-search]').forEach(function(inp){inp.addEventListener('input',function(){rhFilter(inp.getAttribute('data-search'))})});
+/* checklists: <ul class="rh-check" data-check="key"> with inputs; progress <i data-prog="key"> and <span data-proglbl="key"> */
+document.querySelectorAll('[data-check]').forEach(function(list){
+  var key=list.getAttribute('data-check'),boxes=list.querySelectorAll('input[type=checkbox]'),saved=RH.get('chk.'+key,{});
+  function upd(){var d=0,st={};boxes.forEach(function(b,i){if(b.checked){d++;st[b.value||i]=1}});RH.set('chk.'+key,st);
+    document.querySelectorAll('[data-prog="'+key+'"]').forEach(function(p){p.style.width=(boxes.length?Math.round(d/boxes.length*100):0)+'%'});
+    document.querySelectorAll('[data-proglbl="'+key+'"]').forEach(function(p){p.textContent=d+' of '+boxes.length+' done'});
+    document.dispatchEvent(new CustomEvent('rhcheck',{detail:{key:key,done:d,total:boxes.length}}))}
+  boxes.forEach(function(b,i){if(saved[b.value||i])b.checked=true;b.addEventListener('change',upd)});upd();
+});
+
+
+var DL=[{"u": "u1", "c": "change", "d": "Should a company move its factory to a cheaper country if it means closing a plant that supports a whole town?"}, {"u": "u1", "c": "systems", "d": "Should a start-up accept investment from a firm whose values its founders do not share?"}, {"u": "u1", "c": "perspectives", "d": "Should a social enterprise put growth ahead of its social mission to survive?"}, {"u": "u1", "c": "well-being", "d": "Should a business close on festival days even if competitors stay open?"}, {"u": "u2", "c": "well-being", "d": "Should employers monitor staff working from home with tracking software?"}, {"u": "u2", "c": "identities", "d": "Should employers use AI to screen job applicants?"}, {"u": "u2", "c": "perspectives", "d": "Should a business pay interns, even when unpaid internships are legal?"}, {"u": "u2", "c": "connections", "d": "Should a manager promote a loyal long-serving employee or a more skilled newcomer?"}, {"u": "u2", "c": "well-being", "d": "Do food delivery apps have a duty to provide riders with insurance?"}, {"u": "u3", "c": "perspectives", "d": "Should a company cut its workforce to protect its profits for shareholders?"}, {"u": "u3", "c": "systems", "d": "Should a firm delay paying small suppliers to improve its own cash flow?"}, {"u": "u3", "c": "change", "d": "Should a business take a large loan to expand when the economy looks uncertain?"}, {"u": "u3", "c": "connections", "d": "Should an accountant report a manager who asks for figures to be shown in a better light?"}, {"u": "u4", "c": "identities", "d": "Is it fair for brands to pay influencers to promote products to teenagers?"}, {"u": "u4", "c": "connections", "d": "Should a company use customers' personal data to personalise prices?"}, {"u": "u4", "c": "perspectives", "d": "Should a business advertise itself as green when only part of what it does is sustainable?"}, {"u": "u4", "c": "identities", "d": "Should fairness-cream style products be marketed at all?"}, {"u": "u4", "c": "change", "d": "Is it ethical to raise prices sharply when demand jumps after a disaster?"}, {"u": "u5", "c": "systems", "d": "Should a business choose a cheaper supplier when it cannot check working conditions?"}, {"u": "u5", "c": "change", "d": "Should a factory replace workers with automation if it keeps the business competitive?"}, {"u": "u5", "c": "well-being", "d": "Should a restaurant throw away unsold food rather than risk food-safety complaints by donating it?"}, {"u": "u5", "c": "systems", "d": "Should a business keep using plastic packaging that customers prefer?"}, {"u": "u5", "c": "perspectives", "d": "Should a company recall a product for a rare fault when a recall could bankrupt it?"}, {"u": "u1", "c": "identities", "d": "Should a family business hand leadership to a family member or to the best-qualified outsider?"}],TQ=[{"q": "Are there at least two courses of action that reasonable people could defend?", "f": "A dilemma needs real choices. If one answer is obviously right, it is a problem, not a dilemma."}, {"q": "Does it come from your career-related study or a career field you care about?", "f": "The RP must be grounded in a career-related issue. Link it to Business Management."}, {"q": "Is it about right and wrong, not only about what works best?", "f": "Ask whose interests, rights or duties are in conflict, not just which option makes more money."}, {"q": "Can you name the people affected on each side?", "f": "List the stakeholders. If you cannot, the dilemma is still too vague."}, {"q": "Is it narrow enough for about 50 hours of work?", "f": "Name a place, a kind of business or a time. 'AI in business' is too big; 'AI screening of job applicants in Indian IT firms' is not."}, {"q": "Can you find evidence from more than one side?", "f": "Do a quick search now. If every source agrees, you may not have a real dilemma."}],ST=[{"id": "customers", "n": "Customers", "k": "Consumer surveys, reviews, consumer protection cases", "w": "consumers"}, {"id": "employees", "n": "Employees", "k": "Labour statistics, union statements, interviews with staff", "w": "employees workers"}, {"id": "owners", "n": "Owners and shareholders", "k": "Annual reports, investor statements, business analysis", "w": "shareholders"}, {"id": "suppliers", "n": "Suppliers", "k": "Supply chain reports, codes of conduct, trade data", "w": "suppliers supply chain"}, {"id": "gov", "n": "Government and regulators", "k": "Laws, regulator orders, policy reports", "w": "regulation policy"}, {"id": "community", "n": "Local community", "k": "Local news, NGO reports, interviews", "w": "community impact"}, {"id": "planet", "n": "The environment", "k": "Sustainability reports, environmental data", "w": "environmental impact"}],QL=["understand", "dilemmas", "question", "sides", "integrity", "present", "submit"],UN={"u1": "Introduction to business management", "u2": "Human resource management", "u3": "Finance and accounts", "u4": "Marketing", "u5": "Operations management"};
+(function(){
+  /* quest */
+  var done=RH.get('rp.done',{}),cur=RH.get('rp.level','understand');
+  var h=location.hash.slice(1);if(QL.indexOf(h)>-1)cur=h;
+  function draw(){var n=0;QL.forEach(function(k){var b=document.getElementById('qb-'+k);b.classList.toggle('done',!!done[k]);b.setAttribute('aria-selected',k===cur?'true':'false');if(done[k])n++;
+      document.getElementById('lv-'+k).hidden=k!==cur});
+    document.getElementById('q-bar').style.width=Math.round(n/QL.length*100)+'%';document.getElementById('q-lbl').textContent=n+' of '+QL.length+' levels done';
+    document.querySelectorAll('[data-done]').forEach(function(b){var k=b.getAttribute('data-done');b.textContent=done[k]?'Done: mark as not done':'Mark level '+(QL.indexOf(k)+1)+' done'})}
+  function go(k){cur=k;RH.set('rp.level',k);draw()}
+  QL.forEach(function(k){document.getElementById('qb-'+k).addEventListener('click',function(){go(k)})});
+  document.querySelectorAll('[data-done]').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-done');done[k]=!done[k];RH.set('rp.done',done);
+    if(done[k]){RH.toast('Level '+(QL.indexOf(k)+1)+' done');var nx=QL[QL.indexOf(k)+1];if(nx){go(nx);document.getElementById('levels').scrollIntoView({behavior:'smooth'});return}}draw()})});
+  window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(QL.indexOf(h)>-1){go(h)}});
+  if(QL.indexOf(h)>-1)setTimeout(function(){document.getElementById('levels').scrollIntoView()},50);
+  draw();
+  /* dilemma bank */
+  var fu='',fc='',grid=document.getElementById('d-grid');
+  function chipset(id,attr,set){document.querySelectorAll('#'+id+' button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('#'+id+' button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');set(b.getAttribute(attr));bank()})})}
+  chipset('d-unit','data-u',function(v){fu=v});chipset('d-con','data-cc',function(v){fc=v});
+  function bank(){var list=DL.filter(function(d){return(!fu||d.u===fu)&&(!fc||d.c===fc)});
+    grid.innerHTML=list.length?list.map(function(d,i){return '<article class="rh-src" style="--c:var(--c-cp)"><span class="t">'+UN[d.u]+' &middot; '+d.c+'</span><h4 style="font-weight:600">'+RH.esc(d.d)+'</h4><div class="rh-actions" style="margin-top:auto"><button class="rh-btn inline" type="button" data-use="'+RH.esc(d.d)+'">Test this one</button></div></article>'}).join(''):'<p class="rh-empty">No dilemmas match both filters. Try another unit or concept.</p>';
+    grid.querySelectorAll('[data-use]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById('t-text');t.value=b.getAttribute('data-use');RH.set('rp.dilemma',t.value);t.focus();t.scrollIntoView({behavior:'smooth',block:'center'})})});}
+  bank();
+  /* dilemma test */
+  var ans=RH.get('rp.test',{}),qs=document.getElementById('t-qs'),tt=document.getElementById('t-text'),to=document.getElementById('t-out');
+  tt.value=RH.get('rp.dilemma','');tt.addEventListener('input',function(){RH.set('rp.dilemma',tt.value)});
+  qs.innerHTML=TQ.map(function(q,i){return '<li style="padding:8px 0;border-top:1px dotted var(--line)"><span>'+q.q+'</span><span style="display:inline-flex;gap:6px;margin-left:8px"><button type="button" class="rh-btn inline" data-a="'+i+'" data-v="y" style="padding:4px 10px">Yes</button><button type="button" class="rh-btn inline" data-a="'+i+'" data-v="n" style="padding:4px 10px">Not yet</button></span></li>'}).join('');
+  function tdraw(){qs.querySelectorAll('[data-a]').forEach(function(b){var on=ans[b.getAttribute('data-a')]===b.getAttribute('data-v');b.classList.toggle('solid',on)});
+    var k=Object.keys(ans).length;if(!k){to.hidden=true;return}to.hidden=false;var no=TQ.filter(function(q,i){return ans[i]==='n'});var yes=TQ.filter(function(q,i){return ans[i]==='y'}).length;
+    to.innerHTML='<h4>'+(no.length===0&&k===TQ.length?'Strong dilemma: take it to your supervisor':yes+' of '+TQ.length+' checks passed')+'</h4>'+(no.length?'<ul>'+no.map(function(q){return '<li>'+q.f+'</li>'}).join('')+'</ul>':'<p>Next, turn it into a research question in level 3.</p>')}
+  qs.querySelectorAll('[data-a]').forEach(function(b){b.addEventListener('click',function(){ans[b.getAttribute('data-a')]=b.getAttribute('data-v');RH.set('rp.test',ans);tdraw()})});
+  tdraw();
+  /* question builder */
+  var f=['who','act','ctx','ten'],ro=document.getElementById('rq-out'),sv=RH.get('rp.rq',{});
+  f.forEach(function(k){var el=document.getElementById('rq-'+k);el.value=sv[k]||'';el.addEventListener('input',rq)});
+  function rq(){var v={};f.forEach(function(k){v[k]=document.getElementById('rq-'+k).value.trim()});RH.set('rp.rq',v);
+    if(!v.who||!v.act){ro.hidden=true;return}ro.hidden=false;var c=v.ctx?' '+v.ctx:'',t=v.ten?', given that '+v.ten:'';
+    var a=['Should '+v.who+' '+v.act+c+t+'?','To what extent is it ethical for '+v.who+' to '+v.act+c+'?','Whose interests should come first when '+v.who+' decide whether to '+v.act+c+'?'];
+    ro.innerHTML='<h4>Question frames to adapt</h4>'+a.map(function(x){return '<p class="q">'+RH.esc(x)+'</p>'}).join('')+'<p class="rh-small">Choose one, then sharpen it with your supervisor. A frame is a start, not your final question.</p><div class="rh-actions"><button class="rh-btn inline" type="button" id="rq-copy">Copy all three</button></div>';
+    document.getElementById('rq-copy').addEventListener('click',function(){RH.copy(a.join('\n'),'Questions copied')})}
+  rq();
+  /* stakeholder planner */
+  var picked=RH.get('rp.st',{}),tp=document.getElementById('sd-topic'),so=document.getElementById('sd-out');tp.value=RH.get('rp.sttopic','');
+  document.querySelectorAll('#sd-chips button').forEach(function(b){var k=b.getAttribute('data-st');b.setAttribute('aria-pressed',picked[k]?'true':'false');
+    b.addEventListener('click',function(){picked[k]=!picked[k];b.setAttribute('aria-pressed',picked[k]?'true':'false');RH.set('rp.st',picked);sd()})});
+  tp.addEventListener('input',function(){RH.set('rp.sttopic',tp.value);sd()});
+  function sd(){var q=tp.value.trim(),list=ST.filter(function(s){return picked[s.id]});
+    if(!list.length){so.innerHTML='<p class="rh-small">Pick at least two stakeholders to compare.</p>';return}
+    so.innerHTML='<div class="rh-srcs" style="margin-top:8px">'+list.map(function(s){var e=RH.enc((q?q+' ':'')+s.w);
+      return '<article class="rh-src" style="--c:var(--c-cp)"><span class="t">Perspective</span><h4>'+s.n+'</h4><p>'+s.k+'</p><div class="rh-links"><a href="open-access.html#q='+e+'&lv=C">Free databases</a><a href="https://scholar.google.com/scholar?q='+e+'" target="_blank" rel="noopener">Google Scholar</a><a href="https://theconversation.com/global/search?q='+e+'" target="_blank" rel="noopener">The Conversation</a></div></article>'}).join('')+'</div>'+
+      (list.length<2?'<p class="rh-small">Add one more stakeholder so you can weigh perspectives.</p>':'')}
+  sd();
+})();
+
+</script>
+
+<!-- visitor-box:start -->
+<style>
+.visit-box{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid rgba(198,161,91,.55);border-radius:3px;background:rgba(255,255,255,.04);font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;line-height:1;color:#B9C7BF;white-space:nowrap}
+.visit-ico{width:14px;height:14px;fill:#C6A15B;flex:none}
+.visit-label{text-transform:uppercase;color:#8FA398}
+.visit-count{color:#fff;font-weight:600;font-size:12.5px;letter-spacing:.04em;padding-left:8px;border-left:1px solid rgba(255,255,255,.14)}
+</style>
+<script>
+(async()=>{const box=document.getElementById('visitBox'),out=document.getElementById('visitCount');if(!box||!out)return;
+let first=false;try{first=!sessionStorage.getItem('lc_counted')}catch(e){}
+try{const r=await fetch('/api/visits',{method:first?'POST':'GET',cache:'no-store'});if(!r.ok)throw 0;
+const d=await r.json();out.textContent=Number(d.count).toLocaleString('en-IN');
+if(first){try{sessionStorage.setItem('lc_counted','1')}catch(e){}}}catch(e){box.style.display='none'}})();
+</script>
+<!-- visitor-box:end -->
+</body>
+</html>
