@@ -4,8 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Citation Compass</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<meta name="description" content="Citation Compass: build bibliographies in MLA 9, APA 7, Chicago, Harvard or IEEE, check your citations and learn each style.">
+<link rel="canonical" href="https://learners-cove.akshay-ibeducator.workers.dev/citation-compass/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learners Cove (Library)">
+<meta property="og:title" content="Citation Compass">
+<meta property="og:description" content="Citation Compass: build bibliographies in MLA 9, APA 7, Chicago, Harvard or IEEE, check your citations and learn each style.">
+<meta property="og:url" content="https://learners-cove.akshay-ibeducator.workers.dev/citation-compass/">
+<meta property="og:image" content="https://learners-cove.akshay-ibeducator.workers.dev/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Learners Cove (Library), The Shri Ram Academy, Hyderabad">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
 <style>
 /* VOICE: a calm, exact research desk for students: the library's own reference workspace.
    IDEA: a catalogue drawer: projects as drawers on the left, each holding cards set in true citation style.
@@ -22,6 +40,13 @@ button,input,select,textarea{font:inherit;color:inherit}a{color:var(--green)}
 .mono{font-family:"IBM Plex Mono",monospace;font-size:14px;overflow-wrap:anywhere}.scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>/* phone fix 23 Dec 2026: long words, links and tables stay inside their column */
+.grid>*,.cols2>*,.sc-cols2>*{min-width:0}
+.cite,.prose,.card{overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;max-width:100%}
+</style>
+<link rel="stylesheet" href="../assets/lc-motion.css">
+<script src="../assets/lc-motion.js" defer></script>
 </head>
 <body>
 
@@ -70,7 +95,7 @@ details.menu small{display:block;color:var(--mute);font-size:13px}
   <li><a href="#detector" data-v="detector">AI media check</a></li>
   <li><a href="#coach" data-v="coach">Citation coach</a></li>
   <li><a href="#learn" data-v="learn">Style guide</a></li></ul></div>
- <div class="foot">Learners Cove › Research Hub › Citation Compass</div>
+ <div class="foot"><a href="../index.html">Learners Cove</a> › <a href="../research-hub.html">Research Hub</a> › Citation Compass<br><a href="../privacy.html" style="text-decoration:underline">Privacy</a> · <a href="../terms.html" style="text-decoration:underline">Terms of use</a></div>
 </aside>
 <div class="scrim" id="scrim"></div>
 <div>
