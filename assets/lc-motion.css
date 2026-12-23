@@ -1,0 +1,35 @@
+/* Learners Cove motion layer: page-to-page transitions, hero entrance, smoother reveals */
+@view-transition { navigation: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root) { animation-duration: .5s; }
+  ::view-transition-old(root) { animation: lc-vt-out .22s cubic-bezier(.4,0,1,1) both; }
+  ::view-transition-new(root) { animation: lc-vt-in .6s cubic-bezier(.16,1,.3,1) .08s both; }
+
+  /* the hero's words arrive one after another */
+  :is(.hero,.pagehero,.sc-hero,body > header.top) > :is(.wrap,.sc-wrap) > * {
+    animation: lc-rise 1s cubic-bezier(.16,1,.3,1) both;
+  }
+  :is(.hero,.pagehero,.sc-hero,body > header.top) > :is(.wrap,.sc-wrap) > :nth-child(2) { animation-delay: .07s; }
+  :is(.hero,.pagehero,.sc-hero,body > header.top) > :is(.wrap,.sc-wrap) > :nth-child(3) { animation-delay: .14s; }
+  :is(.hero,.pagehero,.sc-hero,body > header.top) > :is(.wrap,.sc-wrap) > :nth-child(4) { animation-delay: .21s; }
+  :is(.hero,.pagehero,.sc-hero,body > header.top) > :is(.wrap,.sc-wrap) > :nth-child(5) { animation-delay: .28s; }
+  :is(.hero,.pagehero,.sc-hero,body > header.top) > :is(.wrap,.sc-wrap) > :nth-child(n+6) { animation-delay: .34s; }
+
+  /* the wing pages' own section reveals get the same soft curve */
+  .my-rv, .py-rv { transition: opacity .8s cubic-bezier(.16,1,.3,1), transform 1s cubic-bezier(.16,1,.3,1) !important; }
+  .my-rv:not(.in), .py-rv:not(.in) { transform: translateY(28px); }
+}
+
+@keyframes lc-rise { from { opacity: 0; transform: translateY(22px); } }
+@keyframes lc-vt-out { to { opacity: 0; transform: scale(.985); } }
+@keyframes lc-vt-in { from { opacity: 0; transform: translateY(16px); } }
+
+/* waiting to scroll into view (only ever set by lc-motion.js) */
+.lc-pre { opacity: 0; transform: translateY(26px); }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .lc-pre { opacity: 1 !important; transform: none !important; }
+}
+@media print { .lc-pre { opacity: 1 !important; transform: none !important; } }
