@@ -4,13 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CP: databases · Learners Cove · The Shri Ram Academy</title>
+<link rel="preload" as="image" href="landing.jpg" fetchpriority="high">
+<meta name="description" content="Databases for CP students at Learners Cove: academic databases, recommended tools and the less obvious sources an ethical dilemma needs.">
+<link rel="canonical" href="https://learners-cove.akshay-ibeducator.workers.dev/cp-databases">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learners Cove (Library)">
+<meta property="og:title" content="CP: databases · Learners Cove · The Shri Ram Academy">
+<meta property="og:description" content="Databases for CP students at Learners Cove: academic databases, recommended tools and the less obvious sources an ethical dilemma needs.">
+<meta property="og:url" content="https://learners-cove.akshay-ibeducator.workers.dev/cp-databases">
+<meta property="og:image" content="https://learners-cove.akshay-ibeducator.workers.dev/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Learners Cove (Library), The Shri Ram Academy, Hyderabad">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
 <style>
 :root{
   --ink:#17231D;
@@ -415,6 +430,13 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
 .ctaband.oaband p{max-width:none}
 @media(max-width:600px){.ctaband.oaband .btn{width:100%;text-align:center}}
 </style>
+<style>/* phone fix 23 Dec 2026: long words, links and tables stay inside their column */
+.grid>*,.cols2>*,.sc-cols2>*{min-width:0}
+.cite,.prose,.card{overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;max-width:100%}
+</style>
+<link rel="stylesheet" href="assets/lc-motion.css">
+<script src="assets/lc-motion.js" defer></script>
 </head>
 <body class="w-senior">
 
@@ -440,7 +462,7 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
   <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">&#9776; Menu</button>
   <ul class="menu" id="menu">
     <li><a href="senior.html">Home</a></li>
-    <li><button aria-expanded="false">Borrow &amp; study &#9662;</button><div class="drop"><a href="senior-borrowing.html">Borrowing &amp; study spaces</a><a href="index.html#catalogue">Search the catalogue</a><a href="index.html#new">New arrivals</a><a href="index.html#account">My library account</a></div></li>
+    <li><button aria-expanded="false">Borrow &amp; study &#9662;</button><div class="drop"><a href="senior-borrowing.html">Borrowing &amp; study spaces</a><a href="index.html#catalogue">Search the catalogue</a><a href="index.html#catalogue">New arrivals</a><a href="index.html#account">My library account</a></div></li>
     <li><a href="senior-databases.html">Databases</a></li>
     <li><button aria-expanded="false">Research skills &#9662;</button><div class="drop"><a href="senior-research.html">Overview</a><a href="senior-where.html">Where to search</a><a href="senior-search.html">How to search</a><a href="senior-evaluate.html">Evaluate evidence</a><a href="senior-cite.html">Cite &amp; keep track</a><a href="senior-methods.html">Research methods</a></div></li>
     <li><button aria-expanded="false">Projects &amp; integrity &#9662;</button><div class="drop"><a href="senior-projects.html">Personal project, extended essay &amp; reflective project</a><a href="dp-hub.html">DP Core Hub (TOK, EE, CAS)</a><a href="senior-integrity.html">Citing, integrity &amp; the RRS</a></div></li>
@@ -545,7 +567,7 @@ body.w-senior .wingnav a:hover,body.w-senior .wingnav a[aria-current="page"]{col
       </div>
     </div>
     <div class="legal">
-      <span>&copy; 2026 The Shri Ram Academy, Hyderabad &middot; All rights reserved</span>
+      <span>&copy; 2026 The Shri Ram Academy, Hyderabad &middot; All rights reserved</span><span class="legal-links"><a href="privacy.html" style="text-decoration:underline;text-underline-offset:3px">Privacy</a> &middot; <a href="terms.html" style="text-decoration:underline;text-underline-offset:3px">Terms of use</a></span>
       <span>Site structure modelled on academic library practice</span>
       <span class="visit-box" id="visitBox" title="Visitors to Learners Cove"><svg class="visit-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.6 1.6 11.2a1.4 1.4 0 0 0 0 1.6C2.7 14.4 6.5 19 12 19s9.3-4.6 10.4-6.2a1.4 1.4 0 0 0 0-1.6C21.3 9.6 17.5 5 12 5Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/></svg><span class="visit-label">Visitors</span><span class="visit-count" id="visitCount" aria-live="polite">&middot;&middot;&middot;</span></span>
     </div>

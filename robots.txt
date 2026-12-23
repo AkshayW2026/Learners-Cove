@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+
+Sitemap: https://learners-cove.akshay-ibeducator.workers.dev/sitemap.xml

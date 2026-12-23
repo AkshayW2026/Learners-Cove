@@ -4,7 +4,9 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": ".",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // Show 404.html (in the site style) for any address that doesn't exist.
+    "not_found_handling": "404-page"
   },
   // Storage for the visitor counter. No id needed: Cloudflare creates it on the first deploy.
   "kv_namespaces": [

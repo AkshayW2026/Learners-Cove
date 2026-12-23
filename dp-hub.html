@@ -4,12 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DP Core Hub · Senior Cove · Learners Cove</title>
+<link rel="preload" as="image" href="landing.jpg" fetchpriority="high">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<meta name="description" content="Senior Cove, the Grade 9 and above library at The Shri Ram Academy: research skills, AI literacy and integrity guides for MYP, DP and CP students.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="DP Core Hub: theory of knowledge, the extended essay and CAS in one place. Build your exhibition, essay plans and CAS log and track your progress.">
+<link rel="canonical" href="https://learners-cove.akshay-ibeducator.workers.dev/dp-hub">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learners Cove (Library)">
+<meta property="og:title" content="DP Core Hub · Senior Cove · Learners Cove">
+<meta property="og:description" content="DP Core Hub: theory of knowledge, the extended essay and CAS in one place. Build your exhibition, essay plans and CAS log and track your progress.">
+<meta property="og:url" content="https://learners-cove.akshay-ibeducator.workers.dev/dp-hub">
+<meta property="og:image" content="https://learners-cove.akshay-ibeducator.workers.dev/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Learners Cove (Library), The Shri Ram Academy, Hyderabad">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
 <style>
 :root{
   --ink:#17231D;--forest:#1E3A31;--forest-deep:#132720;--maroon:#8C1D2F;--maroon-dark:#6B1523;
@@ -1324,6 +1338,13 @@ html:has(.sc-home){scroll-behavior:smooth}
 .dx-two .px-ex-wrap,.dx-three .px-ex-wrap{grid-template-columns:1fr !important}
 .dx-two .px-wheel,.dx-three .px-wheel{position:static;max-width:300px;width:100%;margin:0 auto}
 </style>
+<style>/* phone fix 23 Dec 2026: long words, links and tables stay inside their column */
+.grid>*,.cols2>*,.sc-cols2>*{min-width:0}
+.cite,.prose,.card{overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto;max-width:100%}
+</style>
+<link rel="stylesheet" href="assets/lc-motion.css">
+<script src="assets/lc-motion.js" defer></script>
 </head>
 <body class="sc-page sc-page--dp">
 <a class="sc-skip" href="#sc-main">Skip to content</a>
@@ -1343,7 +1364,7 @@ html:has(.sc-home){scroll-behavior:smooth}
   <button class="sc-burger" id="sc-burger" aria-expanded="false" aria-controls="sc-menu">&#9776; Menu</button>
   <ul class="sc-menu" id="sc-menu">
     <li><a href="senior.html">Home</a></li>
-    <li><button aria-expanded="false">Borrow &amp; study &#9662;</button><div class="sc-drop"><a href="senior-classroom-resources.html">Classroom Learning Resources</a><a href="senior-borrowing.html">Borrowing &amp; study spaces</a><a href="index.html#catalogue">Search the catalogue</a><a href="index.html#new">New arrivals</a><a href="index.html#account">My library account</a></div></li>
+    <li><button aria-expanded="false">Borrow &amp; study &#9662;</button><div class="sc-drop"><a href="senior-classroom-resources.html">Classroom Learning Resources</a><a href="senior-borrowing.html">Borrowing &amp; study spaces</a><a href="index.html#catalogue">Search the catalogue</a><a href="index.html#catalogue">New arrivals</a><a href="index.html#account">My library account</a></div></li>
     <li><a href="senior-databases.html">Databases</a></li>
     <li><button aria-expanded="false">Research skills &#9662;</button><div class="sc-drop"><a href="senior-research.html">Overview</a><a href="senior-where.html">Where to search</a><a href="senior-search.html">How to search</a><a href="senior-evaluate.html">Evaluate evidence</a><a href="senior-cite.html">Cite &amp; keep track</a><a href="senior-methods.html">Research methods</a></div></li>
     <li><button aria-expanded="false">AI &amp; integrity<span class="new">New</span> &#9662;</button><div class="sc-drop">
@@ -1437,7 +1458,7 @@ html:has(.sc-home){scroll-behavior:smooth}
       </div>
     </div>
     <div class="sc-legal">
-      <span>&copy; 2026 The Shri Ram Academy, Hyderabad &middot; All rights reserved</span>
+      <span>&copy; 2026 The Shri Ram Academy, Hyderabad &middot; All rights reserved</span><span class="legal-links"><a href="privacy.html" style="text-decoration:underline;text-underline-offset:3px">Privacy</a> &middot; <a href="terms.html" style="text-decoration:underline;text-underline-offset:3px">Terms of use</a></span>
       <span class="visit-box" id="visitBox" title="Visitors to Learners Cove"><svg class="visit-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.6 1.6 11.2a1.4 1.4 0 0 0 0 1.6C2.7 14.4 6.5 19 12 19s9.3-4.6 10.4-6.2a1.4 1.4 0 0 0 0-1.6C21.3 9.6 17.5 5 12 5Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/></svg><span class="visit-label">Visitors</span><span class="visit-count" id="visitCount" aria-live="polite">&middot;&middot;&middot;</span></span>
     </div>
   </div>
@@ -2429,6 +2450,9 @@ function eeProg(){var R=ST.ee,done=EES.filter((s,i)=>num(R.st[i])===2).length,ha
 
 function critDetail(){var c=EECRIT.find(x=>x.k===ST.ee.csel)||EECRIT[3];return'<div class="px-detail" style="--c:'+c.c+';--pc:'+c.c+'"><div class="px-dh"><p class="px-n">Criterion '+c.k+' · '+c.m+' marks</p><h3>'+c.t+'</h3><p class="px-q">'+c.q+'</p></div><div class="px-db"><h4>What it looks at</h4><ol class="tk-fq">'+c.s.map(x=>'<li>'+x+'</li>').join('')+'</ol><h4>What strong essays do</h4>'+U(c.look)+note('a','Common trap',c.trap)+'<div class="bld2"><a class="btn sm o" href="#ee-assess">'+ic('star')+'Self-assess against '+c.k+'</a></div></div></div>'}
 
+/* Official 2027 EE guide: linked to the IB's own copy, never hosted here */
+var EEGUIDE='https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/extended-essay-first-assessment-2027-guide-sbs.pdf',EEUPD='https://www.ibo.org/university-admission/latest-curriculum-updates/dp-extended-essay-updates/';
+function eeGuideBox(who){return box('The official EE guide','book',P(who==='sup'?'Supervise against the IB’s <b>Extended essay guide, first assessment 2027</b>. The link opens the IB’s own copy, so you always see the current version.':'Your essay is assessed against the IB’s <b>Extended essay guide, first assessment 2027</b>. Read it with your supervisor. The link opens the IB’s own copy, so you always see the current version.')+'<div class="bld2"><a class="btn sm" href="'+EEGUIDE+'" target="_blank" rel="noopener">'+ic('book')+'Extended essay guide (first assessment 2027)</a> <a class="btn sm o" href="'+EEUPD+'" target="_blank" rel="noopener">'+ic('link')+'What changed in the new EE</a></div>'+P('<span class="mu">Both links open the IB website in a new tab.</span>'))}
 PAGES.ee=function(){var R=ST.ee,e=eeProg(),j=eeJourney(),nx=j.find(s=>!s[1]);
  return'<p class="crumb"><a href="#home">DP Core Hub</a> / Extended essay</p>'+
  '<section class="tk-hero ec-hero ee"><div><p class="eyebrow">Extended essay · DP1 and DP2</p><h1>What do <em>you</em> want to find out?</h1><p>An independent piece of research, up to 4,000 words, on a question you care about. This section follows the guide for first assessment in May 2027: choose your pathway, sharpen your question, research, write, and reflect on how you grew.</p>'+
@@ -2436,6 +2460,7 @@ PAGES.ee=function(){var R=ST.ee,e=eeProg(),j=eeJourney(),nx=j.find(s=>!s[1]);
  '<div class="tk-hr">'+ring(e.p,'#7FB0BF','EE','overall')+'<div class="tk-hs"><b>'+e.jd+'<small>/'+e.jt+'</small></b><span>journey steps</span><b>'+words(R.draft)+'</b><span>draft words</span><b>'+R.src.length+'</b><span>sources logged</span></div></div></section>'+
  '<h2 class="sh">Your EE journey</h2>'+ecTrail(j)+
  '<div class="dx-facts">'+[['4,000','word maximum'],['2','research pathways'],['3','reflection sessions'],['30','marks, criteria A–E'],['500','word reflection statement']].map(f=>'<div><b>'+f[0]+'</b><span>'+f[1]+'</span></div>').join('')+'</div>'+
+ eeGuideBox()+
  box('Two research pathways','compass','<div class="ec-pw"><div style="--pc:#2B5866"><small>Pathway 1</small><h3>Subject-focused</h3><p>Rooted in one approved DP subject, using its concepts, methods and conventions. Usually one of your six subjects.</p><p class="mu"><b>Choose it when</b> you want depth in one subject’s methods and debates.</p></div><div style="--pc:#8C1D2F"><small>Pathway 2</small><h3>Interdisciplinary</h3><p>Combines two DP subjects, drawing on knowledge, concepts, theories, perspectives or methods from each. It replaces the former world studies essay.</p><p class="mu"><b>Choose it when</b> one subject alone would oversimplify your question.</p></div></div><div class="bld2"><a class="btn sm" href="#ee-subjects">'+ic('compass')+'Subject guide and pathway check</a></div>')+
  box('The assessment criteria','check',P('Select a criterion to see what it looks at. The width of each bar shows its weight in the 30 marks.')+'<div class="dx-cbar">'+EECRIT.map(c=>'<button style="flex:'+c.m+';background:'+c.c+'" data-a="csel" data-k="'+c.k+'" aria-pressed="'+(R.csel===c.k)+'"><b>'+c.k+'</b><span>'+c.m+'</span></button>').join('')+'</div><div id="cdet">'+critDetail()+'</div><div class="bld2"><a class="btn sm" href="dp-criteria-guide.html#ee">'+ic('check')+'Full EE criteria in the DP Criteria Guide</a></div>')+
  '<div class="dx-two eq">'+box('AI and your extended essay','shield',P('The EE AI Integrity learning path is part of this section. It shows when AI can support your research and when it crosses the line.')+'<div class="dx-tl3"><a href="#ee-ai/traffic-light-guide" style="--c:#2E7D4F"><b>Green</b><span>Supports your learning, and you acknowledge it.</span></a><a href="#ee-ai/traffic-light-guide" style="--c:#C08A1E"><b>Amber</b><span>Judgement needed: check with your supervisor.</span></a><a href="#ee-ai/traffic-light-guide" style="--c:#B3261E"><b>Red</b><span>Replaces your thinking or writing.</span></a></div>'+calc('aiprog')+'<div class="dx-ailinks">'+EEAI.slice(1).map(x=>'<a class="px-chip" href="#ee-ai/'+x[0]+'">'+ic(x[2])+x[1]+'</a>').join('')+'</div>')+
@@ -2587,6 +2612,7 @@ CALC.vivan=function(){var n=ST.ee.viva.n,c=Object.keys(n).filter(k=>String(n[k]|
 /* ---- supervisor toolkit ---- */
 PAGES['ee-teach']=function(){var k=ST.ee.fbk||'C';
  return head('Supervisor toolkit','For EE supervisors: what the role involves under the 2027 guide, agendas for the three sessions, questions to use when giving feedback on the one draft, and signs that need a closer look.','<a href="#ee">Extended essay</a>')+
+ eeGuideBox('sup')+
  '<div class="dx-two eq">'+box('The supervisor’s role','check',U(EESUPDO))+box('Not the supervisor’s role','alert',U(EESUPNO))+'</div>'+
  box('Reflection session agendas','users','<div class="ec-sess t">'+EESESS.map((S,i)=>'<article class="ec-ses"><header><b>'+(i+1)+'</b><div><h3>'+S.k+'</h3><small>'+S.w+'</small></div></header><span class="tk-fl">Questions to ask</span>'+U(S.ask)+'<span class="tk-fl">The student brings</span>'+U(S.bring)+'</article>').join('')+'</div>'+P('Record each session on the reflection and progress form. The viva voce lasts about 10 to 15 minutes.'))+
  box('Feedback on the draft: questions by criterion','chat',P('Comments that ask, rather than correct, keep the essay the student’s own. Click a question to copy it.')+'<div class="px-chips">'+EECRIT.map(c=>'<button class="px-chip'+(k===c.k?' on':'')+'" data-a="eefbk" data-k="'+c.k+'" style="--pc:'+c.c+'">'+c.k+' · '+c.t+'</button>').join('')+'</div><div class="ec-fb">'+EEFB[k].map(q=>'<button class="ec-fbq" data-a="eefb" data-t="'+esc(q)+'"><q>'+q+'</q>'+ic('copy')+'</button>').join('')+'</div>')+
@@ -2889,6 +2915,7 @@ var IBDOCS=[
  ['TOK subject brief (PDF)','https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/tok-sb-english.pdf','Aims, framework and assessment, first assessment 2022'],
  ['Extended essay','https://www.ibo.org/programmes/diploma-programme/curriculum/dp-core/extended-essay/','IB page for the extended essay'],
  ['Extended essay guide, first assessment 2027 (PDF)','https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/extended-essay-first-assessment-2027-guide-sbs.pdf','The current guide, published by the IB'],
+ ['What changed in the new extended essay','https://www.ibo.org/university-admission/latest-curriculum-updates/dp-extended-essay-updates/','IB summary of the changes for first assessment 2027'],
  ['Extended essay subject brief (PDF)','https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/ee_subjectbrief_en.pdf','Two-page summary of the 2027 EE'],
  ['Creativity, activity, service','https://www.ibo.org/programmes/diploma-programme/curriculum/dp-core/creativity-activity-and-service/','IB page for CAS'],
  ['CAS project guidance','https://www.ibo.org/programmes/diploma-programme/curriculum/dp-core/creativity-activity-and-service/cas-projects/','What counts as a CAS project'],
