@@ -598,6 +598,8 @@ dialog button{margin-top:16px;background:var(--teal-d);color:#fff;border:0;borde
 /* strip shows only under the open tab (his ask, 25 Dec) */
 .htab::before,.htab:hover::before{opacity:0;transform:scaleX(.3);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
 .htab.on::before{opacity:1;transform:none}
+/* faded strip (his ask "fade that colour bar", 25 Dec) */
+.htab.on::before{opacity:.45}
 
 </style>
 <script>if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("motion")</script>
